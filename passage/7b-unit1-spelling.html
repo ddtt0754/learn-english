@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Animal Friends · 单词拼写练习</title>
+<style>
+  :root{--bg:#eef4f0;--card:#ffffff;--ink:#22303a;--muted:#6b7c86;--red:#e53935;--accent:#2e9e6b;--accent2:#3bb98a;--line:#e9efe9;--soft:#f4f9f6;}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;padding-bottom:84px;-webkit-font-smoothing:antialiased;}
+  header{background:linear-gradient(135deg,#2e9e6b,#3bb98a);color:#fff;padding:16px 14px 12px;text-align:center;box-shadow:0 2px 10px rgba(46,158,107,.25);}
+  header h1{margin:0;font-size:19px;font-weight:700;letter-spacing:.5px;}
+  header p{margin:4px 0 0;font-size:12px;opacity:.92;}
+  .bar{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:11px;flex-wrap:wrap;}
+  .timer{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.85);border-radius:20px;padding:6px 14px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;}
+  .toggle-btn{min-height:38px;padding:0 15px;border:1.5px solid rgba(255,255,255,.85);background:rgba(255,255,255,.16);color:#fff;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer;transition:background .2s,transform .08s;}
+  .toggle-btn:active{transform:scale(.97);}
+  .toggle-btn.active{background:#fff;color:var(--accent);border-color:#fff;}
+  .wrap{max-width:760px;margin:0 auto;padding:14px 12px 8px;}
+  .tip{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:13px;color:var(--muted);}
+  .tip b{color:var(--accent);}
+  .card{background:var(--card);border-radius:14px;padding:14px 16px 16px;margin:0 0 14px;box-shadow:0 3px 14px rgba(30,50,40,.07);border:1px solid var(--line);}
+  .card-head{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+  .seq{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#2e9e6b,#3bb98a);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(46,158,107,.25);}
+  .btn-play{flex:0 0 auto;min-height:34px;padding:0 14px;border:none;border-radius:18px;background:var(--accent);color:#fff;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:transform .08s,filter .2s;}
+  .btn-play:active{transform:scale(.97);}
+  .btn-play:hover{filter:brightness(1.05);}
+  .en-sentence{font-size:16.5px;padding:6px 2px;}
+  @media (min-width:760px){.en-sentence{font-size:17.5px;}}
+  .blank{display:inline-flex;flex-direction:column;vertical-align:baseline;margin:0 2px;}
+  .spell{width:7.5em;min-width:64px;padding:4px 8px;border:1.5px solid var(--accent);border-radius:8px;font-size:15px;text-align:center;color:var(--ink);background:#fff;outline:none;transition:border-color .15s,box-shadow .15s;font-family:inherit;}
+  .spell:focus{border-color:var(--accent2);box-shadow:0 0 0 3px rgba(46,158,107,.15);}
+  .spell.correct{border-color:#2e9e6b;background:#eafaf1;color:#1f7d56;}
+  .spell.wrong{border-color:var(--red);background:#fdecec;color:var(--red);}
+  .blank-hint{font-size:12px;color:var(--muted);text-align:center;margin-top:2px;line-height:1.4;display:none;}
+  .blank-hint .ph{color:var(--red);font-family:"Arial",sans-serif;}
+  .fixed-bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-top:1px solid var(--line);box-shadow:0 -3px 14px rgba(30,50,40,.08);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;max-width:760px;margin:0 auto;}
+  .fixed-bar .fbtn{flex:1;min-height:46px;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:transform .08s,filter .2s;}
+  .fixed-bar .fbtn:active{transform:scale(.97);}
+  .fbtn-submit{background:linear-gradient(135deg,#2e9e6b,#3bb98a);color:#fff;box-shadow:0 4px 12px rgba(46,158,107,.22);}
+  .fbtn-book{background:#fff;color:var(--accent);border:1.5px solid var(--accent);flex:0 0 auto;min-width:120px;}
+  .fbtn-reset{background:#fff;color:var(--muted);border:1.5px solid var(--line);flex:0 0 auto;min-width:84px;}
+  .report{background:var(--card);border-radius:14px;padding:16px 16px 18px;margin:0 0 14px;box-shadow:0 3px 14px rgba(30,50,40,.07);border:1px solid var(--line);}
+  .report h2{font-size:17px;color:var(--accent);margin:0 0 12px;padding-left:10px;border-left:4px solid var(--accent);}
+  .stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+  .stat{flex:1 1 30%;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;}
+  .stat .num{font-size:22px;font-weight:800;color:var(--accent);line-height:1.1;}
+  .stat .lab{font-size:12px;color:var(--muted);margin-top:2px;}
+  .stat.bad .num{color:var(--red);}
+  .wrong-card{border:1px solid #f4d3d3;background:#fff7f7;border-radius:12px;padding:12px 14px;margin:0 0 12px;}
+  .wrong-sentence{font-size:16px;line-height:1.85;margin-bottom:8px;}
+  .err-word{color:var(--red);font-weight:800;border-bottom:2px solid var(--red);padding:0 2px;}
+  .wrong-detail{font-size:13.5px;color:#5a4a4a;}
+  .wrong-detail .correct{color:var(--red);font-weight:700;}
+  .wrong-detail .your{color:var(--red);}
+  .add-book{margin-top:10px;min-height:36px;padding:0 14px;border:1.5px solid var(--accent);background:#fff;color:var(--accent);border-radius:18px;font-size:13px;font-weight:700;cursor:pointer;transition:transform .08s,background .2s;}
+  .add-book:active{transform:scale(.97);}
+  .add-book.added{background:var(--accent);color:#fff;cursor:default;}
+  .report-actions{display:flex;gap:10px;margin-top:6px;}
+  .report-actions button{flex:1;min-height:44px;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;}
+  .btn-retry{background:var(--accent);color:#fff;}
+  .all-correct{background:#eafaf1;border:1px solid #bfe9cf;color:#1f7d56;border-radius:12px;padding:14px;text-align:center;font-size:15px;font-weight:700;}
+  .modal{position:fixed;inset:0;background:rgba(20,40,30,.5);display:none;align-items:flex-start;justify-content:center;padding:24px 12px;z-index:50;overflow:auto;}
+  .modal.show{display:flex;}
+  .book-panel{background:#fff;border-radius:16px;max-width:680px;width:100%;padding:18px 18px 20px;box-shadow:0 10px 40px rgba(0,0,0,.2);}
+  .book-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+  .book-head h3{margin:0;font-size:17px;color:var(--accent);}
+  .book-close{border:none;background:var(--soft);color:var(--muted);border-radius:10px;min-width:36px;min-height:36px;font-size:18px;cursor:pointer;}
+  .book-tools{display:flex;gap:10px;margin-bottom:12px;}
+  .book-tools button{flex:1;min-height:40px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;border:1.5px solid var(--accent);}
+  .btn-print{background:var(--accent);color:#fff;}
+  .btn-clear{background:#fff;color:var(--red);border-color:#f0b9b9;}
+  .book-list{max-height:60vh;overflow:auto;}
+  .book-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;}
+  .book-item .bi-word{font-size:16px;font-weight:700;color:var(--ink);min-width:84px;}
+  .book-item .bi-ph{color:var(--red);font-family:"Arial",sans-serif;font-size:13px;}
+  .book-item .bi-gloss{color:var(--muted);font-size:13px;flex:1;}
+  .book-item .bi-del{border:none;background:#fdecec;color:var(--red);border-radius:8px;min-width:34px;min-height:34px;font-size:16px;cursor:pointer;}
+  .book-empty{text-align:center;color:var(--muted);padding:28px 10px;font-size:14px;}
+  
+  
+  
+  @media print{
+    body{padding:0;background:#fff;}
+    body *{visibility:hidden;}
+    #bookModal,#bookModal *{visibility:visible;}
+    #bookModal{position:absolute;inset:0;display:flex!important;background:#fff;padding:0;align-items:flex-start;}
+    .book-panel{box-shadow:none;max-width:none;width:100%;}
+    .book-tools,.book-close{display:none!important;}
+    .book-item{border:1px solid #ccc;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  }
+  /* 底部导航：返回主页 / 语法解读 / 口语测评 / 拼写练习 */
+  .page-footer{
+    max-width:760px;
+    margin:18px auto calc(96px + env(safe-area-inset-bottom));
+    padding:14px 12px 18px;
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+  }
+  .page-footer a{
+    flex:1 1 130px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:42px;padding:10px 14px;border-radius:14px;font-size:14px;font-weight:700;
+    text-decoration:none;color:#fff;background:linear-gradient(135deg,#2e9e6b,#3bb98a);
+    box-shadow:0 4px 12px rgba(46,158,107,.18);transition:transform .15s,box-shadow .15s;
+    -webkit-tap-highlight-color:transparent;white-space:nowrap;
+  }
+  .page-footer a:active{transform:scale(.97);}
+  .page-footer a.home,
+  .page-footer a.grammar,
+  .page-footer a.oral,
+  .page-footer a.follow,
+  .page-footer a.spelling{
+    background:#fff;color:#2e9e6b;border:1.5px solid #2e9e6b;
+    box-shadow:0 2px 6px rgba(46,158,107,.10);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Unit 1 · 单词拼写练习</h1>
+  <p>人教版七年级下册 · 汕头 2027 中考 · 美式女声听音拼写</p>
+  <div class="bar">
+    <span class="timer">⏱ 用时 <b id="timer">00:00</b></span>
+    <button class="toggle-btn" id="btnPh" type="button">音标提示</button>
+    <button class="toggle-btn" id="btnGloss" type="button">释义提示</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="tip">每句生词已隐藏，请在空格中拼写；点击 <b>▶ 播放</b> 听句子语音；顶部标签可切换<b>音标/释义</b>提示。全部完成后点击底部<b>提交</b>出具报告。</div>
+  <div id="content"></div>
+  <div id="reportArea"></div>
+</div>
+
+<div class="fixed-bar">
+  <button class="fbtn fbtn-reset" id="btnReset" type="button">重置</button>
+  <button class="fbtn fbtn-book" id="btnBook" type="button">📒 错词本 (0)</button>
+  <button class="fbtn fbtn-submit" id="btnSubmit" type="button">提交</button>
+</div>
+
+<!-- 错词本弹窗 -->
+<div class="modal" id="bookModal" aria-hidden="true">
+  <div class="book-panel">
+    <div class="book-head">
+      <h3>📒 错词本</h3>
+      <button class="book-close" id="bookClose" type="button">×</button>
+    </div>
+    <div class="book-tools">
+      <button class="btn-print" id="btnPrint" type="button">💻 打印</button>
+      <button class="btn-clear" id="btnClear" type="button">🗑 清空</button>
+    </div>
+    <div class="book-list" id="bookList"></div>
+  </div>
+</div>
+
+<!-- 底部导航：返回主页 / 语法解读 / 口语测评 / 拼写练习 -->
+<nav class="page-footer" aria-label="页面导航">
+  <a href="index.html" class="home">🏠 返回主页</a>
+  <a href="7b-unit1.html" class="follow">🎧 跟读练习</a>
+  <a href="7b-unit1-grammar.html" class="grammar">📖 语法解读</a>
+  <a href="7b-unit1-oral-test.html" class="oral">🎤 口语测评</a>
+</nav>
+
+<script>
+"use strict";
+const DATA = {"sentences": [{"seq": 1,"spoken": "We had good luck: the sun was bright, and the animals were awake.","display": "We had good \u000117\u0002: the sun was bright, and the animals were awake.","widxs": [17]},{"seq": 2,"spoken": "First we met a fox.","display": "First we met a \u00010\u0002.","widxs": [0]},{"seq": 3,"spoken": "Beside it stood a giraffe.","display": "Beside it stood a \u00011\u0002.","widxs": [1]},{"seq": 4,"spoken": "With its long neck, it could reach the soft leaves at the top of the tree.","display": "With its long \u000110\u0002, it could reach the soft leaves at the top of the tree.","widxs": [10]},{"seq": 5,"spoken": "High above us, an eagle was flying in a slow, wide circle.","display": "High above us, an \u00012\u0002 was flying in a slow, wide circle.","widxs": [2]},{"seq": 6,"spoken": "Then a wolf walked out.","display": "Then a \u00013\u0002 walked out.","widxs": [3]},{"seq": 7,"spoken": "Guess what came next, a penguin!","display": "\u000111\u0002 what came next, a \u00014\u0002!","widxs": [11,4]},{"seq": 8,"spoken": "It came from Antarctica, and it stood there like a small gentleman in a black coat.","display": "It came from \u000144\u0002, and it stood there like a small gentleman in a black coat.","widxs": [44]},{"seq": 9,"spoken": "The snake house was dark and a little scary.","display": "The \u00018\u0002 house was dark and a little \u00019\u0002.","widxs": [8,9]},{"seq": 10,"spoken": "But the snake was not moving at all. It was only having a rest.","display": "But the snake was not moving \u000140\u0002. It was only having a rest.","widxs": [40]},{"seq": 11,"spoken": "After the visit, I sat on the grass and ate a sandwich, and I thought: how good it is to share this world with them.","display": "After the visit, I sat on the grass and ate a \u00017\u0002, and I thought: how good it is to share this world with them.","widxs": [7]},{"seq": 12,"spoken": "In the Ocean Hall, a shark swam past the glass, and a whale moved slowly behind it.","display": "In the Ocean Hall, a \u000112\u0002 swam past the glass, and a \u000113\u0002 moved slowly behind it.","widxs": [12,13]},{"seq": 13,"spoken": "The whale was huge, quite a giant, in fact.","display": "The whale was \u000114\u0002, \u000139\u0002 giant, in fact.","widxs": [14,39]},{"seq": 14,"spoken": "It was quite slow, but it was a strong swimmer.","display": "It was \u000138\u0002 slow, but it was a strong \u000124\u0002.","widxs": [38,24]},{"seq": 15,"spoken": "A young seal was playful.","display": "A young seal was \u000123\u0002.","widxs": [23]},{"seq": 16,"spoken": "A shark may look dangerous, but most sharks never attack people.","display": "A shark may look \u000115\u0002, but most sharks never attack people.","widxs": [15]},{"seq": 17,"spoken": "After lunch, we watched a short film about Africa and Thailand.","display": "After lunch, we watched a short film about \u000145\u0002 and \u000147\u0002.","widxs": [45,47]},{"seq": 18,"spoken": "In the film, a Thai girl named Malee talked about her friend, the elephant.","display": "In the film, a \u000118\u0002 girl named \u000146\u0002 talked about her friend, the elephant.","widxs": [18,46]},{"seq": 19,"spoken": "An elephant uses its trunk to pick leaves from a tree, and it can pick up a heavy log, too.","display": "An elephant uses its \u000119\u0002 to \u000120\u0002 leaves from a tree, and it can \u000121\u0002 a heavy log, too.","widxs": [19,20,21]},{"seq": 20,"spoken": "It can also carry people on its back.","display": "It can also \u000122\u0002 people on its back.","widxs": [22]},{"seq": 21,"spoken": "Elephants are an important part of Thai life and culture.","display": "Elephants are an important part of Thai life and \u000127\u0002.","widxs": [27]},{"seq": 22,"spoken": "However, they are in great danger today.","display": "\u000128\u0002, they are in great \u000129\u0002 today.","widxs": [28,29]},{"seq": 23,"spoken": "Some people kill them for their ivory, and others buy beautiful things made of it.","display": "Some people \u000134\u0002 them for their \u000135\u0002, and others buy beautiful things \u000136\u0002 it.","widxs": [34,35,36]},{"seq": 24,"spoken": "People also cut down the forest, so the elephants lose their home.","display": "People also \u000132\u0002 the \u000131\u0002, so the elephants lose their home.","widxs": [32,31]},{"seq": 25,"spoken": "Too many animals are in danger, and we must do something to save them.","display": "\u000133\u0002 animals are \u000130\u0002, and we must do something to \u000116\u0002 them.","widxs": [33,30,16]},{"seq": 26,"spoken": "A guide dog has soft fur and warm eyes.","display": "A guide dog has soft \u000141\u0002 and warm eyes.","widxs": [41]},{"seq": 27,"spoken": "It can lead a blind person safely across a busy road.","display": "It can lead a \u000142\u0002 person safely across a busy road.","widxs": [42]},{"seq": 28,"spoken": "Its hearing is far better than ours, and it stays calm in all the traffic.","display": "Its \u000143\u0002 is far better than ours, and it stays calm in all the traffic.","widxs": [43]},{"seq": 29,"spoken": "Such a dog is friendly and calm.","display": "Such a dog is \u000137\u0002 and calm.","widxs": [37]},{"seq": 30,"spoken": "When we care for animals and take care of them well, we also learn to look after one another.","display": "When we \u00015\u0002 for animals and \u00016\u0002 them well, we also learn to \u000126\u0002 \u000125\u0002.","widxs": [5,6,26,25]}],"words": [{"word": "fox","ph": "/fɒks/","gloss": "n. 狐狸"},{"word": "giraffe","ph": "/dʒəˈrɑːf/","gloss": "n. 长颈鹿"},{"word": "eagle","ph": "/ˈiːɡl/","gloss": "n. 雕；鹰"},{"word": "wolf","ph": "/wʊlf/","gloss": "n. 狼（复数 wolves /wʊlvz/）"},{"word": "penguin","ph": "/ˈpeŋɡwɪn/","gloss": "n. 企鹅"},{"word": "care","ph": "/keə(r)/","gloss": "n. & v. 照顾；护理；关心；在乎"},{"word": "take care of","ph": "/ˌteɪk ˈkeə(r) əv/","gloss": "phr. 照顾；处理"},{"word": "sandwich","ph": "/ˈsænwɪtʃ; ˈsænwɪdʒ/","gloss": "n. 三明治"},{"word": "snake","ph": "/sneɪk/","gloss": "n. 蛇"},{"word": "scary","ph": "/ˈskeəri/","gloss": "adj. 吓人的；恐怖的"},{"word": "neck","ph": "/nek/","gloss": "n. 脖子"},{"word": "Guess","ph": "/ɡes/","gloss": "v. 猜测；估计"},{"word": "shark","ph": "/ʃɑːk/","gloss": "n. 鲨鱼"},{"word": "whale","ph": "/weɪl/","gloss": "n. 鲸"},{"word": "huge","ph": "/hjuːdʒ/","gloss": "adj. 巨大的；极多的"},{"word": "dangerous","ph": "/ˈdeɪndʒərəs/","gloss": "adj. 危险的；有危害的"},{"word": "save","ph": "/seɪv/","gloss": "v. 救；储蓄；保存"},{"word": "luck","ph": "/lʌk/","gloss": "n. 幸运；运气"},{"word": "Thai","ph": "/taɪ/","gloss": "adj. & n. 泰国的；泰国人的；泰国人；泰语"},{"word": "trunk","ph": "/trʌŋk/","gloss": "n. 象鼻"},{"word": "pick","ph": "/pɪk/","gloss": "v. 捡；摘"},{"word": "pick up","ph": "/ˌpɪk ˈʌp/","gloss": "phr. 拿起；举起；接载"},{"word": "carry","ph": "/ˈkæri/","gloss": "v. 拿；提"},{"word": "playful","ph": "/ˈpleɪfl/","gloss": "adj. 爱嬉戏的；爱玩的"},{"word": "swimmer","ph": "/ˈswɪmə(r)/","gloss": "n. 游泳者"},{"word": "one another","ph": "/ˌwʌn əˈnʌðə(r)/","gloss": "pron. 互相"},{"word": "look after","ph": "/ˌlʊk ˈɑːftə(r)/","gloss": "phr. 照顾"},{"word": "culture","ph": "/ˈkʌltʃə(r)/","gloss": "n. 文化；文明"},{"word": "However","ph": "/haʊˈevə(r)/","gloss": "adv. 然而；不过"},{"word": "danger","ph": "/ˈdeɪndʒə(r)/","gloss": "n. 危险"},{"word": "in danger","ph": "/ɪn ˈdeɪndʒə(r)/","gloss": "phr. 处于危险之中"},{"word": "forest","ph": "/ˈfɒrɪst/","gloss": "n. 森林"},{"word": "cut down","ph": "/ˌkʌt ˈdaʊn/","gloss": "phr. 砍伐；减少"},{"word": "Too many","ph": "/ˌtuː ˈmeni/","gloss": "phr. 太多"},{"word": "kill","ph": "/kɪl/","gloss": "v. 杀死；弄死"},{"word": "ivory","ph": "/ˈaɪvəri/","gloss": "n. 象牙"},{"word": "made of","ph": "/ˈmeɪd əv/","gloss": "phr. 由……制成的"},{"word": "friendly","ph": "/ˈfrendli/","gloss": "adj. 友好的"},{"word": "quite","ph": "/kwaɪt/","gloss": "adv. 相当；完全"},{"word": "quite a","ph": "/ˌkwaɪt ə/","gloss": "phr. 相当；非常"},{"word": "at all","ph": "/nɒt … ət ˈɔːl/","gloss": "phr. 一点也不；完全不（原形：not … at all）"},{"word": "fur","ph": "/fɜː(r)/","gloss": "n. （动物浓厚的）软毛"},{"word": "blind","ph": "/blaɪnd/","gloss": "adj. 瞎的；失明的"},{"word": "hearing","ph": "/ˈhɪərɪŋ/","gloss": "n. 听力；听觉"},{"word": "Antarctica","ph": "/ænˈtɑːktɪkə/","gloss": "n. 南极洲"},{"word": "Africa","ph": "/ˈæfrɪkə/","gloss": "n. 非洲"},{"word": "Malee","ph": "/mɑːˈliː/","gloss": "n. 马莉（人名）"},{"word": "Thailand","ph": "/ˈtaɪlænd/","gloss": "n. 泰国"}]};
+const WORDS = DATA.words;
+const SENTENCES = DATA.sentences;
+const UNIT = "7B Unit 1 · Animal Friends";
+const STORE_KEY = "spelling_wrongbook_v1";
+
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function appendLiteral(parent,text){var t=document.createElement("span");t.innerHTML=text;while(t.firstChild)parent.appendChild(t.firstChild);}
+
+/* ---------- 渲染句子 ---------- */
+const content=document.getElementById("content");
+const TOKEN_RE=/(\d+)/g;
+SENTENCES.forEach(function(s){
+  const card=document.createElement("div");card.className="card";
+  const head=document.createElement("div");head.className="card-head";
+  const seq=document.createElement("span");seq.className="seq";seq.textContent=s.seq;
+  const pbtn=document.createElement("button");pbtn.className="btn-play";pbtn.type="button";pbtn.textContent="▶ 播放";
+  pbtn.addEventListener("click",function(){playText(s.spoken);});
+  head.appendChild(seq);head.appendChild(pbtn);
+  const en=document.createElement("div");en.className="en-sentence";
+  const parts=s.display.split(TOKEN_RE);
+  parts.forEach(function(part,i){
+    if(i%2===1){
+      const widx=parseInt(part,10);
+      const blank=document.createElement("span");blank.className="blank";
+      const inp=document.createElement("input");inp.className="spell";inp.type="text";inp.autocomplete="off";inp.spellcheck=false;inp.dataset.w=widx;var _w=WORDS[widx];inp.style.width=(Math.max(7.5,Math.min(14,_w.word.length*0.52+2))).toFixed(2)+"em";
+      const hint=document.createElement("span");hint.className="blank-hint";hint.dataset.w=widx;
+      blank.appendChild(inp);blank.appendChild(hint);en.appendChild(blank);
+    }else{appendLiteral(en,part);}
+  });
+  card.appendChild(head);card.appendChild(en);content.appendChild(card);
+});
+
+/* ---------- 提示切换 ---------- */
+let showPh=false,showGloss=false;
+function updateHints(){
+  document.querySelectorAll(".blank-hint").forEach(function(el){
+    const w=WORDS[parseInt(el.dataset.w,10)];
+    let ph="",gl="";
+    if(showPh&&w.ph) ph='<span class="ph">'+escapeHtml(w.ph)+"</span>";
+    if(showGloss) gl='<span class="gl">'+escapeHtml(w.gloss)+"</span>";
+    const txt=ph+(ph&&gl?"  ·  ":"")+gl;
+    el.innerHTML=txt;
+    el.style.display=txt?"block":"none";
+  });
+}
+document.getElementById("btnPh").addEventListener("click",function(){showPh=!showPh;this.classList.toggle("active",showPh);updateHints();});
+document.getElementById("btnGloss").addEventListener("click",function(){showGloss=!showGloss;this.classList.toggle("active",showGloss);updateHints();});
+
+/* ---------- 语音播放 ---------- */
+const synth=window.speechSynthesis;
+function pickVoice(){
+  if(!synth)return null;
+  const vs=synth.getVoices()||[];
+  const en=vs.filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf("en")===0;});
+  if(!en.length)return null;
+  const fav=en.filter(function(v){const n=v.name.toLowerCase();return /female|samantha|zira|google us|karen|tessa|victoria|allison|aria/i.test(n)&&(v.lang.toLowerCase().indexOf("en-us")===0||v.default);});
+  if(fav.length)return fav[0];
+  const us=en.filter(function(v){return v.lang.toLowerCase()==="en-us";});
+  return us.length?us[0]:en[0];
+}
+function playText(text){
+  if(!synth){alert("当前浏览器不支持语音朗读（Web Speech API）。");return;}
+  synth.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang="en-US";const v=pickVoice();if(v)u.voice=v;
+  u.rate=0.92;u.pitch=1.05;
+  synth.speak(u);
+}
+if(synth&&typeof synth.onvoiceschanged!=="undefined"){synth.onvoiceschanged=function(){};}
+
+/* ---------- 计时 ---------- */
+const startTime=Date.now();
+let frozen=false;
+function fmt(ms){const s=Math.floor(ms/1000);const m=Math.floor(s/60);const r=s%60;return (m<10?"0":"")+m+":"+(r<10?"0":"")+r;}
+function tick(){if(frozen)return;document.getElementById("timer").textContent=fmt(Date.now()-startTime);}
+const timerId=setInterval(tick,1000);tick();
+
+/* ---------- 错词本 ---------- */
+function loadBook(){try{return JSON.parse(localStorage.getItem(STORE_KEY)||"[]");}catch(e){return [];}}
+function saveBook(b){localStorage.setItem(STORE_KEY,JSON.stringify(b));}
+function updateBookCount(){const n=loadBook().length;document.getElementById("btnBook").textContent="📒 错词本 ("+n+")";}
+function addToBook(idx){
+  const w=WORDS[idx];const book=loadBook();
+  if(book.some(function(x){return x.word===w.word;}))return false;
+  book.push({word:w.word,ph:w.ph,gloss:w.gloss,unit:UNIT,ts:Date.now()});
+  saveBook(book);updateBookCount();return true;
+}
+function renderBook(){
+  const book=loadBook();const list=document.getElementById("bookList");
+  if(!book.length){list.innerHTML='<div class="book-empty">错词本还是空的。在练习报告中点击“加入错词本”即可收录。</div>';return;}
+  let h="";
+  book.forEach(function(x){
+    h+='<div class="book-item"><span class="bi-word">'+escapeHtml(x.word)+'</span>'
+      +'<span class="bi-ph">'+escapeHtml(x.ph)+'</span>'
+      +'<span class="bi-gloss">'+escapeHtml(x.gloss)+'</span>'
+      +'<button class="bi-del" data-w="'+escapeHtml(x.word)+'" title="删除">×</button></div>';
+  });
+  list.innerHTML=h;
+}
+updateBookCount();
+const bookModal=document.getElementById("bookModal");
+document.getElementById("btnBook").addEventListener("click",function(){renderBook();bookModal.classList.add("show");bookModal.setAttribute("aria-hidden","false");});
+document.getElementById("bookClose").addEventListener("click",function(){bookModal.classList.remove("show");bookModal.setAttribute("aria-hidden","true");});
+bookModal.addEventListener("click",function(e){if(e.target===bookModal){bookModal.classList.remove("show");}});
+document.getElementById("btnPrint").addEventListener("click",function(){window.print();});
+document.getElementById("btnClear").addEventListener("click",function(){if(confirm("确定清空错词本？")){localStorage.removeItem(STORE_KEY);renderBook();updateBookCount();}});
+document.getElementById("bookList").addEventListener("click",function(e){const b=e.target.closest(".bi-del");if(!b)return;const w=b.dataset.w;const book=loadBook().filter(function(x){return x.word!==w;});saveBook(book);renderBook();updateBookCount();});
+
+/* ---------- 提交 ---------- */
+function sentenceOf(widx){for(let i=0;i<SENTENCES.length;i++){if(SENTENCES[i].widxs.indexOf(widx)>=0)return SENTENCES[i];}return null;}
+function renderRedSentence(s,redWidx){
+  const parts=s.display.split(TOKEN_RE);let html="";
+  parts.forEach(function(part,i){
+    if(i%2===1){const widx=parseInt(part,10);
+      if(widx===redWidx){html+='<span class="err-word">'+escapeHtml(WORDS[widx].word)+"</span>";}
+      else{html+=escapeHtml(WORDS[widx].word);}
+    }else{html+=escapeHtml(part);}
+  });
+  return html;
+}
+function submit(){
+  if(frozen)return;
+  frozen=true;clearInterval(timerId);
+  const elapsed=Date.now()-startTime;
+  const results=[];let correct=0;
+  WORDS.forEach(function(w,idx){
+    const inp=document.querySelector('.spell[data-w="'+idx+'"]');
+    const val=(inp?inp.value:"").trim().replace(/\s+/g," ");
+    const ans=w.word.trim().replace(/\s+/g," ");
+    const ok=val.length>0&&val.toLowerCase()===ans.toLowerCase();
+    if(inp){inp.classList.add(ok?"correct":"wrong");}
+    if(ok)correct++;else results.push({idx:idx,val:val});
+  });
+  const total=WORDS.length;const wrong=results.length;const acc=total?Math.round(correct/total*100):0;
+  const area=document.getElementById("reportArea");
+  let h='<div class="report"><h2>练习报告</h2>';
+  h+='<div class="stats">'
+    +'<div class="stat"><div class="num">'+fmt(elapsed)+'</div><div class="lab">用时</div></div>'
+    +'<div class="stat"><div class="num">'+total+'</div><div class="lab">总词数</div></div>'
+    +'<div class="stat"><div class="num">'+correct+'</div><div class="lab">正确</div></div>'
+    +'<div class="stat bad"><div class="num">'+wrong+'</div><div class="lab">错误</div></div>'
+    +'<div class="stat"><div class="num">'+acc+'%</div><div class="lab">正确率</div></div>'
+    +'</div>';
+  if(!wrong){
+    h+='<div class="all-correct">🎉 全部拼写正确！用时 '+fmt(elapsed)+'，正确率 100%。</div>';
+  }else{
+    h+='<div class="wrong-list">';
+    results.forEach(function(r){
+      const w=WORDS[r.idx];const s=sentenceOf(r.idx);
+      h+='<div class="wrong-card">';
+      h+='<div class="wrong-sentence">句'+s.seq+'：'+renderRedSentence(s,r.idx)+'</div>';
+      h+='<div class="wrong-detail">正确：<b class="correct">'+escapeHtml(w.word)+'</b>'
+        +' <span class="ph" style="color:#e53935;font-family:Arial">'+escapeHtml(w.ph)+'</span> '+escapeHtml(w.gloss)
+        +'<br>你的答案：<span class="your">'+(r.val?escapeHtml(r.val):"(空)")+'</span></div>';
+      h+='<button class="add-book" data-w="'+r.idx+'">＋ 加入错词本</button>';
+      h+='</div>';
+    });
+    h+='</div>';
+  }
+  h+='<div class="report-actions"><button class="btn-retry" id="btnRetry" type="button">↻ 重新练习</button></div>';
+  h+='</div>';
+  area.innerHTML=h;
+  area.scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.getElementById("btnSubmit").addEventListener("click",submit);
+document.getElementById("reportArea").addEventListener("click",function(e){
+  const rb=e.target.closest(".add-book");
+  if(rb&&!rb.classList.contains("added")){addToBook(parseInt(rb.dataset.w,10));rb.textContent="✓ 已加入错词本";rb.classList.add("added");}
+  const rt=e.target.closest("#btnRetry");
+  if(rt){location.reload();}
+});
+
+/* ---------- 重置 ---------- */
+document.getElementById("btnReset").addEventListener("click",function(){
+  if(frozen&&!confirm("当前已提交，重置将清空答案并重新计时，是否继续？"))return;
+  document.querySelectorAll(".spell").forEach(function(inp){inp.value="";inp.classList.remove("correct","wrong");});
+  document.getElementById("reportArea").innerHTML="";
+  if(frozen){location.reload();}
+});
+</script>
+</body>
+</html>

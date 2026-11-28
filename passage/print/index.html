@@ -151,6 +151,21 @@
   }
   .info b{color:var(--green-deep);font-weight:600;}
 
+  /* ============ 该册尚未制作时的占位卡 ============ */
+  .placeholder{
+    grid-column:1 / -1;
+    background:var(--card);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:28px 18px;
+    text-align:center;
+    font-size:13.5px;
+    line-height:2;
+    color:var(--text-light);
+  }
+  .placeholder .big{display:block;font-size:26px;line-height:1;margin-bottom:8px;}
+  .placeholder b{color:var(--green-deep);font-weight:600;}
+
   /* ============ 单元网格（每单元一张卡片，含演讲稿/单词表两个入口） ============ */
   .grid{
     width:100%;
@@ -273,6 +288,8 @@
 .coach-tip:hover .tip,.coach-tip:active .tip,.coach-tip:focus .tip{visibility:visible;opacity:1;transform:translateX(-50%) translateY(0)}
 .coach-footer{text-align:center;padding:14px 0 18px;color:var(--text2,#7f8c8d);font-size:.75rem}
 
+  /* 打印时隐藏返回主页按钮（纸面不留交互元素） */
+  @media print{.back-home{display:none!important}}
 </style>
 </head>
 <body>
@@ -333,24 +350,29 @@ function docLabel(g){ return DOC_LABEL[g] || "演讲稿"; }
 function mk(grade, n, opt){
   const g = GRADE_NO[grade];
   const only = opt && opt.speechOnly;
+  const v = (opt && opt.vol) || "a";      /* a=上册，b=下册 */
   return Array.from({ length:n }, (_,i)=>({
     name: "Unit "+(i+1),
-    speech: g + "a-unit" + (i+1) + "-speech.html",
-    words: only ? null : (g + "a-unit" + (i+1) + "-words.html")
+    speech: g + v + "-unit" + (i+1) + "-speech.html",
+    words: only ? null : (g + v + "-unit" + (i+1) + "-words.html")
   }));
 }
 
-/* 打印版已有文件（2026-08 生成）：
-   3a: Unit 1；4a/5a/6a: Unit 1~6；7a: Unit 1~7；8a: Unit 1~8；9a: Unit 1~7（仅演讲稿）
-   后续生成新单元后，直接在该年级 mk() 的 n 上 +1 即可 */
+/* 打印版已有文件（截至 2026-11-28）：
+   3a/4a/5a/6a：Unit 1~6（演讲稿 + 单词表）
+   7a：Unit 1~7；7b：Unit 1~8
+   8a / 8b：Unit 1~8
+   9a：Unit 1~7（Unit 1 演讲稿为特殊文件名）
+   下册暂未制作的年级填 []，页面会显示"制作中"占位，不会出现死链。
+   后续生成新单元后，直接在该册 mk() 的 n 上 +1 即可 */
 const DATA = {
-  "三年级": { "上册": mk("三年级",6) },
-  "四年级": { "上册": mk("四年级",6) },
-  "五年级": { "上册": mk("五年级",6) },
-  "六年级": { "上册": mk("六年级",6) },
-  "七年级": { "上册": mk("七年级",7) },
-  "八年级": { "上册": mk("八年级",8) },
-  "九年级": { "上册": mk("九年级",7) }
+  "三年级": { "上册": mk("三年级",6), "下册": [] },
+  "四年级": { "上册": mk("四年级",6), "下册": [] },
+  "五年级": { "上册": mk("五年级",6), "下册": [] },
+  "六年级": { "上册": mk("六年级",6), "下册": [] },
+  "七年级": { "上册": mk("七年级",7), "下册": mk("七年级",8,{ vol:"b" }) },
+  "八年级": { "上册": mk("八年级",8), "下册": mk("八年级",8,{ vol:"b" }) },
+  "九年级": { "上册": mk("九年级",7), "下册": [] }
 };
 /* 九年级 Unit 1 演讲稿文件名为特殊格式 */
 DATA["九年级"]["上册"][0].speech = "9a-unit1_speech.html";
@@ -427,9 +449,23 @@ function bindEntry(a, url){
 
 function renderGrid(){
   const units = (DATA[state.grade] && DATA[state.grade][state.semester]) || [];
+  gridEl.innerHTML = "";
+
+  /* 该册还没做：显示占位卡，避免出现死链 */
+  if(!units.length){
+    infoEl.innerHTML = `当前：<b>${state.grade}</b> · <b>${state.semester}</b> · 本册资源尚未制作`;
+    const tip = document.createElement("div");
+    tip.className = "placeholder";
+    tip.innerHTML =
+      `<span class="big">📚</span>` +
+      `${state.grade}${state.semester} 的打印版正在制作中<br/>` +
+      `可先切换到 <b>另一册</b> 或 <b>其他年级</b> 查看已有内容`;
+    gridEl.appendChild(tip);
+    return;
+  }
+
   const withWords = units.filter(u=>u.words).length;
   infoEl.innerHTML = `当前：<b>${state.grade}</b> · <b>${state.semester}</b> · 共 <b>${units.length}</b> 个单元（${docLabel(state.grade)} ${units.length} 份 · 单词表 ${withWords} 份）`;
-  gridEl.innerHTML = "";
 
   units.forEach((u,i)=>{
     const d = document.createElement("div");

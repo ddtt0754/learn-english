@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2ebd85">
+<title>Stay Healthy · 语法精读</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--green:#2ebd85;--blue:#2f9df0;--text:#33434b;--card:#ffffff;--shadow:0 8px 22px rgba(47,157,240,.10);--radius:16px}
+body{font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);color:var(--text);line-height:1.9;min-height:100vh;display:flex;justify-content:center;padding:28px 16px 60px}
+.container{width:100%;max-width:800px}
+.title-card{position:relative;width:100%;background:linear-gradient(135deg,#35d29a 0%,#2f9df0 100%);border-radius:22px;padding:32px 20px 28px;text-align:center;color:#fff;overflow:hidden;box-shadow:0 14px 30px rgba(47,157,240,.25)}
+.title-card::before,.title-card::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
+.title-card::before{width:120px;height:120px;top:-40px;right:-30px}
+.title-card::after{width:70px;height:70px;bottom:-24px;left:-16px}
+.title-card h1{position:relative;font-size:22px;letter-spacing:2px;font-weight:700}
+.title-card .sub{position:relative;margin-top:10px;font-size:13px;letter-spacing:3px;opacity:.94}
+.title-card .meta{position:relative;margin-top:14px;font-size:12px;opacity:.88}
+.sec{background:#fff;border-radius:var(--radius);padding:24px 24px 20px;margin-top:18px;box-shadow:var(--shadow)}
+.sec h2{font-size:17px;color:#2f6ba3;display:flex;align-items:center;gap:8px;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid #e8f2ec}
+.sec h2 .no{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;font-size:14px;flex-shrink:0}
+.sec h3{font-size:15px;color:#1fa873;margin:18px 0 8px}
+.sec p{font-size:14.5px;color:#4a5a63;margin:8px 0}
+.sec ul{margin:8px 0 8px 4px;padding-left:4px;list-style:none}
+.sec ul li{font-size:14px;color:#4a5a63;padding:6px 0 6px 26px;position:relative}
+.sec ul li::before{content:"";position:absolute;left:6px;top:13px;width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#35d29a,#2f9df0)}
+.sec ul li b{color:#2f6ba3}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+thead th{background:#f0faf6;color:#1fa873;padding:10px 12px;text-align:left;border-bottom:2px solid #d9f2e8;font-weight:600}
+tbody td{padding:9px 12px;border-bottom:1px solid #eef4f2;color:#4a5a63;vertical-align:top}
+tbody td.sen{font-size:13.5px;line-height:1.7;color:#33434b}
+tbody td.gram{font-size:13px;color:#5a6c76;min-width:160px}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:#fafdfc}
+.tag{display:inline-block;background:#eef4fb;border:1px solid #d3e5f6;border-radius:6px;padding:1px 8px;font-size:12px;color:#2f6ba3;font-weight:600;margin:1px 2px}
+.tag.g{background:#eefaf4;border-color:#cdeee0;color:#1fa873}
+.tag.r{background:#fff8ef;border-color:#fbd9a8;color:#c07a1a}
+.sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+@media(max-width:560px){.sum-grid{grid-template-columns:1fr}}
+.sum-item{background:linear-gradient(180deg,#f7fcf9,#eef6f2);border:1.5px solid #d9efe4;border-radius:12px;padding:14px 16px}
+.sum-item .label{font-size:12px;color:#6b7c86;margin-bottom:4px}
+.sum-item .value{font-size:15px;font-weight:700;color:#2f6ba3}
+footer{text-align:center;font-size:12px;color:#a8bcb4;margin-top:28px}
+@media print{body{background:#fff}.sec{box-shadow:none;border:1px solid #ddd}}
+@media(max-width:560px){
+  body{padding:20px 12px 48px}
+  .title-card{padding:26px 16px 24px}
+  .title-card h1{font-size:20px}
+  .title-card .sub{font-size:12px;letter-spacing:2px}
+  .sec{padding:20px 14px 16px}
+  .sec h2{font-size:16px}
+  thead th{padding:9px}
+  tbody td{padding:8px 9px}
+  tbody td.sen{font-size:13px}
+  tbody td.gram{font-size:12.5px;min-width:0}
+}
+
+  /* 底部导航：返回主页 / 跟读练习 / 演讲稿 / 单词表 */
+  .page-footer{
+    max-width:760px;
+    margin:18px auto calc(28px + env(safe-area-inset-bottom));
+    padding:14px 12px 18px;
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+  }
+  .page-footer a{
+    flex:1 1 130px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:42px;padding:10px 14px;border-radius:14px;font-size:14px;font-weight:700;
+    text-decoration:none;color:#fff;background:linear-gradient(135deg,#2e9e6b,#3bb98a);
+    box-shadow:0 4px 12px rgba(46,158,107,.18);transition:transform .15s,box-shadow .15s;
+    -webkit-tap-highlight-color:transparent;white-space:nowrap;
+  }
+  .page-footer a:active{transform:scale(.97);}
+  .page-footer a.home,
+  .page-footer a.follow,
+  .page-footer a.oral,
+  .page-footer a.speech,
+  .page-footer a.words,
+  .page-footer a.spelling{
+    background:#fff;color:#2e9e6b;border:1.5px solid #2e9e6b;
+    box-shadow:0 2px 6px rgba(46,158,107,.10);
+  }
+  @media print{.page-footer{display:none}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header class="title-card"><h1>🩺 Stay Healthy</h1><p class="sub">八年级下册 · 语法精读与搭配分类</p><p class="meta">2024新版 · 人教 PEP · 87 个课标单词 · 86 句逐句精读</p></header>
+<section class="sec"><h2><span class="no">一</span>语法要点逐段解读</h2>
+<p style="font-size:13.5px;color:#6b7c86">按跟读页的卡片顺序逐句排列，共 86 句；右侧为该句最值得注意的语法点。</p>
+<h3>开场 · 点题</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Good morning, everyone!</td><td class="gram">问候语（everyone 作呼语，前后用逗号）</td></tr><tr><td class="sen">Today my topic is Stay Healthy.</td><td class="gram">主系表（my topic <b>is</b> Stay Healthy）· 标题作表语</td></tr><tr><td class="sen">We think about our marks every day, but we often forget to look after ourselves.</td><td class="gram"><b>think about</b> · <b>forget to do sth</b>（忘了要做）· but 转折，look after ourselves</td></tr><tr><td class="sen">Relaxing is part of health too, on Friday my family often eat out at a small restaurant near the park.</td><td class="gram"><b>动名词 Relaxing 作主语</b>，谓语用单数 is · <b>eat out</b> 在外吃饭 · 逗号后 on Friday 补充说明</td></tr><tr><td class="sen">Health is not a small thing.</td><td class="gram">主系表；否定 not a small thing（不是小事）</td></tr><tr><td class="sen">It is the ground we stand on.</td><td class="gram"><b>the ground we stand on</b>：省略关系代词的定语从句，介词 on 留在句末</td></tr></tbody></table>
+<h3>生病与就医</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Last Monday I had a terrible morning.</td><td class="gram">Last Monday · <b>have a terrible morning</b>（have + 名词表经历）</td></tr><tr><td class="sen">I had a headache, a sore throat and a runny nose, and I had a bad cough too.</td><td class="gram"><b>have a headache / a sore throat / a runny nose / a bad cough</b>：病症统一用 have a + 名词 · 三项并列后加 too</td></tr><tr><td class="sen">My mother took me to the clinic.</td><td class="gram"><b>take sb to + 地点</b>（带我去诊所）</td></tr><tr><td class="sen">"Please take a seat here," the nurse said kindly, and she helped me take my temperature.</td><td class="gram">引语祈使句 <b>take a seat</b> · kindly 副词 · <b>help sb (to) do</b> · <b>take one's temperature</b> 量体温</td></tr><tr><td class="sen">It was 38.5 degrees, so I had a fever.</td><td class="gram"><b>38.5 degrees</b>（小数点读作 point，句子不断开）· so 结果 · <b>have a fever</b></td></tr><tr><td class="sen">The doctor asked me to open my mouth wide.</td><td class="gram"><b>ask sb to do sth</b> · wide 副词（张开得很大）</td></tr><tr><td class="sen">Then he touched my stomach gently and asked, "Does it hurt here?"</td><td class="gram">gently 副词 · <b>Does it hurt here?</b> it 指身体部位 · hurt 此处不及物</td></tr><tr><td class="sen">"You have the flu," he said.</td><td class="gram">引语 · <b>have the flu</b>（得流感，the 不可省）</td></tr><tr><td class="sen">"Your illness is not serious, but you must rest for two days."</td><td class="gram"><b>is not serious</b> 表语 · <b>must rest</b>：must 表医嘱的必须 · for two days 持续</td></tr><tr><td class="sen">He wrote a short description of my problem and gave me some medicine.</td><td class="gram"><b>a short description of</b>（对…的简短描述）· <b>give me some medicine</b>：give sb sth，medicine 不可数</td></tr><tr><td class="sen">He also told me to wear a mask in class, so the virus would not reach my friends.</td><td class="gram"><b>tell sb to do sth</b> · <b>so the virus would not reach</b>：so 引导目的（＝so that），从句用 would 与主句时态呼应</td></tr><tr><td class="sen">Two months ago I had a toothache that kept me awake all night.</td><td class="gram"><b>a toothache that kept me awake all night</b>：that 定语从句 + <b>keep + 宾语 + 形容词</b></td></tr><tr><td class="sen">The dentist took an X-ray and found a small hole in one tooth.</td><td class="gram"><b>take an X-ray</b> · <b>found a small hole in one tooth</b></td></tr><tr><td class="sen">"You must be more careful," she said with a smile.</td><td class="gram"><b>must be more careful</b>（must + be + 形容词比较级）· with a smile（with 表伴随）</td></tr><tr><td class="sen">"Brush your teeth twice a day, and do not eat sweets before bed."</td><td class="gram">祈使句 <b>Brush your teeth twice a day</b> · and 后否定祈使 do not eat sweets · before bed</td></tr><tr><td class="sen">From that day I brush my teeth slowly and well.</td><td class="gram"><b>From that day</b> 时间状语 · brush 一般现在时表习惯 · slowly and well 两个副词并列</td></tr></tbody></table>
+<h3>小痛与流鼻血</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Some pains come and go.</td><td class="gram"><b>come and go</b>（时来时去，固定说法）· Some pains 复数</td></tr><tr><td class="sen">A stomachache after a big lunch, a backache after sitting too long, every ache is a message from your body.</td><td class="gram">冒号后三项并列（a stomachache … / a backache … / every ache …）· <b>every ache is a message</b>（every + 单数 → is）</td></tr><tr><td class="sen">Pain is never a sign of weakness; it is a call for help.</td><td class="gram"><b>never a sign of weakness</b> · <b>分号</b>连接“不是…；而是…”的对比 · a call for help</td></tr><tr><td class="sen">Many old people suffer quietly.</td><td class="gram"><b>suffer quietly</b>（suffer 可作不及物）· Many old people 复数</td></tr><tr><td class="sen">My grandpa suffers from a bad back, and he never complains.</td><td class="gram"><b>suffer from</b>（患…病）· and he never complains（never 频度）</td></tr><tr><td class="sen">"Be patient," he tells me.</td><td class="gram">引语：Be patient 祈使句（be 动词原形）</td></tr><tr><td class="sen">"The body heals slowly."</td><td class="gram">主谓 + 副词 slowly（不及物 heal）</td></tr><tr><td class="sen">A nosebleed looks scary, but it is easy to stop.</td><td class="gram"><b>looks scary</b>（look 系动词）· but it is easy to stop：it 形式主语，真正主语 to stop</td></tr><tr><td class="sen">Sit up, press the soft part of your nose and wait for five minutes.</td><td class="gram">三个祈使动词并列：<b>Sit up</b> / <b>press</b> / <b>wait for</b> · the soft part of your nose</td></tr><tr><td class="sen">Do not put your head back, and do not run to the washroom.</td><td class="gram">两个<b>否定祈使句</b>并列（Do not … , and do not …）· <b>put your head back</b></td></tr></tbody></table>
+<h3>厨房里的火</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Many problems start in the kitchen.</td><td class="gram"><b>start in the kitchen</b>（问题起于厨房）</td></tr><tr><td class="sen">A sharp knife can cut your finger, and a small injury can happen in a second.</td><td class="gram"><b>A sharp knife can cut</b> · <b>in a second</b>＝一秒钟之内</td></tr><tr><td class="sen">To avoid it, wash the knife and put it away at once.</td><td class="gram"><b>To avoid it</b>：不定式置于句首表目的 · <b>put it away</b>（代词置中）· <b>at once</b>＝立刻</td></tr><tr><td class="sen">Safety comes first, so never be careless with hot water or a hot pan.</td><td class="gram"><b>Safety comes first</b>（安全第一）· so 结果 · <b>never be careless</b>（否定祈使 + be）</td></tr><tr><td class="sen">Last month I fell off my bike, and my knee was bruised for a week.</td><td class="gram"><b>fall off</b>（从…摔下，fell 是过去式）· <b>was bruised</b>（被打青，系表/被动）· for a week</td></tr><tr><td class="sen">Fire is another danger.</td><td class="gram"><b>another + 单数名词</b>（另一个危险）</td></tr><tr><td class="sen">One evening my neighbour Nancy was frying fish for dinner.</td><td class="gram"><b>was frying</b> 过去进行时（当时正在炸鱼）· for dinner 表目的</td></tr><tr><td class="sen">She turned on the stove and poured oil into the pan.</td><td class="gram"><b>turn on</b> 打开（电器）· <b>pour … into</b>（把油倒进锅里）</td></tr><tr><td class="sen">Then the phone rang, and she walked away.</td><td class="gram">the phone rang · <b>walk away</b> 走开</td></tr><tr><td class="sen">In less than a minute the pan was on fire.</td><td class="gram"><b>In less than a minute</b> · <b>be on fire</b> 着火（＝was burning）</td></tr><tr><td class="sen">Never let hot oil catch fire: it happens faster than you think.</td><td class="gram"><b>Never let hot oil catch fire</b>：never + 祈使；<b>let sb do sth</b>；<b>catch fire</b> 着火 · <b>faster than you think</b> 比较级 + than 从句</td></tr><tr><td class="sen">Smoke filled the kitchen, and tall flames climbed the wall.</td><td class="gram">Smoke filled the kitchen（fill 及物）· <b>tall flames climbed the wall</b> 拟人</td></tr><tr><td class="sen">Smoke can hit your lungs in seconds, so stay low.</td><td class="gram"><b>in seconds</b> · so stay low（祈使句表指令）</td></tr><tr><td class="sen">Panic helps nobody at a moment like that.</td><td class="gram"><b>helps nobody</b>（否定宾语，谓语不再加 not）· at a moment like that</td></tr><tr><td class="sen">Her son Jeff was about to run in, but he stopped short at the door.</td><td class="gram"><b>was about to run in</b>（be about to do＝正要）· <b>stopped short</b>（猛地停住）· but 转折</td></tr><tr><td class="sen">"Do not throw water on it!"</td><td class="gram">否定祈使 <b>Do not throw water on it</b> · throw sth on sth</td></tr><tr><td class="sen">he shouted.</td><td class="gram">he shouted：交代说话人（一般过去时）</td></tr><tr><td class="sen">A lid can stop the fire from spreading, but water makes an oil fire worse.</td><td class="gram"><b>stop … from doing</b>（阻止火蔓延）· <b>makes an oil fire worse</b>：make + 宾语 + 形容词比较级</td></tr><tr><td class="sen">No way should you try it.</td><td class="gram"><b>No way should you try it</b>：否定副词 No way 置句首 → <b>部分倒装</b>（should 提前）</td></tr><tr><td class="sen">Luckily, his father Cooper was at home.</td><td class="gram"><b>Luckily</b> 句子副词 · <b>be at home</b></td></tr><tr><td class="sen">He was quick and calm.</td><td class="gram">quick and calm 两个形容词并列作表语</td></tr><tr><td class="sen">He turned off the gas, put a lid onto the pan and carried it outside.</td><td class="gram">三个谓语并列：<b>turned off</b> / <b>put a lid onto</b> / <b>carried it outside</b> · outside 副词</td></tr><tr><td class="sen">Then he opened every window to clear the smoke.</td><td class="gram"><b>to clear the smoke</b>：不定式表目的 · every window 单数</td></tr><tr><td class="sen">Every floor of our building has a fire extinguisher near the stairs.</td><td class="gram"><b>Every floor … has</b>（every + 单数）· <b>near the stairs</b> 后置定语</td></tr><tr><td class="sen">Our school teaches first aid every term, and that lesson helped the whole family.</td><td class="gram"><b>teach first aid</b> · <b>that lesson helped the whole family</b>（help 及物）</td></tr></tbody></table>
+<h3>烧伤急救与急救包</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">If your sleeve ever starts to burn, do not run.</td><td class="gram"><b>if 条件状语从句</b> · <b>start to burn</b> · 否定祈使 do not run</td></tr><tr><td class="sen">Stop, drop and roll on the floor.</td><td class="gram">三个祈使动词并列：<b>Stop, drop and roll</b>（急救口诀）</td></tr><tr><td class="sen">Running only makes the burn worse.</td><td class="gram"><b>only makes the burn worse</b>：only 限定“只会”；make + 宾语 + 形容词比较级</td></tr><tr><td class="sen">If you burn your hand, hold it under cold water for ten minutes.</td><td class="gram"><b>hold it under cold water for ten minutes</b>（for + 时间段）</td></tr><tr><td class="sen">If a cut starts to bleed, press it with a clean cloth.</td><td class="gram"><b>press it with a clean cloth</b>（with 表工具）· if 从句</td></tr><tr><td class="sen">If a friend falls and is badly hurt, shout for aid at once.</td><td class="gram"><b>shout for aid</b> 呼救 · <b>at once</b> · is badly hurt（被动/系表）</td></tr><tr><td class="sen">My friend Ben keeps a small box of plasters in his bag.</td><td class="gram"><b>keep a small box of plasters</b>（keep 表保存）· in his bag</td></tr><tr><td class="sen">My classmate Allen is allergic to peanuts.</td><td class="gram"><b>be allergic to</b>（对…过敏，to 是介词）</td></tr><tr><td class="sen">Once he ate a biscuit with peanut oil in it, and his face turned red.</td><td class="gram"><b>Once</b> 作连词（一旦）· with peanut oil in it 后置定语 · <b>turned red</b>（turn 系动词 + 颜色）</td></tr><tr><td class="sen">He waited nervously while the teacher called his mother.</td><td class="gram"><b>waited nervously while …</b>（while 表“与此同时”）· <b>call sb</b> 打电话给</td></tr><tr><td class="sen">"Do I have to take a pill?"</td><td class="gram"><b>Do I have to …?</b>（have to 的疑问式，需借助 do）</td></tr><tr><td class="sen">he asked.</td><td class="gram">he asked：交代说话人</td></tr><tr><td class="sen">Now he reads every food label before he eats.</td><td class="gram"><b>every food label before he eats</b>（before 从句用一般现在时）</td></tr></tbody></table>
+<h3>安全测验与好习惯</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Last week our teacher Kelly gave us a short test about safety.</td><td class="gram"><b>give sb sth</b> 双宾语（gave us a test）· about safety 后置定语</td></tr><tr><td class="sen">James, the tallest boy in our class, got every answer right.</td><td class="gram"><b>the tallest boy in our class</b> 作 James 的同位语（最高级 + in 范围）· <b>get every answer right</b>（get + 宾语 + 形容词）</td></tr><tr><td class="sen">He said the questions were easy because he had read the notice on the wall.</td><td class="gram"><b>said (that) the questions were easy</b> 宾语从句 · because 原因从句 · <b>had read</b> 过去完成时（比“说”更早）</td></tr><tr><td class="sen">What's more, he showed the notice to his little sister that evening.</td><td class="gram"><b>What's more</b> 递进插入语（而且）· <b>show sth to sb</b> · that evening</td></tr><tr><td class="sen">A clean environment keeps us well, and good habits do too.</td><td class="gram"><b>keeps us well</b>（keep + 宾语 + 形容词）· <b>do too</b>：do 替代 keeps us well，避免重复</td></tr><tr><td class="sen">Do not look at your phone in the dark: the brightness of the screen hurts your eyes.</td><td class="gram">否定祈使 · <b>in the dark</b> · the brightness of the screen hurts your eyes（hurts 单数）</td></tr><tr><td class="sen">Too much sugar does harm to your teeth, and smoking is harmful to everyone around you.</td><td class="gram"><b>do harm to</b>（对…有害，动词短语）· <b>be harmful to</b>（同义形容词短语）· smoking 动名词作主语</td></tr><tr><td class="sen">Keep the stairs clear, and cross the road only at the lights.</td><td class="gram"><b>Keep the stairs clear</b>（keep + 宾语 + 形容词）· <b>cross the road only at the lights</b>（only 限定地点）</td></tr><tr><td class="sen">An electric shock can stop your heart, so never touch a broken wire.</td><td class="gram"><b>An electric shock can stop your heart</b> · so never touch · <b>a broken wire</b>（过去分词作定语）</td></tr><tr><td class="sen">Keep medicine under a tight cap and out of small hands.</td><td class="gram"><b>under a tight cap</b> · <b>out of small hands</b>（放在小孩够不到的地方）</td></tr><tr><td class="sen">Check the smoke alarm every month, and take a quick shower after sports.</td><td class="gram"><b>Check the smoke alarm every month</b> · <b>take a quick shower after sports</b></td></tr></tbody></table>
+<h3>两个男孩的教训</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Two boys in Grade Eight hurt themselves last month while playing near a fire.</td><td class="gram"><b>hurt themselves</b>（反身代词）· <b>while playing</b>（while + 分词，＝while they were playing）</td></tr><tr><td class="sen">Sadly, they did not know how fast a small flame can grow.</td><td class="gram"><b>Sadly</b> 句子副词 · <b>how fast a small flame can grow</b>：how 引导宾语从句（感叹式）</td></tr><tr><td class="sen">From now on I will keep a first-aid box in my bag.</td><td class="gram"><b>From now on</b> · keep a first-aid box</td></tr><tr><td class="sen">Tonight I will go to bed before ten, and tomorrow I will tell our class this story.</td><td class="gram">一般将来时 will go / will tell · <b>before ten</b> · tomorrow 时间状语</td></tr><tr><td class="sen">The two boys are much better now: they play happily in the playground again, and they never touch a match.</td><td class="gram"><b>much better</b>（much 修饰比较级）· play happily · never touch a match（never + 祈使意味的陈述）</td></tr></tbody></table>
+</section>
+<section class="sec"><h2><span class="no">二</span>固定搭配分类整理</h2>
+<h3>① 症状与就医（动词短语）</h3>
+<table><thead><tr><th style="width:36%">短语</th><th style="width:26%">释义</th><th style="width:38%">文中语境</th></tr></thead><tbody><tr><td><b>have a headache / toothache / stomachache</b></td><td>头疼／牙疼／胃疼</td><td class="sen">I had a headache and a runny nose.</td></tr><tr><td><b>have a fever / the flu</b></td><td>发烧／得流感</td><td class="sen">It was 38.5 degrees, so I had a fever.</td></tr><tr><td><b>take one's temperature</b></td><td>量体温</td><td class="sen">she helped me take my temperature</td></tr><tr><td><b>take a seat</b></td><td>坐下</td><td class="sen">Please take a seat here.</td></tr><tr><td><b>suffer from</b></td><td>患…病；受…之苦</td><td class="sen">My grandpa suffers from a bad back.</td></tr><tr><td><b>be allergic to</b></td><td>对…过敏</td><td class="sen">My classmate Allen is allergic to peanuts.</td></tr><tr><td><b>come and go</b></td><td>时来时去</td><td class="sen">Some pains come and go.</td></tr></tbody></table>
+<h3>② 意外与急救（动词短语）</h3>
+<table><thead><tr><th style="width:36%">短语</th><th style="width:26%">释义</th><th style="width:38%">文中语境</th></tr></thead><tbody><tr><td><b>fall off</b></td><td>从…摔下</td><td class="sen">I fell off my bike.</td></tr><tr><td><b>be on fire / catch fire</b></td><td>着火</td><td class="sen">the pan was on fire / let hot oil catch fire</td></tr><tr><td><b>turn on / turn off</b></td><td>打开／关掉</td><td class="sen">turned on the stove / turned off the gas</td></tr><tr><td><b>put away</b></td><td>收起来</td><td class="sen">wash the knife and put it away</td></tr><tr><td><b>be about to do</b></td><td>正要做…</td><td class="sen">Her son Jeff was about to run in.</td></tr><tr><td><b>stop … from doing</b></td><td>阻止…做</td><td class="sen">A lid can stop the fire from spreading.</td></tr><tr><td><b>shout for aid</b></td><td>呼救</td><td class="sen">shout for aid at once</td></tr><tr><td><b>do harm to / be harmful to</b></td><td>对…有害</td><td class="sen">Too much sugar does harm to your teeth.</td></tr><tr><td><b>keep … clear</b></td><td>保持…畅通</td><td class="sen">Keep the stairs clear.</td></tr></tbody></table>
+<h3>③ 介词短语与表语结构</h3>
+<table><thead><tr><th style="width:52%">搭配</th><th style="width:48%">释义</th></tr></thead><tbody><tr><td><b>in a second / in seconds</b></td><td>几秒之内</td></tr><tr><td><b>in less than a minute</b></td><td>不到一分钟</td></tr><tr><td><b>at once</b></td><td>立刻</td></tr><tr><td><b>from now on</b></td><td>从现在起</td></tr><tr><td><b>at the lights</b></td><td>在红绿灯处</td></tr><tr><td><b>out of small hands</b></td><td>放在小孩够不到的地方</td></tr><tr><td><b>at a moment like that</b></td><td>在那种时刻</td></tr><tr><td><b>under cold water</b></td><td>在冷水下（冲）</td></tr><tr><td><b>with a smile / with a clean cloth</b></td><td>带着微笑／用干净布（with 表方式、工具）</td></tr></tbody></table>
+<h3>④ 数量、程度与否定</h3>
+<table><thead><tr><th style="width:52%">结构</th><th style="width:48%">用法</th></tr></thead><tbody><tr><td><b>much + 比较级</b></td><td>…得多（much better）</td></tr><tr><td><b>the tallest + in</b></td><td>最高级 + in 表范围</td></tr><tr><td><b>every + 单数</b></td><td>每一个（谓语单数）</td></tr><tr><td><b>too much + 不可数</b></td><td>太多（sugar）</td></tr><tr><td><b>only + 动词</b></td><td>只会…（only makes it worse）</td></tr><tr><td><b>never / No way</b></td><td>否定祈使与倒装（No way should you try it）</td></tr><tr><td><b>do too</b></td><td>…也是如此（替代前句谓语）</td></tr></tbody></table>
+<h3>⑤ 连接词与句式骨架</h3>
+<table><thead><tr><th style="width:52%">结构</th><th style="width:48%">功能</th></tr></thead><tbody><tr><td><b>if + 从句</b></td><td>条件状语从句（4 处，急救指令）</td></tr><tr><td><b>when / while / before + 从句</b></td><td>时间状语从句</td></tr><tr><td><b>so + 分句</b></td><td>结果（＝so that 目的）</td></tr><tr><td><b>because + 从句</b></td><td>原因状语从句</td></tr><tr><td><b>while + 分词</b></td><td>while playing（省略主语与 be）</td></tr><tr><td><b>否定词置句首的倒装</b></td><td>No way should you try it.</td></tr><tr><td><b>否定祈使句</b></td><td>Do not run. / Never be careless.</td></tr><tr><td><b>make / keep / get + 宾语 + 形容词</b></td><td>宾补结构（4 处）</td></tr><tr><td><b>stop … from doing</b></td><td>阻止某人／某物做</td></tr></tbody></table>
+</section>
+<section class="sec"><h2><span class="no">三</span>语法核心总结</h2><h3>时态与情态</h3>
+<table><thead><tr><th style="width:22%">项目</th><th style="width:32%">分布</th><th style="width:46%">典型例句</th></tr></thead><tbody><tr><td><span class="tag g">一般现在时</span></td><td>主体：急救常识、健康习惯</td><td class="sen">is / can cut / keeps / hurts / does harm to</td></tr><tr><td><span class="tag g">一般过去时</span></td><td>三段亲身经历（感冒、摔倒、油锅起火）</td><td class="sen">had / took / fell / turned / shouted</td></tr><tr><td><span class="tag g">过去进行时</span></td><td>2 处：当时正在</td><td class="sen">was frying fish / was about to run in</td></tr><tr><td><span class="tag g">过去完成时</span></td><td>1 处：比过去更早</td><td class="sen">he had read the notice on the wall</td></tr><tr><td><span class="tag g">一般将来时</span></td><td>结尾的决心与打算</td><td class="sen">I will keep a first-aid box / I will tell our class</td></tr></tbody></table>
+<p style="font-size:14px;color:#4a5a63">这是全册最长的一篇（86 句），时态分工却很规整：<b>一般现在时</b>讲常识与习惯（“糖吃多了伤牙”），<b>一般过去时</b>讲三段亲身经历（自己感冒、自己摔车、邻居油锅起火），中间用<b>过去进行时</b>给事故“定格”（油正炸着、孩子正要冲进去），用<b>过去完成时</b>交代更早的原因（他早读过通知）。</p>
+<h3>从句与非谓语</h3>
+<table><thead><tr><th style="width:32%">结构</th><th style="width:12%">数量</th><th style="width:56%">文例</th></tr></thead><tbody><tr><td>if 条件状语从句</td><td>4</td><td class="sen">If your sleeve ever starts to burn, do not run.</td></tr><tr><td>when / while / before 时间从句</td><td>6</td><td class="sen">while the teacher called his mother</td></tr><tr><td>because 原因状语从句</td><td>1</td><td class="sen">because he had read the notice</td></tr><tr><td>so 结果／目的</td><td>4</td><td class="sen">so stay low / so the virus would not reach my friends</td></tr><tr><td>否定词置句首的倒装</td><td>1</td><td class="sen">No way should you try it.</td></tr><tr><td>否定祈使句</td><td>6</td><td class="sen">Do not run. / Never let hot oil catch fire.</td></tr><tr><td>make / keep / get + 宾语 + 形容词</td><td>4</td><td class="sen">kept me awake / keeps us well / get every answer right</td></tr><tr><td>stop … from doing</td><td>1</td><td class="sen">A lid can stop the fire from spreading.</td></tr><tr><td>过去进行时</td><td>2</td><td class="sen">was frying fish for dinner</td></tr><tr><td>过去完成时</td><td>1</td><td class="sen">he had read the notice on the wall</td></tr><tr><td>while + 分词</td><td>1</td><td class="sen">while playing near a fire</td></tr><tr><td>反身代词</td><td>2</td><td class="sen">hurt themselves / push himself</td></tr></tbody></table>
+<h3>统计</h3><div class="sum-grid">
+<div class="sum-item"><div class="label">时态</div><div class="value">5 种（现在 / 过去 / 过去进行 / 过去完成 / 将来）</div></div>
+<div class="sum-item"><div class="label">祈使句</div><div class="value">否定祈使 6 处（急救指令全靠它）</div></div>
+<div class="sum-item"><div class="label">从句</div><div class="value">4 类 15 处（if 4 / 时间 6 / 原因 1 / so 4）</div></div>
+<div class="sum-item"><div class="label">句式</div><div class="value">倒装 1 处、stop … from doing、宾补 4 处</div></div>
+</div>
+<h3>备考要点</h3><ul>
+<li><b>病症表达</b>：have a headache / a toothache / a stomachache / a backache / a fever / the flu（流感要加 the）。</li>
+<li><b>if 条件从句的“主将从现”</b>：If a cut starts to bleed, press it with a clean cloth.（从句现在时，主句祈使句）。</li>
+<li><b>否定祈使句</b>：Do not + 动词原形；Never + 动词原形；Don't be + 形容词（Don't be afraid）。</li>
+<li><b>No way 置句首的倒装</b>：No way should you try it.（＝You should never try it.）</li>
+<li><b>stop … from doing / keep … from doing</b>：from 后接动名词，省略 from 时用 stop doing。</li>
+<li><b>much 修饰比较级</b>：much better / far worse；very 不能修饰比较级。</li>
+<li><b>do harm to 与 be harmful to</b>：前者是动词短语，后者是形容词短语，意思相同、词性不同。</li>
+<li><b>be about to do</b>：表示“正要”，通常不与具体时间状语连用（不说 be about to do yesterday）。</li>
+</ul></section>
+<footer>© 2026 两英豆豆教练 · 八年级下册 · 语法精读分析</footer>
+  <nav class="page-footer" aria-label="页面导航">
+  <a href="index.html" class="home">🏠 返回主页</a>
+  <a href="8b-unit2.html" class="follow">🎧 跟读练习</a>
+  <a href="8b-unit2-oral-test.html" class="oral">🎤 口语测评</a>
+  <a href="8b-unit2-spelling.html" class="spelling">✏️ 拼写练习</a>
+</nav>
+</div>
+</body></html>

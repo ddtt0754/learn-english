@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2ebd85">
+<title>The Wonders of Nature · 语法精读</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--green:#2ebd85;--blue:#2f9df0;--text:#33434b;--card:#ffffff;--shadow:0 8px 22px rgba(47,157,240,.10);--radius:16px}
+body{font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);color:var(--text);line-height:1.9;min-height:100vh;display:flex;justify-content:center;padding:28px 16px 60px}
+.container{width:100%;max-width:800px}
+.title-card{position:relative;width:100%;background:linear-gradient(135deg,#35d29a 0%,#2f9df0 100%);border-radius:22px;padding:32px 20px 28px;text-align:center;color:#fff;overflow:hidden;box-shadow:0 14px 30px rgba(47,157,240,.25)}
+.title-card::before,.title-card::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
+.title-card::before{width:120px;height:120px;top:-40px;right:-30px}
+.title-card::after{width:70px;height:70px;bottom:-24px;left:-16px}
+.title-card h1{position:relative;font-size:22px;letter-spacing:2px;font-weight:700}
+.title-card .sub{position:relative;margin-top:10px;font-size:13px;letter-spacing:3px;opacity:.94}
+.title-card .meta{position:relative;margin-top:14px;font-size:12px;opacity:.88}
+.sec{background:#fff;border-radius:var(--radius);padding:24px 24px 20px;margin-top:18px;box-shadow:var(--shadow)}
+.sec h2{font-size:17px;color:#2f6ba3;display:flex;align-items:center;gap:8px;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid #e8f2ec}
+.sec h2 .no{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;font-size:14px;flex-shrink:0}
+.sec h3{font-size:15px;color:#1fa873;margin:18px 0 8px}
+.sec p{font-size:14.5px;color:#4a5a63;margin:8px 0}
+.sec ul{margin:8px 0 8px 4px;padding-left:4px;list-style:none}
+.sec ul li{font-size:14px;color:#4a5a63;padding:6px 0 6px 26px;position:relative}
+.sec ul li::before{content:"";position:absolute;left:6px;top:13px;width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#35d29a,#2f9df0)}
+.sec ul li b{color:#2f6ba3}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+thead th{background:#f0faf6;color:#1fa873;padding:10px 12px;text-align:left;border-bottom:2px solid #d9f2e8;font-weight:600}
+tbody td{padding:9px 12px;border-bottom:1px solid #eef4f2;color:#4a5a63;vertical-align:top}
+tbody td.sen{font-size:13.5px;line-height:1.7;color:#33434b}
+tbody td.gram{font-size:13px;color:#5a6c76;min-width:160px}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:#fafdfc}
+.tag{display:inline-block;background:#eef4fb;border:1px solid #d3e5f6;border-radius:6px;padding:1px 8px;font-size:12px;color:#2f6ba3;font-weight:600;margin:1px 2px}
+.tag.g{background:#eefaf4;border-color:#cdeee0;color:#1fa873}
+.tag.r{background:#fff8ef;border-color:#fbd9a8;color:#c07a1a}
+.sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+@media(max-width:560px){.sum-grid{grid-template-columns:1fr}}
+.sum-item{background:linear-gradient(180deg,#f7fcf9,#eef6f2);border:1.5px solid #d9efe4;border-radius:12px;padding:14px 16px}
+.sum-item .label{font-size:12px;color:#6b7c86;margin-bottom:4px}
+.sum-item .value{font-size:15px;font-weight:700;color:#2f6ba3}
+footer{text-align:center;font-size:12px;color:#a8bcb4;margin-top:28px}
+@media print{body{background:#fff}.sec{box-shadow:none;border:1px solid #ddd}}
+@media(max-width:560px){
+  body{padding:20px 12px 48px}
+  .title-card{padding:26px 16px 24px}
+  .title-card h1{font-size:20px}
+  .title-card .sub{font-size:12px;letter-spacing:2px}
+  .sec{padding:20px 14px 16px}
+  .sec h2{font-size:16px}
+  thead th{padding:9px}
+  tbody td{padding:8px 9px}
+  tbody td.sen{font-size:13px}
+  tbody td.gram{font-size:12.5px;min-width:0}
+}
+
+  /* 底部导航：返回主页 / 跟读练习 / 演讲稿 / 单词表 */
+  .page-footer{
+    max-width:760px;
+    margin:18px auto calc(28px + env(safe-area-inset-bottom));
+    padding:14px 12px 18px;
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+  }
+  .page-footer a{
+    flex:1 1 130px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:42px;padding:10px 14px;border-radius:14px;font-size:14px;font-weight:700;
+    text-decoration:none;color:#fff;background:linear-gradient(135deg,#2e9e6b,#3bb98a);
+    box-shadow:0 4px 12px rgba(46,158,107,.18);transition:transform .15s,box-shadow .15s;
+    -webkit-tap-highlight-color:transparent;white-space:nowrap;
+  }
+  .page-footer a:active{transform:scale(.97);}
+  .page-footer a.home,
+  .page-footer a.follow,
+  .page-footer a.oral,
+  .page-footer a.speech,
+  .page-footer a.words,
+  .page-footer a.spelling{
+    background:#fff;color:#2e9e6b;border:1.5px solid #2e9e6b;
+    box-shadow:0 2px 6px rgba(46,158,107,.10);
+  }
+  @media print{.page-footer{display:none}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header class="title-card"><h1>🏔️ The Wonders of Nature</h1><p class="sub">八年级下册 · 语法精读与搭配分类</p><p class="meta">2024新版 · 人教 PEP · 73 个课标单词 · 60 句逐句精读</p></header>
+<section class="sec"><h2><span class="no">一</span>语法要点逐段解读</h2>
+<p style="font-size:13.5px;color:#6b7c86">按跟读页的卡片顺序逐句排列，共 60 句；右侧为该句最值得注意的语法点。</p>
+<h3>开场 · 点题</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Good morning, everyone!</td><td class="gram">问候语（everyone 作呼语，前后用逗号）</td></tr><tr><td class="sen">Today my topic is The Wonders of Nature.</td><td class="gram">主系表（my topic <b>is</b> …）· 标题作表语</td></tr><tr><td class="sen">Our geography club spent a whole term building a big map of the natural wonders of the world.</td><td class="gram"><b>spend + 时间 + doing</b>（花一学期做大地图）· <b>a whole term</b> · natural wonders</td></tr><tr><td class="sen">Let me walk you across it.</td><td class="gram"><b>let sb do sth</b> · <b>walk you across it</b>（带你们走一遍）</td></tr></tbody></table>
+<h3>从沙漠到死海</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">The largest hot desert on earth is the Sahara Desert in Africa.</td><td class="gram"><b>the largest hot desert on earth</b>：最高级 + on earth 加强（＝in the world）· in Africa 后置定语</td></tr><tr><td class="sen">Even our rough measurements surprise everyone: about nine million square kilometres.</td><td class="gram"><b>Even our rough measurements surprise everyone</b>（主语复数 → surprise）· about nine million square kilometres 作补充说明</td></tr><tr><td class="sen">In China, the Taklimakan Desert fills the northern part of Xinjiang.</td><td class="gram">fills 及物 · <b>the northern part of Xinjiang</b>（方位形容词 + part of）</td></tr><tr><td class="sen">Far to the west, the Nile River runs through Egypt to the sea.</td><td class="gram"><b>Far to the west</b> 方位状语 · <b>run through … to the sea</b>（流经…入海）</td></tr><tr><td class="sen">Without that water, a great civilization could never have grown there.</td><td class="gram"><b>Without that water</b>：without 短语表虚拟条件（＝If there had been no water）· <b>could never have grown</b>：could have done 表“本来不可能…”</td></tr><tr><td class="sen">The Dead Sea is the lowest place on land.</td><td class="gram"><b>the lowest place on land</b> 最高级 + on land</td></tr><tr><td class="sen">Its surface lies more than 400 metres below sea level, and the level of the water drops every year.</td><td class="gram"><b>lies … below sea level</b>（lie 表位于）· <b>the level of the water drops</b>（of 短语作定语）</td></tr><tr><td class="sen">Nothing can live in it because it is too salty.</td><td class="gram"><b>Nothing can live in it</b>（nothing 作主语视为单数）· because it is too salty（too + 形容词）</td></tr><tr><td class="sen">Once I saw a photo of a man reading a newspaper while floating on his back.</td><td class="gram">Once 时间副词 · <b>a photo of a man reading a newspaper while floating on his back</b>：现在分词作定语 + while + 分词（省略 he was）</td></tr><tr><td class="sen">That is how heavy the water is.</td><td class="gram"><b>That is how heavy the water is</b>：how 引导表语从句（＝这样重）</td></tr></tbody></table>
+<h3>最深与最高</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">If you want the deepest place, go to the Mariana Trench in the western Pacific.</td><td class="gram">if 条件从句 + <b>the deepest place</b>（最高级）· go to 祈使句</td></tr><tr><td class="sen">Its depth is about 11,000 metres.</td><td class="gram">Its depth is about 11,000 metres：depth 由 deep 变来的名词</td></tr><tr><td class="sen">Only a strong submersible can dive that far.</td><td class="gram"><b>Only a strong submersible can dive</b>：only 修饰主语时不倒装 · <b>that far</b>（那么远，副词短语）</td></tr><tr><td class="sen">In 1960 two men reached the bottom and stayed for twenty minutes.</td><td class="gram">In 1960 · reached the bottom · <b>stayed for twenty minutes</b>（for + 时间段）</td></tr><tr><td class="sen">On our map we then climbed Mount Qomolangma, above 8,800 metres.</td><td class="gram">On our map 状语前置 · Mount Qomolangma 后接 above 8,800 metres 作补充说明</td></tr><tr><td class="sen">Every climber knows the conditions up there: thin air, changeable weather and a real risk of death.</td><td class="gram"><b>Every climber knows</b>（every + 单数 → knows）· 冒号后三项并列：thin air, changeable weather and a real risk of death</td></tr><tr><td class="sen">George Mallory tried three times in the 1920s.</td><td class="gram"><b>tried three times</b>（次数用 times）· <b>in the 1920s</b>（年代用 in the + 复数）</td></tr><tr><td class="sen">When a reporter asked him why, he said, "Because it is there."</td><td class="gram"><b>asked him why</b>（why 作宾语）· 引语 Because it is there 是省略主句的回答</td></tr><tr><td class="sen">His ambition and his curiosity still attract young explorers today.</td><td class="gram"><b>His ambition and his curiosity still attract</b>：并列主语 → 谓语用复数</td></tr></tbody></table>
+<h3>裂谷与瀑布</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">In Africa we drew the East African Rift Valley, a huge crack in the earth.</td><td class="gram">drew 一般过去时 · a huge crack in the earth 是同位语</td></tr><tr><td class="sen">Mount Kilimanjaro rises near it, and its top is often white with snow.</td><td class="gram"><b>rises near it</b>（rise 不及物）· <b>white with snow</b>（be white with 表“因…而白”）</td></tr><tr><td class="sen">On the southern side of the continent lie Victoria Falls and the Inga Falls.</td><td class="gram"><b>On the southern side of the continent lie Victoria Falls …</b>：地点状语前置的<b>完全倒装</b>，谓语 lie 与并列主语一致</td></tr><tr><td class="sen">A waterfall is simply water that falls a long distance.</td><td class="gram"><b>A waterfall is water that falls …</b>：that 引导定语从句，a long distance 作状语</td></tr><tr><td class="sen">Angel Falls in South America is the highest one. It lies hundreds of miles from the coast, hidden in the mountains of Venezuela.</td><td class="gram"><b>the highest one</b>（one 替代 waterfall）· <b>hundreds of miles from the coast</b> · <b>hidden in the mountains</b>：过去分词作状语</td></tr><tr><td class="sen">The water turns into mist long before it reaches the pool below.</td><td class="gram"><b>turns into mist</b>（变成水雾）· <b>long before it reaches the pool below</b>：long before 引导时间从句</td></tr></tbody></table>
+<h3>西伯利亚与大堡礁</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Siberia is one of the coldest places where people live.</td><td class="gram"><b>one of the coldest places where people live</b>：one of + 最高级复数 + where 定语从句</td></tr><tr><td class="sen">In winter the temperature can fall to -40 degrees.</td><td class="gram"><b>can fall to -40 degrees</b>（降到零下 40 度）</td></tr><tr><td class="sen">To the south of it lies Lake Baikal, the deepest freshwater lake in the world.</td><td class="gram"><b>To the south of it lies Lake Baikal</b>：再次完全倒装 · <b>the deepest freshwater lake</b> 作同位语</td></tr><tr><td class="sen">Its water is so clear that you can see forty metres down.</td><td class="gram"><b>so clear that you can see forty metres down</b>：so + 形容词 + that 结果从句</td></tr><tr><td class="sen">Now put on a mask and go underwater to the Great Barrier Reef, located off the northeastern coast of Australia.</td><td class="gram"><b>put on a mask and go underwater</b> 祈使并列 · <b>located off the northeastern coast</b>：过去分词作后置定语</td></tr><tr><td class="sen">It is the largest coral reef on earth, a structure built by tiny animals.</td><td class="gram">the largest coral reef on earth（最高级）· a structure built by tiny animals（同位语 + 过去分词）</td></tr><tr><td class="sen">Between the coral and the sand live hundreds of kinds of fish, and a turtle may spend a whole lifetime there.</td><td class="gram"><b>Between the coral and the sand live hundreds of kinds of fish</b>：完全倒装 · <b>spend a whole lifetime there</b></td></tr><tr><td class="sen">Include it on your list, because it is in danger.</td><td class="gram"><b>Include it on your list</b> 祈使句 · because it is in danger（原因）</td></tr></tbody></table>
+<h3>沉船与长江</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Ships have their wonders too.</td><td class="gram">have their wonders too（too 表“也”）</td></tr><tr><td class="sen">The Titanic sank in 1912 and was found in 1985, lying 3,800 metres down in the cold North Atlantic.</td><td class="gram"><b>sank … and was found</b>：两个并列的被动结构 · <b>lying 3,800 metres down</b>：现在分词作伴随状语</td></tr><tr><td class="sen">For seventy years nobody knew exactly where it was.</td><td class="gram"><b>For seventy years</b> · <b>nobody knew exactly where it was</b>：where 引导宾语从句</td></tr><tr><td class="sen">Back home, the Yangtze River is 6,300 kilometres long.</td><td class="gram"><b>is 6,300 kilometres long</b>：数量 + long 表长度</td></tr><tr><td class="sen">It begins on the high plateau and runs east to the sea.</td><td class="gram"><b>begins on the high plateau and runs east</b>（两个谓语并列，east 作副词）</td></tr><tr><td class="sen">Along its banks, development has been fast, and we must protect the water at all costs.</td><td class="gram">Along its banks 状语前置 · <b>development has been fast</b> 现在完成时 · <b>protect … at all costs</b>（不惜一切代价）</td></tr></tbody></table>
+<h3>比利时的那张照片</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Why is Belgium on our map?</td><td class="gram"><b>Why is Belgium on our map?</b> 特殊疑问句，用作段落之间的过渡</td></tr><tr><td class="sen">Because a traveller from that country sent our club a photo of a white cliff by the sea.</td><td class="gram">Because 引出的原因句承接上句的 why · <b>send sb sth</b>（sent our club a photo）</td></tr><tr><td class="sen">He wrote that the natural light there changes every minute of the day.</td><td class="gram"><b>wrote that …</b> 宾语从句 · <b>every minute of the day</b>（每时每刻）</td></tr></tbody></table>
+<h3>做地图教会我们的事</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Making the map taught us how to measure.</td><td class="gram"><b>动名词 Making the map 作主语</b>，谓语 taught · <b>teach sb how to do</b></td></tr><tr><td class="sen">We used a ladder to reach the top of the wall.</td><td class="gram"><b>used a ladder to reach</b>：use sth to do（目的）</td></tr><tr><td class="sen">To find the size of a box you need its length, width and height, and the answer is in cubic metres.</td><td class="gram"><b>To find the size of a box</b>：目的不定式置于句首 · you need its length, width and height · <b>in cubic metres</b>（以立方米计）</td></tr><tr><td class="sen">Bit by bit the map grew, and we successfully finished it on the last day of term.</td><td class="gram"><b>Bit by bit</b>（一点点地）· <b>successfully finished</b>（副词修饰动词）· on the last day of term</td></tr><tr><td class="sen">Some places on our map are unusual, and some are risky.</td><td class="gram"><b>Some … some …</b> 对照 · unusual / risky 并列表语</td></tr><tr><td class="sen">An explorer must be determined, and he should never go alone.</td><td class="gram"><b>must be determined</b>（must + be + 形容词）· <b>should never go alone</b>（never 位置在实义动词前）</td></tr><tr><td class="sen">A good teammate watches your back and carries your bag when your shoulder hurts.</td><td class="gram"><b>watches your back</b>（照看、掩护你）· <b>when your shoulder hurts</b> 时间从句</td></tr><tr><td class="sen">To survive in the wild you need water, shelter and a cool head.</td><td class="gram"><b>To survive in the wild</b> 目的状语 · need water, shelter and a cool head（三项并列）</td></tr><tr><td class="sen">That is simply the truth.</td><td class="gram">simply 副词加强语气（不过就是真相）</td></tr><tr><td class="sen">Every type of landscape is alive, and we are only guests here.</td><td class="gram"><b>Every type of landscape is alive</b>（every + 单数 → is）· <b>we are only guests here</b>（比喻收束）</td></tr></tbody></table>
+<h3>最大的奇观</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">So the greatest wonder is not a place at all.</td><td class="gram"><b>not a place at all</b>：not … at all 完全否定（根本不是一个地方）</td></tr><tr><td class="sen">It is a curious mind.</td><td class="gram">a curious mind 作表语（好奇心）</td></tr><tr><td class="sen">It makes a small girl ask why the sea is salty, and it made a boy from a village walk to the top of the world.</td><td class="gram"><b>makes a small girl ask</b>：make + 宾语 + 动词原形 · <b>why the sea is salty</b>（why 从句）· <b>it made a boy … walk</b>（并列，时态转为过去）</td></tr><tr><td class="sen">Keep asking, and keep looking: the earth still has far more to show us than we have seen.</td><td class="gram"><b>Keep asking, and keep looking</b>：两个祈使句并列（keep doing）· <b>far more to show us than we have seen</b>：far 修饰比较级 more + than 从句</td></tr></tbody></table>
+</section>
+<section class="sec"><h2><span class="no">二</span>固定搭配分类整理</h2>
+<h3>① 动词短语（地理与探险）</h3>
+<table><thead><tr><th style="width:36%">短语</th><th style="width:26%">释义</th><th style="width:38%">文中语境</th></tr></thead><tbody><tr><td><b>spend time doing</b></td><td>花时间做</td><td class="sen">spent a whole term building a map</td></tr><tr><td><b>run through</b></td><td>流经</td><td class="sen">the Nile River runs through Egypt</td></tr><tr><td><b>reach the bottom</b></td><td>到达底部</td><td class="sen">two men reached the bottom</td></tr><tr><td><b>try three times</b></td><td>尝试三次</td><td class="sen">George Mallory tried three times</td></tr><tr><td><b>turn into</b></td><td>变成</td><td class="sen">The water turns into mist.</td></tr><tr><td><b>fall to -40 degrees</b></td><td>降到零下 40 度</td><td class="sen">the temperature can fall to -40 degrees</td></tr><tr><td><b>put on a mask</b></td><td>戴上（潜水面罩）</td><td class="sen">put on a mask and go underwater</td></tr><tr><td><b>be located off</b></td><td>位于…外海</td><td class="sen">located off the northeastern coast</td></tr><tr><td><b>protect … at all costs</b></td><td>不惜一切代价保护</td><td class="sen">we must protect the water at all costs</td></tr><tr><td><b>send sb sth</b></td><td>寄给某人某物</td><td class="sen">sent our club a photo</td></tr><tr><td><b>make sb do</b></td><td>使某人做</td><td class="sen">It makes a small girl ask why …</td></tr><tr><td><b>keep doing</b></td><td>一直做</td><td class="sen">Keep asking, and keep looking.</td></tr></tbody></table>
+<h3>② 介词短语与表语结构</h3>
+<table><thead><tr><th style="width:52%">搭配</th><th style="width:48%">释义</th></tr></thead><tbody><tr><td><b>on earth</b></td><td>在世界上（最高级后加强语气）</td></tr><tr><td><b>to the west / south of</b></td><td>在…以西／以南</td></tr><tr><td><b>below sea level</b></td><td>海平面以下</td></tr><tr><td><b>in the 1920s</b></td><td>在 20 世纪 20 年代</td></tr><tr><td><b>on the southern side of</b></td><td>在…的南侧</td></tr><tr><td><b>hundreds of miles from the coast</b></td><td>距海岸数百英里</td></tr><tr><td><b>between A and B</b></td><td>在 A 与 B 之间</td></tr><tr><td><b>at all costs</b></td><td>不惜一切代价</td></tr><tr><td><b>bit by bit</b></td><td>一点一点地</td></tr><tr><td><b>in cubic metres</b></td><td>以立方米计</td></tr><tr><td><b>white with snow</b></td><td>因积雪而白（be + adj. + with）</td></tr></tbody></table>
+<h3>③ 数量、程度与否定</h3>
+<table><thead><tr><th style="width:52%">结构</th><th style="width:48%">用法</th></tr></thead><tbody><tr><td><b>the + 最高级 + on earth</b></td><td>世上最…的</td></tr><tr><td><b>one of the + 最高级 + 复数</b></td><td>最…的之一（谓语用单数）</td></tr><tr><td><b>about nine million</b></td><td>约九百万（概数）</td></tr><tr><td><b>more than 400 metres</b></td><td>超过 400 米</td></tr><tr><td><b>far more … than</b></td><td>far 修饰比较级</td></tr><tr><td><b>only a strong submersible</b></td><td>只有…（only 限定主语）</td></tr><tr><td><b>not … at all</b></td><td>根本不…</td></tr></tbody></table>
+<h3>④ 连接词与句式骨架</h3>
+<table><thead><tr><th style="width:52%">结构</th><th style="width:48%">功能</th></tr></thead><tbody><tr><td><b>完全倒装</b></td><td>地点状语 + lie/stand + 主语（On the southern side lie …）</td></tr><tr><td><b>so + 形容词 + that</b></td><td>结果状语从句</td></tr><tr><td><b>without + 名词</b></td><td>含蓄虚拟条件（＝If there were no …）</td></tr><tr><td><b>could have done</b></td><td>对过去的虚拟推测（本可能…）</td></tr><tr><td><b>现在分词作定语 / 伴随</b></td><td>a man reading a newspaper / lying 3,800 metres down</td></tr><tr><td><b>过去分词作定语 / 状语</b></td><td>a structure built by tiny animals / hidden in the mountains</td></tr><tr><td><b>动名词作主语</b></td><td>Making the map taught us how to measure.</td></tr><tr><td><b>how / why / where 从句</b></td><td>teach sb how to do / ask why / knew where it was</td></tr><tr><td><b>祈使句 + and</b></td><td>Keep asking, and keep looking.</td></tr></tbody></table>
+</section>
+<section class="sec"><h2><span class="no">三</span>语法核心总结</h2><h3>时态与情态</h3>
+<table><thead><tr><th style="width:22%">项目</th><th style="width:32%">分布</th><th style="width:46%">典型例句</th></tr></thead><tbody><tr><td><span class="tag g">一般现在时</span></td><td>主体：介绍各处地理奇观</td><td class="sen">is / fills / runs / lies / rises</td></tr><tr><td><span class="tag g">一般过去时</span></td><td>历史事件与俱乐部做地图的过程</td><td class="sen">sank / was found / reached / tried / drew / taught</td></tr><tr><td><span class="tag g">现在完成时</span></td><td>1 处：发展一直很快</td><td class="sen">development has been fast</td></tr><tr><td><span class="tag g">情态与虚拟</span></td><td>推测、必要与含蓄虚拟</td><td class="sen">could never have grown / must protect / should never go</td></tr></tbody></table>
+<p style="font-size:14px;color:#4a5a63">介绍地理用<b>一般现在时</b>（“死海是最低的陆地”），讲历史事件切<b>一般过去时</b>（1912 沉没、1960 下潜），“没有那条河，就不会有古文明”用的是 <b>without + could have done</b> 的含蓄虚拟——这是本篇最值得学的一处语法。</p>
+<h3>从句与非谓语</h3>
+<table><thead><tr><th style="width:32%">结构</th><th style="width:12%">数量</th><th style="width:56%">文例</th></tr></thead><tbody><tr><td>完全倒装（地点状语前置）</td><td>3</td><td class="sen">On the southern side lie Victoria Falls …</td></tr><tr><td>so + 形容词 + that</td><td>1</td><td class="sen">Its water is so clear that you can see forty metres down.</td></tr><tr><td>without 表虚拟条件</td><td>1</td><td class="sen">Without that water, a civilization could never have grown.</td></tr><tr><td>could have done（虚拟推测）</td><td>1</td><td class="sen">could never have grown there</td></tr><tr><td>one of + 最高级 + 复数</td><td>1</td><td class="sen">one of the coldest places where people live</td></tr><tr><td>最高级 + on earth</td><td>4</td><td class="sen">the largest hot desert on earth</td></tr><tr><td>现在分词作定语 / 伴随</td><td>2</td><td class="sen">a man reading a newspaper / lying 3,800 metres down</td></tr><tr><td>过去分词作定语 / 状语</td><td>2</td><td class="sen">a structure built by tiny animals / hidden in the mountains</td></tr><tr><td>动名词作主语</td><td>1</td><td class="sen">Making the map taught us how to measure.</td></tr><tr><td>how / why / where 从句</td><td>3</td><td class="sen">teach us how to measure / ask why / knew where it was</td></tr><tr><td>祈使句 + and</td><td>1</td><td class="sen">Keep asking, and keep looking.</td></tr></tbody></table>
+<h3>统计</h3><div class="sum-grid">
+<div class="sum-item"><div class="label">时态</div><div class="value">3 种（现在 / 过去 / 现在完成）＋ 虚拟一处</div></div>
+<div class="sum-item"><div class="label">倒装</div><div class="value">3 处完全倒装（lie / stand 型）</div></div>
+<div class="sum-item"><div class="label">从句</div><div class="value">4 类 8 处（so … that / where / why / how）</div></div>
+<div class="sum-item"><div class="label">句式</div><div class="value">最高级 4 处、one of 结构、without 虚拟</div></div>
+</div>
+<h3>备考要点</h3><ul>
+<li><b>最高级 + on earth / in the world</b>：the largest desert on earth，用来给最高级再加一层“举世”的分量。</li>
+<li><b>完全倒装</b>：地点状语置于句首时，谓语动词（lie / stand / sit / be）提到主语前（On the top stands a temple）。</li>
+<li><b>so … that 与 such … that</b>：so 后接形容词或副词，such 后接名词短语。</li>
+<li><b>without 的含蓄虚拟</b>：Without water, nothing could live here.（＝If there were no water, nothing could live here.）</li>
+<li><b>could have done</b>：表示“本来可能／本来能够”（对过去的推测或假设），与 could do 含义不同。</li>
+<li><b>one of + 最高级 + 复数名词</b>：谓语用单数（One of the coldest places is Siberia.）。</li>
+<li><b>be located in / on / off</b>：in 表境内，on 表接壤或沿岸，off 表离岸的海域。</li>
+</ul></section>
+<footer>© 2026 两英豆豆教练 · 八年级下册 · 语法精读分析</footer>
+  <nav class="page-footer" aria-label="页面导航">
+  <a href="index.html" class="home">🏠 返回主页</a>
+  <a href="8b-unit4.html" class="follow">🎧 跟读练习</a>
+  <a href="8b-unit4-oral-test.html" class="oral">🎤 口语测评</a>
+  <a href="8b-unit4-spelling.html" class="spelling">✏️ 拼写练习</a>
+</nav>
+</div>
+</body></html>

@@ -2,49 +2,490 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#2ebd85">
-<title>八年级下册 Unit 1 - 短文听读说写训练</title>
+<title>八年级下册 Unit 1 · Time to Relax · 跟读 H5</title>
 <style>
+  :root{
+    --bg:#eef4f0;--card:#ffffff;--ink:#22303a;--muted:#6b7c86;
+    --red:#d4372a;--accent:#1fa873;--accent2:#2ebd85;--blue:#2f9df0;
+    --cn-bg:#f1f6fb;--cn-line:#4a90d9;--hi-en:#e9faf2;--hi-cn:#e3f2fd;--hi-cn-line:#1e88e5;
+  }
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
   body{
-    font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
-    background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);
-    min-height:100vh;
-    display:flex;justify-content:center;align-items:center;
-    padding:20px;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",Roboto,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.8;
+    padding-bottom:96px;-webkit-font-smoothing:antialiased;
   }
+  header{
+    background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;
+    padding:20px 16px 16px;text-align:center;
+    box-shadow:0 6px 20px rgba(47,157,240,.22);
+  }
+  header .badge{
+    display:inline-block;background:rgba(255,255,255,.22);border-radius:999px;
+    padding:3px 12px;font-size:11.5px;letter-spacing:.6px;margin-bottom:8px;
+  }
+  header h1{margin:0;font-size:19px;font-weight:700;letter-spacing:.4px;}
+  header p{margin:5px 0 0;font-size:12px;opacity:.94;}
+  .top-toggle{
+    margin-top:11px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:38px;padding:0 18px;border:1.5px solid rgba(255,255,255,.85);
+    background:rgba(255,255,255,.16);color:#fff;border-radius:20px;
+    font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;
+    transition:background .2s,transform .08s;touch-action:manipulation;user-select:none;
+  }
+  .top-toggle:active{transform:scale(.97);}
+  @media (hover:hover){.top-toggle:hover{background:rgba(255,255,255,.3);}}
+
+  .wrap{max-width:760px;margin:0 auto;padding:14px 12px 0;}
+  .legend{
+    display:flex;flex-wrap:wrap;gap:5px 8px;justify-content:center;
+    font-size:11.5px;color:var(--muted);margin:0 0 12px;
+  }
+  .legend span{display:inline-flex;align-items:center;gap:4px;}
+  .dot{width:9px;height:9px;border-radius:3px;display:inline-block;}
+  .dot.red{background:var(--red);}
+  .dot.blue{background:var(--cn-line);}
+
   .card{
-    width:100%;max-width:420px;
-    background:#fff;border-radius:20px;
-    box-shadow:0 10px 30px rgba(47,157,240,.12);
-    padding:52px 30px 44px;text-align:center;
+    background:var(--card);border-radius:16px;padding:15px 13px 13px;margin:0 0 14px;
+    box-shadow:0 4px 16px rgba(47,157,240,.08);border:1px solid #e8f1ee;
   }
-  .badge{
-    display:inline-block;
-    background:linear-gradient(135deg,#35d29a,#2f9df0);
-    color:#fff;border-radius:999px;
-    padding:6px 16px;font-size:13px;letter-spacing:1px;
+  .card-title{
+    font-size:13px;font-weight:700;color:var(--accent);margin:0 0 6px;
+    padding-left:10px;border-left:4px solid var(--accent2);line-height:1.5;
   }
-  h1{font-size:22px;color:#33434b;margin:20px 0 12px;}
-  .tip{font-size:16px;color:#8aa09a;letter-spacing:2px;}
-  .back{
-    display:inline-block;margin-top:32px;
-    padding:11px 28px;border-radius:12px;
-    background:#e8f7f0;color:#1fa873;
-    text-decoration:none;font-size:14px;font-weight:600;
-    transition:transform .15s ease;
-    touch-action:manipulation;
+  .en-sentence{
+    position:relative;padding:11px 12px 10px;margin:8px 0;border-radius:11px;
+    background:#fbfdfc;border:1px solid #eef3f1;font-size:16px;line-height:1.8;
+    transition:background .25s,box-shadow .25s;cursor:pointer;
   }
-  .back:active{transform:scale(.95);}
+  .en-sentence em{font-style:italic;}
+  .en-sentence.speaking{background:var(--hi-en);box-shadow:inset 0 0 0 2px var(--accent2);}
+  .word{font-weight:700;color:#16242c;}
+  .ref{color:var(--red);font-size:12.5px;font-weight:600;white-space:normal;margin:0 2px;transition:opacity .2s;}
+  body.hide-ph .ref{display:none;}
+
+  .ctl{display:inline-flex;gap:6px;margin-left:8px;vertical-align:middle;white-space:nowrap;}
+  .btn{
+    min-height:34px;padding:0 12px;border-radius:999px;border:none;
+    font-family:inherit;font-size:12.5px;font-weight:700;
+    display:inline-flex;align-items:center;justify-content:center;gap:4px;
+    cursor:pointer;transition:transform .08s,filter .2s,opacity .2s;
+    touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  }
+  .btn:active{transform:scale(.95);}
+  .btn-play{background:var(--accent2);color:#fff;}
+  .btn-pause{background:#fff;color:var(--accent);border:1.5px solid var(--accent2);}
+  .btn-pause:disabled{opacity:.38;cursor:default;}
+
+  .cn{
+    background:var(--cn-bg);border-left:4px solid var(--cn-line);border-radius:0 10px 10px 0;
+    padding:10px 12px;margin:10px 0 2px;color:#4a5a66;font-size:14.5px;
+    transition:background .25s,border-color .25s;
+  }
+  .cn.cn-speaking{background:var(--hi-cn);border-left-color:var(--hi-cn-line);color:#1b3a52;}
+
+  .hint{text-align:center;font-size:12px;color:var(--muted);margin:4px 2px 14px;line-height:1.7;}
+
+  .full-translation{
+    background:var(--card);border-radius:16px;padding:16px 15px;margin:0 0 14px;
+    box-shadow:0 4px 16px rgba(47,157,240,.08);border:1px solid #e8f1ee;
+  }
+  .full-translation h2{
+    font-size:14px;color:var(--cn-line);margin:0 0 4px;padding-left:10px;
+    border-left:4px solid var(--cn-line);font-weight:700;
+  }
+  .full-translation .sub{text-align:center;font-size:12.5px;color:#8aa09a;margin:0 0 8px;}
+  .full-translation p{margin:10px 0;color:#4a5a66;font-size:14.5px;line-height:1.85;}
+
+  .global-bar{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;
+    background:rgba(255,255,255,.97);backdrop-filter:blur(8px);
+    border-top:1px solid #e3eae6;box-shadow:0 -3px 16px rgba(30,50,40,.10);
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+    display:flex;gap:10px;align-items:center;max-width:760px;margin:0 auto;
+  }
+  .global-bar .gbtn{
+    flex:1;min-height:46px;border:none;border-radius:12px;font-family:inherit;
+    font-size:15px;font-weight:700;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    transition:transform .08s,filter .2s;touch-action:manipulation;
+  }
+  .global-bar .gbtn:active{transform:scale(.97);}
+  .gbtn-loop{background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;box-shadow:0 4px 12px rgba(47,157,240,.22);}
+  .gbtn-stop{background:#fdecec;color:var(--red);border:1.5px solid #f4b9b9;}
+  .loop-info{
+    position:absolute;top:-23px;left:50%;transform:translateX(-50%);
+    font-size:11px;color:var(--muted);background:#fff;padding:2px 10px;
+    border-radius:10px;border:1px solid #e3eae6;white-space:nowrap;
+  }
+
+  .page-footer{
+    max-width:760px;margin:16px auto 0;padding:0 12px 18px;
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+  }
+  .page-footer a{
+    flex:1 1 130px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:42px;padding:10px 14px;border-radius:14px;font-size:13.5px;font-weight:700;
+    text-decoration:none;color:var(--accent);background:#fff;border:1.5px solid var(--accent2);
+    box-shadow:0 2px 8px rgba(46,158,107,.10);transition:transform .15s;white-space:nowrap;
+  }
+  .page-footer a:active{transform:scale(.97);}
+  .copyright{text-align:center;font-size:11.5px;color:#9aaba4;padding:0 12px 4px;letter-spacing:.5px;}
+
+  @media (max-width:600px){
+    body{line-height:1.75;}
+    .en-sentence{font-size:15px;padding:10px 11px 9px;}
+    .ref{font-size:11.5px;}
+    .cn{font-size:13.5px;}
+    .full-translation p{font-size:13.5px;}
+    .btn{min-height:32px;padding:0 10px;font-size:12px;}
+    header h1{font-size:17.5px;}
+  }
+  @media (min-width:760px){
+    .en-sentence{font-size:17px;}
+    .card{padding:20px 22px;}
+    .cn{font-size:15px;}
+  }
 </style>
 </head>
 <body>
-<div class="card">
-  <span class="badge">八年级下册</span>
-  <h1>📖 Unit 1</h1>
-  <p class="tip">🔨 网页开发中...</p>
-  <a class="back" href="index.html">← 返回导航</a>
+
+<header>
+  <span class="badge">人教新目标 · 八年级下册 Unit 1</span>
+  <h1>Time to Relax · 跟读 H5</h1>
+  <p>汕头 2027 中考口语 · 美式女声单句跟读 · 59 个课标单词</p>
+  <button class="top-toggle" id="btnTogglePh" type="button">隐藏音标注释</button>
+</header>
+
+<div class="wrap" id="content">
+
+  <div class="legend">
+    <span><i class="dot" style="background:#16242c"></i>加粗＝重点词</span>
+    <span><i class="dot red"></i>红字＝音标·词性·释义</span>
+    <span><i class="dot blue"></i>蓝框＝中文翻译</span>
+  </div>
+
+  <div class="card">
+    <div class="card-title">开场 · 点题</div>
+    <div class="en-sentence" data-spoken="Good morning, my dear teachers and friends!">Good morning, my dear teachers and friends!</div>
+    <div class="en-sentence" data-spoken="Today my topic is Time to Relax.">Today my topic is <em>Time to Relax</em>.</div>
+    <div class="en-sentence" data-spoken="After a long week of classes, everybody needs time to relax.">After a long week of classes, everybody needs time to relax.</div>
+    <div class="en-sentence" data-spoken="Let me tell you how I found mine.">Let me tell you how I found mine.</div>
+    <div class="cn">尊敬的老师们，亲爱的同学们，早上好！今天我演讲的题目是《放松时光》。上了一整周的课，每个人都需要时间放松。让我讲讲我是怎样找到属于自己的放松方式的。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">① 书法课上的老人</div>
+    <div class="en-sentence" data-spoken="Every Sunday morning I go to a calligraphy class.">Every Sunday morning I go to a <span class="word">calligraphy</span><span class="ref"> /kəˈlɪɡrəfi/ n. 书法</span> class.</div>
+    <div class="en-sentence" data-spoken="My teacher is an old man with white hair.">My teacher is an old man with white hair.</div>
+    <div class="en-sentence" data-spoken="He says that every single stroke of the brush must be slow and calm.">He says that every <span class="word">single</span><span class="ref"> /ˈsɪŋɡl/ adj. 单个的；单身的</span> <span class="word">stroke</span><span class="ref"> /strəʊk/ n. 笔画；击球</span> of the brush must be slow and calm.</div>
+    <div class="en-sentence" data-spoken="We use black ink and soft paper, and we copy old poems line by line.">We use black <span class="word">ink</span><span class="ref"> /ɪŋk/ n. 墨水</span> and soft paper, and we copy old <span class="word">poems</span><span class="ref"> /ˈpəʊɪm/ n. 诗</span> line by line.</div>
+    <div class="en-sentence" data-spoken="When I finish one, I feel quiet inside.">When I finish one, I feel quiet inside.</div>
+    <div class="en-sentence" data-spoken="I can express my feelings without saying a word.">I can <span class="word">express</span><span class="ref"> /ɪkˈspres/ v. 表达；表示</span> my feelings without saying a word.</div>
+    <div class="cn">每个星期天上午我都会去上书法课。我的老师是一位白发老人。他说，笔下的每一笔都要慢而稳。我们用黑墨和软纸，一行一行地临摹古诗。写完一张，我心里特别安静。我不用开口，就能表达自己的心情。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">② 表哥与冰场</div>
+    <div class="en-sentence" data-spoken="My cousin Luca lives in India.">My cousin <span class="word">Luca</span><span class="ref"> /ˈluːkə/ n. 卢卡</span> lives in <span class="word">India</span><span class="ref"> /ˈɪndiə/ n. 印度</span>.</div>
+    <div class="en-sentence" data-spoken="Last winter he came to visit us.">Last winter he came to visit us.</div>
+    <div class="en-sentence" data-spoken="He took me to an ice rink for the first time.">He took me to an ice rink for the first time.</div>
+    <div class="en-sentence" data-spoken="I did not know how to ice-skate at all, and I had never seen ice skating before.">I did not know how to <span class="word">ice-skate</span><span class="ref"> /ˈaɪsskeɪt/ v. 滑冰；溜冰</span> at all, and I had never seen <span class="word">ice skating</span><span class="ref"> /ˈaɪsˌskeɪtɪŋ/ n. 滑冰；溜冰</span> before.</div>
+    <div class="en-sentence" data-spoken="An instructor taught us how to stand and how to stop.">An <span class="word">instructor</span><span class="ref"> /ɪnˈstrʌktə(r)/ n. 教练；指导者</span> taught us how to stand and how to stop.</div>
+    <div class="en-sentence" data-spoken="At first I was scared, scared of falling down.">At first I was <span class="word">scared</span><span class="ref"> /skeəd/ adj. 害怕的；对……感到惊慌的</span> — <span class="word">scared of</span><span class="ref"> /ˈskeəd əv/ phr. 害怕；恐惧</span> falling down.</div>
+    <div class="en-sentence" data-spoken="My fear was so strong that I wanted to give up.">My <span class="word">fear</span><span class="ref"> /fɪə(r)/ n. &amp; v. 害怕；担忧</span> was so strong that I wanted to <span class="word">give up</span><span class="ref"> /ˌɡɪv ˈʌp/ phr. 放弃</span>.</div>
+    <div class="en-sentence" data-spoken="But Luca said, &quot;Don&#x27;t be afraid.">But Luca said, "Don't be afraid.</div>
+    <div class="en-sentence" data-spoken="You can get over it.">You can <span class="word">get over</span><span class="ref"> /ˌɡet ˈəʊvə(r)/ phr. 克服（困难）；解决（问题）</span> it.</div>
+    <div class="en-sentence" data-spoken="Just give it a go.&quot;">Just <span class="word">give it a go</span><span class="ref"> /ˌɡɪv ɪt ə ˈɡəʊ/ phr. 试一试某事</span>."</div>
+    <div class="en-sentence" data-spoken="So I tried again and again, holding his hand once in a while.">So I tried again and again, holding his hand <span class="word">once in a while</span><span class="ref"> /ˌwʌns ɪn ə ˈwaɪl/ phr. 偶尔；间或</span>.</div>
+    <div class="en-sentence" data-spoken="Surprisingly, after two hours I could cross the rink alone."><span class="word">Surprisingly</span><span class="ref"> /səˈpraɪzɪŋli/ adv. 出人意料地；惊人地</span>, after two hours I could cross the rink alone.</div>
+    <div class="en-sentence" data-spoken="I learned that whether fear wins is up to us, and we can deal with it if we try.">I learned that whether fear wins is <span class="word">up to</span><span class="ref"> /ˈʌp tə/ phr. 正在做；由某人决定</span> us, and we can <span class="word">deal</span><span class="ref"> /diːl/ n. &amp; v. 交易；协议；对付（过去式与过去分词 dealt /delt/）</span> with it if we try.</div>
+    <div class="cn">我的表哥卢卡住在印度。去年冬天他来看我们，第一次带我去了溜冰场。我完全不会滑冰，也从没见过冰上滑行。一位教练教我们怎样站稳、怎样刹车。一开始我很害怕，怕摔跤。那种恐惧太强了，我差点放弃。可卢卡说：“别怕，你能克服它，试一试就好。”于是我一遍遍尝试，偶尔拉着他的手。令人惊讶的是，两个小时后我就能独自穿过冰场了。我明白了：能不能战胜恐惧，由我们自己决定；只要敢试，就能应对。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">③ 安静的与热闹的爱好</div>
+    <div class="en-sentence" data-spoken="Some people like quiet hobbies, and some like active ones.">Some people like quiet hobbies, and some like active ones.</div>
+    <div class="en-sentence" data-spoken="My friend Maya loves to ski in the mountains.">My friend <span class="word">Maya</span><span class="ref"> /ˈmaɪə/ n. 马娅</span> loves to <span class="word">ski</span><span class="ref"> /skiː/ v. 滑雪</span> in the mountains.</div>
+    <div class="en-sentence" data-spoken="&quot;Skiing is like flying,&quot; she says.">"Skiing is like flying," she says.</div>
+    <div class="en-sentence" data-spoken="Her brother Bruno prefers kung fu.">Her brother <span class="word">Bruno</span><span class="ref"> /ˈbruːnəʊ/ n. 布鲁诺</span> prefers <span class="word">kung fu</span><span class="ref"> /ˌkʌŋˈfuː/ n. 功夫</span>.</div>
+    <div class="en-sentence" data-spoken="He trains in a program at the sports centre.">He trains in a <span class="word">program</span><span class="ref"> /ˈprəʊɡræm/ v. &amp; n. 编写程序；程序；节目；项目（= programme）</span> at the sports centre.</div>
+    <div class="en-sentence" data-spoken="His coach is strict, and he must push himself hard every day.">His coach is <span class="word">strict</span><span class="ref"> /strɪkt/ adj. 严厉的；严格的</span>, and he must <span class="word">push</span><span class="ref"> /pʊʃ/ v. &amp; n. 鞭策；推</span> himself hard every day.</div>
+    <div class="cn">有人喜欢安静的爱好，有人喜欢热闹的。我的朋友玛雅喜欢在山里滑雪。她说：“滑雪就像飞一样。”她的哥哥布鲁诺更喜欢功夫。他在体育中心的一个课程班里训练。教练很严格，他每天都必须逼自己一把。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">④ 压力与那条建议</div>
+    <div class="en-sentence" data-spoken="Teenage students often feel stress from exams and homework."><span class="word">Teenage</span><span class="ref"> /ˈtiːneɪdʒ/ adj. 青少年的</span> students often feel <span class="word">stress</span><span class="ref"> /stres/ n. 精神压力；紧张</span> from exams and homework.</div>
+    <div class="en-sentence" data-spoken="Our teacher gave us a good suggestion: find a hobby and get into it.">Our teacher gave us a good <span class="word">suggestion</span><span class="ref"> /səˈdʒestʃən/ n. 建议；提议</span>: find a hobby and <span class="word">get into</span><span class="ref"> /ˈɡet ɪntə/ phr. 开始做某事；进入</span> it.</div>
+    <div class="en-sentence" data-spoken="She said a hobby can reduce your worry and allow you to rest your mind.">She said a hobby can <span class="word">reduce</span><span class="ref"> /rɪˈdjuːs/ v. 减少</span> your worry and <span class="word">allow</span><span class="ref"> /əˈlaʊ/ v. 使……成为可能；允许</span> you to rest your mind.</div>
+    <div class="en-sentence" data-spoken="My mother does yoga every evening, and she says it keeps her calm.">My mother does <span class="word">yoga</span><span class="ref"> /ˈjəʊɡə/ n. 瑜伽</span> every evening, and she says it keeps her calm.</div>
+    <div class="cn">十几岁的学生常常因为考试和作业感到压力。老师给了我们一个好建议：找一项爱好，投入进去。她说爱好能减少你的忧虑，让你的大脑得到休息。我妈妈每天晚上做瑜伽，她说这让她保持平静。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⑤ 我的收藏</div>
+    <div class="en-sentence" data-spoken="I also collect things.">I also collect things.</div>
+    <div class="en-sentence" data-spoken="I keep a small box of coins from different countries, and I have many stamps in a thick book.">I keep a small box of <span class="word">coins</span><span class="ref"> /kɔɪn/ n. 硬币</span> from different countries, and I have many <span class="word">stamps</span><span class="ref"> /stæmp/ n. 邮票</span> in a thick book.</div>
+    <div class="en-sentence" data-spoken="Each object in the box has a story behind it.">Each <span class="word">object</span><span class="ref"> /ˈɒbdʒɪkt/ n. 物品；宾语</span> in the box has a story behind it.</div>
+    <div class="en-sentence" data-spoken="I send a postcard to my pen friend every month, and she sends one in return.">I send a <span class="word">postcard</span><span class="ref"> /ˈpəʊstkɑːd/ n. 明信片</span> to my pen friend every month, and she sends one <span class="word">in return</span><span class="ref"> /ˌɪn rɪˈtɜːn/ phr. 作为回报</span>.</div>
+    <div class="en-sentence" data-spoken="On the back of each card I write a short message.">On the back of each card I write a short message.</div>
+    <div class="en-sentence" data-spoken="Writing to her is like a slow chat with a friend far away, warm and old-fashioned.">Writing to her is like a slow <span class="word">chat</span><span class="ref"> /tʃæt/ v. &amp; n. 闲聊</span> with a friend far away — warm and <span class="word">old-fashioned</span><span class="ref"> /ˌəʊldˈfæʃnd/ adj. 过时的；守旧的</span>.</div>
+    <div class="cn">我还喜欢收集。我有个小盒子，装着不同国家的硬币；厚厚的本子里夹着许多邮票。盒子里的每一件东西背后都有一个故事。我每个月给笔友寄一张明信片，她也会回寄一张。每张卡片的背面我都写一小段话。给她写信，就像和远方的朋友慢慢聊天——温暖又有点老派。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⑥ 班级出游</div>
+    <div class="en-sentence" data-spoken="Last month our class had our first outing of the term.">Last month our class had our first <span class="word">outing</span><span class="ref"> /ˈaʊtɪŋ/ n. 出外游玩；远足</span> of the term.</div>
+    <div class="en-sentence" data-spoken="We decided to go on an outing to the Mogao Caves in Gansu.">We decided to <span class="word">go on an outing</span><span class="ref"> /ˌɡəʊ ɒn ən ˈaʊtɪŋ/ phr. 出外游玩</span> to the <span class="word">Mogao Caves</span><span class="ref"> /keɪvz/ n. 莫高窟</span> in Gansu.</div>
+    <div class="en-sentence" data-spoken="The caves are full of old wall paintings, and our guide told us that artists worked there for a thousand years.">The caves are full of old wall paintings, and our guide told us that artists worked there for a thousand years.</div>
+    <div class="en-sentence" data-spoken="I stood in front of them for a long time and forgot everything else.">I stood in front of them for a long time and forgot everything else.</div>
+    <div class="cn">上个月我们班进行了本学期的第一次郊游。我们决定去甘肃的莫高窟。洞里满是古老的壁画，导游告诉我们，画师们在那里工作了一千年。我在壁画前站了很久，把别的事都忘了。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⑦ 失败也是收获</div>
+    <div class="en-sentence" data-spoken="So far I have tried many hobbies, and I have had more than one failure."><span class="word">So far</span><span class="ref"> /ˌsəʊ ˈfɑː(r)/ phr. 到目前为止</span> I have tried many hobbies, and I have had more than one <span class="word">failure</span><span class="ref"> /ˈfeɪljə(r)/ n. 失败</span>.</div>
+    <div class="en-sentence" data-spoken="My first brush strokes were ugly, and I fell down on the ice again and again.">My first brush strokes were ugly, and I fell down on the ice again and again.</div>
+    <div class="en-sentence" data-spoken="But every mistake gave me inspiration to try once more.">But every mistake gave me <span class="word">inspiration</span><span class="ref"> /ˌɪnspəˈreɪʃn/ n. 鼓舞人心或启发灵感的人（或事物）；灵感</span> to try once more.</div>
+    <div class="en-sentence" data-spoken="Importantly, a hobby is not a race."><span class="word">Importantly</span><span class="ref"> /ɪmˈpɔːtntli/ adv. 重要地</span>, a hobby is not a race.</div>
+    <div class="en-sentence" data-spoken="I manage to find half an hour every day, and I return home before dinner to enjoy it.">I <span class="word">manage</span><span class="ref"> /ˈmænɪdʒ/ v. 完成（困难的事）；管理</span> to find half an hour every day, and I <span class="word">return</span><span class="ref"> /rɪˈtɜːn/ n. &amp; v. 回来；归还</span> home before dinner to enjoy it.</div>
+    <div class="en-sentence" data-spoken="Many people dream of a free weekend, but they never plan one.">Many people <span class="word">dream of</span><span class="ref"> /ˈdriːm əv/ phr. 梦想；希望</span> a free weekend, but they never plan one.</div>
+    <div class="en-sentence" data-spoken="My cousin Badal is a programmer, and he is rather busy, yet he swims every morning.">My cousin <span class="word">Badal</span><span class="ref"> /ˈbɑːdl/ n. 巴达尔</span> is a <span class="word">programmer</span><span class="ref"> /ˈprəʊɡræmə(r)/ n. 程序设计员</span>, and he is <span class="word">rather</span><span class="ref"> /ˈrɑːðə(r)/ adv. 相当；更准确地说</span> busy, yet he swims every morning.</div>
+    <div class="en-sentence" data-spoken="His achievement is not a gold medal; it is a healthy body and a clear mind.">His <span class="word">achievement</span><span class="ref"> /əˈtʃiːvmənt/ n. 成就</span> is not a gold medal; it is a healthy body and a clear mind.</div>
+    <div class="cn">到目前为止我尝试过很多爱好，也失败过不止一次。我最早写的笔画很难看，在冰上也摔了一次又一次。但每一次出错，都给了我再次尝试的灵感。重要的是，爱好不是比赛。我每天都能挤出半小时，晚饭前回到家享受这段时光。很多人梦想有个空闲的周末，却从不真的去安排。我的表哥巴达尔是程序员，他相当忙，但每天早上都游泳。他的成就不是金牌，而是健康的身体和清醒的头脑。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">叔叔的意大利餐馆</div>
+    <div class="en-sentence" data-spoken="My uncle runs a small Italian restaurant in our town.">My uncle runs a small <span class="word">Italian</span><span class="ref"> /ɪˈtæliən/ adj. &amp; n. 意大利的；意大利人的；意大利语的；意大利人；意大利语</span> restaurant in our town.</div>
+    <div class="en-sentence" data-spoken="He often talks with foreign guests, and he learns a new word from them every day.">He often talks with <span class="word">foreign</span><span class="ref"> /ˈfɒrən/ adj. 外国的；国外的</span> guests, and he learns a new word from them every day.</div>
+    <div class="en-sentence" data-spoken="Last term I stood on the stage and told the whole school about my hobby.">Last term I stood on the <span class="word">stage</span><span class="ref"> /steɪdʒ/ n. 舞台；阶段</span> and told the whole school about my hobby.</div>
+    <div class="en-sentence" data-spoken="My hands were shaking, but I finished.">My hands were shaking, but I finished.</div>
+    <div class="en-sentence" data-spoken="That night I understood something: time to relax is not wasted time.">That night I understood something: time to relax is not wasted time.</div>
+    <div class="en-sentence" data-spoken="It is the time when we become ourselves.">It is the time when we become ourselves.</div>
+    <div class="cn">我叔叔在我们镇上开了一家意大利小餐馆。他常和外国客人聊天，每天都能从他们那里学一个新词。上个学期我站上舞台，向全校讲了我的爱好。我的手在抖，但我讲完了。那天晚上我懂得了一件事：放松的时间不是浪费掉的时间，那正是我们成为自己的时间。</div>
+  </div>
+
+  <p class="hint">点句子或【播放】跟读单句，点【暂停】停在当前句；红色小字只作注释，不会被朗读。</p>
+
+  <div class="full-translation" id="fullTranslation">
+    <h2>整篇中文翻译</h2>
+    <p class="sub">《放松时光 · 爱好让生活有呼吸》</p>
+    <p>尊敬的老师们，亲爱的同学们，早上好！今天我演讲的题目是《放松时光》。上了一整周的课，每个人都需要时间放松。让我讲讲我是怎样找到属于自己的放松方式的。</p>
+    <p>每个星期天上午我都会去上书法课。我的老师是一位白发老人。他说，笔下的每一笔都要慢而稳。我们用黑墨和软纸，一行一行地临摹古诗。写完一张，我心里特别安静。我不用开口，就能表达自己的心情。</p>
+    <p>我的表哥卢卡住在印度。去年冬天他来看我们，第一次带我去了溜冰场。我完全不会滑冰，也从没见过冰上滑行。一位教练教我们怎样站稳、怎样刹车。一开始我很害怕，怕摔跤。那种恐惧太强了，我差点放弃。可卢卡说：“别怕，你能克服它，试一试就好。”于是我一遍遍尝试，偶尔拉着他的手。令人惊讶的是，两个小时后我就能独自穿过冰场了。我明白了：能不能战胜恐惧，由我们自己决定；只要敢试，就能应对。</p>
+    <p>有人喜欢安静的爱好，有人喜欢热闹的。我的朋友玛雅喜欢在山里滑雪。她说：“滑雪就像飞一样。”她的哥哥布鲁诺更喜欢功夫。他在体育中心的一个课程班里训练。教练很严格，他每天都必须逼自己一把。</p>
+    <p>十几岁的学生常常因为考试和作业感到压力。老师给了我们一个好建议：找一项爱好，投入进去。她说爱好能减少你的忧虑，让你的大脑得到休息。我妈妈每天晚上做瑜伽，她说这让她保持平静。</p>
+    <p>我还喜欢收集。我有个小盒子，装着不同国家的硬币；厚厚的本子里夹着许多邮票。盒子里的每一件东西背后都有一个故事。我每个月给笔友寄一张明信片，她也会回寄一张。每张卡片的背面我都写一小段话。给她写信，就像和远方的朋友慢慢聊天——温暖又有点老派。</p>
+    <p>上个月我们班进行了本学期的第一次郊游。我们决定去甘肃的莫高窟。洞里满是古老的壁画，导游告诉我们，画师们在那里工作了一千年。我在壁画前站了很久，把别的事都忘了。</p>
+    <p>到目前为止我尝试过很多爱好，也失败过不止一次。我最早写的笔画很难看，在冰上也摔了一次又一次。但每一次出错，都给了我再次尝试的灵感。</p>
+    <p>重要的是，爱好不是比赛。我每天都能挤出半小时，晚饭前回到家享受这段时光。很多人梦想有个空闲的周末，却从不真的去安排。我的表哥巴达尔是程序员，他相当忙，但每天早上都游泳。他的成就不是金牌，而是健康的身体和清醒的头脑。</p>
+    <p>我叔叔在我们镇上开了一家意大利小餐馆。他常和外国客人聊天，每天都能从他们那里学一个新词。上个学期我站上舞台，向全校讲了我的爱好。我的手在抖，但我讲完了。那天晚上我懂得了一件事：放松的时间不是浪费掉的时间，那正是我们成为自己的时间。</p>
+  </div>
+
 </div>
+
+<div class="global-bar">
+  <span class="loop-info" id="loopInfo">未播放</span>
+  <button class="gbtn gbtn-loop" id="btnLoop" type="button">▶ 全文循环播放</button>
+  <button class="gbtn gbtn-stop" id="btnStop" type="button">■ 停止全部朗读</button>
+</div>
+
+<nav class="page-footer" aria-label="页面导航">
+  <a href="index.html" class="home">🏠 返回主页</a>
+  <a href="8b-unit1-grammar.html" class="grammar">📖 语法解读</a>
+  <a href="8b-unit1-oral-test.html" class="oral">🎤 口语测评</a>
+  <a href="8b-unit1-spelling.html" class="spelling">✏️ 拼写练习</a>
+</nav>
+<div class="copyright">© 2026 两英豆豆教练 · 汕头 2027 中考口语演讲训练</div>
+
+<script>
+(function(){
+  "use strict";
+  var synth = window.speechSynthesis;
+  var MAX_LOOP = 10;
+  var sentences = Array.prototype.slice.call(document.querySelectorAll('.en-sentence'));
+  var loopInfo = document.getElementById('loopInfo');
+  var mode = 'idle', currentIdx = -1, paused = false, token = 0, loopCount = 0, voiceCache = null;
+
+  /* 每句末尾挂【播放】【暂停】 */
+  sentences.forEach(function(el, i){
+    var ctl = document.createElement('span');
+    ctl.className = 'ctl';
+    var bPlay = document.createElement('button');
+    bPlay.type = 'button'; bPlay.className = 'btn btn-play'; bPlay.textContent = '▶ 播放';
+    var bPause = document.createElement('button');
+    bPause.type = 'button'; bPause.className = 'btn btn-pause'; bPause.textContent = '⏸ 暂停'; bPause.disabled = true;
+    bPlay.setAttribute('aria-label', '播放第 ' + (i+1) + ' 句');
+    bPause.setAttribute('aria-label', '暂停第 ' + (i+1) + ' 句');
+    ctl.appendChild(bPlay); ctl.appendChild(bPause);
+    el.appendChild(ctl);
+    bPlay.addEventListener('click', function(e){ e.stopPropagation(); e.preventDefault(); playSingle(i); });
+    bPause.addEventListener('click', function(e){ e.stopPropagation(); e.preventDefault(); pauseAt(i); });
+    el.addEventListener('click', function(e){
+      if(e.target && e.target.closest && e.target.closest('.ctl')) return;
+      playSingle(i);
+    });
+  });
+
+  function pickVoice(){
+    if(!synth) return null;
+    if(voiceCache) return voiceCache;
+    var vs = synth.getVoices() || [];
+    if(!vs.length) return null;
+    var us = vs.filter(function(v){ return /^en[-_]us/i.test(v.lang || ''); });
+    var pool = us.length ? us : vs.filter(function(v){ return /^en/i.test(v.lang || ''); });
+    if(!pool.length) return null;
+    var female = /(female|samantha|zira|aria|jenny|michelle|ava|allison|susan|karen|tessa|victoria|google us english)/i;
+    var pick = null, k;
+    for(k = 0; k < pool.length; k++){
+      if(female.test(pool[k].name || '')){ pick = pool[k]; break; }
+    }
+    if(!pick) pick = pool[0];
+    voiceCache = pick;
+    return pick;
+  }
+
+  function clearHighlight(){
+    sentences.forEach(function(s){ s.classList.remove('speaking'); });
+    document.querySelectorAll('.cn').forEach(function(c){ c.classList.remove('cn-speaking'); });
+  }
+  function highlight(i){
+    clearHighlight();
+    var s = sentences[i];
+    if(!s) return;
+    s.classList.add('speaking');
+    var card = s.closest('.card');
+    if(card){
+      var cn = card.querySelector('.cn');
+      if(cn) cn.classList.add('cn-speaking');
+    }
+    if(s.scrollIntoView){
+      s.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+  }
+  function refresh(){
+    var btnLoopEl = document.getElementById('btnLoop');
+    if(btnLoopEl){
+      btnLoopEl.textContent = (mode === 'all')
+        ? (paused ? '▶ 继续循环' : '⏸ 暂停循环')
+        : '▶ 全文循环播放';
+    }
+    sentences.forEach(function(el, i){
+      var cur = (mode !== 'idle' && i === currentIdx);
+      var bp = el.querySelector('.btn-pause');
+      var bl = el.querySelector('.btn-play');
+      if(bp) bp.disabled = !(cur && !paused);
+      if(bl) bl.textContent = (cur && paused) ? '▶ 继续' : '▶ 播放';
+    });
+  }
+  function finish(){
+    mode = 'idle'; currentIdx = -1; paused = false;
+    clearHighlight(); refresh();
+  }
+  function speak(index, nextMode){
+    if(!synth){ alert('当前浏览器不支持语音朗读，请改用 Chrome / Edge / Safari 打开。'); return; }
+    synth.cancel();
+    var myToken = ++token;
+    currentIdx = index; mode = nextMode; paused = false;
+    var el = sentences[index];
+    var text = el.getAttribute('data-spoken') || el.textContent;
+    highlight(index); refresh();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = 0.9;
+    u.pitch = 1.02;
+    u.volume = 1;
+    var v = pickVoice();
+    if(v) u.voice = v;
+    u.onend = function(){
+      if(myToken !== token) return;
+      if(mode === 'all') advanceAll(); else finish();
+    };
+    u.onerror = function(){ if(myToken !== token) return; finish(); };
+    var wasActive = !!synth.speaking;
+    function fire(){
+      if(myToken !== token) return;
+      try { synth.speak(u); } catch(err){ finish(); }
+    }
+    /* 空闲时立即朗读（保留 iOS 的用户手势授权）；从上一句切过来才延迟，规避 Chrome 丢音 */
+    if(wasActive){ setTimeout(fire, 40); } else { fire(); }
+  }
+  function advanceAll(){
+    if(mode !== 'all') return;
+    var next = currentIdx + 1;
+    if(next < sentences.length){ speak(next, 'all'); return; }
+    loopCount++;
+    if(loopCount < MAX_LOOP){
+      loopInfo.textContent = '第 ' + (loopCount + 1) + ' / ' + MAX_LOOP + ' 轮';
+      speak(0, 'all');
+    } else {
+      loopInfo.textContent = '已完成 ' + MAX_LOOP + ' 轮';
+      finish();
+    }
+  }
+  function playSingle(i){
+    if(mode !== 'idle' && currentIdx === i && paused){
+      if(synth) synth.resume();
+      paused = false; refresh(); return;
+    }
+    loopCount = 0;
+    loopInfo.textContent = '单句跟读';
+    speak(i, 'single');
+  }
+  function pauseAt(i){
+    if(mode === 'idle' || currentIdx !== i || paused) return;
+    if(synth && synth.speaking && !synth.paused){
+      synth.pause(); paused = true;
+      if(mode === 'all') loopInfo.textContent = '已暂停';
+      refresh();
+    }
+  }
+  function stopAll(){
+    if(synth) synth.cancel();
+    token++; loopCount = 0;
+    loopInfo.textContent = '已停止';
+    finish();
+  }
+
+  var btnLoop = document.getElementById('btnLoop');
+  var btnStop = document.getElementById('btnStop');
+  btnLoop.addEventListener('click', function(){
+    if(mode === 'all' && !paused){
+      if(synth && synth.speaking && !synth.paused){ synth.pause(); paused = true; loopInfo.textContent = '已暂停'; refresh(); }
+      return;
+    }
+    if(mode === 'all' && paused){
+      if(synth) synth.resume();
+      paused = false; refresh();
+      loopInfo.textContent = '第 ' + (loopCount + 1) + ' / ' + MAX_LOOP + ' 轮';
+      return;
+    }
+    loopCount = 0;
+    loopInfo.textContent = '第 1 / ' + MAX_LOOP + ' 轮';
+    speak(0, 'all');
+  });
+  btnStop.addEventListener('click', stopAll);
+
+  var btnTogglePh = document.getElementById('btnTogglePh');
+  function syncLabel(){
+    btnTogglePh.textContent = document.body.classList.contains('hide-ph') ? '显示音标注释' : '隐藏音标注释';
+  }
+  btnTogglePh.addEventListener('click', function(){
+    document.body.classList.toggle('hide-ph');
+    syncLabel();
+  });
+  syncLabel();
+
+  if(synth && typeof synth.onvoiceschanged !== 'undefined'){
+    synth.onvoiceschanged = function(){ voiceCache = null; };
+  }
+})();
+</script>
 </body>
 </html>

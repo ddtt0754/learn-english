@@ -2,49 +2,489 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#2ebd85">
-<title>八年级下册 Unit 7 - 短文听读说写训练</title>
+<title>八年级下册 Unit 7 · A Good Read · 跟读 H5</title>
 <style>
+  :root{
+    --bg:#eef4f0;--card:#ffffff;--ink:#22303a;--muted:#6b7c86;
+    --red:#d4372a;--accent:#1fa873;--accent2:#2ebd85;--blue:#2f9df0;
+    --cn-bg:#f1f6fb;--cn-line:#4a90d9;--hi-en:#e9faf2;--hi-cn:#e3f2fd;--hi-cn-line:#1e88e5;
+  }
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
   body{
-    font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
-    background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);
-    min-height:100vh;
-    display:flex;justify-content:center;align-items:center;
-    padding:20px;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",Roboto,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.8;
+    padding-bottom:96px;-webkit-font-smoothing:antialiased;
   }
+  header{
+    background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;
+    padding:20px 16px 16px;text-align:center;
+    box-shadow:0 6px 20px rgba(47,157,240,.22);
+  }
+  header .badge{
+    display:inline-block;background:rgba(255,255,255,.22);border-radius:999px;
+    padding:3px 12px;font-size:11.5px;letter-spacing:.6px;margin-bottom:8px;
+  }
+  header h1{margin:0;font-size:19px;font-weight:700;letter-spacing:.4px;}
+  header p{margin:5px 0 0;font-size:12px;opacity:.94;}
+  .top-toggle{
+    margin-top:11px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:38px;padding:0 18px;border:1.5px solid rgba(255,255,255,.85);
+    background:rgba(255,255,255,.16);color:#fff;border-radius:20px;
+    font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;
+    transition:background .2s,transform .08s;touch-action:manipulation;user-select:none;
+  }
+  .top-toggle:active{transform:scale(.97);}
+  @media (hover:hover){.top-toggle:hover{background:rgba(255,255,255,.3);}}
+
+  .wrap{max-width:760px;margin:0 auto;padding:14px 12px 0;}
+  .legend{
+    display:flex;flex-wrap:wrap;gap:5px 8px;justify-content:center;
+    font-size:11.5px;color:var(--muted);margin:0 0 12px;
+  }
+  .legend span{display:inline-flex;align-items:center;gap:4px;}
+  .dot{width:9px;height:9px;border-radius:3px;display:inline-block;}
+  .dot.red{background:var(--red);}
+  .dot.blue{background:var(--cn-line);}
+
   .card{
-    width:100%;max-width:420px;
-    background:#fff;border-radius:20px;
-    box-shadow:0 10px 30px rgba(47,157,240,.12);
-    padding:52px 30px 44px;text-align:center;
+    background:var(--card);border-radius:16px;padding:15px 13px 13px;margin:0 0 14px;
+    box-shadow:0 4px 16px rgba(47,157,240,.08);border:1px solid #e8f1ee;
   }
-  .badge{
-    display:inline-block;
-    background:linear-gradient(135deg,#35d29a,#2f9df0);
-    color:#fff;border-radius:999px;
-    padding:6px 16px;font-size:13px;letter-spacing:1px;
+  .card-title{
+    font-size:13px;font-weight:700;color:var(--accent);margin:0 0 6px;
+    padding-left:10px;border-left:4px solid var(--accent2);line-height:1.5;
   }
-  h1{font-size:22px;color:#33434b;margin:20px 0 12px;}
-  .tip{font-size:16px;color:#8aa09a;letter-spacing:2px;}
-  .back{
-    display:inline-block;margin-top:32px;
-    padding:11px 28px;border-radius:12px;
-    background:#e8f7f0;color:#1fa873;
-    text-decoration:none;font-size:14px;font-weight:600;
-    transition:transform .15s ease;
-    touch-action:manipulation;
+  .en-sentence{
+    position:relative;padding:11px 12px 10px;margin:8px 0;border-radius:11px;
+    background:#fbfdfc;border:1px solid #eef3f1;font-size:16px;line-height:1.8;
+    transition:background .25s,box-shadow .25s;cursor:pointer;
   }
-  .back:active{transform:scale(.95);}
+  .en-sentence em{font-style:italic;}
+  .en-sentence.speaking{background:var(--hi-en);box-shadow:inset 0 0 0 2px var(--accent2);}
+  .word{font-weight:700;color:#16242c;}
+  .ref{color:var(--red);font-size:12.5px;font-weight:600;white-space:normal;margin:0 2px;transition:opacity .2s;}
+  body.hide-ph .ref{display:none;}
+
+  .ctl{display:inline-flex;gap:6px;margin-left:8px;vertical-align:middle;white-space:nowrap;}
+  .btn{
+    min-height:34px;padding:0 12px;border-radius:999px;border:none;
+    font-family:inherit;font-size:12.5px;font-weight:700;
+    display:inline-flex;align-items:center;justify-content:center;gap:4px;
+    cursor:pointer;transition:transform .08s,filter .2s,opacity .2s;
+    touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  }
+  .btn:active{transform:scale(.95);}
+  .btn-play{background:var(--accent2);color:#fff;}
+  .btn-pause{background:#fff;color:var(--accent);border:1.5px solid var(--accent2);}
+  .btn-pause:disabled{opacity:.38;cursor:default;}
+
+  .cn{
+    background:var(--cn-bg);border-left:4px solid var(--cn-line);border-radius:0 10px 10px 0;
+    padding:10px 12px;margin:10px 0 2px;color:#4a5a66;font-size:14.5px;
+    transition:background .25s,border-color .25s;
+  }
+  .cn.cn-speaking{background:var(--hi-cn);border-left-color:var(--hi-cn-line);color:#1b3a52;}
+
+  .hint{text-align:center;font-size:12px;color:var(--muted);margin:4px 2px 14px;line-height:1.7;}
+
+  .full-translation{
+    background:var(--card);border-radius:16px;padding:16px 15px;margin:0 0 14px;
+    box-shadow:0 4px 16px rgba(47,157,240,.08);border:1px solid #e8f1ee;
+  }
+  .full-translation h2{
+    font-size:14px;color:var(--cn-line);margin:0 0 4px;padding-left:10px;
+    border-left:4px solid var(--cn-line);font-weight:700;
+  }
+  .full-translation .sub{text-align:center;font-size:12.5px;color:#8aa09a;margin:0 0 8px;}
+  .full-translation p{margin:10px 0;color:#4a5a66;font-size:14.5px;line-height:1.85;}
+
+  .global-bar{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;
+    background:rgba(255,255,255,.97);backdrop-filter:blur(8px);
+    border-top:1px solid #e3eae6;box-shadow:0 -3px 16px rgba(30,50,40,.10);
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+    display:flex;gap:10px;align-items:center;max-width:760px;margin:0 auto;
+  }
+  .global-bar .gbtn{
+    flex:1;min-height:46px;border:none;border-radius:12px;font-family:inherit;
+    font-size:15px;font-weight:700;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    transition:transform .08s,filter .2s;touch-action:manipulation;
+  }
+  .global-bar .gbtn:active{transform:scale(.97);}
+  .gbtn-loop{background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;box-shadow:0 4px 12px rgba(47,157,240,.22);}
+  .gbtn-stop{background:#fdecec;color:var(--red);border:1.5px solid #f4b9b9;}
+  .loop-info{
+    position:absolute;top:-23px;left:50%;transform:translateX(-50%);
+    font-size:11px;color:var(--muted);background:#fff;padding:2px 10px;
+    border-radius:10px;border:1px solid #e3eae6;white-space:nowrap;
+  }
+
+  .page-footer{
+    max-width:760px;margin:16px auto 0;padding:0 12px 18px;
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+  }
+  .page-footer a{
+    flex:1 1 130px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:42px;padding:10px 14px;border-radius:14px;font-size:13.5px;font-weight:700;
+    text-decoration:none;color:var(--accent);background:#fff;border:1.5px solid var(--accent2);
+    box-shadow:0 2px 8px rgba(46,158,107,.10);transition:transform .15s;white-space:nowrap;
+  }
+  .page-footer a:active{transform:scale(.97);}
+  .copyright{text-align:center;font-size:11.5px;color:#9aaba4;padding:0 12px 4px;letter-spacing:.5px;}
+
+  @media (max-width:600px){
+    body{line-height:1.75;}
+    .en-sentence{font-size:15px;padding:10px 11px 9px;}
+    .ref{font-size:11.5px;}
+    .cn{font-size:13.5px;}
+    .full-translation p{font-size:13.5px;}
+    .btn{min-height:32px;padding:0 10px;font-size:12px;}
+    header h1{font-size:17.5px;}
+  }
+  @media (min-width:760px){
+    .en-sentence{font-size:17px;}
+    .card{padding:20px 22px;}
+    .cn{font-size:15px;}
+  }
 </style>
 </head>
 <body>
-<div class="card">
-  <span class="badge">八年级下册</span>
-  <h1>📖 Unit 7</h1>
-  <p class="tip">🔨 网页开发中...</p>
-  <a class="back" href="index.html">← 返回导航</a>
+
+<header>
+  <span class="badge">人教新目标 · 八年级下册 Unit 7</span>
+  <h1>A Good Read · 跟读 H5</h1>
+  <p>汕头 2027 中考口语 · 美式女声单句跟读 · 89 个课标单词</p>
+  <button class="top-toggle" id="btnTogglePh" type="button">隐藏音标注释</button>
+</header>
+
+<div class="wrap" id="content">
+
+  <div class="legend">
+    <span><i class="dot" style="background:#16242c"></i>加粗＝重点词</span>
+    <span><i class="dot red"></i>红字＝音标·词性·释义</span>
+    <span><i class="dot blue"></i>蓝框＝中文翻译</span>
+  </div>
+
+  <div class="card">
+    <div class="card-title">开场 · 点题</div>
+    <div class="en-sentence" data-spoken="Good morning, everyone!">Good morning, everyone!</div>
+    <div class="en-sentence" data-spoken="Today my topic is A Good Read.">Today my topic is <em>A Good Read</em>.</div>
+    <div class="en-sentence" data-spoken="Last week our library held a book week, and every class had to recommend one title.">Last week our library held a book week, and every class had to <span class="word">recommend</span><span class="ref"> /ˌrekəˈmend/ v. 推荐；建议</span> one title.</div>
+    <div class="en-sentence" data-spoken="Our librarian began with a simple question: what makes a good read?">Our <span class="word">librarian</span><span class="ref"> /laɪˈbreəriən/ n. 图书管理员；图书馆馆长</span> began with a simple question: what makes a <span class="word">good read</span><span class="ref"> /ə ˌɡʊd ˈriːd/ phr. 好的读物；好书（或文章等）</span>?</div>
+    <div class="cn">各位老师、同学们，早上好！今天我演讲的题目是《好书》。上周我们图书馆办了读书周，每个班都要推荐一本书。图书管理员先问了一个简单的问题：什么才算一本好书？</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">① 该读什么</div>
+    <div class="en-sentence" data-spoken="The answer depends on what you enjoy.">The answer depends on what you enjoy.</div>
+    <div class="en-sentence" data-spoken="If you like adventure, open Treasure Island.">If you like <span class="word">adventure</span><span class="ref"> /ədˈventʃə(r)/ n. 冒险；冒险经历</span>, open <span class="word">Treasure Island</span><span class="ref"> /ˈtreʒə(r) ˈaɪlənd/ n. 《金银岛》</span>.</div>
+    <div class="en-sentence" data-spoken="If you like fantasy, try Alice&#x27;s Adventures in Wonderland by Lewis Carroll.">If you like <span class="word">fantasy</span><span class="ref"> /ˈfæntəsi/ n. 幻想作品；幻想</span>, try <span class="word">Alice's Adventures in Wonderland</span><span class="ref"> /ˈwʌndəlænd/ n. 《爱丽丝梦游仙境》</span> by <span class="word">Lewis Carroll</span><span class="ref"> /ˈluːɪs ˈkærəl/ n. 刘易斯·卡罗尔</span>.</div>
+    <div class="en-sentence" data-spoken="If you like mystery and a clever detective, meet Sherlock Holmes in The Final Problem.">If you like <span class="word">mystery</span><span class="ref"> /ˈmɪstri/ n. 悬疑小说（或电影、戏剧）；神秘的事物；奥秘</span> and a clever <span class="word">detective</span><span class="ref"> /dɪˈtektɪv/ n. 侦探</span>, meet <span class="word">Sherlock Holmes</span><span class="ref"> /ˈʃɜːlɒk həʊmz/ n. 夏洛克·福尔摩斯</span> in <span class="word">The Final Problem</span><span class="ref"> /ðə ˈfaɪnl ˈprɒbləm/ n. 《最后一案》</span>.</div>
+    <div class="en-sentence" data-spoken="Some readers love fiction about the future.">Some readers love <span class="word">fiction</span><span class="ref"> /ˈfɪkʃn/ n. 小说</span> about the future.</div>
+    <div class="en-sentence" data-spoken="The Time Machine takes us far into the future, and The Three-Body Problem brings aliens down from space."><span class="word">The Time Machine</span><span class="ref"> /ðə ˈtaɪm məˌʃiːn/ n. 《时间机器》</span> takes us far into the future, and <span class="word">The Three-Body Problem</span><span class="ref"> /ðə ˌθriː ˈbɒdi ˈprɒbləm/ n. 《三体》</span> brings <span class="word">aliens</span><span class="ref"> /ˈeɪliən/ n. 外星人</span> down from space.</div>
+    <div class="en-sentence" data-spoken="Others love historical stories: Red Star over China, My Childhood, and The Romance of the Three Kingdoms, where great armies meet and heroes defeat their enemies.">Others love <span class="word">historical</span><span class="ref"> /hɪˈstɒrɪkl/ adj. 历史的；有关历史的</span> stories: <span class="word">Red Star over China</span><span class="ref"> /ˌred ˈstɑː(r) ˌəʊvə ˈtʃaɪnə/ n. 《红星照耀中国》</span>, <span class="word">My Childhood</span><span class="ref"> /ˈtʃaɪldhʊd/ n. 《童年》</span>, and <span class="word">The Romance of the Three Kingdoms</span><span class="ref"> /rəʊˈmæns/ n. 《三国演义》</span>, where great armies meet and heroes <span class="word">defeat</span><span class="ref"> /dɪˈfiːt/ v. &amp; n. 击败；战胜；失败；击败</span> their <span class="word">enemies</span><span class="ref"> /ˈenəmi/ n. 敌人</span>.</div>
+    <div class="cn">答案取决于你喜欢什么。喜欢冒险，就翻开《金银岛》；喜欢幻想，就读刘易斯·卡罗尔的《爱丽丝漫游奇境》；喜欢悬疑和聪明的侦探，就在《最后一案》里认识福尔摩斯。有些读者喜欢写未来的小说。《时间机器》把我们带到很远的未来，《三体》把外星人从太空带来。也有人喜欢历史故事：《红星照耀中国》《童年》，还有《三国演义》——大军相遇，英雄击败对手。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">② 小说与社会</div>
+    <div class="en-sentence" data-spoken="Novels also show us a whole society.">Novels also show us a whole <span class="word">society</span><span class="ref"> /səˈsaɪəti/ n. 社会；社团</span>.</div>
+    <div class="en-sentence" data-spoken="Charles Dickens wrote Oliver Twist to show how hard life was for poor children, and Outlaws of the Marsh and A Dream of Red Mansions are two of the greatest literary works in Chinese."><span class="word">Charles Dickens</span><span class="ref"> /tʃɑːlz ˈdɪkɪnz/ n. 查尔斯·狄更斯</span> wrote <span class="word">Oliver Twist</span><span class="ref"> /ˈɒlɪvə(r)/ n. 《雾都孤儿》</span> to show how hard life was for poor children, and <span class="word">Outlaws of the Marsh</span><span class="ref"> /ˈaʊtlɔːz/ n. 《水浒传》</span> and <span class="word">A Dream of Red Mansions</span><span class="ref"> /ˈmænʃnz/ n. 《红楼梦》</span> are two of the greatest <span class="word">literary</span><span class="ref"> /ˈlɪtərəri/ adj. 文学的；文学上的</span> works in Chinese.</div>
+    <div class="en-sentence" data-spoken="Younger readers may prefer Journey to the West, Harry Potter and the Philosopher&#x27;s Stone, The Little Prince, The Little Match Girl, The Adventures of Tom Sawyer, The Wonderful Wizard of Oz or Around the World in Eighty Days.">Younger readers may prefer <span class="word">Journey to the West</span><span class="ref"> /ˈdʒɜːni tə ðə ˈwest/ n. 《西游记》</span>, <span class="word">Harry Potter and the Philosopher's Stone</span><span class="ref"> /ˈpɒtə(r)/ n. 《哈利·波特与魔法石》</span>, <span class="word">The Little Prince</span><span class="ref"> /ðə ˈlɪtl ˈprɪns/ n. 《小王子》</span>, <span class="word">The Little Match Girl</span><span class="ref"> /ðə ˈlɪtl ˈmætʃ ɡɜːl/ n. 《卖火柴的小女孩》</span>, <span class="word">The Adventures of Tom Sawyer</span><span class="ref"> /ˈsɔːjə(r)/ n. 《汤姆·索亚历险记》</span>, <span class="word">The Wonderful Wizard of Oz</span><span class="ref"> /ˈwɪzəd/ n. 《绿野仙踪》</span> or <span class="word">Around the World in Eighty Days</span><span class="ref"> /əˌraʊnd ðə ˈwɜːld ɪn ˈeɪti ˈdeɪz/ n. 《八十天环游地球》</span>.</div>
+    <div class="cn">小说还让我们看到整个社会。查尔斯·狄更斯写《雾都孤儿》，是为了展现穷孩子的生活有多难；《水浒传》和《红楼梦》是中文世界最伟大的两部文学作品。年纪小的读者可能更喜欢《西游记》《哈利·波特与魔法石》《小王子》《卖火柴的小女孩》《汤姆·索亚历险记》《绿野仙踪》或《八十天环游地球》。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">③ 故事的骨架</div>
+    <div class="en-sentence" data-spoken="Our teacher explained the basic parts of a story.">Our teacher explained the <span class="word">basic</span><span class="ref"> /ˈbeɪsɪk/ adj. 基本的；初步的</span> parts of a story.</div>
+    <div class="en-sentence" data-spoken="The introduction tells us who the people are and where they live.">The <span class="word">introduction</span><span class="ref"> /ˌɪntrəˈdʌkʃn/ n. 介绍；序言</span> tells us who the people are and where they live.</div>
+    <div class="en-sentence" data-spoken="Then the problems come, and the build-up makes us worry.">Then the problems come, and the <span class="word">build-up</span><span class="ref"> /ˈbɪldʌp/ n. 准备期；准备过程</span> makes us worry.</div>
+    <div class="en-sentence" data-spoken="At the climax everything is decided.">At the <span class="word">climax</span><span class="ref"> /ˈklaɪmæks/ n. 高潮；极点</span> everything is decided.</div>
+    <div class="en-sentence" data-spoken="A good ending has a deep effect on the reader.">A good ending has a deep <span class="word">effect</span><span class="ref"> /ɪˈfekt/ n. 影响；结果</span> on the <span class="word">reader</span><span class="ref"> /ˈriːdə(r)/ n. 读者；简易读物</span>.</div>
+    <div class="cn">老师讲了故事的几个基本部分。开头告诉我们人物是谁、住在哪里；接着问题出现，铺垫让我们担心；到高潮，一切见分晓；好的结尾会给读者留下深深的印象。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">④ 一个习语，一个故事</div>
+    <div class="en-sentence" data-spoken="A single idiom can carry a whole story in a few words.">A single <span class="word">idiom</span><span class="ref"> /ˈɪdiəm/ n. 习语；成语</span> can carry a whole story in a few words.</div>
+    <div class="en-sentence" data-spoken="To get lost in a book means to read with all your heart.">To <span class="word">get lost</span><span class="ref"> /ˌɡet ˈlɒst/ phr. 迷路</span> in a book means to read with all your heart.</div>
+    <div class="en-sentence" data-spoken="Recently I was lost in one for a whole afternoon, and I forgot my dinner."><span class="word">Recently</span><span class="ref"> /ˈriːsntli/ adv. 最近；不久前</span> I was <span class="word">lost</span><span class="ref"> /lɒst/ adj. 迷路的；丢失的；失去的</span> in one for a whole afternoon, and I forgot my dinner.</div>
+    <div class="en-sentence" data-spoken="A summary is useful, but it can never take the place of the book itself.">A <span class="word">summary</span><span class="ref"> /ˈsʌməri/ n. 总结；概要</span> is useful, but it can never take the place of the book itself.</div>
+    <div class="cn">短短一个成语，就装得下一整个故事。在书里“迷路”是指全身心投入地读。最近我就这样在一本书里迷了一下午，连晚饭都忘了。概要当然有用，但它永远代替不了那本书本身。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⑤ 我的最爱：秘密花园</div>
+    <div class="en-sentence" data-spoken="Now let me tell you about my favourite.">Now let me tell you about my favourite.</div>
+    <div class="en-sentence" data-spoken="The Secret Garden was written by Frances Hodgson Burnett."><span class="word">The Secret Garden</span><span class="ref"> /ðə ˈsiːkrət ˈɡɑːdn/ n. 《秘密花园》</span> was written by <span class="word">Frances Hodgson Burnett</span><span class="ref"> /ˈfrɑːnsɪs ˈhɒdʒsn bɜ:ˈnet;ˈbɜ:nɪt / n. 弗朗西丝·霍奇森·伯内特</span>.</div>
+    <div class="en-sentence" data-spoken="It begins when Mary Lennox, a spoiled and selfish girl, is sent to live with her uncle, Mr Craven.">It begins when Mary <span class="word">Lennox</span><span class="ref"> /ˈlenəks/ n. 伦诺克斯</span>, a <span class="word">spoiled</span><span class="ref"> /spɔɪld/ adj. 宠坏的；娇惯坏的（= spoilt）</span> and <span class="word">selfish</span><span class="ref"> /ˈselfɪʃ/ adj. 自私的</span> girl, is sent to live with her uncle, Mr <span class="word">Craven</span><span class="ref"> /ˈkreɪvn/ n. 克雷文</span>.</div>
+    <div class="en-sentence" data-spoken="The big house is full of hidden rooms, and one door is locked.">The big house is full of <span class="word">hidden</span><span class="ref"> /ˈhɪdn/ adj. 隐藏的；秘密的</span> rooms, and one door is <span class="word">locked</span><span class="ref"> /lɒk/ v. &amp; n. 用锁锁上；锁</span>.</div>
+    <div class="en-sentence" data-spoken="Nobody will tell her what is behind it."><span class="word">Nobody</span><span class="ref"> /ˈnəʊbədi/ pron. 没有人；谁也不</span> will tell her what is behind it.</div>
+    <div class="en-sentence" data-spoken="One morning she finds an old key and unlocks the door.">One morning she finds an old key and <span class="word">unlocks</span><span class="ref"> /ʌnˈlɒk/ v. 开……的锁；发现；揭开</span> the door.</div>
+    <div class="en-sentence" data-spoken="Behind it lies a garden that has been closed for ten years.">Behind it lies a garden that has been closed for ten years.</div>
+    <div class="en-sentence" data-spoken="Every afternoon she slips out and secretly works in it.">Every afternoon she slips out and <span class="word">secretly</span><span class="ref"> /ˈsiːkrətli/ adv. 秘密地</span> works in it.</div>
+    <div class="en-sentence" data-spoken="There she meets Dickon, a boy who can talk to animals, and her cousin Colin, who is weak and believes he will die.">There she meets <span class="word">Dickon</span><span class="ref"> /ˈdɪkən/ n. 迪康</span>, a boy who can talk to animals, and her cousin <span class="word">Colin</span><span class="ref"> /ˈkɒlɪn/ n. 科林</span>, who is <span class="word">weak</span><span class="ref"> /wiːk/ adj. 虚弱的；（能力）弱的</span> and believes he will die.</div>
+    <div class="en-sentence" data-spoken="Day by day the three of them dig and plant, and at last the boy gets to his feet."><span class="word">Day by day</span><span class="ref"> /ˌdeɪ baɪ ˈdeɪ/ phr. 一天天；逐日</span> the three of them dig and plant, and at last the boy <span class="word">gets to his feet</span><span class="ref"> /ˌɡet tə wʌnz ˈfiːt/ phr. 站起身来</span>.</div>
+    <div class="en-sentence" data-spoken="The story proves that a painful state of mind can change.">The story <span class="word">proves</span><span class="ref"> /pruːv/ v. 证明；证实；显示是（过去式 proved，过去分词 proved 或 proven /ˈpruːvn/）</span> that a <span class="word">painful</span><span class="ref"> /ˈpeɪnfl/ adj. 令人痛苦的；（身体部位）疼痛的</span> <span class="word">state</span><span class="ref"> /steɪt/ n. &amp; v. 状态；国家；州；陈述；说明</span> of mind can change.</div>
+    <div class="en-sentence" data-spoken="Colin is not really ill; he is only afraid.">Colin is not really ill; he is only afraid.</div>
+    <div class="en-sentence" data-spoken="Therefore the garden is not just a place but a medicine."><span class="word">Therefore</span><span class="ref"> /ˈðeəfɔː(r)/ adv. 因此；所以</span> the garden is not just a place but a medicine.</div>
+    <div class="en-sentence" data-spoken="I doubt that any reader can finish the book without smiling, and in time you will consider it a friend.">I <span class="word">doubt</span><span class="ref"> /daʊt/ v. &amp; n. 怀疑；疑惑；不确定</span> that any reader can finish the book without smiling, and <span class="word">in time</span><span class="ref"> /ˌɪn ˈtaɪm/ phr. 及时；来得及</span> you will <span class="word">consider</span><span class="ref"> /kənˈsɪdə(r)/ v. 认为；仔细考虑</span> it a friend.</div>
+    <div class="cn">现在讲讲我最喜欢的一本。《秘密花园》是弗朗西丝·霍奇森·伯内特写的。故事开始于玛丽·伦诺克斯——一个被宠坏、自私的女孩——被送到叔叔克雷文先生家。大房子里满是隐秘的房间，有一扇门锁着，谁也不肯告诉她门后是什么。一天早上她找到一把旧钥匙，打开了那扇门。门后是一座关了十年的花园。她在那里遇见迪肯——一个能和动物说话的男孩——还有表哥科林，他很虚弱，相信自己会死。一天天过去，三个人一起挖土、种花，最后那个男孩站了起来。这个故事证明，痛苦的心境是可以改变的。科林其实没病，他只是害怕。因此那座花园不只是一个地方，更是一味药。我相信没有读者能读到最后而不微笑，慢慢地，你也会把它当作朋友。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⑥ 老人与海</div>
+    <div class="en-sentence" data-spoken="The Old Man and the Sea by Ernest Hemingway won the Pulitzer Prize."><span class="word">The Old Man and the Sea</span><span class="ref"> /ði ˌəʊld ˈmæn ən ðə ˈsiː/ n. 《老人与海》</span> by <span class="word">Ernest Hemingway</span><span class="ref"> /ˈɜːnɪst ˈhemɪŋweɪ/ n. 欧内斯特·海明威</span> won the <span class="word">Pulitzer Prize</span><span class="ref"> /ˈpʊlɪtsə(r)/ n. 普利策奖</span>.</div>
+    <div class="en-sentence" data-spoken="An old fisherman sails out alone and fights a huge fish for three days.">An old fisherman sails out alone and fights a huge fish for three days.</div>
+    <div class="en-sentence" data-spoken="Sharks come and attack it, and they nearly destroy it.">Sharks come and <span class="word">attack</span><span class="ref"> /əˈtæk/ v. &amp; n. 攻击；进攻</span> it, and they nearly <span class="word">destroy</span><span class="ref"> /dɪˈstrɔɪ/ v. 破坏；摧毁</span> it.</div>
+    <div class="en-sentence" data-spoken="He brings home nothing but bones.">He brings home nothing but <span class="word">bones</span><span class="ref"> /bəʊn/ n. 骨头</span>.</div>
+    <div class="en-sentence" data-spoken="&quot;A man can be destroyed but not defeated,&quot; he says.">"A man can be destroyed but not defeated," he says.</div>
+    <div class="cn">欧内斯特·海明威的《老人与海》获得过普利策奖。一位老渔夫独自出海，和大鱼搏斗了三天。鲨鱼来攻击那条鱼，他最后只带回一副骨头。“一个人可以被毁灭，但不能被打败，”他说。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⑦ 真实故事与思考</div>
+    <div class="en-sentence" data-spoken="Have you ever heard of a book that was based on a true story?">Have you ever <span class="word">heard of</span><span class="ref"> /ˈhɪə(r) əv/ phr. 听说；得知</span> a book that was <span class="word">based on a true story</span><span class="ref"> /ˈbeɪs ˈsʌmθɪŋ ɒn ˈsʌmθɪŋ/ phr. 以……为基础（或根据）</span>?</div>
+    <div class="en-sentence" data-spoken="Writers often base a story on something they have seen.">Writers often <span class="word">base</span><span class="ref"> /beɪs/ v. &amp; n. 以……为据点；根基；基础；根据地</span> a story on something they have seen.</div>
+    <div class="en-sentence" data-spoken="In old tales a man may steal a horse, and the king will punish him.">In old tales a man may <span class="word">steal</span><span class="ref"> /stiːl/ v. 偷；窃取（过去式 stole /stəʊl/，过去分词 stolen /ˈstəʊlən/）</span> a horse, and the king will <span class="word">punish</span><span class="ref"> /ˈpʌnɪʃ/ v. 惩罚；处罚</span> him.</div>
+    <div class="en-sentence" data-spoken="A whole kingdom can turn on one small choice.">A whole <span class="word">kingdom</span><span class="ref"> /ˈkɪŋdəm/ n. 王国</span> can turn on one small choice.</div>
+    <div class="en-sentence" data-spoken="A book can also force us to think.">A book can also <span class="word">force</span><span class="ref"> /fɔːs/ v. &amp; n. 强迫；迫使；用力推动；力；武力</span> us to think.</div>
+    <div class="en-sentence" data-spoken="Since I began reading every night, I sleep better."><span class="word">Since</span><span class="ref"> /sɪns/ prep. adv. &amp; conj. 自……以后；从……以来；既然；由于</span> I began reading every night, I sleep better.</div>
+    <div class="en-sentence" data-spoken="I lock up the classroom for my teacher every afternoon, and then I read for twenty minutes before I go home.">I <span class="word">lock up</span><span class="ref"> /ˌlɒk ˈʌp/ phr. 锁好（建筑物的）门</span> the classroom for my teacher every afternoon, and then I read for twenty minutes before I go home.</div>
+    <div class="en-sentence" data-spoken="Stories inspire me to be braver than I am.">Stories <span class="word">inspire</span><span class="ref"> /ɪnˈspaɪə(r)/ v. 激励；鼓舞</span> me to be braver than I am.</div>
+    <div class="cn">你有没有听说过一本根据真实故事写成的书？作家常常以自己见过的事为基础。古老的故事里，有人偷了一匹马，国王就要惩罚他。一个小小的选择，可以让整个王国翻覆。书也能迫使我们思考。自从我开始每晚读书，我睡得更好了。每天下午我替老师锁好教室的门，然后回家前读二十分钟。故事激励我比自己更勇敢一些。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">每个角色都在教我们</div>
+    <div class="en-sentence" data-spoken="Some characters are naughty and some are gentle, but all of them teach us something.">Some characters are <span class="word">naughty</span><span class="ref"> /ˈnɔːti/ adj. 淘气的</span> and some are <span class="word">gentle</span><span class="ref"> /ˈdʒentl/ adj. 温柔的</span>, but all of them teach us something.</div>
+    <div class="en-sentence" data-spoken="That is my recommendation to you: read one book this month, and let it change one idea.">That is my <span class="word">recommendation</span><span class="ref"> /ˌrekəmenˈdeɪʃn/ n. 推荐；提议</span> to you: read one book this month, and let it change one idea.</div>
+    <div class="en-sentence" data-spoken="An American writer once said that a room without books is like a body without a soul.">An <span class="word">American</span><span class="ref"> /əˈmerɪkən/ adj. &amp; n. 美国的；美洲的；美国人；美洲人</span> writer once said that a room without books is like a body without a soul.</div>
+    <div class="cn">有些角色顽皮，有些温和，但他们都教给我们一些东西。这就是我给你们的建议：这个月读一本书，让它改变你的一个想法。一位美国作家说过，没有书的房间，就像没有灵魂的身体。</div>
+  </div>
+
+  <p class="hint">点句子或【播放】跟读单句，点【暂停】停在当前句；红色小字只作注释，不会被朗读。</p>
+
+  <div class="full-translation" id="fullTranslation">
+    <h2>整篇中文翻译</h2>
+    <p class="sub">《好书 · 打开一本书，就多活一次》</p>
+    <p>各位老师、同学们，早上好！今天我演讲的题目是《好书》。上周我们图书馆办了读书周，每个班都要推荐一本书。图书管理员先问了一个简单的问题：什么才算一本好书？</p>
+    <p>答案取决于你喜欢什么。喜欢冒险，就翻开《金银岛》；喜欢幻想，就读刘易斯·卡罗尔的《爱丽丝漫游奇境》；喜欢悬疑和聪明的侦探，就在《最后一案》里认识福尔摩斯。</p>
+    <p>有些读者喜欢写未来的小说。《时间机器》把我们带到很远的未来，《三体》把外星人从太空带来。也有人喜欢历史故事：《红星照耀中国》《童年》，还有《三国演义》——大军相遇，英雄击败对手。</p>
+    <p>小说还让我们看到整个社会。查尔斯·狄更斯写《雾都孤儿》，是为了展现穷孩子的生活有多难；《水浒传》和《红楼梦》是中文世界最伟大的两部文学作品。年纪小的读者可能更喜欢《西游记》《哈利·波特与魔法石》《小王子》《卖火柴的小女孩》《汤姆·索亚历险记》《绿野仙踪》或《八十天环游地球》。</p>
+    <p>老师讲了故事的几个基本部分。开头告诉我们人物是谁、住在哪里；接着问题出现，铺垫让我们担心；到高潮，一切见分晓；好的结尾会给读者留下深深的印象。</p>
+    <p>短短一个成语，就装得下一整个故事。在书里“迷路”是指全身心投入地读。最近我就这样在一本书里迷了一下午，连晚饭都忘了。概要当然有用，但它永远代替不了那本书本身。</p>
+    <p>现在讲讲我最喜欢的一本。《秘密花园》是弗朗西丝·霍奇森·伯内特写的。故事开始于玛丽·伦诺克斯——一个被宠坏、自私的女孩——被送到叔叔克雷文先生家。大房子里满是隐秘的房间，有一扇门锁着，谁也不肯告诉她门后是什么。</p>
+    <p>一天早上她找到一把旧钥匙，打开了那扇门。门后是一座关了十年的花园。她在那里遇见迪肯——一个能和动物说话的男孩——还有表哥科林，他很虚弱，相信自己会死。一天天过去，三个人一起挖土、种花，最后那个男孩站了起来。</p>
+    <p>这个故事证明，痛苦的心境是可以改变的。科林其实没病，他只是害怕。因此那座花园不只是一个地方，更是一味药。我相信没有读者能读到最后而不微笑，慢慢地，你也会把它当作朋友。</p>
+    <p>欧内斯特·海明威的《老人与海》获得过普利策奖。一位老渔夫独自出海，和大鱼搏斗了三天。鲨鱼来攻击那条鱼，他最后只带回一副骨头。“一个人可以被毁灭，但不能被打败，”他说。</p>
+    <p>你有没有听说过一本根据真实故事写成的书？作家常常以自己见过的事为基础。古老的故事里，有人偷了一匹马，国王就要惩罚他。一个小小的选择，可以让整个王国翻覆。</p>
+    <p>书也能迫使我们思考。自从我开始每晚读书，我睡得更好了。每天下午我替老师锁好教室的门，然后回家前读二十分钟。故事激励我比自己更勇敢一些。</p>
+    <p>有些角色顽皮，有些温和，但他们都教给我们一些东西。这就是我给你们的建议：这个月读一本书，让它改变你的一个想法。一位美国作家说过，没有书的房间，就像没有灵魂的身体。</p>
+  </div>
+
 </div>
+
+<div class="global-bar">
+  <span class="loop-info" id="loopInfo">未播放</span>
+  <button class="gbtn gbtn-loop" id="btnLoop" type="button">▶ 全文循环播放</button>
+  <button class="gbtn gbtn-stop" id="btnStop" type="button">■ 停止全部朗读</button>
+</div>
+
+<nav class="page-footer" aria-label="页面导航">
+  <a href="index.html" class="home">🏠 返回主页</a>
+  <a href="8b-unit7-grammar.html" class="grammar">📖 语法解读</a>
+  <a href="8b-unit7-oral-test.html" class="oral">🎤 口语测评</a>
+  <a href="8b-unit7-spelling.html" class="spelling">✏️ 拼写练习</a>
+</nav>
+<div class="copyright">© 2026 两英豆豆教练 · 汕头 2027 中考口语演讲训练</div>
+
+<script>
+(function(){
+  "use strict";
+  var synth = window.speechSynthesis;
+  var MAX_LOOP = 10;
+  var sentences = Array.prototype.slice.call(document.querySelectorAll('.en-sentence'));
+  var loopInfo = document.getElementById('loopInfo');
+  var mode = 'idle', currentIdx = -1, paused = false, token = 0, loopCount = 0, voiceCache = null;
+
+  /* 每句末尾挂【播放】【暂停】 */
+  sentences.forEach(function(el, i){
+    var ctl = document.createElement('span');
+    ctl.className = 'ctl';
+    var bPlay = document.createElement('button');
+    bPlay.type = 'button'; bPlay.className = 'btn btn-play'; bPlay.textContent = '▶ 播放';
+    var bPause = document.createElement('button');
+    bPause.type = 'button'; bPause.className = 'btn btn-pause'; bPause.textContent = '⏸ 暂停'; bPause.disabled = true;
+    bPlay.setAttribute('aria-label', '播放第 ' + (i+1) + ' 句');
+    bPause.setAttribute('aria-label', '暂停第 ' + (i+1) + ' 句');
+    ctl.appendChild(bPlay); ctl.appendChild(bPause);
+    el.appendChild(ctl);
+    bPlay.addEventListener('click', function(e){ e.stopPropagation(); e.preventDefault(); playSingle(i); });
+    bPause.addEventListener('click', function(e){ e.stopPropagation(); e.preventDefault(); pauseAt(i); });
+    el.addEventListener('click', function(e){
+      if(e.target && e.target.closest && e.target.closest('.ctl')) return;
+      playSingle(i);
+    });
+  });
+
+  function pickVoice(){
+    if(!synth) return null;
+    if(voiceCache) return voiceCache;
+    var vs = synth.getVoices() || [];
+    if(!vs.length) return null;
+    var us = vs.filter(function(v){ return /^en[-_]us/i.test(v.lang || ''); });
+    var pool = us.length ? us : vs.filter(function(v){ return /^en/i.test(v.lang || ''); });
+    if(!pool.length) return null;
+    var female = /(female|samantha|zira|aria|jenny|michelle|ava|allison|susan|karen|tessa|victoria|google us english)/i;
+    var pick = null, k;
+    for(k = 0; k < pool.length; k++){
+      if(female.test(pool[k].name || '')){ pick = pool[k]; break; }
+    }
+    if(!pick) pick = pool[0];
+    voiceCache = pick;
+    return pick;
+  }
+
+  function clearHighlight(){
+    sentences.forEach(function(s){ s.classList.remove('speaking'); });
+    document.querySelectorAll('.cn').forEach(function(c){ c.classList.remove('cn-speaking'); });
+  }
+  function highlight(i){
+    clearHighlight();
+    var s = sentences[i];
+    if(!s) return;
+    s.classList.add('speaking');
+    var card = s.closest('.card');
+    if(card){
+      var cn = card.querySelector('.cn');
+      if(cn) cn.classList.add('cn-speaking');
+    }
+    if(s.scrollIntoView){
+      s.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+  }
+  function refresh(){
+    var btnLoopEl = document.getElementById('btnLoop');
+    if(btnLoopEl){
+      btnLoopEl.textContent = (mode === 'all')
+        ? (paused ? '▶ 继续循环' : '⏸ 暂停循环')
+        : '▶ 全文循环播放';
+    }
+    sentences.forEach(function(el, i){
+      var cur = (mode !== 'idle' && i === currentIdx);
+      var bp = el.querySelector('.btn-pause');
+      var bl = el.querySelector('.btn-play');
+      if(bp) bp.disabled = !(cur && !paused);
+      if(bl) bl.textContent = (cur && paused) ? '▶ 继续' : '▶ 播放';
+    });
+  }
+  function finish(){
+    mode = 'idle'; currentIdx = -1; paused = false;
+    clearHighlight(); refresh();
+  }
+  function speak(index, nextMode){
+    if(!synth){ alert('当前浏览器不支持语音朗读，请改用 Chrome / Edge / Safari 打开。'); return; }
+    synth.cancel();
+    var myToken = ++token;
+    currentIdx = index; mode = nextMode; paused = false;
+    var el = sentences[index];
+    var text = el.getAttribute('data-spoken') || el.textContent;
+    highlight(index); refresh();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = 0.9;
+    u.pitch = 1.02;
+    u.volume = 1;
+    var v = pickVoice();
+    if(v) u.voice = v;
+    u.onend = function(){
+      if(myToken !== token) return;
+      if(mode === 'all') advanceAll(); else finish();
+    };
+    u.onerror = function(){ if(myToken !== token) return; finish(); };
+    var wasActive = !!synth.speaking;
+    function fire(){
+      if(myToken !== token) return;
+      try { synth.speak(u); } catch(err){ finish(); }
+    }
+    /* 空闲时立即朗读（保留 iOS 的用户手势授权）；从上一句切过来才延迟，规避 Chrome 丢音 */
+    if(wasActive){ setTimeout(fire, 40); } else { fire(); }
+  }
+  function advanceAll(){
+    if(mode !== 'all') return;
+    var next = currentIdx + 1;
+    if(next < sentences.length){ speak(next, 'all'); return; }
+    loopCount++;
+    if(loopCount < MAX_LOOP){
+      loopInfo.textContent = '第 ' + (loopCount + 1) + ' / ' + MAX_LOOP + ' 轮';
+      speak(0, 'all');
+    } else {
+      loopInfo.textContent = '已完成 ' + MAX_LOOP + ' 轮';
+      finish();
+    }
+  }
+  function playSingle(i){
+    if(mode !== 'idle' && currentIdx === i && paused){
+      if(synth) synth.resume();
+      paused = false; refresh(); return;
+    }
+    loopCount = 0;
+    loopInfo.textContent = '单句跟读';
+    speak(i, 'single');
+  }
+  function pauseAt(i){
+    if(mode === 'idle' || currentIdx !== i || paused) return;
+    if(synth && synth.speaking && !synth.paused){
+      synth.pause(); paused = true;
+      if(mode === 'all') loopInfo.textContent = '已暂停';
+      refresh();
+    }
+  }
+  function stopAll(){
+    if(synth) synth.cancel();
+    token++; loopCount = 0;
+    loopInfo.textContent = '已停止';
+    finish();
+  }
+
+  var btnLoop = document.getElementById('btnLoop');
+  var btnStop = document.getElementById('btnStop');
+  btnLoop.addEventListener('click', function(){
+    if(mode === 'all' && !paused){
+      if(synth && synth.speaking && !synth.paused){ synth.pause(); paused = true; loopInfo.textContent = '已暂停'; refresh(); }
+      return;
+    }
+    if(mode === 'all' && paused){
+      if(synth) synth.resume();
+      paused = false; refresh();
+      loopInfo.textContent = '第 ' + (loopCount + 1) + ' / ' + MAX_LOOP + ' 轮';
+      return;
+    }
+    loopCount = 0;
+    loopInfo.textContent = '第 1 / ' + MAX_LOOP + ' 轮';
+    speak(0, 'all');
+  });
+  btnStop.addEventListener('click', stopAll);
+
+  var btnTogglePh = document.getElementById('btnTogglePh');
+  function syncLabel(){
+    btnTogglePh.textContent = document.body.classList.contains('hide-ph') ? '显示音标注释' : '隐藏音标注释';
+  }
+  btnTogglePh.addEventListener('click', function(){
+    document.body.classList.toggle('hide-ph');
+    syncLabel();
+  });
+  syncLabel();
+
+  if(synth && typeof synth.onvoiceschanged !== 'undefined'){
+    synth.onvoiceschanged = function(){ voiceCache = null; };
+  }
+})();
+</script>
 </body>
 </html>

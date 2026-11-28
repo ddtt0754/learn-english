@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2ebd85">
+<title>Time to Relax · 语法精读</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--green:#2ebd85;--blue:#2f9df0;--text:#33434b;--card:#ffffff;--shadow:0 8px 22px rgba(47,157,240,.10);--radius:16px}
+body{font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);color:var(--text);line-height:1.9;min-height:100vh;display:flex;justify-content:center;padding:28px 16px 60px}
+.container{width:100%;max-width:800px}
+.title-card{position:relative;width:100%;background:linear-gradient(135deg,#35d29a 0%,#2f9df0 100%);border-radius:22px;padding:32px 20px 28px;text-align:center;color:#fff;overflow:hidden;box-shadow:0 14px 30px rgba(47,157,240,.25)}
+.title-card::before,.title-card::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
+.title-card::before{width:120px;height:120px;top:-40px;right:-30px}
+.title-card::after{width:70px;height:70px;bottom:-24px;left:-16px}
+.title-card h1{position:relative;font-size:22px;letter-spacing:2px;font-weight:700}
+.title-card .sub{position:relative;margin-top:10px;font-size:13px;letter-spacing:3px;opacity:.94}
+.title-card .meta{position:relative;margin-top:14px;font-size:12px;opacity:.88}
+.sec{background:#fff;border-radius:var(--radius);padding:24px 24px 20px;margin-top:18px;box-shadow:var(--shadow)}
+.sec h2{font-size:17px;color:#2f6ba3;display:flex;align-items:center;gap:8px;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid #e8f2ec}
+.sec h2 .no{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;font-size:14px;flex-shrink:0}
+.sec h3{font-size:15px;color:#1fa873;margin:18px 0 8px}
+.sec p{font-size:14.5px;color:#4a5a63;margin:8px 0}
+.sec ul{margin:8px 0 8px 4px;padding-left:4px;list-style:none}
+.sec ul li{font-size:14px;color:#4a5a63;padding:6px 0 6px 26px;position:relative}
+.sec ul li::before{content:"";position:absolute;left:6px;top:13px;width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#35d29a,#2f9df0)}
+.sec ul li b{color:#2f6ba3}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+thead th{background:#f0faf6;color:#1fa873;padding:10px 12px;text-align:left;border-bottom:2px solid #d9f2e8;font-weight:600}
+tbody td{padding:9px 12px;border-bottom:1px solid #eef4f2;color:#4a5a63;vertical-align:top}
+tbody td.sen{font-size:13.5px;line-height:1.7;color:#33434b}
+tbody td.gram{font-size:13px;color:#5a6c76;min-width:160px}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:#fafdfc}
+.tag{display:inline-block;background:#eef4fb;border:1px solid #d3e5f6;border-radius:6px;padding:1px 8px;font-size:12px;color:#2f6ba3;font-weight:600;margin:1px 2px}
+.tag.g{background:#eefaf4;border-color:#cdeee0;color:#1fa873}
+.tag.r{background:#fff8ef;border-color:#fbd9a8;color:#c07a1a}
+.sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+@media(max-width:560px){.sum-grid{grid-template-columns:1fr}}
+.sum-item{background:linear-gradient(180deg,#f7fcf9,#eef6f2);border:1.5px solid #d9efe4;border-radius:12px;padding:14px 16px}
+.sum-item .label{font-size:12px;color:#6b7c86;margin-bottom:4px}
+.sum-item .value{font-size:15px;font-weight:700;color:#2f6ba3}
+footer{text-align:center;font-size:12px;color:#a8bcb4;margin-top:28px}
+@media print{body{background:#fff}.sec{box-shadow:none;border:1px solid #ddd}}
+@media(max-width:560px){
+  body{padding:20px 12px 48px}
+  .title-card{padding:26px 16px 24px}
+  .title-card h1{font-size:20px}
+  .title-card .sub{font-size:12px;letter-spacing:2px}
+  .sec{padding:20px 14px 16px}
+  .sec h2{font-size:16px}
+  thead th{padding:9px}
+  tbody td{padding:8px 9px}
+  tbody td.sen{font-size:13px}
+  tbody td.gram{font-size:12.5px;min-width:0}
+}
+
+  /* 底部导航：返回主页 / 跟读练习 / 演讲稿 / 单词表 */
+  .page-footer{
+    max-width:760px;
+    margin:18px auto calc(28px + env(safe-area-inset-bottom));
+    padding:14px 12px 18px;
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+  }
+  .page-footer a{
+    flex:1 1 130px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:42px;padding:10px 14px;border-radius:14px;font-size:14px;font-weight:700;
+    text-decoration:none;color:#fff;background:linear-gradient(135deg,#2e9e6b,#3bb98a);
+    box-shadow:0 4px 12px rgba(46,158,107,.18);transition:transform .15s,box-shadow .15s;
+    -webkit-tap-highlight-color:transparent;white-space:nowrap;
+  }
+  .page-footer a:active{transform:scale(.97);}
+  .page-footer a.home,
+  .page-footer a.follow,
+  .page-footer a.oral,
+  .page-footer a.speech,
+  .page-footer a.words,
+  .page-footer a.spelling{
+    background:#fff;color:#2e9e6b;border:1.5px solid #2e9e6b;
+    box-shadow:0 2px 6px rgba(46,158,107,.10);
+  }
+  @media print{.page-footer{display:none}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header class="title-card"><h1>🎨 Time to Relax</h1><p class="sub">八年级下册 · 语法精读与搭配分类</p><p class="meta">2024新版 · 人教 PEP · 59 个课标单词 · 57 句逐句精读</p></header>
+<section class="sec"><h2><span class="no">一</span>语法要点逐段解读</h2>
+<p style="font-size:13.5px;color:#6b7c86">按跟读页的卡片顺序逐句排列，共 57 句；右侧为该句最值得注意的语法点。</p>
+<h3>开场 · 点题</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Good morning, my dear teachers and friends!</td><td class="gram">问候语 + 呼语：称呼语前后用逗号；teachers / friends 并列复数</td></tr><tr><td class="sen">Today my topic is Time to Relax.</td><td class="gram">主系表（my topic <b>is</b> …）· 标题作表语，实词首字母大写</td></tr><tr><td class="sen">After a long week of classes, everybody needs time to relax.</td><td class="gram"><b>After a long week of classes</b> 介词短语作时间状语 · <b>everybody</b> 作主语视为单数（needs）</td></tr><tr><td class="sen">Let me tell you how I found mine.</td><td class="gram"><b>let sb do sth</b> 祈使句 · <b>how I found mine</b>：how 引导宾语从句（陈述语序）· <b>mine</b> 名词性物主代词（＝my time）</td></tr></tbody></table>
+<h3>书法课上的老人</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Every Sunday morning I go to a calligraphy class.</td><td class="gram">Every Sunday morning 频率状语 · 一般现在时表习惯</td></tr><tr><td class="sen">My teacher is an old man with white hair.</td><td class="gram"><b>an old man with white hair</b>：with 短语作后置定语（留着白发的人）</td></tr><tr><td class="sen">He says that every single stroke of the brush must be slow and calm.</td><td class="gram"><b>says that …</b> 宾语从句 · <b>every single stroke</b>（single 加强语气）· <b>must be</b>：must + be 表规定性要求</td></tr><tr><td class="sen">We use black ink and soft paper, and we copy old poems line by line.</td><td class="gram">use … and copy … 两个谓语并列 · <b>line by line</b> 一行一行地（n. + by + n. 表逐次）</td></tr><tr><td class="sen">When I finish one, I feel quiet inside.</td><td class="gram"><b>When I finish one</b> 时间状语从句 · <b>feel quiet inside</b>：feel 作系动词 + 形容词</td></tr><tr><td class="sen">I can express my feelings without saying a word.</td><td class="gram"><b>without + 动名词</b>（不说一句话）· express 及物，feelings 复数</td></tr></tbody></table>
+<h3>表哥与冰场</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">My cousin Luca lives in India.</td><td class="gram">lives in India：第三人称单数 · 一般现在时表现状</td></tr><tr><td class="sen">Last winter he came to visit us.</td><td class="gram">Last winter 时间状语 · <b>came to visit</b>：不定式表目的</td></tr><tr><td class="sen">He took me to an ice rink for the first time.</td><td class="gram"><b>take sb to + 地点</b> · <b>for the first time</b> 第一次</td></tr><tr><td class="sen">I did not know how to ice-skate at all, and I had never seen ice skating before.</td><td class="gram"><b>how to ice-skate</b> 疑问词 + 不定式作 know 的宾语 · <b>had never seen</b> 过去完成时（比“带我去”更早）</td></tr><tr><td class="sen">An instructor taught us how to stand and how to stop.</td><td class="gram"><b>teach sb how to do sth</b>（教我们怎么站、怎么停）· 两个 how to 并列</td></tr><tr><td class="sen">At first I was scared, scared of falling down.</td><td class="gram"><b>At first</b> · <b>be scared of + 动名词</b>（害怕摔倒）；scared 重复出现，是口语的强调</td></tr><tr><td class="sen">My fear was so strong that I wanted to give up.</td><td class="gram"><b>so + 形容词 + that 从句</b>：so strong that I wanted to give up（如此…以致）· <b>give up</b></td></tr><tr><td class="sen">But Luca said, "Don't be afraid.</td><td class="gram"><b>Don't be afraid.</b> 否定祈使句（be 动词的否定直接加 don't）</td></tr><tr><td class="sen">You can get over it.</td><td class="gram"><b>get over it</b>＝克服它（get over 短语动词）</td></tr><tr><td class="sen">Just give it a go."</td><td class="gram"><b>give it a go</b>＝试一试（口语固定说法，it 置于 give 与 a go 之间）</td></tr><tr><td class="sen">So I tried again and again, holding his hand once in a while.</td><td class="gram"><b>again and again</b> 一次又一次 · <b>holding his hand</b> 现在分词短语作伴随状语 · <b>once in a while</b> 偶尔</td></tr><tr><td class="sen">Surprisingly, after two hours I could cross the rink alone.</td><td class="gram"><b>Surprisingly</b> 句子副词（出乎意料地）· after two hours · <b>could cross</b> 表过去的能力</td></tr><tr><td class="sen">I learned that whether fear wins is up to us, and we can deal with it if we try.</td><td class="gram"><b>learned that …</b> 宾语从句，从句内套 <b>whether fear wins</b>（主语从句）· <b>be up to sb</b>＝取决于某人 · <b>deal with it if we try</b> 条件从句</td></tr></tbody></table>
+<h3>安静的与热闹的爱好</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Some people like quiet hobbies, and some like active ones.</td><td class="gram"><b>Some … some …</b> 对照并列 · <b>ones</b> 替代前面的 hobbies（避免重复）</td></tr><tr><td class="sen">My friend Maya loves to ski in the mountains.</td><td class="gram"><b>love to do sth</b> · in the mountains 地点状语</td></tr><tr><td class="sen">"Skiing is like flying," she says.</td><td class="gram">引语 · <b>动名词 Skiing 作主语</b>，谓语用单数 is · be like＝像</td></tr><tr><td class="sen">Her brother Bruno prefers kung fu.</td><td class="gram"><b>prefer + 名词</b>（更喜欢）· 对比上句 loves to ski</td></tr><tr><td class="sen">He trains in a program at the sports centre.</td><td class="gram"><b>trains in a program</b>（train 作不及物动词＝训练）· at the sports centre</td></tr><tr><td class="sen">His coach is strict, and he must push himself hard every day.</td><td class="gram">is strict 表语 · <b>must push himself hard</b>：must + 原形 · <b>push oneself</b> 逼自己一把 · 反身代词 himself</td></tr></tbody></table>
+<h3>压力与那条建议</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Teenage students often feel stress from exams and homework.</td><td class="gram"><b>feel stress from sth</b>（来自考试和作业的压力）· teenage 作定语</td></tr><tr><td class="sen">Our teacher gave us a good suggestion: find a hobby and get into it.</td><td class="gram"><b>give sb sth</b> 双宾语（gave us a suggestion）· <b>get into sth</b>＝投入、迷上</td></tr><tr><td class="sen">She said a hobby can reduce your worry and allow you to rest your mind.</td><td class="gram"><b>She said (that) …</b> 宾语从句 · <b>allow sb to do sth</b>（允许你让大脑休息）· reduce 及物</td></tr><tr><td class="sen">My mother does yoga every evening, and she says it keeps her calm.</td><td class="gram"><b>does yoga</b>（do + 活动）· <b>keeps her calm</b>：keep + 宾语 + 形容词</td></tr></tbody></table>
+<h3>我的收藏</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">I also collect things.</td><td class="gram">also 位置（实义动词前）· collect 及物</td></tr><tr><td class="sen">I keep a small box of coins from different countries, and I have many stamps in a thick book.</td><td class="gram"><b>keep a small box of coins</b>（keep 表保存）· from different countries 后置定语 · a thick book 厚的书</td></tr><tr><td class="sen">Each object in the box has a story behind it.</td><td class="gram"><b>Each object</b> + 单数 → 谓语 has · <b>behind it</b> 后置定语（背后的故事）</td></tr><tr><td class="sen">I send a postcard to my pen friend every month, and she sends one in return.</td><td class="gram"><b>send sth to sb</b>（＝send sb sth）· <b>in return</b>＝作为回报</td></tr><tr><td class="sen">On the back of each card I write a short message.</td><td class="gram"><b>On the back of each card</b> 方位短语前置 · write a message</td></tr><tr><td class="sen">Writing to her is like a slow chat with a friend far away, warm and old-fashioned.</td><td class="gram"><b>动名词 Writing 作主语</b>，谓语 is · be like a slow chat · <b>warm and old-fashioned</b> 形容词短语补充说明前面的 chat</td></tr></tbody></table>
+<h3>班级出游</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Last month our class had our first outing of the term.</td><td class="gram">Last month · <b>our first outing of the term</b>（of 表所属）</td></tr><tr><td class="sen">We decided to go on an outing to the Mogao Caves in Gansu.</td><td class="gram"><b>decide to do sth</b> · <b>go on an outing to + 地点</b></td></tr><tr><td class="sen">The caves are full of old wall paintings, and our guide told us that artists worked there for a thousand years.</td><td class="gram">are full of · <b>told us that …</b> 宾语从句 · <b>for a thousand years</b> 持续千年（for + 时间段，配过去时）</td></tr><tr><td class="sen">I stood in front of them for a long time and forgot everything else.</td><td class="gram"><b>stood in front of them</b> · for a long time · <b>forgot everything else</b>（else 后置修饰 everything）</td></tr></tbody></table>
+<h3>失败也是收获</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">So far I have tried many hobbies, and I have had more than one failure.</td><td class="gram"><b>So far</b> 是现在完成时的标志词 · <b>have tried / have had</b> 并列 · <b>more than one</b> + 单数名词（形式单数）</td></tr><tr><td class="sen">My first brush strokes were ugly, and I fell down on the ice again and again.</td><td class="gram">were ugly 表语 · <b>fell down</b>（fall 的过去式 fell）· again and again</td></tr><tr><td class="sen">But every mistake gave me inspiration to try once more.</td><td class="gram"><b>gave me inspiration to try</b>：不定式作后置定语（尝试的动力）· <b>once more</b>＝再一次</td></tr><tr><td class="sen">Importantly, a hobby is not a race.</td><td class="gram"><b>Importantly</b> 句子副词（重要的是）· a hobby is not a race 比喻</td></tr><tr><td class="sen">I manage to find half an hour every day, and I return home before dinner to enjoy it.</td><td class="gram"><b>manage to do</b>＝设法挤出（半小时）· <b>before dinner</b> 介词短语 · return home（home 是副词，不加 to）</td></tr><tr><td class="sen">Many people dream of a free weekend, but they never plan one.</td><td class="gram"><b>dream of sth</b>（梦想）· but 转折 · <b>plan one</b>（one 替代 a free weekend）</td></tr><tr><td class="sen">My cousin Badal is a programmer, and he is rather busy, yet he swims every morning.</td><td class="gram">is a programmer · <b>rather busy</b>（rather 修饰形容词）· <b>yet</b> 作并列连词表转折（＝but），比 but 更书面</td></tr><tr><td class="sen">His achievement is not a gold medal; it is a healthy body and a clear mind.</td><td class="gram"><b>分号</b>连接“不是什么／而是什么”的对比 · not a gold medal; it is a healthy body</td></tr></tbody></table>
+<h3>叔叔的意大利餐馆</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">My uncle runs a small Italian restaurant in our town.</td><td class="gram"><b>run a restaurant</b>（经营餐馆，run 的熟词僻义）· Italian 作定语</td></tr><tr><td class="sen">He often talks with foreign guests, and he learns a new word from them every day.</td><td class="gram"><b>talk with sb</b> · <b>learn sth from sb</b> · every day 表频率</td></tr><tr><td class="sen">Last term I stood on the stage and told the whole school about my hobby.</td><td class="gram">Last term · <b>stood on the stage</b> · <b>tell sb about sth</b>（向全校讲我的爱好）</td></tr><tr><td class="sen">My hands were shaking, but I finished.</td><td class="gram"><b>were shaking</b> 过去进行时（当时手在抖）· but I finished 转折，short and powerful</td></tr><tr><td class="sen">That night I understood something: time to relax is not wasted time.</td><td class="gram">冒号引出同位语式的领悟 · <b>time to relax</b>（不定式作定语）· wasted time 过去分词作定语</td></tr><tr><td class="sen">It is the time when we become ourselves.</td><td class="gram"><b>It is the time when …</b>：when 引导定语从句修饰 the time · <b>become ourselves</b>（反身代词）</td></tr></tbody></table>
+</section>
+<section class="sec"><h2><span class="no">二</span>固定搭配分类整理</h2>
+<h3>① 动词短语（爱好与经历）</h3>
+<table><thead><tr><th style="width:34%">短语</th><th style="width:28%">释义</th><th style="width:38%">文中语境</th></tr></thead><tbody><tr><td><b>express one's feelings</b></td><td>表达感情</td><td class="sen">express my feelings without saying a word</td></tr><tr><td><b>come to visit</b></td><td>来访</td><td class="sen">Last winter he came to visit us.</td></tr><tr><td><b>take sb to</b></td><td>带某人去</td><td class="sen">He took me to an ice rink.</td></tr><tr><td><b>be scared of</b></td><td>害怕（后接名词或 doing）</td><td class="sen">scared of falling down</td></tr><tr><td><b>give up</b></td><td>放弃</td><td class="sen">I wanted to give up</td></tr><tr><td><b>get over</b></td><td>克服</td><td class="sen">You can get over it.</td></tr><tr><td><b>give it a go</b></td><td>试一试（口语）</td><td class="sen">Just give it a go.</td></tr><tr><td><b>deal with</b></td><td>应对；处理</td><td class="sen">we can deal with it</td></tr><tr><td><b>push oneself</b></td><td>逼自己一把</td><td class="sen">he must push himself hard</td></tr><tr><td><b>get into sth</b></td><td>投入；迷上</td><td class="sen">find a hobby and get into it</td></tr><tr><td><b>allow sb to do</b></td><td>允许某人做</td><td class="sen">allow you to rest your mind</td></tr><tr><td><b>keep sb + 形容词</b></td><td>使某人保持…</td><td class="sen">it keeps her calm</td></tr><tr><td><b>send sth to sb</b></td><td>把…寄给某人</td><td class="sen">send a postcard to my pen friend</td></tr><tr><td><b>in return</b></td><td>作为回报</td><td class="sen">she sends one in return</td></tr><tr><td><b>go on an outing</b></td><td>去郊游</td><td class="sen">go on an outing to the Mogao Caves</td></tr><tr><td><b>dream of</b></td><td>梦想；渴望</td><td class="sen">Many people dream of a free weekend.</td></tr><tr><td><b>manage to do</b></td><td>设法做成</td><td class="sen">I manage to find half an hour</td></tr><tr><td><b>learn sth from sb</b></td><td>向某人学到</td><td class="sen">he learns a new word from them</td></tr><tr><td><b>run a restaurant</b></td><td>经营餐馆</td><td class="sen">My uncle runs a small Italian restaurant.</td></tr></tbody></table>
+<h3>② 介词短语与表语结构</h3>
+<table><thead><tr><th style="width:52%">搭配</th><th style="width:48%">释义</th></tr></thead><tbody><tr><td><b>after a long week of classes</b></td><td>上了漫长一周课之后</td></tr><tr><td><b>in the mountains</b></td><td>在山里</td></tr><tr><td><b>at the sports centre</b></td><td>在体育中心</td></tr><tr><td><b>at first</b></td><td>起初</td></tr><tr><td><b>once in a while</b></td><td>偶尔</td></tr><tr><td><b>from different countries</b></td><td>来自不同国家的（后置定语）</td></tr><tr><td><b>on the back of</b></td><td>在…的背面</td></tr><tr><td><b>in front of</b></td><td>在…前面</td></tr><tr><td><b>for a long time / for two hours</b></td><td>持续很久／两小时</td></tr><tr><td><b>so far</b></td><td>到目前为止（配现在完成时）</td></tr></tbody></table>
+<h3>③ 数量、程度与否定</h3>
+<table><thead><tr><th style="width:52%">结构</th><th style="width:48%">用法</th></tr></thead><tbody><tr><td><b>every single + 单数</b></td><td>每一（single 加强语气）</td></tr><tr><td><b>again and again</b></td><td>一次又一次</td></tr><tr><td><b>more than one</b></td><td>不止一个（后接单数名词）</td></tr><tr><td><b>half an hour</b></td><td>半小时</td></tr><tr><td><b>a thousand years</b></td><td>一千年</td></tr><tr><td><b>rather busy</b></td><td>相当忙（rather 修饰形容词）</td></tr><tr><td><b>never</b></td><td>从不（位置在助动词后）</td></tr></tbody></table>
+<h3>④ 连接词与句式骨架</h3>
+<table><thead><tr><th style="width:52%">结构</th><th style="width:48%">功能</th></tr></thead><tbody><tr><td><b>so + 形容词 + that 从句</b></td><td>如此…以致…</td></tr><tr><td><b>whether 从句</b></td><td>whether fear wins is up to us（主语从句）</td></tr><tr><td><b>be up to sb</b></td><td>取决于某人</td></tr><tr><td><b>疑问词 + 不定式</b></td><td>how to stand / how to ice-skate</td></tr><tr><td><b>现在分词作伴随状语</b></td><td>holding his hand once in a while</td></tr><tr><td><b>动名词作主语</b></td><td>Skiing is like flying / Writing to her is like …</td></tr><tr><td><b>yet 作并列连词</b></td><td>＝but，更书面</td></tr><tr><td><b>when 定语从句</b></td><td>the time when we become ourselves</td></tr><tr><td><b>分号</b></td><td>连接“不是…；而是…”的对比</td></tr></tbody></table>
+</section>
+<section class="sec"><h2><span class="no">三</span>语法核心总结</h2><h3>时态与情态</h3>
+<table><thead><tr><th style="width:22%">项目</th><th style="width:32%">分布</th><th style="width:46%">典型例句</th></tr></thead><tbody><tr><td><span class="tag g">一般现在时</span></td><td>主体：介绍各种爱好与看法</td><td class="sen">go / is / loves / trains / collects / keeps</td></tr><tr><td><span class="tag g">一般过去时</span></td><td>回忆第一次滑冰、上月的出游</td><td class="sen">came / took / taught / stood / forgot</td></tr><tr><td><span class="tag g">现在完成时</span></td><td>2 处：so far 与至今的经历</td><td class="sen">have tried / have had more than one failure</td></tr><tr><td><span class="tag g">过去完成时</span></td><td>1 处：比过去更早</td><td class="sen">I had never seen ice skating before</td></tr><tr><td><span class="tag g">过去进行时</span></td><td>1 处：当时正在</td><td class="sen">My hands were shaking.</td></tr></tbody></table>
+<p style="font-size:14px;color:#4a5a63">全篇是“讲自己的爱好”，所以<b>一般现在时</b>占绝对多数；讲第一次滑冰、上月出游时切<b>一般过去时</b>；“so far（到目前为止）”一出现就必须换成<b>现在完成时</b>；<b>had never seen</b> 则把时间推到那次滑冰之前。</p>
+<h3>从句与非谓语</h3>
+<table><thead><tr><th style="width:32%">结构</th><th style="width:12%">数量</th><th style="width:56%">文例</th></tr></thead><tbody><tr><td>so + 形容词 + that 从句</td><td>1</td><td class="sen">My fear was so strong that I wanted to give up</td></tr><tr><td>whether 主语从句</td><td>1</td><td class="sen">whether fear wins is up to us</td></tr><tr><td>疑问词 + 不定式</td><td>3</td><td class="sen">how to ice-skate / how to stand / how to stop</td></tr><tr><td>现在分词作伴随状语</td><td>1</td><td class="sen">holding his hand once in a while</td></tr><tr><td>动名词作主语</td><td>2</td><td class="sen">Skiing is like flying / Writing to her is like a slow chat</td></tr><tr><td>be scared of + doing</td><td>1</td><td class="sen">scared of falling down</td></tr><tr><td>allow sb to do / keep sb + adj.</td><td>2</td><td class="sen">allow you to rest your mind / keeps her calm</td></tr><tr><td>when 定语从句</td><td>1</td><td class="sen">the time when we become ourselves</td></tr><tr><td>过去完成时</td><td>1</td><td class="sen">I had never seen ice skating before</td></tr><tr><td>yet 作并列连词</td><td>1</td><td class="sen">he is rather busy, yet he swims every morning</td></tr><tr><td>比较 / 比喻 be like</td><td>2</td><td class="sen">Skiing is like flying</td></tr></tbody></table>
+<h3>统计</h3><div class="sum-grid">
+<div class="sum-item"><div class="label">时态</div><div class="value">5 种（现在 / 过去 / 现在完成 / 过去完成 / 过去进行）</div></div>
+<div class="sum-item"><div class="label">从句</div><div class="value">4 类 4 处（whether / how / when / that）</div></div>
+<div class="sum-item"><div class="label">非谓语</div><div class="value">动名词 2 处（作主语）＋ 现在分词 1 处（伴随）</div></div>
+<div class="sum-item"><div class="label">句式</div><div class="value">so … that、be up to sb、疑问词 + 不定式</div></div>
+</div>
+<h3>备考要点</h3><ul>
+<li><b>so … that … 与 such … that …</b>：so 后接形容词或副词（so strong that），such 后接名词短语（such a strong fear that）。</li>
+<li><b>be scared of + 动名词</b>：同类还有 be afraid of / be fond of / be good at，介词后一律接 doing。</li>
+<li><b>whether 引导主语从句</b>：Whether he comes is still a question.（不能用 if 放句首）。</li>
+<li><b>every / each / more than one 的主谓一致</b>：都接单数名词、谓语用单数。</li>
+<li><b>so far 必须配现在完成时</b>：So far I have tried many hobbies.（不能配一般过去时）。</li>
+<li><b>yet 作连词</b>：＝but，但更书面，前面通常有逗号。</li>
+<li><b>疑问词 + 不定式</b>：how to skate ＝ how I can skate，可作 know / teach / decide 的宾语。</li>
+</ul></section>
+<footer>© 2026 两英豆豆教练 · 八年级下册 · 语法精读分析</footer>
+  <nav class="page-footer" aria-label="页面导航">
+  <a href="index.html" class="home">🏠 返回主页</a>
+  <a href="8b-unit1.html" class="follow">🎧 跟读练习</a>
+  <a href="8b-unit1-oral-test.html" class="oral">🎤 口语测评</a>
+  <a href="8b-unit1-spelling.html" class="spelling">✏️ 拼写练习</a>
+</nav>
+</div>
+</body></html>

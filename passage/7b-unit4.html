@@ -2,49 +2,449 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#2ebd85">
-<title>七年级下册 Unit 4 - 短文听读说写训练</title>
+<title>七年级下册 Unit 4 · Eat Well · 跟读 H5</title>
 <style>
+  :root{
+    --bg:#eef4f0;--card:#ffffff;--ink:#22303a;--muted:#6b7c86;
+    --red:#d4372a;--accent:#1fa873;--accent2:#2ebd85;--blue:#2f9df0;
+    --cn-bg:#f1f6fb;--cn-line:#4a90d9;--hi-en:#e9faf2;--hi-cn:#e3f2fd;--hi-cn-line:#1e88e5;
+  }
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
   body{
-    font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
-    background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);
-    min-height:100vh;
-    display:flex;justify-content:center;align-items:center;
-    padding:20px;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",Roboto,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.8;
+    padding-bottom:96px;-webkit-font-smoothing:antialiased;
   }
+  header{
+    background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;
+    padding:20px 16px 16px;text-align:center;
+    box-shadow:0 6px 20px rgba(47,157,240,.22);
+  }
+  header .badge{
+    display:inline-block;background:rgba(255,255,255,.22);border-radius:999px;
+    padding:3px 12px;font-size:11.5px;letter-spacing:.6px;margin-bottom:8px;
+  }
+  header h1{margin:0;font-size:19px;font-weight:700;letter-spacing:.4px;}
+  header p{margin:5px 0 0;font-size:12px;opacity:.94;}
+  .top-toggle{
+    margin-top:11px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:38px;padding:0 18px;border:1.5px solid rgba(255,255,255,.85);
+    background:rgba(255,255,255,.16);color:#fff;border-radius:20px;
+    font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;
+    transition:background .2s,transform .08s;touch-action:manipulation;user-select:none;
+  }
+  .top-toggle:active{transform:scale(.97);}
+  @media (hover:hover){.top-toggle:hover{background:rgba(255,255,255,.3);}}
+
+  .wrap{max-width:760px;margin:0 auto;padding:14px 12px 0;}
+  .legend{
+    display:flex;flex-wrap:wrap;gap:5px 8px;justify-content:center;
+    font-size:11.5px;color:var(--muted);margin:0 0 12px;
+  }
+  .legend span{display:inline-flex;align-items:center;gap:4px;}
+  .dot{width:9px;height:9px;border-radius:3px;display:inline-block;}
+  .dot.red{background:var(--red);}
+  .dot.blue{background:var(--cn-line);}
+
   .card{
-    width:100%;max-width:420px;
-    background:#fff;border-radius:20px;
-    box-shadow:0 10px 30px rgba(47,157,240,.12);
-    padding:52px 30px 44px;text-align:center;
+    background:var(--card);border-radius:16px;padding:15px 13px 13px;margin:0 0 14px;
+    box-shadow:0 4px 16px rgba(47,157,240,.08);border:1px solid #e8f1ee;
   }
-  .badge{
-    display:inline-block;
-    background:linear-gradient(135deg,#35d29a,#2f9df0);
-    color:#fff;border-radius:999px;
-    padding:6px 16px;font-size:13px;letter-spacing:1px;
+  .card-title{
+    font-size:13px;font-weight:700;color:var(--accent);margin:0 0 6px;
+    padding-left:10px;border-left:4px solid var(--accent2);line-height:1.5;
   }
-  h1{font-size:22px;color:#33434b;margin:20px 0 12px;}
-  .tip{font-size:16px;color:#8aa09a;letter-spacing:2px;}
-  .back{
-    display:inline-block;margin-top:32px;
-    padding:11px 28px;border-radius:12px;
-    background:#e8f7f0;color:#1fa873;
-    text-decoration:none;font-size:14px;font-weight:600;
-    transition:transform .15s ease;
-    touch-action:manipulation;
+  .en-sentence{
+    position:relative;padding:11px 12px 10px;margin:8px 0;border-radius:11px;
+    background:#fbfdfc;border:1px solid #eef3f1;font-size:16px;line-height:1.8;
+    transition:background .25s,box-shadow .25s;cursor:pointer;
   }
-  .back:active{transform:scale(.95);}
+  .en-sentence em{font-style:italic;}
+  .en-sentence.speaking{background:var(--hi-en);box-shadow:inset 0 0 0 2px var(--accent2);}
+  .word{font-weight:700;color:#16242c;}
+  .ref{color:var(--red);font-size:12.5px;font-weight:600;white-space:normal;margin:0 2px;transition:opacity .2s;}
+  body.hide-ph .ref{display:none;}
+
+  .ctl{display:inline-flex;gap:6px;margin-left:8px;vertical-align:middle;white-space:nowrap;}
+  .btn{
+    min-height:34px;padding:0 12px;border-radius:999px;border:none;
+    font-family:inherit;font-size:12.5px;font-weight:700;
+    display:inline-flex;align-items:center;justify-content:center;gap:4px;
+    cursor:pointer;transition:transform .08s,filter .2s,opacity .2s;
+    touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  }
+  .btn:active{transform:scale(.95);}
+  .btn-play{background:var(--accent2);color:#fff;}
+  .btn-pause{background:#fff;color:var(--accent);border:1.5px solid var(--accent2);}
+  .btn-pause:disabled{opacity:.38;cursor:default;}
+
+  .cn{
+    background:var(--cn-bg);border-left:4px solid var(--cn-line);border-radius:0 10px 10px 0;
+    padding:10px 12px;margin:10px 0 2px;color:#4a5a66;font-size:14.5px;
+    transition:background .25s,border-color .25s;
+  }
+  .cn.cn-speaking{background:var(--hi-cn);border-left-color:var(--hi-cn-line);color:#1b3a52;}
+
+  .hint{text-align:center;font-size:12px;color:var(--muted);margin:4px 2px 14px;line-height:1.7;}
+
+  .full-translation{
+    background:var(--card);border-radius:16px;padding:16px 15px;margin:0 0 14px;
+    box-shadow:0 4px 16px rgba(47,157,240,.08);border:1px solid #e8f1ee;
+  }
+  .full-translation h2{
+    font-size:14px;color:var(--cn-line);margin:0 0 4px;padding-left:10px;
+    border-left:4px solid var(--cn-line);font-weight:700;
+  }
+  .full-translation .sub{text-align:center;font-size:12.5px;color:#8aa09a;margin:0 0 8px;}
+  .full-translation p{margin:10px 0;color:#4a5a66;font-size:14.5px;line-height:1.85;}
+
+  .global-bar{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;
+    background:rgba(255,255,255,.97);backdrop-filter:blur(8px);
+    border-top:1px solid #e3eae6;box-shadow:0 -3px 16px rgba(30,50,40,.10);
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+    display:flex;gap:10px;align-items:center;max-width:760px;margin:0 auto;
+  }
+  .global-bar .gbtn{
+    flex:1;min-height:46px;border:none;border-radius:12px;font-family:inherit;
+    font-size:15px;font-weight:700;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    transition:transform .08s,filter .2s;touch-action:manipulation;
+  }
+  .global-bar .gbtn:active{transform:scale(.97);}
+  .gbtn-loop{background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;box-shadow:0 4px 12px rgba(47,157,240,.22);}
+  .gbtn-stop{background:#fdecec;color:var(--red);border:1.5px solid #f4b9b9;}
+  .loop-info{
+    position:absolute;top:-23px;left:50%;transform:translateX(-50%);
+    font-size:11px;color:var(--muted);background:#fff;padding:2px 10px;
+    border-radius:10px;border:1px solid #e3eae6;white-space:nowrap;
+  }
+
+  .page-footer{
+    max-width:760px;margin:16px auto 0;padding:0 12px 18px;
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+  }
+  .page-footer a{
+    flex:1 1 130px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:42px;padding:10px 14px;border-radius:14px;font-size:13.5px;font-weight:700;
+    text-decoration:none;color:var(--accent);background:#fff;border:1.5px solid var(--accent2);
+    box-shadow:0 2px 8px rgba(46,158,107,.10);transition:transform .15s;white-space:nowrap;
+  }
+  .page-footer a:active{transform:scale(.97);}
+  .copyright{text-align:center;font-size:11.5px;color:#9aaba4;padding:0 12px 4px;letter-spacing:.5px;}
+
+  @media (max-width:600px){
+    body{line-height:1.75;}
+    .en-sentence{font-size:15px;padding:10px 11px 9px;}
+    .ref{font-size:11.5px;}
+    .cn{font-size:13.5px;}
+    .full-translation p{font-size:13.5px;}
+    .btn{min-height:32px;padding:0 10px;font-size:12px;}
+    header h1{font-size:17.5px;}
+  }
+  @media (min-width:760px){
+    .en-sentence{font-size:17px;}
+    .card{padding:20px 22px;}
+    .cn{font-size:15px;}
+  }
 </style>
 </head>
 <body>
-<div class="card">
-  <span class="badge">七年级下册</span>
-  <h1>📖 Unit 4</h1>
-  <p class="tip">🔨 网页开发中...</p>
-  <a class="back" href="index.html">← 返回导航</a>
+
+<header>
+  <span class="badge">人教新目标 · 七年级下册 Unit 4</span>
+  <h1>Eat Well · 跟读 H5</h1>
+  <p>汕头 2027 中考口语 · 美式女声单句跟读 · 60 个课标单词</p>
+  <button class="top-toggle" id="btnTogglePh" type="button">隐藏音标注释</button>
+</header>
+
+<div class="wrap" id="content">
+
+  <div class="legend">
+    <span><i class="dot" style="background:#16242c"></i>加粗＝重点词</span>
+    <span><i class="dot red"></i>红字＝音标·词性·释义</span>
+    <span><i class="dot blue"></i>蓝框＝中文翻译</span>
+  </div>
+
+  <div class="card">
+    <div class="card-title">开场 · 点题</div>
+    <div class="en-sentence" data-spoken="Good morning, my dear teachers and friends!">Good morning, my dear teachers and friends!</div>
+    <div class="en-sentence" data-spoken="Today my topic is Eat Well.">Today my topic is <em>Eat Well</em>.</div>
+    <div class="en-sentence" data-spoken="Good food gives us a strong body and a clear mind.">Good food gives us a strong body and a clear mind.</div>
+    <div class="cn">尊敬的老师们，亲爱的同学们，早上好！今天我演讲的题目是《吃得好》。好的食物给我们强壮的身体和清醒的头脑。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">① 小餐馆里的菜单</div>
+    <div class="en-sentence" data-spoken="Last Saturday my family went to a small restaurant.">Last Saturday my family went to a small restaurant.</div>
+    <div class="en-sentence" data-spoken="A waiter brought us the menu and asked, “What would you like, sir?”">A <span class="word">waiter</span><span class="ref"> /ˈweɪtə(r)/ n. （男）服务员</span> brought us the <span class="word">menu</span><span class="ref"> /ˈmenjuː/ n. 菜单</span> and asked, “What would you like, <span class="word">sir</span><span class="ref"> /sɜː(r)/ n. 先生</span>?”</div>
+    <div class="en-sentence" data-spoken="My father read it for a long time; he had a difficult choice to make.">My father read it for a long time; he had a difficult <span class="word">choice</span><span class="ref"> /tʃɔɪs/ n. 选择</span> to make.</div>
+    <div class="en-sentence" data-spoken="“What about Gongbao chicken?”">“<span class="word">What about</span><span class="ref"> /ˈwɒt əˌbaʊt/ phr. ……怎么样？</span> <span class="word">Gongbao chicken</span><span class="ref"> /ˌɡɒŋbaʊ ˈtʃɪkɪn/ n. 宫保鸡丁</span>?”</div>
+    <div class="en-sentence" data-spoken="I said.">I said.</div>
+    <div class="en-sentence" data-spoken="“It is my favourite dish.”">“It is my favourite <span class="word">dish</span><span class="ref"> /dɪʃ/ n. 一道菜；盘子</span>.”</div>
+    <div class="en-sentence" data-spoken="The waitress smiled.">The <span class="word">waitress</span><span class="ref"> /ˈweɪtrəs/ n. 女服务员</span> smiled.</div>
+    <div class="en-sentence" data-spoken="“We serve it with rice.">“We <span class="word">serve</span><span class="ref"> /sɜːv/ v. 提供；服务</span> it with rice.</div>
+    <div class="en-sentence" data-spoken="Would you like anything to drink?”">Would you like <span class="word">anything</span><span class="ref"> /ˈeniθɪŋ/ pron. 某事物；任何事物</span> to drink?”</div>
+    <div class="cn">上周六我们一家去了一家小餐馆。服务员拿来菜单，问：“先生，您想点什么？”爸爸看了很久，很难做选择。“来份宫保鸡丁怎么样？”我说，“那是我最喜欢的一道菜。”女服务员笑了：“我们配米饭上。您想喝点什么吗？”</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">② 东坡肉与邻桌</div>
+    <div class="en-sentence" data-spoken="We also ordered Dongpo pork, a famous dish from Hangzhou.">We also ordered <span class="word">Dongpo pork</span><span class="ref"> /ˌdɒŋpəʊ ˈpɔːk/ n. 东坡肉</span>, a famous dish from Hangzhou.</div>
+    <div class="en-sentence" data-spoken="At the next table, a customer asked for the bill.">At the next table, a <span class="word">customer</span><span class="ref"> /ˈkʌstəmə(r)/ n. 顾客</span> asked for the <span class="word">bill</span><span class="ref"> /bɪl/ n. 账单；钞票</span>.</div>
+    <div class="cn">我们点了宫保鸡丁和东坡肉——两道中国名菜。邻桌的一位顾客叫了账单。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">③ 家里的餐桌</div>
+    <div class="en-sentence" data-spoken="At home we eat many things: watermelon in summer, cabbage and onion in soup, mutton and pork at festivals, and dumpling soup on cold nights.">At home we eat many things: <span class="word">watermelon</span><span class="ref"> /ˈwɔːtəˌmelən/ n. 西瓜</span> in summer, <span class="word">cabbage</span><span class="ref"> /ˈkæbɪdʒ/ n. 卷心菜</span> and <span class="word">onion</span><span class="ref"> /ˈʌnjən/ n. 洋葱；葱头</span> in soup, <span class="word">mutton</span><span class="ref"> /ˈmʌtn/ n. 羊肉</span> and <span class="word">pork</span><span class="ref"> /pɔːk/ n. 猪肉</span> at festivals, and <span class="word">dumpling</span><span class="ref"> /ˈdʌmplɪŋ/ n. 饺子</span> soup on cold nights.</div>
+    <div class="en-sentence" data-spoken="My father drinks coffee every morning, and he likes to tell us that coffee comes from a bean.">My father drinks <span class="word">coffee</span><span class="ref"> /ˈkɒfi/ n. 咖啡</span> every morning, and he likes to tell us that coffee comes from a <span class="word">bean</span><span class="ref"> /biːn/ n. 豆</span>.</div>
+    <div class="en-sentence" data-spoken="I like strawberry ice cream, and a pear is my favourite fruit after a meal.">I like <span class="word">strawberry</span><span class="ref"> /ˈstrɔːbəri/ n. 草莓</span> ice cream, and a <span class="word">pear</span><span class="ref"> /peə(r)/ n. 梨</span> is my favourite fruit after a <span class="word">meal</span><span class="ref"> /miːl/ n. 一餐所吃的食物；一餐</span>.</div>
+    <div class="en-sentence" data-spoken="My sister once baked a cookie as big as my hand.">My sister once baked a <span class="word">cookie</span><span class="ref"> /ˈkʊki/ n. 曲奇饼</span> as big as my hand.</div>
+    <div class="en-sentence" data-spoken="We shared a plate of fish and chips, and every chip was golden.">We shared a plate of <span class="word">fish and chips</span><span class="ref"> /ˌfɪʃ ən ˈtʃɪps/ n. 炸鱼薯条</span>, and every <span class="word">chip</span><span class="ref"> /tʃɪp/ n. 炸薯条</span> was golden.</div>
+    <div class="en-sentence" data-spoken="I can taste the salt in the soup, so I ask for a salad and a bowl of porridge instead.">I can <span class="word">taste</span><span class="ref"> /teɪst/ v. &amp; n. 有……味道；尝；味道</span> the salt in the soup, so I ask for a <span class="word">salad</span><span class="ref"> /ˈsæləd/ n. 沙拉；色拉</span> and a bowl of <span class="word">porridge</span><span class="ref"> /ˈpɒrɪdʒ/ n. 粥；麦片粥</span> <span class="word">instead</span><span class="ref"> /ɪnˈsted/ adv. 反而；代替</span>.</div>
+    <div class="cn">在家里我们吃很多东西：夏天的西瓜，汤里的卷心菜和洋葱，节日的羊肉和猪肉，冷天的饺子汤。爸爸每天早上喝咖啡，还喜欢告诉我们：咖啡来自一颗颗豆子。我喜欢草莓冰淇淋，饭后一个梨是我最喜欢的水果。姐姐曾烤过一块和我手掌一样大的曲奇。我们分享了一盘炸鱼薯条，每一根薯条都金灿灿的。我尝得出汤里的盐，所以点了一份沙拉和一碗粥。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">④ 糖与盐</div>
+    <div class="en-sentence" data-spoken="Too much sugar is bad for our teeth, and too much salt is bad for our heart."><span class="word">Too much</span><span class="ref"> /ˌtuː ˈmʌtʃ/ phr. 太多</span> <span class="word">sugar</span><span class="ref"> /ˈʃʊɡə(r)/ n. 糖</span> is bad for our teeth, and too much <span class="word">salt</span><span class="ref"> /sɔːlt; sɒlt/ n. 盐</span> is bad for our <span class="word">heart</span><span class="ref"> /hɑːt/ n. 心脏；中心</span>.</div>
+    <div class="en-sentence" data-spoken="In America, people eat a lot of fast food.">In <span class="word">America</span><span class="ref"> /əˈmerɪkə/ n. 美国；美洲</span>, people eat a lot of <span class="word">fast food</span><span class="ref"> /ˌfɑːst ˈfuːd/ n. 快餐</span>.</div>
+    <div class="en-sentence" data-spoken="A hamburger is quick and cheap, but it can cause health problems and make us put on weight.">A <span class="word">hamburger</span><span class="ref"> /ˈhæmbɜːɡə(r)/ n. 汉堡包</span> is quick and cheap, but it can <span class="word">cause</span><span class="ref"> /kɔːz/ v. 造成；导致</span> health problems and make us put on <span class="word">weight</span><span class="ref"> /weɪt/ n. 体重；重量</span>.</div>
+    <div class="en-sentence" data-spoken="Too much fat makes us slow and sleepy, and a balanced meal keeps us strong.">Too much <span class="word">fat</span><span class="ref"> /fæt/ n. &amp; adj. 脂肪；肥胖的</span> makes us slow and <span class="word">sleepy</span><span class="ref"> /ˈsliːpi/ adj. 困倦的；想睡的</span>, and a <span class="word">balanced</span><span class="ref"> /ˈbælənst/ adj. 均衡的；平衡的</span> meal keeps us strong.</div>
+    <div class="en-sentence" data-spoken="Some students are too tired to listen in class.">Some students are <span class="word">too tired to</span><span class="ref"> /ˌtuː … tə/ phr. 太……以至于不能</span> listen in class.</div>
+    <div class="en-sentence" data-spoken="After all, our body is not a machine. It needs care, and poor eating habits come at a price."><span class="word">After all</span><span class="ref"> /ˌɑːftər ˈɔːl/ phr. 毕竟；终归</span>, our body is not a machine — it needs care, and <span class="word">poor</span><span class="ref"> /pɔː(r); pʊə(r)/ adj. 不好的；贫穷的；可怜的</span> eating habits come at a price.</div>
+    <div class="en-sentence" data-spoken="Stay away from cola and candy, and the result will surprise you.">Stay <span class="word">away</span><span class="ref"> /əˈweɪ/ adv. 离开；在别处</span> from cola and candy, and the <span class="word">result</span><span class="ref"> /rɪˈzʌlt/ n. 后果；结果</span> will surprise you.</div>
+    <div class="cn">糖太多对牙齿不好，盐太多对心脏不好。在美国，人们吃很多快餐。汉堡包又快又便宜，却会带来健康问题、让人长胖。脂肪太多会让我们迟钝、犯困，而均衡的一餐让我们强壮。有些同学累得听不进课。毕竟，我们的身体不是机器——它需要照顾，糟糕的饮食习惯是要付出代价的。离可乐和糖果远一点，结果会让你吃惊。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">校报上的那篇文章</div>
+    <div class="en-sentence" data-spoken="This week our school newsletter printed an article about food.">This week our school <span class="word">newsletter</span><span class="ref"> /ˈnjuːzletə(r)/ n. 内部通讯；简讯</span> printed an <span class="word">article</span><span class="ref"> /ˈɑːtɪkl/ n. 文章；冠词</span> about food.</div>
+    <div class="en-sentence" data-spoken="It says that a common mistake is eating too fast.">It says that a <span class="word">common</span><span class="ref"> /ˈkɒmən/ adj. 共同的；普遍的</span> mistake is eating too fast.</div>
+    <div class="en-sentence" data-spoken="Among all the drinks, water is the best."><span class="word">Among</span><span class="ref"> /əˈmʌŋ/ prep. 在……中；……之一</span> all the drinks, water is the best.</div>
+    <div class="en-sentence" data-spoken="A soft drink is sweet, but it is not enough for a thirsty body.">A <span class="word">soft drink</span><span class="ref"> /ˌsɒft ˈdrɪŋk/ n. 软饮料（不含酒精）</span> is sweet, but it is not <span class="word">enough</span><span class="ref"> /ɪˈnʌf/ adj. &amp; adv. &amp; pron. 足够的；充足的；足够地；充分地；足够；充分</span> for a <span class="word">thirsty</span><span class="ref"> /ˈθɜːsti/ adj. 渴的</span> body.</div>
+    <div class="en-sentence" data-spoken="Vegetables go with every dish.">Vegetables <span class="word">go with</span><span class="ref"> /ˈɡəʊ wɪð/ phr. 搭配；相配</span> every dish.</div>
+    <div class="en-sentence" data-spoken="Soft music and a slow meal help us eat less."><span class="word">Soft</span><span class="ref"> /sɒft/ adj. 柔和的；柔软的</span> music and a slow meal help us eat less.</div>
+    <div class="en-sentence" data-spoken="The Joy Clinic gives us one simple rule: eat a little of everything.">The <span class="word">Joy Clinic</span><span class="ref"> /dʒɔɪ ˈklɪnɪk/ n. 快乐诊所</span> gives us one simple rule: eat a little of everything.</div>
+    <div class="en-sentence" data-spoken="Little by little, we can improve our eating habit.">Little by little, we can <span class="word">improve</span><span class="ref"> /ɪmˈpruːv/ v. 改进；改善</span> our eating <span class="word">habit</span><span class="ref"> /ˈhæbɪt/ n. 习惯</span>.</div>
+    <div class="cn">这周校刊刊登了一篇关于饮食的文章。文章说，一个普遍的误区是吃得太快。在所有的饮料中，水是最好的。软饮料是甜的，却解不了口渴的身体之需。蔬菜和每道菜都相配。柔和的音乐和慢慢吃饭能帮我们少吃一点。快乐诊所给我们一条简单的规则：什么都吃一点。一点一点地，我们就能改善自己的饮食习惯。</div>
+  </div>
+
+  <p class="hint">点句子或【播放】跟读单句，点【暂停】停在当前句；红色小字只作注释，不会被朗读。</p>
+
+  <div class="full-translation" id="fullTranslation">
+    <h2>整篇中文翻译</h2>
+    <p class="sub">《饮食与健康 · 好好吃饭》</p>
+    <p>尊敬的老师们，亲爱的同学们，早上好！今天我演讲的题目是《吃得好》。好的食物给我们强壮的身体和清醒的头脑。</p>
+    <p>上周六我们一家去了一家小餐馆。服务员拿来菜单，问：“先生，您想点什么？”爸爸看了很久，很难做选择。“来份宫保鸡丁怎么样？”我说，“那是我最喜欢的一道菜。”女服务员笑了：“我们配米饭上。您想喝点什么吗？”</p>
+    <p>我们点了宫保鸡丁和东坡肉——两道中国名菜。邻桌的一位顾客叫了账单。</p>
+    <p>在家里我们吃很多东西：夏天的西瓜，汤里的卷心菜和洋葱，节日的羊肉和猪肉，冷天的饺子汤。爸爸每天早上喝咖啡，还喜欢告诉我们：咖啡来自一颗颗豆子。我喜欢草莓冰淇淋，饭后一个梨是我最喜欢的水果。姐姐曾烤过一块和我手掌一样大的曲奇。我们分享了一盘炸鱼薯条，每一根薯条都金灿灿的。我尝得出汤里的盐，所以点了一份沙拉和一碗粥。</p>
+    <p>糖太多对牙齿不好，盐太多对心脏不好。在美国，人们吃很多快餐。汉堡包又快又便宜，却会带来健康问题、让人长胖。脂肪太多会让我们迟钝、犯困，而均衡的一餐让我们强壮。有些同学累得听不进课。毕竟，我们的身体不是机器——它需要照顾，糟糕的饮食习惯是要付出代价的。离可乐和糖果远一点，结果会让你吃惊。</p>
+    <p>这周校刊刊登了一篇关于饮食的文章。文章说，一个普遍的误区是吃得太快。在所有的饮料中，水是最好的。软饮料是甜的，却解不了口渴的身体之需。蔬菜和每道菜都相配。柔和的音乐和慢慢吃饭能帮我们少吃一点。快乐诊所给我们一条简单的规则：什么都吃一点。一点一点地，我们就能改善自己的饮食习惯。</p>
+  </div>
+
 </div>
+
+<div class="global-bar">
+  <span class="loop-info" id="loopInfo">未播放</span>
+  <button class="gbtn gbtn-loop" id="btnLoop" type="button">▶ 全文循环播放</button>
+  <button class="gbtn gbtn-stop" id="btnStop" type="button">■ 停止全部朗读</button>
+</div>
+
+<nav class="page-footer" aria-label="页面导航">
+  <a href="index.html" class="home">🏠 返回主页</a>
+  <a href="7b-unit4-grammar.html" class="grammar">📖 语法解读</a>
+  <a href="7b-unit4-oral-test.html" class="oral">🎤 口语测评</a>
+  <a href="7b-unit4-spelling.html" class="spelling">✏️ 拼写练习</a>
+</nav>
+<div class="copyright">© 2026 两英豆豆教练 · 汕头 2027 中考口语演讲训练</div>
+
+<script>
+(function(){
+  "use strict";
+  var synth = window.speechSynthesis;
+  var MAX_LOOP = 10;
+  var sentences = Array.prototype.slice.call(document.querySelectorAll('.en-sentence'));
+  var loopInfo = document.getElementById('loopInfo');
+  var mode = 'idle', currentIdx = -1, paused = false, token = 0, loopCount = 0, voiceCache = null;
+
+  /* 每句末尾挂【播放】【暂停】 */
+  sentences.forEach(function(el, i){
+    var ctl = document.createElement('span');
+    ctl.className = 'ctl';
+    var bPlay = document.createElement('button');
+    bPlay.type = 'button'; bPlay.className = 'btn btn-play'; bPlay.textContent = '▶ 播放';
+    var bPause = document.createElement('button');
+    bPause.type = 'button'; bPause.className = 'btn btn-pause'; bPause.textContent = '⏸ 暂停'; bPause.disabled = true;
+    bPlay.setAttribute('aria-label', '播放第 ' + (i+1) + ' 句');
+    bPause.setAttribute('aria-label', '暂停第 ' + (i+1) + ' 句');
+    ctl.appendChild(bPlay); ctl.appendChild(bPause);
+    el.appendChild(ctl);
+    bPlay.addEventListener('click', function(e){ e.stopPropagation(); e.preventDefault(); playSingle(i); });
+    bPause.addEventListener('click', function(e){ e.stopPropagation(); e.preventDefault(); pauseAt(i); });
+    el.addEventListener('click', function(e){
+      if(e.target && e.target.closest && e.target.closest('.ctl')) return;
+      playSingle(i);
+    });
+  });
+
+  function pickVoice(){
+    if(!synth) return null;
+    if(voiceCache) return voiceCache;
+    var vs = synth.getVoices() || [];
+    if(!vs.length) return null;
+    var us = vs.filter(function(v){ return /^en[-_]us/i.test(v.lang || ''); });
+    var pool = us.length ? us : vs.filter(function(v){ return /^en/i.test(v.lang || ''); });
+    if(!pool.length) return null;
+    var female = /(female|samantha|zira|aria|jenny|michelle|ava|allison|susan|karen|tessa|victoria|google us english)/i;
+    var pick = null, k;
+    for(k = 0; k < pool.length; k++){
+      if(female.test(pool[k].name || '')){ pick = pool[k]; break; }
+    }
+    if(!pick) pick = pool[0];
+    voiceCache = pick;
+    return pick;
+  }
+
+  function clearHighlight(){
+    sentences.forEach(function(s){ s.classList.remove('speaking'); });
+    document.querySelectorAll('.cn').forEach(function(c){ c.classList.remove('cn-speaking'); });
+  }
+  function highlight(i){
+    clearHighlight();
+    var s = sentences[i];
+    if(!s) return;
+    s.classList.add('speaking');
+    var card = s.closest('.card');
+    if(card){
+      var cn = card.querySelector('.cn');
+      if(cn) cn.classList.add('cn-speaking');
+    }
+    if(s.scrollIntoView){
+      s.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+  }
+  function refresh(){
+    var btnLoopEl = document.getElementById('btnLoop');
+    if(btnLoopEl){
+      btnLoopEl.textContent = (mode === 'all')
+        ? (paused ? '▶ 继续循环' : '⏸ 暂停循环')
+        : '▶ 全文循环播放';
+    }
+    sentences.forEach(function(el, i){
+      var cur = (mode !== 'idle' && i === currentIdx);
+      var bp = el.querySelector('.btn-pause');
+      var bl = el.querySelector('.btn-play');
+      if(bp) bp.disabled = !(cur && !paused);
+      if(bl) bl.textContent = (cur && paused) ? '▶ 继续' : '▶ 播放';
+    });
+  }
+  function finish(){
+    mode = 'idle'; currentIdx = -1; paused = false;
+    clearHighlight(); refresh();
+  }
+  function speak(index, nextMode){
+    if(!synth){ alert('当前浏览器不支持语音朗读，请改用 Chrome / Edge / Safari 打开。'); return; }
+    synth.cancel();
+    var myToken = ++token;
+    currentIdx = index; mode = nextMode; paused = false;
+    var el = sentences[index];
+    var text = el.getAttribute('data-spoken') || el.textContent;
+    highlight(index); refresh();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = 0.9;
+    u.pitch = 1.02;
+    u.volume = 1;
+    var v = pickVoice();
+    if(v) u.voice = v;
+    u.onend = function(){
+      if(myToken !== token) return;
+      if(mode === 'all') advanceAll(); else finish();
+    };
+    u.onerror = function(){ if(myToken !== token) return; finish(); };
+    var wasActive = !!synth.speaking;
+    function fire(){
+      if(myToken !== token) return;
+      try { synth.speak(u); } catch(err){ finish(); }
+    }
+    /* 空闲时立即朗读（保留 iOS 的用户手势授权）；从上一句切过来才延迟，规避 Chrome 丢音 */
+    if(wasActive){ setTimeout(fire, 40); } else { fire(); }
+  }
+  function advanceAll(){
+    if(mode !== 'all') return;
+    var next = currentIdx + 1;
+    if(next < sentences.length){ speak(next, 'all'); return; }
+    loopCount++;
+    if(loopCount < MAX_LOOP){
+      loopInfo.textContent = '第 ' + (loopCount + 1) + ' / ' + MAX_LOOP + ' 轮';
+      speak(0, 'all');
+    } else {
+      loopInfo.textContent = '已完成 ' + MAX_LOOP + ' 轮';
+      finish();
+    }
+  }
+  function playSingle(i){
+    if(mode !== 'idle' && currentIdx === i && paused){
+      if(synth) synth.resume();
+      paused = false; refresh(); return;
+    }
+    loopCount = 0;
+    loopInfo.textContent = '单句跟读';
+    speak(i, 'single');
+  }
+  function pauseAt(i){
+    if(mode === 'idle' || currentIdx !== i || paused) return;
+    if(synth && synth.speaking && !synth.paused){
+      synth.pause(); paused = true;
+      if(mode === 'all') loopInfo.textContent = '已暂停';
+      refresh();
+    }
+  }
+  function stopAll(){
+    if(synth) synth.cancel();
+    token++; loopCount = 0;
+    loopInfo.textContent = '已停止';
+    finish();
+  }
+
+  var btnLoop = document.getElementById('btnLoop');
+  var btnStop = document.getElementById('btnStop');
+  btnLoop.addEventListener('click', function(){
+    if(mode === 'all' && !paused){
+      if(synth && synth.speaking && !synth.paused){ synth.pause(); paused = true; loopInfo.textContent = '已暂停'; refresh(); }
+      return;
+    }
+    if(mode === 'all' && paused){
+      if(synth) synth.resume();
+      paused = false; refresh();
+      loopInfo.textContent = '第 ' + (loopCount + 1) + ' / ' + MAX_LOOP + ' 轮';
+      return;
+    }
+    loopCount = 0;
+    loopInfo.textContent = '第 1 / ' + MAX_LOOP + ' 轮';
+    speak(0, 'all');
+  });
+  btnStop.addEventListener('click', stopAll);
+
+  var btnTogglePh = document.getElementById('btnTogglePh');
+  function syncLabel(){
+    btnTogglePh.textContent = document.body.classList.contains('hide-ph') ? '显示音标注释' : '隐藏音标注释';
+  }
+  btnTogglePh.addEventListener('click', function(){
+    document.body.classList.toggle('hide-ph');
+    syncLabel();
+  });
+  syncLabel();
+
+  if(synth && typeof synth.onvoiceschanged !== 'undefined'){
+    synth.onvoiceschanged = function(){ voiceCache = null; };
+  }
+})();
+</script>
 </body>
 </html>

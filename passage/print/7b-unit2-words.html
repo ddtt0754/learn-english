@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2ebd85">
+<title>七年级下册 Unit 2 课标单词表 · No Rules, No Order</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{
+    font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+    background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);
+    min-height:100vh;
+    padding:24px 14px 60px;
+    color:#33434b;
+  }
+  .wrap{max-width:760px;margin:0 auto;}
+  header{
+    text-align:center;
+    background:linear-gradient(135deg,#35d29a,#2f9df0);
+    color:#fff;border-radius:18px;
+    padding:30px 22px 26px;
+    box-shadow:0 10px 30px rgba(47,157,240,.18);
+  }
+  header .badge{
+    display:inline-block;background:rgba(255,255,255,.22);
+    border-radius:999px;padding:4px 14px;font-size:13px;letter-spacing:1px;
+    margin-bottom:12px;
+  }
+  header h1{font-size:24px;margin-bottom:8px;}
+  header p{font-size:14px;opacity:.92;}
+  .toggle-row{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px;
+  }
+  .tip{
+    background:#fff;border-radius:14px;padding:14px 18px;
+    margin:18px 0 8px;font-size:14px;line-height:1.9;
+    box-shadow:0 4px 14px rgba(47,157,240,.08);
+  }
+  .tip b{color:#1fa873;}
+  .section-title{
+    font-size:18px;margin:26px 0 12px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .section-title::before{
+    content:"";width:5px;height:20px;border-radius:3px;
+    background:linear-gradient(180deg,#35d29a,#2f9df0);
+  }
+  .legend{
+    font-size:12.5px;color:#8aa09a;margin:-4px 0 10px 13px;line-height:1.7;
+  }
+  .legend .star{vertical-align:0;}
+  .card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(47,157,240,.08);}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;}
+  thead th{
+    background:#f0faf6;color:#1fa873;font-size:13.5px;
+    padding:11px 10px;text-align:left;white-space:nowrap;
+    border-bottom:2px solid #d9f2e8;
+  }
+  tbody td{
+    padding:11px 10px;border-bottom:1px solid #eef4f2;vertical-align:top;
+  }
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:nth-child(even){background:#fafdfb;}
+  .num{color:#8aa09a;font-size:12.5px;width:40px;}
+  .word{font-weight:700;font-size:16px;color:#2f6ba3;}
+  .ipa{color:#b05a2e;font-family:"Segoe UI",Georgia,serif;white-space:nowrap;}
+  .pos{color:#1fa873;font-weight:600;}
+  .cn{color:#4a5a63;}
+  .star{color:#2f9df0;font-size:11px;margin-right:3px;vertical-align:2px;}
+  .dim{color:#b9c7c2;}
+  .note{
+    background:#fff8ef;border-left:4px solid #f5a623;
+    border-radius:0 10px 10px 0;padding:12px 16px;margin:16px 0 4px;
+    font-size:13.5px;line-height:1.9;color:#7a5b23;
+  }
+  footer{text-align:center;font-size:12px;color:#8aa09a;margin-top:30px;letter-spacing:1px;}
+  @media print{
+    body{background:#fff;padding:0;}
+    header{box-shadow:none;}
+    .card{box-shadow:none;border:1px solid #ddd;}
+    .toggle-row{display:none;}
+  }
+
+  /* 隐藏/显示列 切换按钮 */
+  .top-toggle{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    min-height:38px;
+    padding:0 16px;
+    border:1.5px solid rgba(255,255,255,.85);
+    background:rgba(255,255,255,.16);
+    color:#fff;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    transition:background .2s,transform .08s;
+    touch-action:manipulation;
+    user-select:none;
+    -webkit-user-select:none;
+  }
+  .top-toggle:active{transform:scale(.97);}
+  @media (hover:hover){
+    .top-toggle:hover{background:rgba(255,255,255,.30);}
+  }
+  /* 一键隐藏/恢复 单词列（主词表第 2 列） */
+  body.hide-word .word-table th:nth-child(2),
+  body.hide-word .word-table td:nth-child(2){display:none;}
+  /* 一键隐藏/恢复 释义列（主词表第 5 列） */
+  body.hide-cn .word-table th:nth-child(5),
+  body.hide-cn .word-table td:nth-child(5){display:none;}
+  /* 底部返回主页按钮（链接至 passage/index.html） */
+  .back-home{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    width:max-content;margin:18px auto 0;padding:12px 34px;
+    background:#fff;color:#1fa873;border:1.5px solid #2e9e6b;border-radius:14px;
+    font-size:14.5px;font-weight:700;text-decoration:none;
+    box-shadow:0 4px 12px rgba(46,158,107,.12);
+    transition:transform .15s;touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  }
+  .back-home:active{transform:scale(.97);}
+  /* 打印时隐藏返回主页按钮（纸面不留交互元素） */
+  @media print{.back-home{display:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">2026秋 · 人教新目标版（2024新版）· 新课标</span>
+    <h1>七年级下册 Unit 2 No Rules, No Order</h1>
+    <p>规则与秩序 · 课标单词表（含音标 / 词性 / 释义）</p>
+    <div class="toggle-row">
+      <button class="top-toggle" id="btnToggleWord" type="button">隐藏单词列</button>
+      <button class="top-toggle" id="btnToggleCn" type="button">隐藏释义列</button>
+    </div>
+  </header>
+
+  <div class="tip">
+    本单元话题为 <b>规则与秩序（No Rules, No Order）</b>，围绕校园与公共场所的规则展开：用祈使句和情态动词 can / have to / must 表达要求与许可，说明我们为什么要遵守规则，以及规则如何帮助我们成长。教材词汇表共 <b>59 个词条</b>，其中按《义务教育英语课程标准（2022年版）》加粗标注的重点词汇 <b>38 个</b>。
+  </div>
+
+  <div class="section-title">📖 一、课标单词表（教材词汇表 59 词条）</div>
+  <div class="legend"><span class="star">★</span>标记为教材加粗的课标重点词汇（共 38 个）</div>
+  <div class="card">
+    <table class="word-table">
+      <thead>
+        <tr><th>#</th><th>单词</th><th>音标（英式）</th><th>词性</th><th>释义</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="word"><span class="star">★</span>rule</td><td class="ipa">/ruːl/</td><td class="pos">n.</td><td class="cn">规则；规章</td></tr>
+        <tr><td class="num">2</td><td class="word"><span class="star">★</span>order</td><td class="ipa">/ˈɔːdə(r)/</td><td class="pos">n. &amp; v.</td><td class="cn">秩序；命令；点菜；命令</td></tr>
+        <tr><td class="num">3</td><td class="word"><span class="star">★</span>follow</td><td class="ipa">/ˈfɒləʊ/</td><td class="pos">v.</td><td class="cn">遵循；跟随</td></tr>
+        <tr><td class="num">4</td><td class="word">late for</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">迟到</td></tr>
+        <tr><td class="num">5</td><td class="word"><span class="star">★</span>arrive</td><td class="ipa">/əˈraɪv/</td><td class="pos">v.</td><td class="cn">到达</td></tr>
+        <tr><td class="num">6</td><td class="word">on time</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">准时</td></tr>
+        <tr><td class="num">7</td><td class="word">hallway</td><td class="ipa">/ˈhɔːlweɪ/</td><td class="pos">n.</td><td class="cn">走廊</td></tr>
+        <tr><td class="num">8</td><td class="word"><span class="star">★</span>uniform</td><td class="ipa">/ˈjuːnɪfɔːm/</td><td class="pos">n.</td><td class="cn">校服；制服</td></tr>
+        <tr><td class="num">9</td><td class="word"><span class="star">★</span>litter</td><td class="ipa">/ˈlɪtə(r)/</td><td class="pos">v. &amp; n.</td><td class="cn">乱扔；垃圾</td></tr>
+        <tr><td class="num">10</td><td class="word"><span class="star">★</span>polite</td><td class="ipa">/pəˈlaɪt/</td><td class="pos">adj.</td><td class="cn">有礼貌的</td></tr>
+        <tr><td class="num">11</td><td class="word"><span class="star">★</span>treat</td><td class="ipa">/triːt/</td><td class="pos">v. &amp; n.</td><td class="cn">对待；招待；治疗；款待</td></tr>
+        <tr><td class="num">12</td><td class="word"><span class="star">★</span>respect</td><td class="ipa">/rɪˈspekt/</td><td class="pos">n. &amp; v.</td><td class="cn">尊敬</td></tr>
+        <tr><td class="num">13</td><td class="word"><span class="star">★</span>if</td><td class="ipa">/ɪf/</td><td class="pos">conj.</td><td class="cn">如果</td></tr>
+        <tr><td class="num">14</td><td class="word"><span class="star">★</span>jacket</td><td class="ipa">/ˈdʒækɪt/</td><td class="pos">n.</td><td class="cn">夹克衫；短上衣</td></tr>
+        <tr><td class="num">15</td><td class="word">have to</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">不得不</td></tr>
+        <tr><td class="num">16</td><td class="word"><span class="star">★</span>everything</td><td class="ipa">/ˈevriθɪŋ/</td><td class="pos">pron.</td><td class="cn">每件事；一切</td></tr>
+        <tr><td class="num">17</td><td class="word"><span class="star">★</span>lend</td><td class="ipa">/lend/</td><td class="pos">v.</td><td class="cn">借给；借出</td></tr>
+        <tr><td class="num">18</td><td class="word"><span class="star">★</span>sweet</td><td class="ipa">/swiːt/</td><td class="pos">n. &amp; adj.</td><td class="cn">糖果；甜的</td></tr>
+        <tr><td class="num">19</td><td class="word"><span class="star">★</span>snack</td><td class="ipa">/snæk/</td><td class="pos">n.</td><td class="cn">点心；小吃</td></tr>
+        <tr><td class="num">20</td><td class="word">of course</td><td class="ipa">/kɔːs/</td><td class="pos">phr.</td><td class="cn">当然</td></tr>
+        <tr><td class="num">21</td><td class="word"><span class="star">★</span>mobile</td><td class="ipa">/ˈməʊbaɪl/</td><td class="pos">adj.</td><td class="cn">可移动的</td></tr>
+        <tr><td class="num">22</td><td class="word">mobile phone</td><td class="ipa dim">—</td><td class="pos">n.</td><td class="cn">手机</td></tr>
+        <tr><td class="num">23</td><td class="word">turn off</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">关掉（水、电或煤气）</td></tr>
+        <tr><td class="num">24</td><td class="word">queue</td><td class="ipa">/kjuː/</td><td class="pos">n.</td><td class="cn">队</td></tr>
+        <tr><td class="num">25</td><td class="word">jump the queue</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">插队</td></tr>
+        <tr><td class="num">26</td><td class="word"><span class="star">★</span>feed</td><td class="ipa">/fiːd/</td><td class="pos">v.</td><td class="cn">喂养；饲养</td></tr>
+        <tr><td class="num">27</td><td class="word"><span class="star">★</span>leave</td><td class="ipa">/liːv/</td><td class="pos">v.</td><td class="cn">离开；留下</td></tr>
+        <tr><td class="num">28</td><td class="word"><span class="star">★</span>absent</td><td class="ipa">/ˈæbsənt/</td><td class="pos">adj.</td><td class="cn">缺席的；不在的</td></tr>
+        <tr><td class="num">29</td><td class="word">absent from</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">缺席；不在</td></tr>
+        <tr><td class="num">30</td><td class="word">shh</td><td class="ipa">/ʃ/</td><td class="pos">interj.</td><td class="cn">嘘（= sh）用以让别人安静下来</td></tr>
+        <tr><td class="num">31</td><td class="word"><span class="star">★</span>quietly</td><td class="ipa">/ˈkwaɪətli/</td><td class="pos">adv.</td><td class="cn">轻声地；安静地</td></tr>
+        <tr><td class="num">32</td><td class="word">put on</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">戴上；穿上；增加</td></tr>
+        <tr><td class="num">33</td><td class="word"><span class="star">★</span>belt</td><td class="ipa">/belt/</td><td class="pos">n.</td><td class="cn">安全带；腰带；皮带</td></tr>
+        <tr><td class="num">34</td><td class="word"><span class="star">★</span>noise</td><td class="ipa">/nɔɪz/</td><td class="pos">n.</td><td class="cn">声音；噪声</td></tr>
+        <tr><td class="num">35</td><td class="word"><span class="star">★</span>unhappy</td><td class="ipa">/ʌnˈhæpi/</td><td class="pos">adj.</td><td class="cn">不快乐的</td></tr>
+        <tr><td class="num">36</td><td class="word">Dr</td><td class="ipa dim">—</td><td class="pos">n.</td><td class="cn">博士；医生（= doctor）</td></tr>
+        <tr><td class="num">37</td><td class="word">make sb’s/the bed</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">整理床铺；铺床</td></tr>
+        <tr><td class="num">38</td><td class="word"><span class="star">★</span>either</td><td class="ipa">/ˈaɪðə(r); ˈiːðə(r)/</td><td class="pos">adv.</td><td class="cn">也（用于否定词组后）</td></tr>
+        <tr><td class="num">39</td><td class="word"><span class="star">★</span>practise</td><td class="ipa">/ˈpræktɪs/</td><td class="pos">v.</td><td class="cn">训练；练习</td></tr>
+        <tr><td class="num">40</td><td class="word"><span class="star">★</span>hang</td><td class="ipa">/hæŋ/</td><td class="pos">v.</td><td class="cn">悬挂</td></tr>
+        <tr><td class="num">41</td><td class="word">hang out</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">闲逛；常去某处</td></tr>
+        <tr><td class="num">42</td><td class="word"><span class="star">★</span>weekday</td><td class="ipa">/ˈwiːkdeɪ/</td><td class="pos">n.</td><td class="cn">工作日；（星期一至星期五的任何一天）</td></tr>
+        <tr><td class="num">43</td><td class="word"><span class="star">★</span>awful</td><td class="ipa">/ˈɔːfl/</td><td class="pos">adj.</td><td class="cn">糟糕的；讨厌的</td></tr>
+        <tr><td class="num">44</td><td class="word"><span class="star">★</span>become</td><td class="ipa">/bɪˈkʌm/</td><td class="pos">v.</td><td class="cn">变成；成为</td></tr>
+        <tr><td class="num">45</td><td class="word"><span class="star">★</span>better</td><td class="ipa">/ˈbetə(r)/</td><td class="pos">adj. &amp; adv.</td><td class="cn">较好的；较好地</td></tr>
+        <tr><td class="num">46</td><td class="word"><span class="star">★</span>person</td><td class="ipa">/ˈpɜːsn/</td><td class="pos">n.</td><td class="cn">人</td></tr>
+        <tr><td class="num">47</td><td class="word"><span class="star">★</span>focus</td><td class="ipa">/ˈfəʊkəs/</td><td class="pos">v.</td><td class="cn">集中（注意力、；精力等）；聚焦</td></tr>
+        <tr><td class="num">48</td><td class="word">focus on</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">集中（注意力、精力等）于</td></tr>
+        <tr><td class="num">49</td><td class="word"><span class="star">★</span>build</td><td class="ipa">/bɪld/</td><td class="pos">v.</td><td class="cn">创建；建造</td></tr>
+        <tr><td class="num">50</td><td class="word"><span class="star">★</span>spirit</td><td class="ipa">/ˈspɪrɪt/</td><td class="pos">n.</td><td class="cn">精神；情绪</td></tr>
+        <tr><td class="num">51</td><td class="word">think about</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">思考；考虑</td></tr>
+        <tr><td class="num">52</td><td class="word"><span class="star">★</span>relax</td><td class="ipa">/rɪˈlæks/</td><td class="pos">v.</td><td class="cn">放松；休息</td></tr>
+        <tr><td class="num">53</td><td class="word"><span class="star">★</span>advice</td><td class="ipa">/ədˈvaɪs/</td><td class="pos">n.</td><td class="cn">建议；意见</td></tr>
+        <tr><td class="num">54</td><td class="word"><span class="star">★</span>understand</td><td class="ipa">/ˌʌndəˈstænd/</td><td class="pos">v.</td><td class="cn">理解；领会</td></tr>
+        <tr><td class="num">55</td><td class="word"><span class="star">★</span>untidy</td><td class="ipa">/ʌnˈtaɪdi/</td><td class="pos">adj.</td><td class="cn">不整洁的</td></tr>
+        <tr><td class="num">56</td><td class="word">Mary</td><td class="ipa">/ˈmeəri/</td><td class="pos">n.</td><td class="cn">玛丽</td></tr>
+        <tr><td class="num">57</td><td class="word">Tony</td><td class="ipa">/ˈtəʊni/</td><td class="pos">n.</td><td class="cn">托尼</td></tr>
+        <tr><td class="num">58</td><td class="word">Anne</td><td class="ipa">/æn/</td><td class="pos">n.</td><td class="cn">安妮</td></tr>
+        <tr><td class="num">59</td><td class="word">Eric</td><td class="ipa">/ˈerɪk/</td><td class="pos">n.</td><td class="cn">埃里克</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-title">🔁 二、小学已学基础词（教材 Vocabulary from Primary School · Unit 2）</div>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>类别</th><th>单词（音标 / 词性 / 释义）</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="pos" style="white-space:normal;">名词</td><td class="cn">phone /fəʊn/ n. 电话；hand /hænd/ n. 手；pen /pen/ n. 钢笔；fruit /fruːt/ n. 水果；car /kɑː(r)/ n. 小汽车；cinema /ˈsɪnəmə/ n. 电影院；hospital /ˈhɒspɪtl/ n. 医院；world /wɜːld/ n. 世界；clothes /kləʊðz/ n. 衣服；TV /ˌtiː ˈviː/ n. 电视（= television /ˈtelɪvɪʒn/）</td></tr>
+        <tr><td class="pos" style="white-space:normal;">动词</td><td class="cn">must /mʌst; məst/ modal v. 必须；bring /brɪŋ/ v. 带来；turn /tɜːn/ v. &amp; n. 转动；变为；轮到的机会；jump /dʒʌmp/ v. 跳；hurry /ˈhʌri/ v. &amp; n. 匆忙；show /ʃəʊ/ v. &amp; n. 表明；展示；演出</td></tr>
+        <tr><td class="pos" style="white-space:normal;">形容词</td><td class="cn">late /leɪt/ adj. 迟到的；晚的；bad /bæd/ adj. 不好的；坏的</td></tr>
+        <tr><td class="pos" style="white-space:normal;">其他（副词 · 介词 · 连词等）</td><td class="cn">off /ɒf/ adv. 离开；（切）断；（停）止；never /ˈnevə(r)/ adv. 从不</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-title">🗣️ 三、重点句型（教材 Section A / Section B 原句）</div>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>#</th><th>句型</th><th>释义</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="word">What rules do we follow?</td><td class="cn">我们遵守哪些规则？</td></tr>
+        <tr><td class="num">2</td><td class="word">Don't be late for school. Arrive on time.</td><td class="cn">上学不要迟到，要准时到校。</td></tr>
+        <tr><td class="num">3</td><td class="word">Don't run in the hallways.</td><td class="cn">不要在走廊里跑动。</td></tr>
+        <tr><td class="num">4</td><td class="word">Don't eat in the classroom.</td><td class="cn">不要在教室里吃东西。</td></tr>
+        <tr><td class="num">5</td><td class="word">Wear the school uniform.</td><td class="cn">要穿校服。</td></tr>
+        <tr><td class="num">6</td><td class="word">Don't use your phone in class.</td><td class="cn">上课不要使用手机。</td></tr>
+        <tr><td class="num">7</td><td class="word">Be polite and treat everyone with respect.</td><td class="cn">要有礼貌，尊重每一个人。</td></tr>
+        <tr><td class="num">8</td><td class="word">Can Mary run in the hallway?</td><td class="cn">玛丽可以在走廊里跑吗？</td></tr>
+        <tr><td class="num">9</td><td class="word">No, she can't. She has to walk in the hallway.</td><td class="cn">不，她不能。她必须在走廊里走。</td></tr>
+        <tr><td class="num">10</td><td class="word">Can we bring our phones to class?</td><td class="cn">我们可以把手机带到课上吗？</td></tr>
+        <tr><td class="num">11</td><td class="word">No, we can't. We must keep them in our lockers.</td><td class="cn">不可以。我们必须把它们放在储物柜里。</td></tr>
+        <tr><td class="num">12</td><td class="word">In the library, we must keep quiet. We mustn't make noise.</td><td class="cn">在图书馆里我们必须保持安静，不许吵闹。</td></tr>
+        <tr><td class="num">13</td><td class="word">Keeping the rules is good for us!</td><td class="cn">遵守规则对我们有好处！</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    💡 说明：本表依据 2026 秋人教版（2024 新版，人教新目标版）义务教育教科书《英语》七年级下册 Unit 2《No Rules, No Order》书末「Vocabulary in Each Unit / Vocabulary from Primary School」整理，音标采用教材标注的英式（DJ）音标。<span class="star" style="vertical-align:0;">★</span>为教材按《义务教育英语课程标准（2022年版）》加粗显示的重点词汇；专有名词（人名、地名、节日名等）教材未标注词性，本表按 n. 标注；短语无独立音标，用「—」表示。
+  </div>
+
+  <footer>© 2026 豆豆助理 · 人教版七年级下册 Unit 2 课标单词表</footer>
+<a class="back-home" href="../index.html">🏠 返回主页</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  function makeToggle(btnId, cls, showText, hideText, tipOnHide){
+    var btn = document.getElementById(btnId);
+    if(!btn) return;
+    function sync(){
+      var on = document.body.classList.contains(cls);
+      btn.textContent = on ? showText : hideText;
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.title = on ? tipOnHide : '';
+    }
+    btn.addEventListener('click', function(){
+      document.body.classList.toggle(cls);
+      sync();
+    });
+    sync();
+  }
+  makeToggle('btnToggleWord', 'hide-word', '显示单词列', '隐藏单词列', '当前已隐藏单词列，点击恢复');
+  makeToggle('btnToggleCn', 'hide-cn', '显示释义列', '隐藏释义列', '当前已隐藏释义列，点击恢复');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2ebd85">
+<title>Nature's Temper · 语法精读</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--green:#2ebd85;--blue:#2f9df0;--text:#33434b;--card:#ffffff;--shadow:0 8px 22px rgba(47,157,240,.10);--radius:16px}
+body{font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);color:var(--text);line-height:1.9;min-height:100vh;display:flex;justify-content:center;padding:28px 16px 60px}
+.container{width:100%;max-width:800px}
+.title-card{position:relative;width:100%;background:linear-gradient(135deg,#35d29a 0%,#2f9df0 100%);border-radius:22px;padding:32px 20px 28px;text-align:center;color:#fff;overflow:hidden;box-shadow:0 14px 30px rgba(47,157,240,.25)}
+.title-card::before,.title-card::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
+.title-card::before{width:120px;height:120px;top:-40px;right:-30px}
+.title-card::after{width:70px;height:70px;bottom:-24px;left:-16px}
+.title-card h1{position:relative;font-size:22px;letter-spacing:2px;font-weight:700}
+.title-card .sub{position:relative;margin-top:10px;font-size:13px;letter-spacing:3px;opacity:.94}
+.title-card .meta{position:relative;margin-top:14px;font-size:12px;opacity:.88}
+.sec{background:#fff;border-radius:var(--radius);padding:24px 24px 20px;margin-top:18px;box-shadow:var(--shadow)}
+.sec h2{font-size:17px;color:#2f6ba3;display:flex;align-items:center;gap:8px;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid #e8f2ec}
+.sec h2 .no{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;font-size:14px;flex-shrink:0}
+.sec h3{font-size:15px;color:#1fa873;margin:18px 0 8px}
+.sec p{font-size:14.5px;color:#4a5a63;margin:8px 0}
+.sec ul{margin:8px 0 8px 4px;padding-left:4px;list-style:none}
+.sec ul li{font-size:14px;color:#4a5a63;padding:6px 0 6px 26px;position:relative}
+.sec ul li::before{content:"";position:absolute;left:6px;top:13px;width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#35d29a,#2f9df0)}
+.sec ul li b{color:#2f6ba3}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+thead th{background:#f0faf6;color:#1fa873;padding:10px 12px;text-align:left;border-bottom:2px solid #d9f2e8;font-weight:600}
+tbody td{padding:9px 12px;border-bottom:1px solid #eef4f2;color:#4a5a63;vertical-align:top}
+tbody td.sen{font-size:13.5px;line-height:1.7;color:#33434b}
+tbody td.gram{font-size:13px;color:#5a6c76;min-width:160px}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:#fafdfc}
+.tag{display:inline-block;background:#eef4fb;border:1px solid #d3e5f6;border-radius:6px;padding:1px 8px;font-size:12px;color:#2f6ba3;font-weight:600;margin:1px 2px}
+.tag.g{background:#eefaf4;border-color:#cdeee0;color:#1fa873}
+.tag.r{background:#fff8ef;border-color:#fbd9a8;color:#c07a1a}
+.sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+@media(max-width:560px){.sum-grid{grid-template-columns:1fr}}
+.sum-item{background:linear-gradient(180deg,#f7fcf9,#eef6f2);border:1.5px solid #d9efe4;border-radius:12px;padding:14px 16px}
+.sum-item .label{font-size:12px;color:#6b7c86;margin-bottom:4px}
+.sum-item .value{font-size:15px;font-weight:700;color:#2f6ba3}
+footer{text-align:center;font-size:12px;color:#a8bcb4;margin-top:28px}
+@media print{body{background:#fff}.sec{box-shadow:none;border:1px solid #ddd}}
+@media(max-width:560px){
+  body{padding:20px 12px 48px}
+  .title-card{padding:26px 16px 24px}
+  .title-card h1{font-size:20px}
+  .title-card .sub{font-size:12px;letter-spacing:2px}
+  .sec{padding:20px 14px 16px}
+  .sec h2{font-size:16px}
+  thead th{padding:9px}
+  tbody td{padding:8px 9px}
+  tbody td.sen{font-size:13px}
+  tbody td.gram{font-size:12.5px;min-width:0}
+}
+
+  /* 底部导航：返回主页 / 跟读练习 / 演讲稿 / 单词表 */
+  .page-footer{
+    max-width:760px;
+    margin:18px auto calc(28px + env(safe-area-inset-bottom));
+    padding:14px 12px 18px;
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+  }
+  .page-footer a{
+    flex:1 1 130px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:42px;padding:10px 14px;border-radius:14px;font-size:14px;font-weight:700;
+    text-decoration:none;color:#fff;background:linear-gradient(135deg,#2e9e6b,#3bb98a);
+    box-shadow:0 4px 12px rgba(46,158,107,.18);transition:transform .15s,box-shadow .15s;
+    -webkit-tap-highlight-color:transparent;white-space:nowrap;
+  }
+  .page-footer a:active{transform:scale(.97);}
+  .page-footer a.home,
+  .page-footer a.follow,
+  .page-footer a.oral,
+  .page-footer a.speech,
+  .page-footer a.words,
+  .page-footer a.spelling{
+    background:#fff;color:#2e9e6b;border:1.5px solid #2e9e6b;
+    box-shadow:0 2px 6px rgba(46,158,107,.10);
+  }
+  @media print{.page-footer{display:none}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header class="title-card"><h1>🌪️ Nature's Temper</h1><p class="sub">八年级下册 · 语法精读与搭配分类</p><p class="meta">2024新版 · 人教 PEP · 82 个课标单词 · 64 句逐句精读</p></header>
+<section class="sec"><h2><span class="no">一</span>语法要点逐段解读</h2>
+<p style="font-size:13.5px;color:#6b7c86">按跟读页的卡片顺序逐句排列，共 64 句；右侧为该句最值得注意的语法点。</p>
+<h3>开场 · 点题</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Good morning, everyone!</td><td class="gram">问候语（everyone 作呼语，前后用逗号）</td></tr><tr><td class="sen">Today my topic is Nature's Temper.</td><td class="gram">主系表；<b>Nature's</b> 名词所有格作定语</td></tr><tr><td class="sen">Nature is kind, but it also has a temper.</td><td class="gram">kind 作表语 · but 转折 · <b>has a temper</b>（有脾气，拟人说法）</td></tr><tr><td class="sen">An earthquake can break a city in a minute.</td><td class="gram"><b>can break a city in a minute</b>（can 表能力/可能；in + 时间表“在…之内”）</td></tr><tr><td class="sen">A typhoon can hit the coast and stay for two days.</td><td class="gram">can hit the coast and stay for two days（两个谓语共用 can）</td></tr><tr><td class="sen">A long drought dries the fields, and a flood carries the harvest away.</td><td class="gram">dries the fields · <b>carries the harvest away</b>（carry away 冲走）· 两个分句并列</td></tr></tbody></table>
+<h3>那场热浪</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Last summer a heatwave hit the southwestern part of our province.</td><td class="gram">Last summer · a heatwave hit（hit 过去式同形）· the southwestern part of our province</td></tr><tr><td class="sen">The power went off twice a day, so we could not use the air conditioner.</td><td class="gram"><b>went off</b>（停电，go off 的多义之一）· <b>twice a day</b> · so 结果 · could not use</td></tr><tr><td class="sen">One afternoon thunder rolled over the town, and a rainstorm began.</td><td class="gram">thunder rolled over the town（拟声）· a rainstorm began</td></tr><tr><td class="sen">The water in our street rose fast.</td><td class="gram">rose 是 rise 的过去式（不及物）· fast 副词</td></tr><tr><td class="sen">In ten minutes it was nearly up to my knees.</td><td class="gram"><b>In ten minutes</b> · <b>nearly up to my knees</b>（up to 表“达到”）</td></tr></tbody></table>
+<h3>全家的准备</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">My parents began to make preparations at once.</td><td class="gram"><b>began to make preparations</b>（preparation 用复数）· <b>at once</b>＝立刻</td></tr><tr><td class="sen">Good preparation is everything in a storm.</td><td class="gram"><b>Good preparation is everything</b>：everything 作表语表“至关重要”</td></tr><tr><td class="sen">We put a thick cloth at the door and moved the TV off the floor.</td><td class="gram">put a thick cloth at the door · <b>moved the TV off the floor</b>（off 表离开表面）</td></tr><tr><td class="sen">My father climbed a ladder to check the roof, because two tiles had come off in the wind.</td><td class="gram"><b>climbed a ladder to check</b>（不定式表目的）· because 原因从句 · <b>had come off</b> 过去完成时（比“爬梯子”更早）· come off＝脱落</td></tr><tr><td class="sen">Thankfully, the rain stopped before midnight.</td><td class="gram"><b>Thankfully</b> 句子副词（幸好）· before midnight</td></tr><tr><td class="sen">The next morning the whole neighbourhood was out in the street.</td><td class="gram">The next morning · <b>out in the street</b>（be out 表“都出来了”）</td></tr><tr><td class="sen">A truck from the city brought clean water, and the supply was free.</td><td class="gram">brought clean water（bring 的过去式 brought）· <b>the supply was free</b></td></tr><tr><td class="sen">A firefighter and a volunteer team came to rescue the families near the river.</td><td class="gram"><b>came to rescue</b>（不定式表目的）· a firefighter and a volunteer team 并列主语</td></tr><tr><td class="sen">A security guard from our school helped an old man down the stairs.</td><td class="gram"><b>help sb down the stairs</b>（help + 宾语 + 方向短语，扶…下楼梯）</td></tr><tr><td class="sen">Nobody asked for money; the manpower came from ordinary people.</td><td class="gram"><b>Nobody asked for money</b>（nobody 单数）· <b>the manpower came from ordinary people</b> · 分号前后对比</td></tr></tbody></table>
+<h3>山里的滑坡</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">That week the news reported a landslide in the hills.</td><td class="gram">That week · <b>the news reported</b>（news 是不可数名词，谓语用单数）</td></tr><tr><td class="sen">Unfortunately, one village lost its only road.</td><td class="gram"><b>Unfortunately</b> 句子副词 · lost its only road</td></tr><tr><td class="sen">As a result, food had to be carried in by hand, and the floodwater stayed in the fields for days.</td><td class="gram"><b>As a result</b>（结果）· <b>had to be carried in by hand</b>（had to + 被动语态 + by hand 表方式）· stayed for days</td></tr></tbody></table>
+<h3>2004 年的海滩</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">But the story I want to tell you happened on a beach in Phuket in 2004.</td><td class="gram"><b>the story I want to tell you</b>：省略关系代词的定语从句 · happened on a beach · in 2004</td></tr><tr><td class="sen">A ten-year-old schoolgirl named Tilly was on holiday with her family.</td><td class="gram"><b>A ten-year-old schoolgirl named Tilly</b>：复合形容词 + 过去分词短语作定语 · <b>on holiday with her family</b></td></tr><tr><td class="sen">Suddenly the sea pulled back, and the waves were gone.</td><td class="gram"><b>pulled back</b>（海水退去）· <b>the waves were gone</b>（be gone 表消失）</td></tr><tr><td class="sen">All of a sudden, fish were jumping on the sand.</td><td class="gram"><b>All of a sudden</b>＝突然 · <b>fish were jumping</b> 过去进行时（当时正在）· on the sand</td></tr><tr><td class="sen">People walked out to look, and some picked up shells.</td><td class="gram"><b>walked out to look</b>（目的）· <b>picked up shells</b></td></tr><tr><td class="sen">Tilly began to scream: "A tsunami is coming!"</td><td class="gram">began to scream · 引语里 <b>is coming</b> 用现在进行时表即将发生（现场感）</td></tr><tr><td class="sen">She had learned about the tsunami in her geography lesson only two weeks before.</td><td class="gram"><b>had learned</b> 过去完成时（比喊叫更早）· <b>only two weeks before</b>（before 表“在那之前”）</td></tr><tr><td class="sen">The white froth on the water, the sudden pull-back, her teacher had shown the class a video.</td><td class="gram">三个名词短语并列铺陈（the white froth … , the sudden pull-back …）· <b>her teacher had shown the class a video</b>：show sb sth 双宾语 + 过去完成时</td></tr><tr><td class="sen">Her thinking was quick, and her voice was loud.</td><td class="gram"><b>Her thinking was quick, and her voice was loud</b>：两个主系表并列，形成节奏</td></tr></tbody></table>
+<h3>她救了一百条命</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Her parents warned everyone nearby.</td><td class="gram"><b>warn sb</b>（警告某人，可接 of / about）· everyone nearby</td></tr><tr><td class="sen">Most people ran to the hill behind the hotel.</td><td class="gram">ran to the hill behind the hotel（方位后置定语）</td></tr><tr><td class="sen">A few tourists did not want to leave the beach, but they did not refuse for long.</td><td class="gram">did not want to leave · <b>did not refuse for long</b>（for long 用于否定句）</td></tr><tr><td class="sen">By the time the first wave hit the sand, everyone was already on the hill.</td><td class="gram"><b>By the time the first wave hit the sand</b>：by the time 引导时间从句，主句常用完成时 · everyone was already on the hill</td></tr><tr><td class="sen">The water beat the walls of the hotel below.</td><td class="gram">beat the walls（beat 及物，过去式同形）· below 后置</td></tr><tr><td class="sen">That day Indonesia and Japan also lost many lives.</td><td class="gram">also lost many lives（lose lives 丧生）</td></tr><tr><td class="sen">Unlucky villages near the sea had no warning at all, and over 220,000 people died in fourteen countries.</td><td class="gram"><b>had no warning at all</b>（no … at all 完全否定）· <b>over 220,000 people died</b> · in fourteen countries</td></tr><tr><td class="sen">A small girl with a little knowledge saved about a hundred lives that day.</td><td class="gram"><b>A small girl with a little knowledge</b>（with 定语 + a little 修饰不可数）· saved about a hundred lives</td></tr><tr><td class="sen">Later she gave an interview on TV.</td><td class="gram"><b>gave an interview</b>（接受采访，give 的搭配）· on TV</td></tr><tr><td class="sen">"I only reviewed what we had learned in class," she said.</td><td class="gram">only 限定“只是”· <b>reviewed what we had learned</b>（what 宾语从句 + 过去完成时）</td></tr><tr><td class="sen">People called her a hero, but she said the real heroes were the people who did the rescue work.</td><td class="gram"><b>called her a hero</b>：call + 宾语 + 名词（宾补）· <b>the real heroes were the people who did the rescue work</b>（who 定语从句）</td></tr></tbody></table>
+<h3>演练与应急包</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Our school has a drill every term.</td><td class="gram"><b>has a drill every term</b>（drill 演习）</td></tr><tr><td class="sen">When the alarm goes off, we slow down and walk out in lines.</td><td class="gram"><b>When the alarm goes off</b>（go off 响起）· <b>slow down</b> · <b>walk out in lines</b>（排成队）</td></tr><tr><td class="sen">Nobody runs, because running causes trouble and hurts people.</td><td class="gram"><b>Nobody runs</b>（nobody 单数）· because 原因从句 · <b>running 动名词作主语</b>，谓语 causes</td></tr><tr><td class="sen">As soon as we reach the playground, the teacher counts us.</td><td class="gram"><b>As soon as</b> 引导时间状语从句（一…就）· <b>counts us</b>（清点人数）</td></tr><tr><td class="sen">Some boys arrive out of breath, but nobody is missing.</td><td class="gram"><b>arrive out of breath</b>（out of breath 气喘吁吁）· but <b>nobody is missing</b>（is missing 表状态）</td></tr><tr><td class="sen">At home we keep a bag with water, a torch and an alarm clock, because a phone may die.</td><td class="gram"><b>keep a bag with water, a torch and an alarm clock</b>（with 短语作定语）· because 原因从句 · <b>may die</b>（may 表可能）</td></tr><tr><td class="sen">My mother checks it on the first day of every month.</td><td class="gram"><b>on the first day of every month</b>（时间状语嵌套）· checks 第三人称单数</td></tr><tr><td class="sen">That is our usual habit, and it makes the whole family feel safe.</td><td class="gram"><b>That is our usual habit</b> · <b>makes the whole family feel safe</b>：make + 宾语 + 动词原形（feel）</td></tr></tbody></table>
+<h3>龙卷风、山火与地震</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Some storms are worse than others.</td><td class="gram"><b>worse than others</b> 比较级 + than</td></tr><tr><td class="sen">A tornado can lift a car into the air.</td><td class="gram"><b>lift a car into the air</b>（卷到空中）</td></tr><tr><td class="sen">A wildfire can cross a hill in an hour, and a snowstorm can hide a whole road under snow.</td><td class="gram">can cross a hill in an hour · <b>hide a whole road under snow</b> · 两个分句并列</td></tr><tr><td class="sen">Suddenly the world turns strange, and the worst thing you can do is go outside to look.</td><td class="gram"><b>turns strange</b>（turn 系动词 + 形容词）· <b>the worst thing you can do is go outside</b>：省略关系代词的定语从句 + 表语用动词原形</td></tr><tr><td class="sen">Once, in the north, my relatives slept soundly through a small earthquake and never felt a thing.</td><td class="gram">Once 时间副词 · <b>slept soundly through a small earthquake</b>（through 表“历经”）· <b>never felt a thing</b></td></tr><tr><td class="sen">It was terribly silly of me, but I could not stop laughing when they told me.</td><td class="gram"><b>It was terribly silly of me</b>：It is + adj. + of sb 评价人的性格/行为 · <b>could not stop laughing</b>（stop doing 停止做）· when they told me</td></tr><tr><td class="sen">Their heartbeat never changed, they said.</td><td class="gram"><b>Their heartbeat never changed</b>（heartbeat 单数）· <b>they said</b> 插入语后置</td></tr></tbody></table>
+<h3>先自救，再救人</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">So what can we do?</td><td class="gram"><b>So what can we do?</b> 过渡设问，引出下文</td></tr><tr><td class="sen">Safeguard yourself first, then help others.</td><td class="gram"><b>Safeguard yourself first, then help others</b>：祈使句 + then 表先后</td></tr><tr><td class="sen">Do chores with your family and learn where the water tap and the power switch are.</td><td class="gram"><b>Do chores with your family</b> · <b>learn where the water tap and the power switch are</b>（where 宾语从句，用陈述语序）</td></tr><tr><td class="sen">Ask questions in class and remember the answers.</td><td class="gram">两个祈使句并列（Ask … and remember …）</td></tr><tr><td class="sen">Security is not a guard standing at the gate; it is what you already know when the ground begins to shake.</td><td class="gram"><b>Security is not a guard standing at the gate</b>（现在分词作定语）· <b>it is what you already know when the ground begins to shake</b>（what 表语从句 + when 从句）· 分号对比收尾</td></tr></tbody></table>
+</section>
+<section class="sec"><h2><span class="no">二</span>固定搭配分类整理</h2>
+<h3>① 动词短语（灾害与应对）</h3>
+<table><thead><tr><th style="width:36%">短语</th><th style="width:26%">释义</th><th style="width:38%">文中语境</th></tr></thead><tbody><tr><td><b>carry away</b></td><td>冲走</td><td class="sen">a flood carries the harvest away</td></tr><tr><td><b>go off</b></td><td>（电）停；（警报）响起</td><td class="sen">The power went off. / the alarm goes off</td></tr><tr><td><b>make preparations</b></td><td>做准备</td><td class="sen">began to make preparations at once</td></tr><tr><td><b>come off</b></td><td>脱落</td><td class="sen">two tiles had come off in the wind</td></tr><tr><td><b>come to rescue</b></td><td>前来救援</td><td class="sen">came to rescue the families</td></tr><tr><td><b>ask for money</b></td><td>索要钱财</td><td class="sen">Nobody asked for money.</td></tr><tr><td><b>pull back</b></td><td>（海水）退去</td><td class="sen">the sea pulled back</td></tr><tr><td><b>pick up shells</b></td><td>捡贝壳</td><td class="sen">some picked up shells</td></tr><tr><td><b>warn sb</b></td><td>警告某人</td><td class="sen">Her parents warned everyone nearby.</td></tr><tr><td><b>give an interview</b></td><td>接受采访</td><td class="sen">she gave an interview on TV</td></tr><tr><td><b>call sb a hero</b></td><td>称某人为英雄</td><td class="sen">People called her a hero.</td></tr><tr><td><b>slow down</b></td><td>放慢速度</td><td class="sen">we slow down and walk out</td></tr><tr><td><b>be missing</b></td><td>失踪；少了一个</td><td class="sen">nobody is missing</td></tr><tr><td><b>lift … into the air</b></td><td>卷到空中</td><td class="sen">lift a car into the air</td></tr><tr><td><b>stop doing</b></td><td>停止做</td><td class="sen">I could not stop laughing</td></tr><tr><td><b>safeguard oneself</b></td><td>保护自己</td><td class="sen">Safeguard yourself first.</td></tr><tr><td><b>do chores</b></td><td>做家务</td><td class="sen">Do chores with your family.</td></tr></tbody></table>
+<h3>② 介词短语与表语结构</h3>
+<table><thead><tr><th style="width:52%">搭配</th><th style="width:48%">释义</th></tr></thead><tbody><tr><td><b>at once</b></td><td>立刻</td></tr><tr><td><b>in ten minutes</b></td><td>十分钟之内</td></tr><tr><td><b>up to my knees</b></td><td>没到膝盖（up to 表达到）</td></tr><tr><td><b>off the floor</b></td><td>离开地面</td></tr><tr><td><b>by hand</b></td><td>用手工；靠人力</td></tr><tr><td><b>as a result</b></td><td>结果</td></tr><tr><td><b>on holiday</b></td><td>在度假</td></tr><tr><td><b>all of a sudden</b></td><td>突然</td></tr><tr><td><b>by the time</b></td><td>到…的时候</td></tr><tr><td><b>in lines</b></td><td>排成队</td></tr><tr><td><b>out of breath</b></td><td>气喘吁吁</td></tr><tr><td><b>on the first day of every month</b></td><td>每月第一天</td></tr></tbody></table>
+<h3>③ 数量、程度与否定</h3>
+<table><thead><tr><th style="width:52%">结构</th><th style="width:48%">用法</th></tr></thead><tbody><tr><td><b>twice a day</b></td><td>一天两次</td></tr><tr><td><b>a hundred lives</b></td><td>约一百条生命</td></tr><tr><td><b>over 220,000</b></td><td>超过 22 万</td></tr><tr><td><b>the worst thing</b></td><td>最糟糕的事（最高级）</td></tr><tr><td><b>worse than others</b></td><td>比别的更糟（比较级）</td></tr><tr><td><b>no … at all</b></td><td>完全没有</td></tr><tr><td><b>a little knowledge</b></td><td>一点点知识（a little + 不可数）</td></tr><tr><td><b>terribly silly</b></td><td>极其愚蠢（terribly 修饰形容词）</td></tr></tbody></table>
+<h3>④ 连接词与句式骨架</h3>
+<table><thead><tr><th style="width:52%">结构</th><th style="width:48%">功能</th></tr></thead><tbody><tr><td><b>as soon as + 从句</b></td><td>一…就…（时间状语从句）</td></tr><tr><td><b>by the time + 从句</b></td><td>到…时（主句常用完成时）</td></tr><tr><td><b>when / because / so</b></td><td>时间、原因、结果</td></tr><tr><td><b>过去完成时</b></td><td>had + 过去分词，表“过去的过去”</td></tr><tr><td><b>被动语态</b></td><td>had to be carried in by hand</td></tr><tr><td><b>show sb sth 双宾语</b></td><td>had shown the class a video</td></tr><tr><td><b>call sb + 名词（宾补）</b></td><td>People called her a hero.</td></tr><tr><td><b>make sb do</b></td><td>makes the family feel safe</td></tr><tr><td><b>It is + adj. + of sb</b></td><td>It was terribly silly of me.</td></tr><tr><td><b>动名词作主语</b></td><td>running causes trouble</td></tr></tbody></table>
+</section>
+<section class="sec"><h2><span class="no">三</span>语法核心总结</h2><h3>时态与情态</h3>
+<table><thead><tr><th style="width:22%">项目</th><th style="width:32%">分布</th><th style="width:46%">典型例句</th></tr></thead><tbody><tr><td><span class="tag g">一般过去时</span></td><td>主体：去年夏天的热浪、2004 年的海滩</td><td class="sen">hit / went off / rose / pulled back / ran</td></tr><tr><td><span class="tag g">一般现在时</span></td><td>说明性段落：学校演练、家庭习惯</td><td class="sen">has / goes off / runs / checks / makes</td></tr><tr><td><span class="tag g">过去完成时</span></td><td>3 处：比过去更早</td><td class="sen">had come off / had learned / had shown</td></tr><tr><td><span class="tag g">过去进行时</span></td><td>1 处：当时正在</td><td class="sen">fish were jumping on the sand</td></tr><tr><td><span class="tag g">情态动词</span></td><td>can / could / may</td><td class="sen">can break a city / could not use / may die</td></tr></tbody></table>
+<p style="font-size:14px;color:#4a5a63">这一篇时态层次最丰富：<b>一般过去时</b>讲故事主线，凡是要说明“更早发生的事”就上<b>过去完成时</b>（瓦片早被风刮掉、她两周前刚学过、老师早就放过视频）；最后的演练段落切回<b>一般现在时</b>讲常规做法。</p>
+<h3>从句与非谓语</h3>
+<table><thead><tr><th style="width:32%">结构</th><th style="width:12%">数量</th><th style="width:56%">文例</th></tr></thead><tbody><tr><td>过去完成时</td><td>3</td><td class="sen">two tiles had come off / She had learned about it / her teacher had shown</td></tr><tr><td>as soon as 时间状语从句</td><td>1</td><td class="sen">As soon as we reach the playground, the teacher counts us.</td></tr><tr><td>by the time 时间状语从句</td><td>1</td><td class="sen">By the time the first wave hit the sand, everyone was on the hill.</td></tr><tr><td>because 原因状语从句</td><td>3</td><td class="sen">because running causes trouble</td></tr><tr><td>so 结果</td><td>1</td><td class="sen">so we could not use the air conditioner</td></tr><tr><td>被动语态</td><td>1</td><td class="sen">food had to be carried in by hand</td></tr><tr><td>双宾语 show sb sth</td><td>1</td><td class="sen">her teacher had shown the class a video</td></tr><tr><td>宾补 call sb + 名词</td><td>1</td><td class="sen">People called her a hero.</td></tr><tr><td>make sb do</td><td>1</td><td class="sen">it makes the whole family feel safe</td></tr><tr><td>动名词作主语</td><td>1</td><td class="sen">running causes trouble and hurts people</td></tr><tr><td>现在分词作定语</td><td>1</td><td class="sen">a guard standing at the gate</td></tr><tr><td>what 从句</td><td>2</td><td class="sen">reviewed what we had learned / it is what you already know</td></tr><tr><td>It is + adj. + of sb</td><td>1</td><td class="sen">It was terribly silly of me</td></tr></tbody></table>
+<h3>统计</h3><div class="sum-grid">
+<div class="sum-item"><div class="label">时态</div><div class="value">5 种（现在 / 过去 / 过去完成 / 过去进行 / 情态）</div></div>
+<div class="sum-item"><div class="label">过去完成时</div><div class="value">3 处（交代“更早”）</div></div>
+<div class="sum-item"><div class="label">从句</div><div class="value">4 类 7 处（as soon as / by the time / when / because）</div></div>
+<div class="sum-item"><div class="label">句式</div><div class="value">被动 1 处、双宾语 1 处、宾补 1 处、It is + adj. + of sb</div></div>
+</div>
+<h3>备考要点</h3><ul>
+<li><b>过去完成时</b>：had + 过去分词，表示“在过去某动作之前已经完成”，常与 before、by the time、already 连用。</li>
+<li><b>by the time 与 when</b>：by the time 强调“到…时已经完成”，主句多用完成时；when 只表“当…时”。</li>
+<li><b>as soon as</b>：引导时间状语从句，主句用将来时、从句用一般现在时（主将从现）。</li>
+<li><b>go off 的多义</b>：警报响起 / 电器断电 / 炸弹爆炸，靠语境判断。</li>
+<li><b>stop doing 与 stop to do</b>：stop doing 停止正在做的事，stop to do 停下来去做另一件事。</li>
+<li><b>It is + adj. + of sb + to do</b>：形容词评价人的性格时用 of（It is kind of you），评价事情本身用 for。</li>
+<li><b>call sb + 名词</b>：宾补用名词，不加 as（call her a hero）。</li>
+</ul></section>
+<footer>© 2026 两英豆豆教练 · 八年级下册 · 语法精读分析</footer>
+  <nav class="page-footer" aria-label="页面导航">
+  <a href="index.html" class="home">🏠 返回主页</a>
+  <a href="8b-unit5.html" class="follow">🎧 跟读练习</a>
+  <a href="8b-unit5-oral-test.html" class="oral">🎤 口语测评</a>
+  <a href="8b-unit5-spelling.html" class="spelling">✏️ 拼写练习</a>
+</nav>
+</div>
+</body></html>

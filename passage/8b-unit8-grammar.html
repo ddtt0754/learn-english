@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2ebd85">
+<title>Making a Difference · 语法精读</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--green:#2ebd85;--blue:#2f9df0;--text:#33434b;--card:#ffffff;--shadow:0 8px 22px rgba(47,157,240,.10);--radius:16px}
+body{font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);color:var(--text);line-height:1.9;min-height:100vh;display:flex;justify-content:center;padding:28px 16px 60px}
+.container{width:100%;max-width:800px}
+.title-card{position:relative;width:100%;background:linear-gradient(135deg,#35d29a 0%,#2f9df0 100%);border-radius:22px;padding:32px 20px 28px;text-align:center;color:#fff;overflow:hidden;box-shadow:0 14px 30px rgba(47,157,240,.25)}
+.title-card::before,.title-card::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
+.title-card::before{width:120px;height:120px;top:-40px;right:-30px}
+.title-card::after{width:70px;height:70px;bottom:-24px;left:-16px}
+.title-card h1{position:relative;font-size:22px;letter-spacing:2px;font-weight:700}
+.title-card .sub{position:relative;margin-top:10px;font-size:13px;letter-spacing:3px;opacity:.94}
+.title-card .meta{position:relative;margin-top:14px;font-size:12px;opacity:.88}
+.sec{background:#fff;border-radius:var(--radius);padding:24px 24px 20px;margin-top:18px;box-shadow:var(--shadow)}
+.sec h2{font-size:17px;color:#2f6ba3;display:flex;align-items:center;gap:8px;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid #e8f2ec}
+.sec h2 .no{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;font-size:14px;flex-shrink:0}
+.sec h3{font-size:15px;color:#1fa873;margin:18px 0 8px}
+.sec p{font-size:14.5px;color:#4a5a63;margin:8px 0}
+.sec ul{margin:8px 0 8px 4px;padding-left:4px;list-style:none}
+.sec ul li{font-size:14px;color:#4a5a63;padding:6px 0 6px 26px;position:relative}
+.sec ul li::before{content:"";position:absolute;left:6px;top:13px;width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#35d29a,#2f9df0)}
+.sec ul li b{color:#2f6ba3}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+thead th{background:#f0faf6;color:#1fa873;padding:10px 12px;text-align:left;border-bottom:2px solid #d9f2e8;font-weight:600}
+tbody td{padding:9px 12px;border-bottom:1px solid #eef4f2;color:#4a5a63;vertical-align:top}
+tbody td.sen{font-size:13.5px;line-height:1.7;color:#33434b}
+tbody td.gram{font-size:13px;color:#5a6c76;min-width:160px}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:#fafdfc}
+.tag{display:inline-block;background:#eef4fb;border:1px solid #d3e5f6;border-radius:6px;padding:1px 8px;font-size:12px;color:#2f6ba3;font-weight:600;margin:1px 2px}
+.tag.g{background:#eefaf4;border-color:#cdeee0;color:#1fa873}
+.tag.r{background:#fff8ef;border-color:#fbd9a8;color:#c07a1a}
+.sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+@media(max-width:560px){.sum-grid{grid-template-columns:1fr}}
+.sum-item{background:linear-gradient(180deg,#f7fcf9,#eef6f2);border:1.5px solid #d9efe4;border-radius:12px;padding:14px 16px}
+.sum-item .label{font-size:12px;color:#6b7c86;margin-bottom:4px}
+.sum-item .value{font-size:15px;font-weight:700;color:#2f6ba3}
+footer{text-align:center;font-size:12px;color:#a8bcb4;margin-top:28px}
+@media print{body{background:#fff}.sec{box-shadow:none;border:1px solid #ddd}}
+@media(max-width:560px){
+  body{padding:20px 12px 48px}
+  .title-card{padding:26px 16px 24px}
+  .title-card h1{font-size:20px}
+  .title-card .sub{font-size:12px;letter-spacing:2px}
+  .sec{padding:20px 14px 16px}
+  .sec h2{font-size:16px}
+  thead th{padding:9px}
+  tbody td{padding:8px 9px}
+  tbody td.sen{font-size:13px}
+  tbody td.gram{font-size:12.5px;min-width:0}
+}
+
+  /* 底部导航：返回主页 / 跟读练习 / 演讲稿 / 单词表 */
+  .page-footer{
+    max-width:760px;
+    margin:18px auto calc(28px + env(safe-area-inset-bottom));
+    padding:14px 12px 18px;
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+  }
+  .page-footer a{
+    flex:1 1 130px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:42px;padding:10px 14px;border-radius:14px;font-size:14px;font-weight:700;
+    text-decoration:none;color:#fff;background:linear-gradient(135deg,#2e9e6b,#3bb98a);
+    box-shadow:0 4px 12px rgba(46,158,107,.18);transition:transform .15s,box-shadow .15s;
+    -webkit-tap-highlight-color:transparent;white-space:nowrap;
+  }
+  .page-footer a:active{transform:scale(.97);}
+  .page-footer a.home,
+  .page-footer a.follow,
+  .page-footer a.oral,
+  .page-footer a.speech,
+  .page-footer a.words,
+  .page-footer a.spelling{
+    background:#fff;color:#2e9e6b;border:1.5px solid #2e9e6b;
+    box-shadow:0 2px 6px rgba(46,158,107,.10);
+  }
+  @media print{.page-footer{display:none}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header class="title-card"><h1>🤝 Making a Difference</h1><p class="sub">八年级下册 · 语法精读与搭配分类</p><p class="meta">2024新版 · 人教 PEP · 60 个课标单词 · 45 句逐句精读</p></header>
+<section class="sec"><h2><span class="no">一</span>语法要点逐段解读</h2>
+<p style="font-size:13.5px;color:#6b7c86">按跟读页的卡片顺序逐句排列，共 45 句；右侧为该句最值得注意的语法点。</p>
+<h3>开场 · 点题</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Good morning, everyone!</td><td class="gram">问候语（everyone 作呼语，前后用逗号）</td></tr><tr><td class="sen">Today my topic is Making a Difference.</td><td class="gram">主系表；动名词短语 Making a Difference 作表语</td></tr><tr><td class="sen">Last term our class started a small charity club.</td><td class="gram">Last term · <b>started a small charity club</b>（charity 作定语）</td></tr><tr><td class="sen">We had only one aim: to make a difference in our town, even a very small one.</td><td class="gram"><b>had only one aim</b>（only 限定）· 冒号后 <b>to make a difference</b> 用不定式解释 aim · <b>even a very small one</b>（one 替代 difference）</td></tr></tbody></table>
+<h3>从五个人开始</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">At first only five of us signed up.</td><td class="gram"><b>At first</b> · <b>only five of us signed up</b>（sign up 报名）</td></tr><tr><td class="sen">Then the school put up an advertisement on the wall, and forty students said they were willing to join.</td><td class="gram"><b>put up an advertisement</b>（张贴广告）· <b>said they were willing to join</b>（宾语从句 + be willing to do）</td></tr><tr><td class="sen">We are a voluntary group, not a big organization.</td><td class="gram"><b>a voluntary group, not a big organization</b>：同位语式对比（是…而不是…）</td></tr><tr><td class="sen">Most of our members are young people between twelve and fifteen.</td><td class="gram"><b>Most of our members are</b>（most of + 复数 → 谓语复数）· <b>between twelve and fifteen</b>（年龄区间）</td></tr></tbody></table>
+<h3>养老院与收容所</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Every Saturday we go to a nursing home near the river.</td><td class="gram">Every Saturday 频率状语 · <b>a nursing home near the river</b>（方位短语作定语）</td></tr><tr><td class="sen">We are only visitors there, but the elderly people call us friends.</td><td class="gram"><b>only visitors</b> · but 转折 · <b>the elderly people call us friends</b>：call + 宾语 + 名词（宾补）</td></tr><tr><td class="sen">One lady, Mrs Chen, always waits at the door and greets us warmly.</td><td class="gram">One lady, Mrs Chen 同位语 · <b>always waits at the door</b>（always 频度副词）· <b>greets us warmly</b></td></tr><tr><td class="sen">An old gentleman teaches us to play chess.</td><td class="gram"><b>teaches us to play chess</b>（teach sb to do sth）</td></tr><tr><td class="sen">"Good morning, madam," I say to Mrs Chen, and she laughs like a girl.</td><td class="gram">引语 · <b>I say to Mrs Chen</b> · <b>she laughs like a girl</b>（like 介词表比喻）</td></tr><tr><td class="sen">The elderly need company more than money.</td><td class="gram"><b>need company more than money</b>（比较级 more than，need 及物）</td></tr><tr><td class="sen">The home is active all morning, full of laughter.</td><td class="gram"><b>is active all morning, full of laughter</b>：两个表语短语并列（all + 时间段）</td></tr><tr><td class="sen">We help out in the garden and provide tea for everyone.</td><td class="gram"><b>help out</b>（帮忙）· <b>provide tea for everyone</b>（provide sth for sb）</td></tr><tr><td class="sen">It takes effort to remember forty names, but the value of one visit is greater than we think.</td><td class="gram"><b>It takes effort to remember forty names</b>：It takes + 名词 + to do（做…需要付出）· <b>the value of one visit is greater than we think</b>（比较级 + than 从句）</td></tr><tr><td class="sen">Once a month we also visit an animal shelter.</td><td class="gram"><b>Once a month</b>（每月一次）· an animal shelter</td></tr><tr><td class="sen">Dogs bark when we arrive, and every cage has a name on its door.</td><td class="gram"><b>Dogs bark when we arrive</b>（when 从句）· <b>every cage has a name on its door</b>（every + 单数 → has）</td></tr><tr><td class="sen">We bring old newspapers and empty cans, and the owner of a small shop gives us a donation of dog food every winter.</td><td class="gram">bring old newspapers and empty cans · <b>the owner of a small shop</b>（of 短语作定语）· <b>gives us a donation of dog food</b>：give sb sth 双宾语</td></tr></tbody></table>
+<h3>体育场里的义卖</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Last month we held a charity sale in the stadium.</td><td class="gram">Last month · <b>held a charity sale</b>（义卖）· in the stadium</td></tr><tr><td class="sen">Some students sang, some danced, and the audience loved every minute.</td><td class="gram"><b>Some students sang, some danced</b>：对照并列（省略第二个 some 后的 students）· the audience loved every minute</td></tr><tr><td class="sen">We handed out tickets at the gate and found every child a seat.</td><td class="gram"><b>handed out tickets</b>（分发）· <b>found every child a seat</b>：find sb sth 双宾语</td></tr><tr><td class="sen">Our talent show raised three thousand yuan.</td><td class="gram"><b>raised three thousand yuan</b>（raise 募得，区别于 rise 上升）</td></tr></tbody></table>
+<h3>蓝天救援队</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">My cousin Robert works with Blue Sky Rescue.</td><td class="gram"><b>works with Blue Sky Rescue</b>（与…一起工作）</td></tr><tr><td class="sen">He has flown to the Philippines and to Argentina after big storms.</td><td class="gram"><b>has flown to the Philippines and to Argentina</b>（现在完成时 + 两个地点并列）· after big storms</td></tr><tr><td class="sen">He was a soldier in the army before, and he says rescue work needs teamwork more than courage.</td><td class="gram"><b>was a soldier in the army before</b> · <b>says rescue work needs teamwork more than courage</b>（宾语从句 + need + 比较级）</td></tr><tr><td class="sen">"Life-saving is a team sport," he says.</td><td class="gram">引语：<b>Life-saving is a team sport</b>：动名词作主语，谓语用单数 is</td></tr><tr><td class="sen">Last summer a child went missing near the river.</td><td class="gram"><b>a child went missing</b>（go missing＝失踪，系表结构）</td></tr><tr><td class="sen">Robert's team found him in six hours.</td><td class="gram"><b>found him in six hours</b>（in + 时间段表“在…之内”）</td></tr><tr><td class="sen">My elder sister and I gave our pocket money to the team, and their gratitude was completely genuine.</td><td class="gram"><b>My elder sister and I gave</b>（并列主语 → 谓语用复数）· <b>their gratitude was completely genuine</b>（副词修饰形容词）</td></tr><tr><td class="sen">We also donate old books to a primary school in the hills.</td><td class="gram"><b>donate sth to sb/sth</b>（捐赠给）· <b>a primary school in the hills</b></td></tr><tr><td class="sen">I keep the list of books in my pocket.</td><td class="gram"><b>keep the list of books in my pocket</b>（keep 表保存）</td></tr></tbody></table>
+<h3>什么算成功</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Our teacher says help must be practical.</td><td class="gram"><b>says help must be practical</b>（宾语从句 + must + be + 形容词）</td></tr><tr><td class="sen">A successful project is not the one with the most photos; it is the one that helps people in need most.</td><td class="gram"><b>is not the one with the most photos</b>（one 替代 project；the most 最高级）· <b>it is the one that helps people in need most</b>（that 定语从句 + in need）</td></tr><tr><td class="sen">Most of all, it must be worth doing.</td><td class="gram"><b>Most of all</b>（最重要的是，插入语）· <b>must be worth doing</b>（be worth + 动名词）</td></tr><tr><td class="sen">We are on the go every weekend, but nobody complains.</td><td class="gram"><b>are on the go</b>（忙个不停）· but nobody complains（nobody 单数）</td></tr><tr><td class="sen">Last week an interviewer from the local paper came to see us.</td><td class="gram"><b>an interviewer from the local paper</b>（from 短语作定语）· <b>came to see us</b>（目的）</td></tr><tr><td class="sen">She asked an adult helper why he joined.</td><td class="gram"><b>asked an adult helper why he joined</b>（ask sb why，why 作宾语）</td></tr><tr><td class="sen">"I want my son to grow up familiar with giving, not just receiving," he said.</td><td class="gram">引语：<b>want my son to grow up familiar with giving, not just receiving</b>：want sb to do + grow up + be familiar with + 动名词对照</td></tr><tr><td class="sen">We collect books, clothes, toys, etc. Her article called our club a small light in the town.</td><td class="gram"><b>books, clothes, toys, etc.</b>（etc. 表列举未尽）· <b>Her article called our club a small light</b>：call + 宾语 + 名词（宾补）</td></tr></tbody></table>
+<h3>普通学生也够了</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">We are ordinary students, and that is enough.</td><td class="gram"><b>are ordinary students</b> · <b>and that is enough</b>（that 指前面整件事）</td></tr><tr><td class="sen">If you want to join us, just come along on Saturday morning.</td><td class="gram"><b>If you want to join us</b> 条件从句 · <b>just come along</b>（祈使句 + come along 一起来）</td></tr><tr><td class="sen">Ever since I started, I have felt happier.</td><td class="gram"><b>Ever since I started</b>：ever since 引导时间从句，主句用<b>现在完成时</b> · <b>I have felt happier</b>（比较级）</td></tr><tr><td class="sen">Success for us is not a big word; it is one old lady's smile at the door.</td><td class="gram">Success for us is not a big word（否定表语）· <b>it is one old lady's smile at the door</b> · 分号对比收尾（成功不是大词，而是一个笑容）</td></tr></tbody></table>
+</section>
+<section class="sec"><h2><span class="no">二</span>固定搭配分类整理</h2>
+<h3>① 动词短语（公益与活动）</h3>
+<table><thead><tr><th style="width:36%">短语</th><th style="width:26%">释义</th><th style="width:38%">文中语境</th></tr></thead><tbody><tr><td><b>start a club</b></td><td>创办社团</td><td class="sen">started a small charity club</td></tr><tr><td><b>make a difference</b></td><td>带来改变；起作用</td><td class="sen">to make a difference in our town</td></tr><tr><td><b>sign up</b></td><td>报名参加</td><td class="sen">only five of us signed up</td></tr><tr><td><b>put up</b></td><td>张贴；搭起</td><td class="sen">put up an advertisement on the wall</td></tr><tr><td><b>be willing to do</b></td><td>愿意做</td><td class="sen">they were willing to join</td></tr><tr><td><b>call sb + 名词</b></td><td>称某人为…</td><td class="sen">call us friends / called our club a small light</td></tr><tr><td><b>help out</b></td><td>帮忙</td><td class="sen">We help out in the garden.</td></tr><tr><td><b>provide sth for sb</b></td><td>为某人提供</td><td class="sen">provide tea for everyone</td></tr><tr><td><b>hand out</b></td><td>分发</td><td class="sen">handed out tickets at the gate</td></tr><tr><td><b>raise money</b></td><td>筹款</td><td class="sen">Our talent show raised three thousand yuan.</td></tr><tr><td><b>go missing</b></td><td>失踪</td><td class="sen">a child went missing</td></tr><tr><td><b>donate sth to</b></td><td>把…捐给</td><td class="sen">donate old books to a primary school</td></tr><tr><td><b>be worth doing</b></td><td>值得做</td><td class="sen">it must be worth doing</td></tr><tr><td><b>be on the go</b></td><td>忙个不停</td><td class="sen">We are on the go every weekend.</td></tr><tr><td><b>grow up</b></td><td>长大</td><td class="sen">my son to grow up familiar with giving</td></tr><tr><td><b>come along</b></td><td>一起来</td><td class="sen">just come along on Saturday morning</td></tr></tbody></table>
+<h3>② 介词短语与表语结构</h3>
+<table><thead><tr><th style="width:52%">搭配</th><th style="width:48%">释义</th></tr></thead><tbody><tr><td><b>in our town</b></td><td>在我们镇上</td></tr><tr><td><b>between twelve and fifteen</b></td><td>十二到十五岁之间</td></tr><tr><td><b>near the river</b></td><td>在河边</td></tr><tr><td><b>at the door</b></td><td>在门口</td></tr><tr><td><b>full of laughter</b></td><td>充满欢笑</td></tr><tr><td><b>in the stadium</b></td><td>在体育场</td></tr><tr><td><b>at the gate</b></td><td>在大门口</td></tr><tr><td><b>in six hours</b></td><td>在六小时之内</td></tr><tr><td><b>in the hills</b></td><td>在山区</td></tr><tr><td><b>in need</b></td><td>需要帮助的</td></tr><tr><td><b>most of all</b></td><td>最重要的是（插入语）</td></tr></tbody></table>
+<h3>③ 数量、程度与否定</h3>
+<table><thead><tr><th style="width:52%">结构</th><th style="width:48%">用法</th></tr></thead><tbody><tr><td><b>only five of us</b></td><td>我们中只有五个</td></tr><tr><td><b>most of + 复数</b></td><td>…中的大多数（谓语用复数）</td></tr><tr><td><b>every + 单数</b></td><td>每一个（every cage has）</td></tr><tr><td><b>three thousand yuan</b></td><td>三千元（数量 + 单位）</td></tr><tr><td><b>the most photos</b></td><td>最多的照片（最高级）</td></tr><tr><td><b>more than</b></td><td>比…更；不止</td></tr><tr><td><b>not just receiving</b></td><td>不只是接受（not just + doing）</td></tr></tbody></table>
+<h3>④ 连接词与句式骨架</h3>
+<table><thead><tr><th style="width:52%">结构</th><th style="width:48%">功能</th></tr></thead><tbody><tr><td><b>不定式作同位语</b></td><td>one aim: to make a difference</td></tr><tr><td><b>It takes + 名词 + to do</b></td><td>It takes effort to remember forty names.</td></tr><tr><td><b>be worth doing</b></td><td>must be worth doing</td></tr><tr><td><b>ever since + 从句</b></td><td>主句用现在完成时</td></tr><tr><td><b>call / find + 宾语 + 名词</b></td><td>call us friends / found every child a seat</td></tr><tr><td><b>定语从句 that</b></td><td>the one that helps people in need most</td></tr><tr><td><b>比较级 + than 从句</b></td><td>greater than we think</td></tr><tr><td><b>if + 从句</b></td><td>If you want to join us, just come along.</td></tr><tr><td><b>分号对比</b></td><td>Success is not a big word; it is a smile.</td></tr></tbody></table>
+</section>
+<section class="sec"><h2><span class="no">三</span>语法核心总结</h2><h3>时态与情态</h3>
+<table><thead><tr><th style="width:22%">项目</th><th style="width:32%">分布</th><th style="width:46%">典型例句</th></tr></thead><tbody><tr><td><span class="tag g">一般现在时</span></td><td>主体：介绍社团的日常做法</td><td class="sen">go / help out / provide / are on the go</td></tr><tr><td><span class="tag g">一般过去时</span></td><td>上个月义卖、上周采访等具体活动</td><td class="sen">started / held / sang / handed / raised</td></tr><tr><td><span class="tag g">现在完成时</span></td><td>2 处：从过去延续到现在</td><td class="sen">has flown to the Philippines / I have felt happier</td></tr><tr><td><span class="tag g">情态动词</span></td><td>must / be willing to</td><td class="sen">help must be practical / willing to join</td></tr></tbody></table>
+<p style="font-size:14px;color:#4a5a63">公益类演讲的时态很好记：讲<b>常规做法</b>用一般现在时（每周六去养老院），讲<b>具体某次活动</b>用一般过去时（上个月的义卖），讲<b>延续至今的变化</b>用现在完成时（“自从开始做，我变得更快乐了”）。</p>
+<h3>从句与非谓语</h3>
+<table><thead><tr><th style="width:32%">结构</th><th style="width:12%">数量</th><th style="width:56%">文例</th></tr></thead><tbody><tr><td>It takes + 名词 + to do</td><td>1</td><td class="sen">It takes effort to remember forty names.</td></tr><tr><td>be worth doing</td><td>1</td><td class="sen">it must be worth doing</td></tr><tr><td>ever since + 从句（配现在完成时）</td><td>1</td><td class="sen">Ever since I started, I have felt happier.</td></tr><tr><td>call + 宾语 + 名词</td><td>2</td><td class="sen">the elderly people call us friends / called our club a small light</td></tr><tr><td>find sb sth 双宾语</td><td>1</td><td class="sen">found every child a seat</td></tr><tr><td>that 定语从句</td><td>1</td><td class="sen">the one that helps people in need most</td></tr><tr><td>比较级 + than 从句</td><td>2</td><td class="sen">greater than we think</td></tr><tr><td>宾语从句</td><td>4</td><td class="sen">said they were willing to join / says help must be practical</td></tr><tr><td>不定式作同位语</td><td>1</td><td class="sen">one aim: to make a difference</td></tr><tr><td>动名词作主语</td><td>1</td><td class="sen">Life-saving is a team sport</td></tr><tr><td>if 条件从句</td><td>1</td><td class="sen">If you want to join us, just come along.</td></tr><tr><td>现在完成时</td><td>2</td><td class="sen">has flown to the Philippines and to Argentina</td></tr></tbody></table>
+<h3>统计</h3><div class="sum-grid">
+<div class="sum-item"><div class="label">时态</div><div class="value">3 种（现在 / 过去 / 现在完成）</div></div>
+<div class="sum-item"><div class="label">句式</div><div class="value">It takes … to do、be worth doing、call/find + 宾语 + 名词</div></div>
+<div class="sum-item"><div class="label">从句</div><div class="value">2 类 5 处（宾语从句 4 / 定语从句 1）</div></div>
+<div class="sum-item"><div class="label">非谓语</div><div class="value">动名词 2 处（作主语、be worth doing）＋ 不定式 3 处</div></div>
+</div>
+<h3>备考要点</h3><ul>
+<li><b>It takes + 时间/努力 + to do</b>：It takes effort to remember forty names.（＝Remembering forty names takes effort.）</li>
+<li><b>be worth doing</b>：worth 后接动名词，用主动形式表被动含义（The book is worth reading）。</li>
+<li><b>ever since</b>：引导时间从句，主句必须用现在完成时（Ever since I started, I have felt happier）。</li>
+<li><b>call / find + 宾语 + 名词</b>：名词作宾补时不加 as（call us friends，不说 call us as friends）。</li>
+<li><b>raise 与 rise</b>：raise 及物（raise money 筹款），rise 不及物（The sun rises）。</li>
+<li><b>in + 时间段</b>：表示“在…之内”（found him in six hours），与 after（…之后）不同。</li>
+<li><b>go missing / go bad / go wrong</b>：go + 形容词表状态变化，是常见的系表结构。</li>
+</ul></section>
+<footer>© 2026 两英豆豆教练 · 八年级下册 · 语法精读分析</footer>
+  <nav class="page-footer" aria-label="页面导航">
+  <a href="index.html" class="home">🏠 返回主页</a>
+  <a href="8b-unit8.html" class="follow">🎧 跟读练习</a>
+  <a href="8b-unit8-oral-test.html" class="oral">🎤 口语测评</a>
+  <a href="8b-unit8-spelling.html" class="spelling">✏️ 拼写练习</a>
+</nav>
+</div>
+</body></html>

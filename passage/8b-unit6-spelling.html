@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Crossing Cultures · 单词拼写练习</title>
+<style>
+  :root{--bg:#eef4f0;--card:#ffffff;--ink:#22303a;--muted:#6b7c86;--red:#e53935;--accent:#2e9e6b;--accent2:#3bb98a;--line:#e9efe9;--soft:#f4f9f6;}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;padding-bottom:84px;-webkit-font-smoothing:antialiased;}
+  header{background:linear-gradient(135deg,#2e9e6b,#3bb98a);color:#fff;padding:16px 14px 12px;text-align:center;box-shadow:0 2px 10px rgba(46,158,107,.25);}
+  header h1{margin:0;font-size:19px;font-weight:700;letter-spacing:.5px;}
+  header p{margin:4px 0 0;font-size:12px;opacity:.92;}
+  .bar{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:11px;flex-wrap:wrap;}
+  .timer{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.85);border-radius:20px;padding:6px 14px;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;}
+  .toggle-btn{min-height:38px;padding:0 15px;border:1.5px solid rgba(255,255,255,.85);background:rgba(255,255,255,.16);color:#fff;border-radius:20px;font-size:13px;font-weight:600;cursor:pointer;transition:background .2s,transform .08s;}
+  .toggle-btn:active{transform:scale(.97);}
+  .toggle-btn.active{background:#fff;color:var(--accent);border-color:#fff;}
+  .wrap{max-width:760px;margin:0 auto;padding:14px 12px 8px;}
+  .tip{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:13px;color:var(--muted);}
+  .tip b{color:var(--accent);}
+  .card{background:var(--card);border-radius:14px;padding:14px 16px 16px;margin:0 0 14px;box-shadow:0 3px 14px rgba(30,50,40,.07);border:1px solid var(--line);}
+  .card-head{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+  .seq{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#2e9e6b,#3bb98a);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(46,158,107,.25);}
+  .btn-play{flex:0 0 auto;min-height:34px;padding:0 14px;border:none;border-radius:18px;background:var(--accent);color:#fff;font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:transform .08s,filter .2s;}
+  .btn-play:active{transform:scale(.97);}
+  .btn-play:hover{filter:brightness(1.05);}
+  .en-sentence{font-size:16.5px;padding:6px 2px;}
+  @media (min-width:760px){.en-sentence{font-size:17.5px;}}
+  .blank{display:inline-flex;flex-direction:column;vertical-align:baseline;margin:0 2px;}
+  .spell{width:7.5em;min-width:64px;padding:4px 8px;border:1.5px solid var(--accent);border-radius:8px;font-size:15px;text-align:center;color:var(--ink);background:#fff;outline:none;transition:border-color .15s,box-shadow .15s;font-family:inherit;}
+  .spell:focus{border-color:var(--accent2);box-shadow:0 0 0 3px rgba(46,158,107,.15);}
+  .spell.correct{border-color:#2e9e6b;background:#eafaf1;color:#1f7d56;}
+  .spell.wrong{border-color:var(--red);background:#fdecec;color:var(--red);}
+  .blank-hint{font-size:12px;color:var(--muted);text-align:center;margin-top:2px;line-height:1.4;display:none;}
+  .blank-hint .ph{color:var(--red);font-family:"Arial",sans-serif;}
+  .fixed-bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-top:1px solid var(--line);box-shadow:0 -3px 14px rgba(30,50,40,.08);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;max-width:760px;margin:0 auto;}
+  .fixed-bar .fbtn{flex:1;min-height:46px;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:transform .08s,filter .2s;}
+  .fixed-bar .fbtn:active{transform:scale(.97);}
+  .fbtn-submit{background:linear-gradient(135deg,#2e9e6b,#3bb98a);color:#fff;box-shadow:0 4px 12px rgba(46,158,107,.22);}
+  .fbtn-book{background:#fff;color:var(--accent);border:1.5px solid var(--accent);flex:0 0 auto;min-width:120px;}
+  .fbtn-reset{background:#fff;color:var(--muted);border:1.5px solid var(--line);flex:0 0 auto;min-width:84px;}
+  .report{background:var(--card);border-radius:14px;padding:16px 16px 18px;margin:0 0 14px;box-shadow:0 3px 14px rgba(30,50,40,.07);border:1px solid var(--line);}
+  .report h2{font-size:17px;color:var(--accent);margin:0 0 12px;padding-left:10px;border-left:4px solid var(--accent);}
+  .stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+  .stat{flex:1 1 30%;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;}
+  .stat .num{font-size:22px;font-weight:800;color:var(--accent);line-height:1.1;}
+  .stat .lab{font-size:12px;color:var(--muted);margin-top:2px;}
+  .stat.bad .num{color:var(--red);}
+  .wrong-card{border:1px solid #f4d3d3;background:#fff7f7;border-radius:12px;padding:12px 14px;margin:0 0 12px;}
+  .wrong-sentence{font-size:16px;line-height:1.85;margin-bottom:8px;}
+  .err-word{color:var(--red);font-weight:800;border-bottom:2px solid var(--red);padding:0 2px;}
+  .wrong-detail{font-size:13.5px;color:#5a4a4a;}
+  .wrong-detail .correct{color:var(--red);font-weight:700;}
+  .wrong-detail .your{color:var(--red);}
+  .add-book{margin-top:10px;min-height:36px;padding:0 14px;border:1.5px solid var(--accent);background:#fff;color:var(--accent);border-radius:18px;font-size:13px;font-weight:700;cursor:pointer;transition:transform .08s,background .2s;}
+  .add-book:active{transform:scale(.97);}
+  .add-book.added{background:var(--accent);color:#fff;cursor:default;}
+  .report-actions{display:flex;gap:10px;margin-top:6px;}
+  .report-actions button{flex:1;min-height:44px;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;}
+  .btn-retry{background:var(--accent);color:#fff;}
+  .all-correct{background:#eafaf1;border:1px solid #bfe9cf;color:#1f7d56;border-radius:12px;padding:14px;text-align:center;font-size:15px;font-weight:700;}
+  .modal{position:fixed;inset:0;background:rgba(20,40,30,.5);display:none;align-items:flex-start;justify-content:center;padding:24px 12px;z-index:50;overflow:auto;}
+  .modal.show{display:flex;}
+  .book-panel{background:#fff;border-radius:16px;max-width:680px;width:100%;padding:18px 18px 20px;box-shadow:0 10px 40px rgba(0,0,0,.2);}
+  .book-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+  .book-head h3{margin:0;font-size:17px;color:var(--accent);}
+  .book-close{border:none;background:var(--soft);color:var(--muted);border-radius:10px;min-width:36px;min-height:36px;font-size:18px;cursor:pointer;}
+  .book-tools{display:flex;gap:10px;margin-bottom:12px;}
+  .book-tools button{flex:1;min-height:40px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;border:1.5px solid var(--accent);}
+  .btn-print{background:var(--accent);color:#fff;}
+  .btn-clear{background:#fff;color:var(--red);border-color:#f0b9b9;}
+  .book-list{max-height:60vh;overflow:auto;}
+  .book-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;}
+  .book-item .bi-word{font-size:16px;font-weight:700;color:var(--ink);min-width:84px;}
+  .book-item .bi-ph{color:var(--red);font-family:"Arial",sans-serif;font-size:13px;}
+  .book-item .bi-gloss{color:var(--muted);font-size:13px;flex:1;}
+  .book-item .bi-del{border:none;background:#fdecec;color:var(--red);border-radius:8px;min-width:34px;min-height:34px;font-size:16px;cursor:pointer;}
+  .book-empty{text-align:center;color:var(--muted);padding:28px 10px;font-size:14px;}
+  
+  
+  
+  @media print{
+    body{padding:0;background:#fff;}
+    body *{visibility:hidden;}
+    #bookModal,#bookModal *{visibility:visible;}
+    #bookModal{position:absolute;inset:0;display:flex!important;background:#fff;padding:0;align-items:flex-start;}
+    .book-panel{box-shadow:none;max-width:none;width:100%;}
+    .book-tools,.book-close{display:none!important;}
+    .book-item{border:1px solid #ccc;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  }
+  /* 底部导航：返回主页 / 语法解读 / 口语测评 / 拼写练习 */
+  .page-footer{
+    max-width:760px;
+    margin:18px auto calc(96px + env(safe-area-inset-bottom));
+    padding:14px 12px 18px;
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+  }
+  .page-footer a{
+    flex:1 1 130px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:42px;padding:10px 14px;border-radius:14px;font-size:14px;font-weight:700;
+    text-decoration:none;color:#fff;background:linear-gradient(135deg,#2e9e6b,#3bb98a);
+    box-shadow:0 4px 12px rgba(46,158,107,.18);transition:transform .15s,box-shadow .15s;
+    -webkit-tap-highlight-color:transparent;white-space:nowrap;
+  }
+  .page-footer a:active{transform:scale(.97);}
+  .page-footer a.home,
+  .page-footer a.grammar,
+  .page-footer a.oral,
+  .page-footer a.follow,
+  .page-footer a.spelling{
+    background:#fff;color:#2e9e6b;border:1.5px solid #2e9e6b;
+    box-shadow:0 2px 6px rgba(46,158,107,.10);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Unit 6 · 单词拼写练习</h1>
+  <p>人教版八年级下册 · 汕头 2027 中考 · 美式女声听音拼写</p>
+  <div class="bar">
+    <span class="timer">⏱ 用时 <b id="timer">00:00</b></span>
+    <button class="toggle-btn" id="btnPh" type="button">音标提示</button>
+    <button class="toggle-btn" id="btnGloss" type="button">释义提示</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="tip">每句生词已隐藏，请在空格中拼写；点击 <b>▶ 播放</b> 听句子语音；顶部标签可切换<b>音标/释义</b>提示。全部完成后点击底部<b>提交</b>出具报告。</div>
+  <div id="content"></div>
+  <div id="reportArea"></div>
+</div>
+
+<div class="fixed-bar">
+  <button class="fbtn fbtn-reset" id="btnReset" type="button">重置</button>
+  <button class="fbtn fbtn-book" id="btnBook" type="button">📒 错词本 (0)</button>
+  <button class="fbtn fbtn-submit" id="btnSubmit" type="button">提交</button>
+</div>
+
+<!-- 错词本弹窗 -->
+<div class="modal" id="bookModal" aria-hidden="true">
+  <div class="book-panel">
+    <div class="book-head">
+      <h3>📒 错词本</h3>
+      <button class="book-close" id="bookClose" type="button">×</button>
+    </div>
+    <div class="book-tools">
+      <button class="btn-print" id="btnPrint" type="button">💻 打印</button>
+      <button class="btn-clear" id="btnClear" type="button">🗑 清空</button>
+    </div>
+    <div class="book-list" id="bookList"></div>
+  </div>
+</div>
+
+<!-- 底部导航：返回主页 / 语法解读 / 口语测评 / 拼写练习 -->
+<nav class="page-footer" aria-label="页面导航">
+  <a href="index.html" class="home">🏠 返回主页</a>
+  <a href="8b-unit6.html" class="follow">🎧 跟读练习</a>
+  <a href="8b-unit6-grammar.html" class="grammar">📖 语法解读</a>
+  <a href="8b-unit6-oral-test.html" class="oral">🎤 口语测评</a>
+</nav>
+
+<script>
+"use strict";
+const DATA = {"sentences": [{"seq": 1,"spoken": "Last month our school held an exchange week, and students from Türkiye, Mexico, Peru and Germany came to visit us.","display": "Last month our school held an exchange week, and students from \u000167\u0002, \u000168\u0002, \u000169\u0002 and \u000170\u0002 came to visit us.","widxs": [67,68,69,70]},{"seq": 2,"spoken": "My new friend Kaito from Japan bowed when we met.","display": "My new friend \u000165\u0002 from Japan bowed when we met.","widxs": [65]},{"seq": 3,"spoken": "A girl from Paris gave me a light kiss on both cheeks, and I was so embarrassed that I did not know where to look.","display": "A girl from \u000171\u0002 gave me a light \u00015\u0002 on both \u00016\u0002, and I was so \u00018\u0002 that I did not know where to look.","widxs": [71,5,6,8]},{"seq": 4,"spoken": "A boy from India put his palms together and said, \"Namaste!\"","display": "A boy from India put his \u000114\u0002 together and said, \"\u000115\u0002!\"","widxs": [14,15]},{"seq": 5,"spoken": "My Asian classmates laughed at my red face.","display": "My \u000152\u0002 classmates laughed at my red face.","widxs": [52]},{"seq": 6,"spoken": "I answered with a polite shake, because that is what we do here.","display": "I answered with a polite \u00010\u0002, because that is what we do here.","widxs": [0]},{"seq": 7,"spoken": "Some of these greetings looked uncommon to me, and some were really confusing.","display": "Some of these greetings looked \u000113\u0002 to me, and some were really \u000120\u0002.","widxs": [13,20]},{"seq": 8,"spoken": "But none of them was rude.","display": "But none of them was \u000112\u0002.","widxs": [12]},{"seq": 9,"spoken": "A fist bump, a warm hug, a quick touch of hands, every country has its own way.","display": "A \u00013\u0002 \u00012\u0002, a warm \u00017\u0002, a quick touch of hands, every country has its own way.","widxs": [3,2,7]},{"seq": 10,"spoken": "A greeting also gives a first impression.","display": "A greeting also gives a first \u000162\u0002.","widxs": [62]},{"seq": 11,"spoken": "Do not rub your eyes or turn your back while someone is speaking to you.","display": "Do not \u00014\u0002 your eyes or turn your back while someone is speaking to you.","widxs": [4]},{"seq": 12,"spoken": "It is improper to look at your phone when a guest is talking.","display": "It is \u000148\u0002 to look at your phone when a guest is talking.","widxs": [48]},{"seq": 13,"spoken": "In China we use chopsticks, and we put serving chopsticks on the table for our guests.","display": "In China we use \u000127\u0002, and we put \u000128\u0002 on the table for our guests.","widxs": [27,28]},{"seq": 14,"spoken": "A serving spoon sits beside every dish.","display": "A \u000126\u0002 spoon sits beside every dish.","widxs": [26]},{"seq": 15,"spoken": "In India many people eat with their fingers, so a fork is not always needed.","display": "In India many people eat with their fingers, so a \u000116\u0002 is not always needed.","widxs": [16]},{"seq": 16,"spoken": "The Indian curry was wonderful, but I was confused about which hand to use.","display": "The \u000117\u0002 \u000111\u0002 was wonderful, but I was \u00019\u0002 about which hand to use.","widxs": [17,11,9]},{"seq": 17,"spoken": "Table manners are deeply cultural.","display": "\u000119\u0002 are deeply \u000132\u0002.","widxs": [19,32]},{"seq": 18,"spoken": "You should sit up and keep your elbows off the table.","display": "You should \u000123\u0002 and \u000124\u0002 your \u000125\u0002 off the table.","widxs": [23,24,25]},{"seq": 19,"spoken": "Unless you know the custom, watch what others do and follow them.","display": "\u000121\u0002 you know the \u000134\u0002, watch what others do and follow them.","widxs": [21,34]},{"seq": 20,"spoken": "That is the proper way to behave.","display": "That is the \u000122\u0002 way to behave.","widxs": [22]},{"seq": 21,"spoken": "On the last evening our teacher talked about food traditions.","display": "On the last evening our teacher talked about food \u000153\u0002.","widxs": [53]},{"seq": 22,"spoken": "\"It is an occasion for people to meet.\"","display": "\"It is an \u000135\u0002 for people to meet.\"","widxs": [35]},{"seq": 23,"spoken": "My friend Marie wore a white blouse and behaved nicely and spoke in a friendly manner all evening.","display": "My friend \u000166\u0002 wore a white \u000137\u0002 and behaved \u000136\u0002 and spoke in a friendly \u000118\u0002 all evening.","widxs": [66,37,36,18]},{"seq": 24,"spoken": "She is a private person, so I did not ask whether she was married.","display": "She is a \u000138\u0002 person, so I did not ask \u000139\u0002 she was \u000140\u0002.","widxs": [38,39,40]},{"seq": 25,"spoken": "Firstly, use a correct title and the person's full name.","display": "\u000154\u0002, use a \u000145\u0002 title and the person's full name.","widxs": [54,45]},{"seq": 26,"spoken": "Secondly, keep the main point short.","display": "\u000155\u0002, keep the \u000160\u0002 point short.","widxs": [55,60]},{"seq": 27,"spoken": "Thirdly, choose the right sign-off: \"Yours sincerely\" for a formal letter, and \"Cheers\" for a friend.","display": "\u000156\u0002, choose the right \u000159\u0002: \"Yours sincerely\" for a \u000110\u0002 letter, and \"\u000163\u0002\" for a friend.","widxs": [56,59,10,63]},{"seq": 28,"spoken": "If you receive an email, answer it within a day.","display": "If you \u000158\u0002 an email, answer it within a day.","widxs": [58]},{"seq": 29,"spoken": "In France I learned to say \"Merci\" for \"thank you\" and \"Au revoir\" when I left a shop.","display": "In France I learned to say \"\u000141\u0002\" for \"thank you\" and \"\u000143\u0002\" when I left a shop.","widxs": [41,43]},{"seq": 30,"spoken": "A kind word will go a long way, even if your accent is not perfect.","display": "A kind word will \u000142\u0002, even if your accent is not perfect.","widxs": [42]},{"seq": 31,"spoken": "Clothes can send a false message too.","display": "Clothes can send a \u000161\u0002 message too.","widxs": [61]},{"seq": 32,"spoken": "Jeans are fine at a picnic but strange at a wedding.","display": "\u000149\u0002 are fine at a picnic but strange at a wedding.","widxs": [49]},{"seq": 33,"spoken": "Informal language is fine with friends, but it may seem rude in a letter to a stranger.","display": "\u000147\u0002 language is fine with friends, but it may seem rude in a letter to a stranger.","widxs": [47]},{"seq": 34,"spoken": "Taking photos of people without asking is unsafe and unkind.","display": "Taking photos of people without asking is \u000146\u0002 and unkind.","widxs": [46]},{"seq": 35,"spoken": "Ji-Hoon comes from Korea.","display": "\u000164\u0002 comes from Korea.","widxs": [64]},{"seq": 36,"spoken": "\"When you marry,\" he said, \"you will bow to your parents and thank them.\"","display": "\"When you \u000150\u0002,\" he said, \"you will \u00011\u0002 to your parents and thank them.\"","widxs": [50,1]},{"seq": 37,"spoken": "I want to congratulate our English teacher.","display": "I want to \u000151\u0002 our English teacher.","widxs": [51]},{"seq": 38,"spoken": "She planned everything correctly, and not one guest felt lost.","display": "She planned everything \u000157\u0002, and not one guest felt lost.","widxs": [57]},{"seq": 39,"spoken": "We did not always understand each other, but now I am used to the mix of languages, and I like it.","display": "We did not always understand each other, but now I \u000131\u0002 the mix of languages, and I like it.","widxs": [31]},{"seq": 40,"spoken": "Surprising as it may seem, the embarrassing moments taught me the most.","display": "\u000129\u0002 as it may seem, the \u000130\u0002 moments taught me the most.","widxs": [29,30]},{"seq": 41,"spoken": "I still hear from Marie now and then.","display": "I still \u000133\u0002 Marie now and then.","widxs": [33]},{"seq": 42,"spoken": "When we get along, the world becomes a smaller and warmer place.","display": "When we \u000144\u0002, the world becomes a smaller and warmer place.","widxs": [44]}],"words": [{"word": "shake","ph": "/ʃeɪk/","gloss": "v. & n. 与（某人）握手；摇动；奶昔（过去式 shook /ʃʊk/，过去分词 shaken /ˈʃeɪkən/）"},{"word": "bow","ph": "/baʊ/","gloss": "v. & n. 鞠躬"},{"word": "bump","ph": "/bʌmp/","gloss": "v. & n. 碰；撞；碰撞；（撞击造成的）肿块"},{"word": "fist","ph": "/fɪst/","gloss": "n. 拳头"},{"word": "rub","ph": "/rʌb/","gloss": "v. 摩擦；揉"},{"word": "kiss","ph": "/kɪs/","gloss": "v. & n. 亲吻；吻"},{"word": "cheeks","ph": "/tʃiːk/","gloss": "n. 脸颊（原形：cheek）"},{"word": "hug","ph": "/hʌɡ/","gloss": "v. & n. 拥抱"},{"word": "embarrassed","ph": "/ɪmˈbærəst/","gloss": "adj. 尴尬的"},{"word": "confused","ph": "/kənˈfjuːzd/","gloss": "adj. 困惑的"},{"word": "formal","ph": "/ˈfɔːml/","gloss": "adj. 正式的"},{"word": "curry","ph": "/ˈkʌri/","gloss": "n. 咖喱菜"},{"word": "rude","ph": "/ruːd/","gloss": "adj. 粗鲁的"},{"word": "uncommon","ph": "/ʌnˈkɒmən/","gloss": "adj. 罕见的；不寻常的"},{"word": "palms","ph": "/pɑːm/","gloss": "n. 手掌（原形：palm）"},{"word": "Namaste","ph": "/nɑːˈmɑːste/","gloss": "interj. 有礼了（印度人行合十礼时口中所念之词）"},{"word": "fork","ph": "/fɔːk/","gloss": "n. 叉子"},{"word": "Indian","ph": "/ˈɪndiən/","gloss": "adj. & n. 印度的；印度人的；印度人"},{"word": "manner","ph": "/ˈmænə(r)/","gloss": "n. 方式；礼仪（复数 manners）"},{"word": "Table manners","ph": "/ˈteɪbl ˌmænəz/","gloss": "n. 餐桌礼仪"},{"word": "confusing","ph": "/kənˈfjuːzɪŋ/","gloss": "adj. 令人困惑的；难以理解的"},{"word": "Unless","ph": "/ənˈles/","gloss": "conj. 除非；如果不"},{"word": "proper","ph": "/ˈprɒpə(r)/","gloss": "adj. 恰当的；正确的"},{"word": "sit up","ph": "/ˌsɪt ˈʌp/","gloss": "phr. 坐直"},{"word": "keep","ph": "","gloss": "phr. 使不碰到；使避开（原形：keep … off）"},{"word": "elbows","ph": "/ˈelbəʊ/","gloss": "n. 肘；肘部（原形：elbow）"},{"word": "serving","ph": "/ˈsɜːvɪŋ/","gloss": "adj. & n. 分菜用的；一份食物"},{"word": "chopsticks","ph": "/ˈtʃɒpstɪk/","gloss": "n. 筷子（通常用复数）（原形：chopstick）"},{"word": "serving chopsticks","ph": "/ˈsɜːvɪŋ ˌtʃɒpstɪks/","gloss": "n. 公筷"},{"word": "Surprising","ph": "/səˈpraɪzɪŋ/","gloss": "adj. 出人意料的；令人吃惊的"},{"word": "embarrassing","ph": "/ɪmˈbærəsɪŋ/","gloss": "adj. 使人难堪的"},{"word": "am used to","ph": "","gloss": "phr. 习惯于（原形：be used to）"},{"word": "cultural","ph": "/ˈkʌltʃərəl/","gloss": "adj. 与文化有关的；文化的"},{"word": "hear from","ph": "/ˈhɪə(r) frəm/","gloss": "phr. 得到……消息"},{"word": "custom","ph": "/ˈkʌstəm/","gloss": "n. 习俗"},{"word": "occasion","ph": "/əˈkeɪʒn/","gloss": "n. 场合；重大活动"},{"word": "nicely","ph": "/ˈnaɪsli/","gloss": "adv. 漂亮地；令人愉快地"},{"word": "blouse","ph": "/blaʊz/","gloss": "n. （女式）衬衫或短上衣"},{"word": "private","ph": "/ˈpraɪvət/","gloss": "adj. 不喜欢谈论私事的；私人的"},{"word": "whether","ph": "/ˈweðə(r)/","gloss": "conj. 是否"},{"word": "married","ph": "/ˈmærid/","gloss": "adj. 已婚的；婚姻的"},{"word": "Merci","ph": "/merˈsiː/","gloss": "interj. 谢谢（法语）"},{"word": "go a long way","ph": "/ˌɡəʊ ə ˈlɒŋ weɪ/","gloss": "phr. 帮助很大"},{"word": "Au revoir","ph": "/ˌəʊ rəˈvwɑː(r)/","gloss": "phr. 再见（法语）"},{"word": "get along","ph": "/ˌɡet əˈlɒŋ/","gloss": "phr. 相处融洽；进展"},{"word": "correct","ph": "/kəˈrekt/","gloss": "adj. 正确的；恰当的"},{"word": "unsafe","ph": "/ʌnˈseɪf/","gloss": "adj. 不安全的；危险的"},{"word": "Informal","ph": "/ɪnˈfɔːml/","gloss": "adj. 非正式的"},{"word": "improper","ph": "/ɪmˈprɒpə(r)/","gloss": "adj. 不合适的"},{"word": "Jeans","ph": "/dʒiːnz/","gloss": "n. 牛仔裤（通常用复数）"},{"word": "marry","ph": "/ˈmæri/","gloss": "v. 结婚；娶；嫁"},{"word": "congratulate","ph": "/kənˈɡrætʃəleɪt/","gloss": "v. 祝贺"},{"word": "Asian","ph": "/ˈeɪʒn; ˈeɪʃn/","gloss": "adj. & n. 亚洲的；亚洲人"},{"word": "traditions","ph": "/trəˈdɪʃn/","gloss": "n. 传统（原形：tradition）"},{"word": "Firstly","ph": "/ˈfɜːstli/","gloss": "adv. 第一；首先"},{"word": "Secondly","ph": "/ˈsekəndli/","gloss": "adv. 第二；其次"},{"word": "Thirdly","ph": "/ˈθɜːdli/","gloss": "adv. 第三"},{"word": "correctly","ph": "/kəˈrektli/","gloss": "adv. 正确地；恰当地"},{"word": "receive","ph": "/rɪˈsiːv/","gloss": "v. 收到"},{"word": "sign-off","ph": "/ˈsaɪnɒf/","gloss": "n. （信件或广播的）结束语；收尾"},{"word": "main","ph": "/meɪn/","gloss": "adj. 主要的"},{"word": "false","ph": "/fɔːls/","gloss": "adj. 错误的；不真实的"},{"word": "impression","ph": "/ɪmˈpreʃn/","gloss": "n. 印象"},{"word": "Cheers","ph": "/tʃɪəz/","gloss": "interj. 再见；干杯"},{"word": "Ji-Hoon","ph": "/ˈdʒiːˌhuːn/","gloss": "n. 智勋（朝鲜或韩国人名）"},{"word": "Kaito","ph": "/ˈkaɪtəʊ/","gloss": "n. 海斗（日本人名）"},{"word": "Marie","ph": "/məˈriː/","gloss": "n. 玛丽"},{"word": "Türkiye","ph": "/ˈtʊəkijə/","gloss": "n. 土耳其"},{"word": "Mexico","ph": "/ˈmeksɪkəʊ/","gloss": "n. 墨西哥"},{"word": "Peru","ph": "/pəˈruː/","gloss": "n. 秘鲁"},{"word": "Germany","ph": "/ˈdʒɜːməni/","gloss": "n. 德国"},{"word": "Paris","ph": "/ˈpærɪs/","gloss": "n. 巴黎（法国首都）"}]};
+const WORDS = DATA.words;
+const SENTENCES = DATA.sentences;
+const UNIT = "8B Unit 6 · Crossing Cultures";
+const STORE_KEY = "spelling_wrongbook_v1";
+
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function appendLiteral(parent,text){var t=document.createElement("span");t.innerHTML=text;while(t.firstChild)parent.appendChild(t.firstChild);}
+
+/* ---------- 渲染句子 ---------- */
+const content=document.getElementById("content");
+const TOKEN_RE=/(\d+)/g;
+SENTENCES.forEach(function(s){
+  const card=document.createElement("div");card.className="card";
+  const head=document.createElement("div");head.className="card-head";
+  const seq=document.createElement("span");seq.className="seq";seq.textContent=s.seq;
+  const pbtn=document.createElement("button");pbtn.className="btn-play";pbtn.type="button";pbtn.textContent="▶ 播放";
+  pbtn.addEventListener("click",function(){playText(s.spoken);});
+  head.appendChild(seq);head.appendChild(pbtn);
+  const en=document.createElement("div");en.className="en-sentence";
+  const parts=s.display.split(TOKEN_RE);
+  parts.forEach(function(part,i){
+    if(i%2===1){
+      const widx=parseInt(part,10);
+      const blank=document.createElement("span");blank.className="blank";
+      const inp=document.createElement("input");inp.className="spell";inp.type="text";inp.autocomplete="off";inp.spellcheck=false;inp.dataset.w=widx;var _w=WORDS[widx];inp.style.width=(Math.max(7.5,Math.min(14,_w.word.length*0.52+2))).toFixed(2)+"em";
+      const hint=document.createElement("span");hint.className="blank-hint";hint.dataset.w=widx;
+      blank.appendChild(inp);blank.appendChild(hint);en.appendChild(blank);
+    }else{appendLiteral(en,part);}
+  });
+  card.appendChild(head);card.appendChild(en);content.appendChild(card);
+});
+
+/* ---------- 提示切换 ---------- */
+let showPh=false,showGloss=false;
+function updateHints(){
+  document.querySelectorAll(".blank-hint").forEach(function(el){
+    const w=WORDS[parseInt(el.dataset.w,10)];
+    let ph="",gl="";
+    if(showPh&&w.ph) ph='<span class="ph">'+escapeHtml(w.ph)+"</span>";
+    if(showGloss) gl='<span class="gl">'+escapeHtml(w.gloss)+"</span>";
+    const txt=ph+(ph&&gl?"  ·  ":"")+gl;
+    el.innerHTML=txt;
+    el.style.display=txt?"block":"none";
+  });
+}
+document.getElementById("btnPh").addEventListener("click",function(){showPh=!showPh;this.classList.toggle("active",showPh);updateHints();});
+document.getElementById("btnGloss").addEventListener("click",function(){showGloss=!showGloss;this.classList.toggle("active",showGloss);updateHints();});
+
+/* ---------- 语音播放 ---------- */
+const synth=window.speechSynthesis;
+function pickVoice(){
+  if(!synth)return null;
+  const vs=synth.getVoices()||[];
+  const en=vs.filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf("en")===0;});
+  if(!en.length)return null;
+  const fav=en.filter(function(v){const n=v.name.toLowerCase();return /female|samantha|zira|google us|karen|tessa|victoria|allison|aria/i.test(n)&&(v.lang.toLowerCase().indexOf("en-us")===0||v.default);});
+  if(fav.length)return fav[0];
+  const us=en.filter(function(v){return v.lang.toLowerCase()==="en-us";});
+  return us.length?us[0]:en[0];
+}
+function playText(text){
+  if(!synth){alert("当前浏览器不支持语音朗读（Web Speech API）。");return;}
+  synth.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang="en-US";const v=pickVoice();if(v)u.voice=v;
+  u.rate=0.92;u.pitch=1.05;
+  synth.speak(u);
+}
+if(synth&&typeof synth.onvoiceschanged!=="undefined"){synth.onvoiceschanged=function(){};}
+
+/* ---------- 计时 ---------- */
+const startTime=Date.now();
+let frozen=false;
+function fmt(ms){const s=Math.floor(ms/1000);const m=Math.floor(s/60);const r=s%60;return (m<10?"0":"")+m+":"+(r<10?"0":"")+r;}
+function tick(){if(frozen)return;document.getElementById("timer").textContent=fmt(Date.now()-startTime);}
+const timerId=setInterval(tick,1000);tick();
+
+/* ---------- 错词本 ---------- */
+function loadBook(){try{return JSON.parse(localStorage.getItem(STORE_KEY)||"[]");}catch(e){return [];}}
+function saveBook(b){localStorage.setItem(STORE_KEY,JSON.stringify(b));}
+function updateBookCount(){const n=loadBook().length;document.getElementById("btnBook").textContent="📒 错词本 ("+n+")";}
+function addToBook(idx){
+  const w=WORDS[idx];const book=loadBook();
+  if(book.some(function(x){return x.word===w.word;}))return false;
+  book.push({word:w.word,ph:w.ph,gloss:w.gloss,unit:UNIT,ts:Date.now()});
+  saveBook(book);updateBookCount();return true;
+}
+function renderBook(){
+  const book=loadBook();const list=document.getElementById("bookList");
+  if(!book.length){list.innerHTML='<div class="book-empty">错词本还是空的。在练习报告中点击“加入错词本”即可收录。</div>';return;}
+  let h="";
+  book.forEach(function(x){
+    h+='<div class="book-item"><span class="bi-word">'+escapeHtml(x.word)+'</span>'
+      +'<span class="bi-ph">'+escapeHtml(x.ph)+'</span>'
+      +'<span class="bi-gloss">'+escapeHtml(x.gloss)+'</span>'
+      +'<button class="bi-del" data-w="'+escapeHtml(x.word)+'" title="删除">×</button></div>';
+  });
+  list.innerHTML=h;
+}
+updateBookCount();
+const bookModal=document.getElementById("bookModal");
+document.getElementById("btnBook").addEventListener("click",function(){renderBook();bookModal.classList.add("show");bookModal.setAttribute("aria-hidden","false");});
+document.getElementById("bookClose").addEventListener("click",function(){bookModal.classList.remove("show");bookModal.setAttribute("aria-hidden","true");});
+bookModal.addEventListener("click",function(e){if(e.target===bookModal){bookModal.classList.remove("show");}});
+document.getElementById("btnPrint").addEventListener("click",function(){window.print();});
+document.getElementById("btnClear").addEventListener("click",function(){if(confirm("确定清空错词本？")){localStorage.removeItem(STORE_KEY);renderBook();updateBookCount();}});
+document.getElementById("bookList").addEventListener("click",function(e){const b=e.target.closest(".bi-del");if(!b)return;const w=b.dataset.w;const book=loadBook().filter(function(x){return x.word!==w;});saveBook(book);renderBook();updateBookCount();});
+
+/* ---------- 提交 ---------- */
+function sentenceOf(widx){for(let i=0;i<SENTENCES.length;i++){if(SENTENCES[i].widxs.indexOf(widx)>=0)return SENTENCES[i];}return null;}
+function renderRedSentence(s,redWidx){
+  const parts=s.display.split(TOKEN_RE);let html="";
+  parts.forEach(function(part,i){
+    if(i%2===1){const widx=parseInt(part,10);
+      if(widx===redWidx){html+='<span class="err-word">'+escapeHtml(WORDS[widx].word)+"</span>";}
+      else{html+=escapeHtml(WORDS[widx].word);}
+    }else{html+=escapeHtml(part);}
+  });
+  return html;
+}
+function submit(){
+  if(frozen)return;
+  frozen=true;clearInterval(timerId);
+  const elapsed=Date.now()-startTime;
+  const results=[];let correct=0;
+  WORDS.forEach(function(w,idx){
+    const inp=document.querySelector('.spell[data-w="'+idx+'"]');
+    const val=(inp?inp.value:"").trim().replace(/\s+/g," ");
+    const ans=w.word.trim().replace(/\s+/g," ");
+    const ok=val.length>0&&val.toLowerCase()===ans.toLowerCase();
+    if(inp){inp.classList.add(ok?"correct":"wrong");}
+    if(ok)correct++;else results.push({idx:idx,val:val});
+  });
+  const total=WORDS.length;const wrong=results.length;const acc=total?Math.round(correct/total*100):0;
+  const area=document.getElementById("reportArea");
+  let h='<div class="report"><h2>练习报告</h2>';
+  h+='<div class="stats">'
+    +'<div class="stat"><div class="num">'+fmt(elapsed)+'</div><div class="lab">用时</div></div>'
+    +'<div class="stat"><div class="num">'+total+'</div><div class="lab">总词数</div></div>'
+    +'<div class="stat"><div class="num">'+correct+'</div><div class="lab">正确</div></div>'
+    +'<div class="stat bad"><div class="num">'+wrong+'</div><div class="lab">错误</div></div>'
+    +'<div class="stat"><div class="num">'+acc+'%</div><div class="lab">正确率</div></div>'
+    +'</div>';
+  if(!wrong){
+    h+='<div class="all-correct">🎉 全部拼写正确！用时 '+fmt(elapsed)+'，正确率 100%。</div>';
+  }else{
+    h+='<div class="wrong-list">';
+    results.forEach(function(r){
+      const w=WORDS[r.idx];const s=sentenceOf(r.idx);
+      h+='<div class="wrong-card">';
+      h+='<div class="wrong-sentence">句'+s.seq+'：'+renderRedSentence(s,r.idx)+'</div>';
+      h+='<div class="wrong-detail">正确：<b class="correct">'+escapeHtml(w.word)+'</b>'
+        +' <span class="ph" style="color:#e53935;font-family:Arial">'+escapeHtml(w.ph)+'</span> '+escapeHtml(w.gloss)
+        +'<br>你的答案：<span class="your">'+(r.val?escapeHtml(r.val):"(空)")+'</span></div>';
+      h+='<button class="add-book" data-w="'+r.idx+'">＋ 加入错词本</button>';
+      h+='</div>';
+    });
+    h+='</div>';
+  }
+  h+='<div class="report-actions"><button class="btn-retry" id="btnRetry" type="button">↻ 重新练习</button></div>';
+  h+='</div>';
+  area.innerHTML=h;
+  area.scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.getElementById("btnSubmit").addEventListener("click",submit);
+document.getElementById("reportArea").addEventListener("click",function(e){
+  const rb=e.target.closest(".add-book");
+  if(rb&&!rb.classList.contains("added")){addToBook(parseInt(rb.dataset.w,10));rb.textContent="✓ 已加入错词本";rb.classList.add("added");}
+  const rt=e.target.closest("#btnRetry");
+  if(rt){location.reload();}
+});
+
+/* ---------- 重置 ---------- */
+document.getElementById("btnReset").addEventListener("click",function(){
+  if(frozen&&!confirm("当前已提交，重置将清空答案并重新计时，是否继续？"))return;
+  document.querySelectorAll(".spell").forEach(function(inp){inp.value="";inp.classList.remove("correct","wrong");});
+  document.getElementById("reportArea").innerHTML="";
+  if(frozen){location.reload();}
+});
+</script>
+</body>
+</html>

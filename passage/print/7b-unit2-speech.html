@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2ebd85">
+<title>七年级下册 Unit 2 英语演讲稿 · No Rules, No Order</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{
+    font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+    background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);
+    min-height:100vh;
+    padding:24px 14px 60px;
+    color:#33434b;
+    line-height:1.8;
+  }
+  .wrap{max-width:780px;margin:0 auto;}
+  header{
+    text-align:center;
+    background:linear-gradient(135deg,#35d29a,#2f9df0);
+    color:#fff;border-radius:18px;
+    padding:30px 22px 26px;
+    box-shadow:0 10px 30px rgba(47,157,240,.18);
+  }
+  header .badge{
+    display:inline-block;background:rgba(255,255,255,.22);
+    border-radius:999px;padding:4px 14px;font-size:12.5px;letter-spacing:1px;
+    margin-bottom:12px;
+  }
+  header h1{font-size:23px;margin-bottom:8px;}
+  header p{font-size:14px;opacity:.92;}
+  .speech{
+    background:#fff;border-radius:16px;
+    padding:34px 30px 30px;margin-top:20px;
+    box-shadow:0 4px 16px rgba(47,157,240,.08);
+    font-size:16.5px;letter-spacing:.2px;
+  }
+  .speech .title{font-size:19px;font-weight:700;color:#2f6ba3;text-align:center;margin-bottom:6px;}
+  .speech .greet{text-align:center;color:#8aa09a;font-size:14px;margin-bottom:18px;}
+  .speech p{margin:14px 0;text-align:left;}
+  .word{font-weight:700;color:#1f3a5c;}
+  .ref{color:#d4372a;font-size:13px;font-weight:600;white-space:normal;}
+  .ref .ipa{font-family:"Segoe UI",Georgia,serif;}
+  .trans{
+    background:#fff;border-radius:16px;padding:28px 30px;margin-top:16px;
+    box-shadow:0 4px 16px rgba(47,157,240,.08);
+  }
+  .trans .t-title{
+    font-size:15px;font-weight:700;color:#1fa873;
+    border-bottom:2px solid #d9f2e8;padding-bottom:8px;margin-bottom:12px;
+  }
+  .trans p{margin:12px 0;font-size:15px;color:#4a5a63;text-align:justify;}
+  .trans .t-greet{color:#8aa09a;text-align:center;font-size:13.5px;margin-bottom:14px;}
+  .note{
+    background:#fff8ef;border-left:4px solid #f5a623;
+    border-radius:0 10px 10px 0;padding:12px 16px;margin:16px 0 4px;
+    font-size:13px;line-height:1.9;color:#7a5b23;
+  }
+  footer{text-align:center;font-size:12px;color:#8aa09a;margin-top:28px;letter-spacing:1px;}
+  @media print{
+    body{background:#fff;padding:0;}
+    header{box-shadow:none;}
+    .speech,.trans{box-shadow:none;border:1px solid #ddd;}
+  }
+
+  /* 隐藏/显示音标注释切换按钮 */
+  .top-toggle{
+    margin-top:12px;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    min-height:38px;
+    padding:0 18px;
+    border:1.5px solid rgba(255,255,255,.85);
+    background:rgba(255,255,255,.16);
+    color:#fff;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    transition:background .2s,transform .08s;
+    touch-action:manipulation;
+    user-select:none;
+    -webkit-user-select:none;
+  }
+  .top-toggle:active{transform:scale(.97);}
+  @media (hover:hover){
+    .top-toggle:hover{background:rgba(255,255,255,.30);}
+  }
+  /* 一键隐藏红色音标词性释义小字（加粗单词保留） */
+  body.hide-ph .ref{display:none;}
+
+  .grammar-btn{display:block;text-align:center;margin:12px 0 0}
+  .grammar-btn a{display:inline-flex;align-items:center;gap:6px;padding:10px 26px;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border-radius:999px;font-size:13.5px;font-weight:600;text-decoration:none;box-shadow:0 4px 14px rgba(102,126,234,.25);transition:transform .08s}
+  .grammar-btn a:active{transform:scale(.97)}
+  @media(hover:hover){.grammar-btn a:hover{box-shadow:0 6px 20px rgba(102,126,234,.35)}}
+  @media print{.grammar-btn{display:none}}
+  /* 底部返回主页按钮（链接至 passage/index.html） */
+  .back-home{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    width:max-content;margin:18px auto 0;padding:12px 34px;
+    background:#fff;color:#1fa873;border:1.5px solid #2e9e6b;border-radius:14px;
+    font-size:14.5px;font-weight:700;text-decoration:none;
+    box-shadow:0 4px 12px rgba(46,158,107,.12);
+    transition:transform .15s;touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  }
+  .back-home:active{transform:scale(.97);}
+  /* 打印时隐藏返回主页按钮（纸面不留交互元素） */
+  @media print{.back-home{display:none!important}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">2026秋 · 人教新目标版（2024新版）· 汕头2027中考口语演讲</span>
+    <h1>英语演讲稿 · 七年级下册 Unit 2 No Rules, No Order</h1>
+    <p>全覆盖 59 个课标单词（加粗 + 红色音标 / 词性 / 释义）</p>
+      <button class="top-toggle" id="btnTogglePh" type="button">隐藏音标注释</button>
+</header>
+
+  <div class="speech">
+    <div class="title">No Rules, No Order</div>
+    <div class="greet">规则与秩序 · 好规则让班级更好</div>
+
+    <p>Good morning, my dear teachers and friends! Today my topic is <em>No Rules, No Order</em>. Every <span class="word">rule</span><span class="ref"> /ruːl/ n. 规则；规章</span> in our school has a reason, and good <span class="word">order</span><span class="ref"> /ˈɔːdə(r)/ n. &amp; v. 秩序；命令；点菜</span> makes our day easy. So we should <span class="word">follow</span><span class="ref"> /ˈfɒləʊ/ v. 遵循；跟随</span> them — not because we are afraid, but because we care.</p>
+
+    <p>Let me tell you about my worst morning. I was <span class="word">late for</span><span class="ref"> /ˌleɪt ˈfɔː(r)/ phr. 迟到</span> school, so I ran down the <span class="word">hallway</span><span class="ref"> /ˈhɔːlweɪ/ n. 走廊</span> with my <span class="word">jacket</span><span class="ref"> /ˈdʒækɪt/ n. 夹克衫；短上衣</span> open. When I got to the classroom, the bell had already gone. I did not <span class="word">arrive</span><span class="ref"> /əˈraɪv/ v. 到达</span> <span class="word">on time</span><span class="ref"> /ˌɒn ˈtaɪm/ phr. 准时</span>. That day I learned a lesson: getting up ten minutes earlier makes a big difference.</p>
+
+    <p>Rules start with small things. On Mondays we wear our school <span class="word">uniform</span><span class="ref"> /ˈjuːnɪfɔːm/ n. 校服；制服</span>. We do not <span class="word">litter</span><span class="ref"> /ˈlɪtə(r)/ v. &amp; n. 乱扔；垃圾</span>, and we keep our desks clean. We are <span class="word">polite</span><span class="ref"> /pəˈlaɪt/ adj. 有礼貌的</span> to our teachers, and we <span class="word">treat</span><span class="ref"> /triːt/ v. &amp; n. 对待；招待；治疗；款待</span> every classmate with <span class="word">respect</span><span class="ref"> /rɪˈspekt/ n. &amp; v. 尊敬</span>. <span class="word">If</span><span class="ref"> /ɪf/ conj. 如果</span> someone is in trouble, we give a hand.</p>
+
+    <p>In class we <span class="word">have to</span><span class="ref"> /ˈhæv tə/ phr. 不得不</span> listen carefully. We share <span class="word">everything</span><span class="ref"> /ˈevriθɪŋ/ pron. 每件事；一切</span> — books, pens and ideas. If you forget your ruler, I can <span class="word">lend</span><span class="ref"> /lend/ v. 借给；借出</span> you mine. <span class="word">Of course</span><span class="ref"> /əv ˈkɔːs/ phr. 当然</span>, I never take things without asking. We do not eat <span class="word">sweet</span><span class="ref"> /swiːt/ n. &amp; adj. 糖果；甜的</span> food in class, and we finish our <span class="word">snack</span><span class="ref"> /snæk/ n. 点心；小吃</span> during the break.</p>
+
+    <p>Phones are a big question. Our science teacher brings a <span class="word">mobile</span><span class="ref"> /ˈməʊbaɪl/ adj. 可移动的</span> robot to class, and we love it. But our <span class="word">mobile phone</span><span class="ref"> /ˌməʊbaɪl ˈfəʊn/ n. 手机</span> must stay in the bag. We <span class="word">turn off</span><span class="ref"> /ˌtɜːn ˈɒf/ phr. 关掉（水、电或煤气）</span> every phone before the lesson starts. At lunch we stand in a <span class="word">queue</span><span class="ref"> /kjuː/ n. 队</span>, and nobody tries to <span class="word">jump the queue</span><span class="ref"> /ˌdʒʌmp ðə ˈkjuː/ phr. 插队</span>. After lunch we do not <span class="word">feed</span><span class="ref"> /fiːd/ v. 喂养；饲养</span> the fish in the pond, and we <span class="word">leave</span><span class="ref"> /liːv/ v. 离开；留下</span> the dining hall clean.</p>
+
+    <p><span class="word">Shh</span><span class="ref"> /ʃ/ interj. 嘘（= sh）用以让别人安静下来</span>! This is the library. We walk <span class="word">quietly</span><span class="ref"> /ˈkwaɪətli/ adv. 轻声地；安静地</span> and never make <span class="word">noise</span><span class="ref"> /nɔɪz/ n. 声音；噪声</span>. When it is cold, we <span class="word">put on</span><span class="ref"> /ˌpʊt ˈɒn/ phr. 戴上；穿上；增加</span> our coats; when we ride in the car, we wear our seat <span class="word">belt</span><span class="ref"> /belt/ n. 安全带；腰带；皮带</span>. Last week <span class="word">Tony</span><span class="ref"> /ˈtəʊni/ n. 托尼</span> was <span class="word">absent</span><span class="ref"> /ˈæbsənt/ adj. 缺席的；不在的</span> for a day. He was <span class="word">absent from</span><span class="ref"> /ˈæbsənt frəm/ phr. 缺席；不在</span> school simply because he had a cold, so we sent him our notes.</p>
+
+    <p>Rules also help at home. My mother was <span class="word">unhappy</span><span class="ref"> /ʌnˈhæpi/ adj. 不快乐的</span> last Saturday, because my room was <span class="word">untidy</span><span class="ref"> /ʌnˈtaɪdi/ adj. 不整洁的</span>. My books were on the floor, and my clothes were on the chair. Now I <span class="word">make my bed</span><span class="ref"> /ˌmeɪk ˈbed/ phr. 整理床铺；铺床</span> every morning and <span class="word">hang</span><span class="ref"> /hæŋ/ v. 悬挂</span> my coat behind the door. Every <span class="word">weekday</span><span class="ref"> /ˈwiːkdeɪ/ n. 工作日；（星期一至星期五的任何一天）</span>, I go home first after school, and I do not <span class="word">hang out</span><span class="ref"> /ˌhæŋ ˈaʊt/ phr. 闲逛；常去某处</span> in the street. I do not watch TV on school nights, and I do not play games <span class="word">either</span><span class="ref"> /ˈaɪðə(r); ˈiːðə(r)/ adv. 也（用于否定词组后）</span>. After that I <span class="word">practise</span><span class="ref"> /ˈpræktɪs/ v. 训练；练习</span> basketball for half an hour.</p>
+
+    <p><span class="word">Dr</span><span class="ref"> /ˈdɒktə(r)/ n. 博士；医生（= doctor）</span> Li, our head teacher, says that rules are like traffic lights. At first I thought the phone rule was <span class="word">awful</span><span class="ref"> /ˈɔːfl/ adj. 糟糕的；讨厌的</span>. But slowly I began to change and <span class="word">become</span><span class="ref"> /bɪˈkʌm/ v. 变成；成为</span> a <span class="word">better</span><span class="ref"> /ˈbetə(r)/ adj. &amp; adv. 较好的；较好地</span> <span class="word">person</span><span class="ref"> /ˈpɜːsn/ n. 人</span>. In class I can <span class="word">focus</span><span class="ref"> /ˈfəʊkəs/ v. 集中（注意力、精力等）；聚焦</span> my attention on the blackboard, and I can <span class="word">focus on</span><span class="ref"> /ˈfəʊkəs ɒn/ phr. 集中（注意力、精力等）于</span> one thing for a whole hour. Good rules <span class="word">build</span><span class="ref"> /bɪld/ v. 创建；建造</span> a warm class <span class="word">spirit</span><span class="ref"> /ˈspɪrɪt/ n. 精神；情绪</span>. Before I act, I <span class="word">think about</span><span class="ref"> /ˈθɪŋk əˌbaʊt/ phr. 思考；考虑</span> other people. After a busy day, I <span class="word">relax</span><span class="ref"> /rɪˈlæks/ v. 放松；休息</span> with music. When I have a problem, I ask my teacher for <span class="word">advice</span><span class="ref"> /ədˈvaɪs/ n. 建议；意见</span>. Now I <span class="word">understand</span><span class="ref"> /ˌʌndəˈstænd/ v. 理解；领会</span> why we need rules: they keep us safe and happy.</p>
+
+    <p>Last Friday we had a class meeting. <span class="word">Mary</span><span class="ref"> /ˈmeəri/ n. 玛丽</span> said, “Rules are not walls; they are roads.” <span class="word">Anne</span><span class="ref"> /æn/ n. 安妮</span> said, “A rule is a promise we make to each other.” <span class="word">Eric</span><span class="ref"> /ˈerɪk/ n. 埃里克</span> said, “With rules, our class is a family.” I think all of them are right.</p>
+  </div>
+
+  <div class="trans">
+    <div class="t-title">📄 整篇中文翻译</div>
+    <p class="t-greet">《规则与秩序 · 好规则让班级更好》</p>
+    <p>尊敬的老师们，亲爱的同学们，早上好！今天我演讲的题目是《无规则，不秩序》。学校里每一条规则都有它的理由，良好的秩序让我们的每一天都顺畅。所以我们应该遵守规则——不是因为害怕，而是因为在乎。</p>
+    <p>让我讲讲我最糟的那个早晨。我上学迟到了，外套没扣就跑过走廊。等我赶到教室，上课铃早就响了。我没有准时到。那天我得到一个教训：早十分钟，结果完全不同。</p>
+    <p>规则从细小的地方开始。每周一我们穿校服。我们不乱扔垃圾，保持课桌干净。我们对老师有礼貌，也尊重每一位同学。如果谁遇到麻烦，我们就伸出援手。</p>
+    <p>课上我们必须认真听讲。我们分享一切——书本、笔和想法。你忘带尺子，我可以借给你。当然，我从不问也不问就拿别人的东西。我们不在课上吃甜食，点心在课间吃完。</p>
+    <p>手机是个大问题。科学老师带了一台可移动的机器人来上课，我们都很喜欢。但手机必须留在书包里。上课前我们要关掉每一部手机。午餐时我们排队，没有人插队。饭后我们不喂池塘里的鱼，离开食堂时把地方收拾干净。</p>
+    <p>嘘！这里是图书馆。我们轻声走路，绝不制造噪音。天冷时我们穿上外套，坐车时系好安全带。上周托尼请了一天假。他缺课只是因为感冒，所以我们把笔记送给了他。</p>
+    <p>规则在家里同样有用。上周六妈妈很不高兴，因为我的房间太乱：书在地上，衣服在椅子上。现在每天早上我整理床铺，把外套挂在门后。每个工作日，放学后我都先回家，不在街上闲逛。上学的晚上我不看电视，也不玩游戏。之后我练半小时篮球。</p>
+    <p>我们的班主任李博士说，规则就像红绿灯。起初我觉得那条手机规定糟透了。可慢慢地，我开始改变，成为更好的人。课上我能把注意力集中在黑板上，也能专注一件事整整一小时。好规则营造出温暖的班级精神。行动之前，我会先想到别人。忙碌一天之后，我用音乐放松。遇到问题，我向老师请教。现在我明白了我们为什么需要规则：它们让我们安全又快乐。</p>
+    <p>上周五我们开了班会。玛丽说：“规则不是墙，是路。”安妮说：“规则是我们彼此许下的承诺。”埃里克说：“有了规则，我们班就是一个家。”我觉得他们说得都对。</p>
+  </div>
+
+  <div class="note">
+    ✅ 词汇全覆盖检查（59 / 59，按教材词表顺序）：rule / order / follow / late for / arrive / on time / hallway / uniform / litter / polite / treat / respect / if / jacket / have to / everything / lend / sweet / snack / of course / mobile / mobile phone / turn off / queue / jump the queue / feed / leave / absent / absent from / shh / quietly / put on / belt / noise / unhappy / Dr / make sb’s/the bed / either / practise / hang / hang out / weekday / awful / become / better / person / focus / focus on / build / spirit / think about / relax / advice / understand / untidy / Mary / Tony / Anne / Eric —— 全部嵌入正文，均加粗并附红色音标 / 词性 / 释义，无遗漏、无粘连。
+  </div>
+
+    <div class="grammar-btn">
+    <a href="7b-unit2-words.html">📖 本单元课标单词表 · 音标 / 词性 / 释义</a>
+  </div>
+
+<footer>© 2026 两英豆豆教练 · 汕头 2027 中考口语演讲训练 · 人教七年级下册 Unit 2</footer>
+<a class="back-home" href="../index.html">🏠 返回主页</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var btnTogglePh = document.getElementById('btnTogglePh');
+  if(!btnTogglePh) return;
+  function syncLabel(){
+    btnTogglePh.textContent = document.body.classList.contains('hide-ph') ? '显示音标注释' : '隐藏音标注释';
+  }
+  btnTogglePh.addEventListener('click', function(){
+    document.body.classList.toggle('hide-ph');
+    syncLabel();
+  });
+  syncLabel();
+})();
+</script>
+</body>
+</html>

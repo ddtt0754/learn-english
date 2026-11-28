@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2ebd85">
+<title>八年级下册 Unit 4 课标单词表 · The Wonders of Nature</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{
+    font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+    background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);
+    min-height:100vh;
+    padding:24px 14px 60px;
+    color:#33434b;
+  }
+  .wrap{max-width:760px;margin:0 auto;}
+  header{
+    text-align:center;
+    background:linear-gradient(135deg,#35d29a,#2f9df0);
+    color:#fff;border-radius:18px;
+    padding:30px 22px 26px;
+    box-shadow:0 10px 30px rgba(47,157,240,.18);
+  }
+  header .badge{
+    display:inline-block;background:rgba(255,255,255,.22);
+    border-radius:999px;padding:4px 14px;font-size:13px;letter-spacing:1px;
+    margin-bottom:12px;
+  }
+  header h1{font-size:24px;margin-bottom:8px;}
+  header p{font-size:14px;opacity:.92;}
+  .toggle-row{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px;
+  }
+  .tip{
+    background:#fff;border-radius:14px;padding:14px 18px;
+    margin:18px 0 8px;font-size:14px;line-height:1.9;
+    box-shadow:0 4px 14px rgba(47,157,240,.08);
+  }
+  .tip b{color:#1fa873;}
+  .section-title{
+    font-size:18px;margin:26px 0 12px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .section-title::before{
+    content:"";width:5px;height:20px;border-radius:3px;
+    background:linear-gradient(180deg,#35d29a,#2f9df0);
+  }
+  .legend{
+    font-size:12.5px;color:#8aa09a;margin:-4px 0 10px 13px;line-height:1.7;
+  }
+  .legend .star{vertical-align:0;}
+  .card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(47,157,240,.08);}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;}
+  thead th{
+    background:#f0faf6;color:#1fa873;font-size:13.5px;
+    padding:11px 10px;text-align:left;white-space:nowrap;
+    border-bottom:2px solid #d9f2e8;
+  }
+  tbody td{
+    padding:11px 10px;border-bottom:1px solid #eef4f2;vertical-align:top;
+  }
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:nth-child(even){background:#fafdfb;}
+  .num{color:#8aa09a;font-size:12.5px;width:40px;}
+  .word{font-weight:700;font-size:16px;color:#2f6ba3;}
+  .ipa{color:#b05a2e;font-family:"Segoe UI",Georgia,serif;white-space:nowrap;}
+  .pos{color:#1fa873;font-weight:600;white-space:nowrap;}
+  .cn{color:#4a5a63;}
+  .star{color:#2f9df0;font-size:11px;margin-right:3px;vertical-align:2px;}
+  .dim{color:#b9c7c2;}
+  .note{
+    background:#fff8ef;border-left:4px solid #f5a623;
+    border-radius:0 10px 10px 0;padding:12px 16px;margin:16px 0 4px;
+    font-size:13.5px;line-height:1.9;color:#7a5b23;
+  }
+  footer{text-align:center;font-size:12px;color:#8aa09a;margin-top:30px;letter-spacing:1px;}
+  /* 窄屏自适应：允许音标/词性换行、词头断词，卡片横向滚动兜底 */
+  @media (max-width:600px){
+    table{font-size:12px;}
+    thead th{padding:8px 5px;font-size:11px;white-space:normal;}
+    tbody td{padding:8px 5px;}
+    .num{width:20px;font-size:10.5px;}
+    .word{font-size:13px;}
+    .word-table{table-layout:fixed;}
+    .word-table th:nth-child(1),.word-table td:nth-child(1){width:20px;}
+    .word-table th:nth-child(2),.word-table td:nth-child(2){width:30%;}
+    .word-table th:nth-child(3),.word-table td:nth-child(3){width:25%;}
+    .word-table th:nth-child(4),.word-table td:nth-child(4){width:13%;}
+    .ipa{font-size:11px;white-space:nowrap;}
+    .pos{font-size:11px;white-space:normal;}
+    .cn{font-size:12px;}
+    .card{overflow-x:auto;}
+  }
+  @media print{
+    body{background:#fff;padding:0;}
+    header{box-shadow:none;}
+    .card{box-shadow:none;border:1px solid #ddd;}
+    .toggle-row{display:none;}
+  }
+
+  /* 隐藏/显示列 切换按钮 */
+  .top-toggle{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    min-height:38px;
+    padding:0 16px;
+    border:1.5px solid rgba(255,255,255,.85);
+    background:rgba(255,255,255,.16);
+    color:#fff;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    transition:background .2s,transform .08s;
+    touch-action:manipulation;
+    user-select:none;
+    -webkit-user-select:none;
+  }
+  .top-toggle:active{transform:scale(.97);}
+  @media (hover:hover){
+    .top-toggle:hover{background:rgba(255,255,255,.30);}
+  }
+  /* 一键隐藏/恢复 单词列（主词表第 2 列） */
+  body.hide-word .word-table th:nth-child(2),
+  body.hide-word .word-table td:nth-child(2){display:none;}
+  /* 一键隐藏/恢复 释义列（主词表第 5 列） */
+  body.hide-cn .word-table th:nth-child(5),
+  body.hide-cn .word-table td:nth-child(5){display:none;}
+  /* 底部返回主页按钮（链接至 passage/index.html） */
+  .back-home{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    width:max-content;margin:18px auto 0;padding:12px 34px;
+    background:#fff;color:#1fa873;border:1.5px solid #2e9e6b;border-radius:14px;
+    font-size:14.5px;font-weight:700;text-decoration:none;
+    box-shadow:0 4px 12px rgba(46,158,107,.12);
+    transition:transform .15s;touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  }
+  .back-home:active{transform:scale(.97);}
+  /* 打印时隐藏返回主页按钮（纸面不留交互元素） */
+  @media print{.back-home{display:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">2026秋 · 人教新目标版（2024新版）· 新课标</span>
+    <h1>八年级下册 Unit 4 The Wonders of Nature</h1>
+    <p>自然奇观 · 课标单词表（含音标 / 词性 / 释义）</p>
+    <div class="toggle-row">
+      <button class="top-toggle" id="btnToggleWord" type="button">隐藏单词列</button>
+      <button class="top-toggle" id="btnToggleCn" type="button">隐藏释义列</button>
+    </div>
+  </header>
+
+  <div class="tip">
+    本单元话题为 <b>自然奇观与地理发现（The Wonders of Nature）</b>，围绕世界上最大的沙漠、最深的海洋、最高的山峰等地理之最，用形容词与副词的最高级进行比较，掌握大数字的读法，以及探讨「自然有什么令人惊叹之处」展开。教材词汇表共 <b>82 个词条</b>，其中按《义务教育英语课程标准（2022年版）》加粗标注的重点词汇 <b>34 个</b>。
+  </div>
+
+  <div class="section-title">📖 一、课标单词表（教材词汇表 82 词条）</div>
+  <div class="legend"><span class="star">★</span>标记为教材加粗的课标重点词汇（共 34 个）；音标为教材标注的英式（DJ）音标，短语教材未给音标，用「—」表示</div>
+  <div class="card">
+    <table class="word-table">
+      <thead>
+        <tr><th>#</th><th>单词</th><th>音标（英式）</th><th>词性</th><th>释义</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="word"><span class="star">★</span>wonder</td><td class="ipa">/ˈwʌndə(r)/</td><td class="pos">n. & v.</td><td class="cn">奇观；惊叹；琢磨；想知道；感到诧异</td></tr>
+        <tr><td class="num">2</td><td class="word"><span class="star">★</span>desert</td><td class="ipa">/ˈdezət/</td><td class="pos">n.</td><td class="cn">沙漠；荒原</td></tr>
+        <tr><td class="num">3</td><td class="word">measurement</td><td class="ipa">/ˈmeʒəmənt/</td><td class="pos">n.</td><td class="cn">数量；测量</td></tr>
+        <tr><td class="num">4</td><td class="word">square kilometre</td><td class="ipa dim">—</td><td class="pos">n.</td><td class="cn">平方千米</td></tr>
+        <tr><td class="num">5</td><td class="word"><span class="star">★</span>below</td><td class="ipa">/bɪˈləʊ/</td><td class="pos">prep. & adv.</td><td class="cn">在（……）下面；低于</td></tr>
+        <tr><td class="num">6</td><td class="word"><span class="star">★</span>level</td><td class="ipa">/ˈlevl/</td><td class="pos">n.</td><td class="cn">高度；水平；程度</td></tr>
+        <tr><td class="num">7</td><td class="word">sea level</td><td class="ipa dim">—</td><td class="pos">n.</td><td class="cn">海平面</td></tr>
+        <tr><td class="num">8</td><td class="word"><span class="star">★</span>surface</td><td class="ipa">/ˈsɜːfɪs/</td><td class="pos">n.</td><td class="cn">表面；表层</td></tr>
+        <tr><td class="num">9</td><td class="word"><span class="star">★</span>depth</td><td class="ipa">/depθ/</td><td class="pos">n.</td><td class="cn">深（度）；纵深</td></tr>
+        <tr><td class="num">10</td><td class="word">dive</td><td class="ipa">/daɪv/</td><td class="pos">v. & n.</td><td class="cn">潜水；跳水；俯冲</td></tr>
+        <tr><td class="num">11</td><td class="word">submersible</td><td class="ipa">/səbˈmɜːsəbl/</td><td class="pos">n.</td><td class="cn">潜水艇</td></tr>
+        <tr><td class="num">12</td><td class="word"><span class="star">★</span>unusual</td><td class="ipa">/ʌnˈjuːʒuəl/</td><td class="pos">adj.</td><td class="cn">特别的；不寻常的</td></tr>
+        <tr><td class="num">13</td><td class="word"><span class="star">★</span>bottom</td><td class="ipa">/ˈbɒtəm/</td><td class="pos">n.</td><td class="cn">底部；最下部</td></tr>
+        <tr><td class="num">14</td><td class="word">waterfall</td><td class="ipa">/ˈwɔːtəfɔːl/</td><td class="pos">n.</td><td class="cn">瀑布</td></tr>
+        <tr><td class="num">15</td><td class="word">civilization</td><td class="ipa">/ˌsɪvəlaɪˈzeɪʃn/</td><td class="pos">n.</td><td class="cn">文明（= civilisation）</td></tr>
+        <tr><td class="num">16</td><td class="word">at all costs</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">不惜任何代价</td></tr>
+        <tr><td class="num">17</td><td class="word"><span class="star">★</span>development</td><td class="ipa">/dɪˈveləpmənt/</td><td class="pos">n.</td><td class="cn">发展；壮大</td></tr>
+        <tr><td class="num">18</td><td class="word">cubic</td><td class="ipa">/ˈkjuːbɪk/</td><td class="pos">adj.</td><td class="cn">立方的</td></tr>
+        <tr><td class="num">19</td><td class="word">cubic metre</td><td class="ipa dim">—</td><td class="pos">n.</td><td class="cn">立方米</td></tr>
+        <tr><td class="num">20</td><td class="word"><span class="star">★</span>mile</td><td class="ipa">/maɪl/</td><td class="pos">n.</td><td class="cn">英里</td></tr>
+        <tr><td class="num">21</td><td class="word"><span class="star">★</span>pool</td><td class="ipa">/puːl/</td><td class="pos">n.</td><td class="cn">池塘；水坑</td></tr>
+        <tr><td class="num">22</td><td class="word"><span class="star">★</span>climber</td><td class="ipa">/ˈklaɪmə(r)/</td><td class="pos">n.</td><td class="cn">攀登者；登山者</td></tr>
+        <tr><td class="num">23</td><td class="word"><span class="star">★</span>northern</td><td class="ipa">/ˈnɔːðən/</td><td class="pos">adj.</td><td class="cn">北部的；向北的</td></tr>
+        <tr><td class="num">24</td><td class="word">distance</td><td class="ipa">/ˈdɪstəns/</td><td class="pos">n.</td><td class="cn">距离；遥远</td></tr>
+        <tr><td class="num">25</td><td class="word"><span class="star">★</span>survive</td><td class="ipa">/səˈvaɪv/</td><td class="pos">v.</td><td class="cn">生存；存活；艰难度过</td></tr>
+        <tr><td class="num">26</td><td class="word"><span class="star">★</span>condition</td><td class="ipa">/kənˈdɪʃn/</td><td class="pos">n.</td><td class="cn">环境；条件；状态</td></tr>
+        <tr><td class="num">27</td><td class="word"><span class="star">★</span>degree</td><td class="ipa">/dɪˈɡriː/</td><td class="pos">n.</td><td class="cn">度；度数；程度</td></tr>
+        <tr><td class="num">28</td><td class="word">cliff</td><td class="ipa">/klɪf/</td><td class="pos">n.</td><td class="cn">悬崖；峭壁</td></tr>
+        <tr><td class="num">29</td><td class="word"><span class="star">★</span>changeable</td><td class="ipa">/ˈtʃeɪndʒəbl/</td><td class="pos">adj.</td><td class="cn">可能变化的；易变的；常变的</td></tr>
+        <tr><td class="num">30</td><td class="word"><span class="star">★</span>death</td><td class="ipa">/deθ/</td><td class="pos">n.</td><td class="cn">死亡；毁灭；破灭</td></tr>
+        <tr><td class="num">31</td><td class="word">determined</td><td class="ipa">/dɪˈtɜːmɪnd/</td><td class="pos">adj.</td><td class="cn">有决心的；坚决的</td></tr>
+        <tr><td class="num">32</td><td class="word"><span class="star">★</span>above</td><td class="ipa">/əˈbʌv/</td><td class="pos">prep. & adv.</td><td class="cn">在（……）上方；高于</td></tr>
+        <tr><td class="num">33</td><td class="word">teammate</td><td class="ipa">/ˈtiːmmeɪt/</td><td class="pos">n.</td><td class="cn">同队队员；队友</td></tr>
+        <tr><td class="num">34</td><td class="word"><span class="star">★</span>shoulder</td><td class="ipa">/ˈʃəʊldə(r)/</td><td class="pos">n.</td><td class="cn">肩膀；肩部</td></tr>
+        <tr><td class="num">35</td><td class="word">bit by bit</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">一点一点地；逐渐地</td></tr>
+        <tr><td class="num">36</td><td class="word">ladder</td><td class="ipa">/ˈlædə(r)/</td><td class="pos">n.</td><td class="cn">梯子；阶梯；途径</td></tr>
+        <tr><td class="num">37</td><td class="word">measure</td><td class="ipa">/ˈmeʒə(r)/</td><td class="pos">v. & n.</td><td class="cn">测量；量度为；措施；度量单位</td></tr>
+        <tr><td class="num">38</td><td class="word"><span class="star">★</span>successfully</td><td class="ipa">/səkˈsesfəli/</td><td class="pos">adv.</td><td class="cn">成功地；顺利地</td></tr>
+        <tr><td class="num">39</td><td class="word"><span class="star">★</span>risk</td><td class="ipa">/rɪsk/</td><td class="pos">v. & n.</td><td class="cn">使……冒风险（或面临危险）；危险；风险</td></tr>
+        <tr><td class="num">40</td><td class="word"><span class="star">★</span>curiosity</td><td class="ipa">/ˌkjʊəriˈɒsəti/</td><td class="pos">n.</td><td class="cn">好奇心；求知欲</td></tr>
+        <tr><td class="num">41</td><td class="word">ambition</td><td class="ipa">/æmˈbɪʃn/</td><td class="pos">n.</td><td class="cn">追求的目标；野心；雄心</td></tr>
+        <tr><td class="num">42</td><td class="word"><span class="star">★</span>explorer</td><td class="ipa">/ɪkˈsplɔːrə(r)/</td><td class="pos">n.</td><td class="cn">探险者；勘探者</td></tr>
+        <tr><td class="num">43</td><td class="word"><span class="star">★</span>simply</td><td class="ipa">/ˈsɪmpli/</td><td class="pos">adv.</td><td class="cn">仅仅；只；简单地</td></tr>
+        <tr><td class="num">44</td><td class="word"><span class="star">★</span>risky</td><td class="ipa">/ˈrɪski/</td><td class="pos">adj.</td><td class="cn">有危险（或风险）的</td></tr>
+        <tr><td class="num">45</td><td class="word"><span class="star">★</span>southern</td><td class="ipa">/ˈsʌðən/</td><td class="pos">adj.</td><td class="cn">南部的；向南的</td></tr>
+        <tr><td class="num">46</td><td class="word">located</td><td class="ipa">/ləʊˈkeɪtɪd/</td><td class="pos">adj.</td><td class="cn">位于；坐落在</td></tr>
+        <tr><td class="num">47</td><td class="word">freshwater</td><td class="ipa">/ˈfreʃwɔːtə(r)/</td><td class="pos">adj.</td><td class="cn">淡水的；淡水中生长的</td></tr>
+        <tr><td class="num">48</td><td class="word">type</td><td class="ipa">/taɪp/</td><td class="pos">n.</td><td class="cn">类型；种类</td></tr>
+        <tr><td class="num">49</td><td class="word">attract</td><td class="ipa">/əˈtrækt/</td><td class="pos">v.</td><td class="cn">吸引；招引</td></tr>
+        <tr><td class="num">50</td><td class="word"><span class="star">★</span>curious</td><td class="ipa">/ˈkjʊəriəs/</td><td class="pos">adj.</td><td class="cn">好奇的；求知欲强的</td></tr>
+        <tr><td class="num">51</td><td class="word"><span class="star">★</span>traveller</td><td class="ipa">/ˈtrævələ(r)/</td><td class="pos">n.</td><td class="cn">旅行者；游客（= traveler）</td></tr>
+        <tr><td class="num">52</td><td class="word"><span class="star">★</span>natural</td><td class="ipa">/ˈnætʃrəl/</td><td class="pos">adj.</td><td class="cn">自然的；天然的；天生的</td></tr>
+        <tr><td class="num">53</td><td class="word">reef</td><td class="ipa">/riːf/</td><td class="pos">n.</td><td class="cn">礁；礁脉</td></tr>
+        <tr><td class="num">54</td><td class="word">underwater</td><td class="ipa">/ˌʌndəˈwɔːtə(r)/</td><td class="pos">adj. & adv.</td><td class="cn">水下的；用于水下的；在水下</td></tr>
+        <tr><td class="num">55</td><td class="word">northeastern</td><td class="ipa">/ˌnɔːθˈiːstən/</td><td class="pos">adj.</td><td class="cn">东北的；东北方向的</td></tr>
+        <tr><td class="num">56</td><td class="word"><span class="star">★</span>coast</td><td class="ipa">/kəʊst/</td><td class="pos">n.</td><td class="cn">海岸；海滨</td></tr>
+        <tr><td class="num">57</td><td class="word">coral</td><td class="ipa">/ˈkɒrəl/</td><td class="pos">n.</td><td class="cn">珊瑚；珊瑚虫</td></tr>
+        <tr><td class="num">58</td><td class="word"><span class="star">★</span>include</td><td class="ipa">/ɪnˈkluːd/</td><td class="pos">v.</td><td class="cn">包含；包括</td></tr>
+        <tr><td class="num">59</td><td class="word"><span class="star">★</span>sand</td><td class="ipa">/sænd/</td><td class="pos">n.</td><td class="cn">沙子</td></tr>
+        <tr><td class="num">60</td><td class="word"><span class="star">★</span>alive</td><td class="ipa">/əˈlaɪv/</td><td class="pos">adj.</td><td class="cn">活着；在世；有活力</td></tr>
+        <tr><td class="num">61</td><td class="word">structure</td><td class="ipa">/ˈstrʌktʃə(r)/</td><td class="pos">n.</td><td class="cn">结构（体）；构造；体系</td></tr>
+        <tr><td class="num">62</td><td class="word">turtle</td><td class="ipa">/ˈtɜːtl/</td><td class="pos">n.</td><td class="cn">海龟；龟</td></tr>
+        <tr><td class="num">63</td><td class="word">lifetime</td><td class="ipa">/ˈlaɪftaɪm/</td><td class="pos">n.</td><td class="cn">一生；终身</td></tr>
+        <tr><td class="num">64</td><td class="word">Nile River</td><td class="ipa">/naɪl/</td><td class="pos">n.</td><td class="cn">尼罗河</td></tr>
+        <tr><td class="num">65</td><td class="word">Angel Falls</td><td class="ipa">/ˈeɪndʒl/</td><td class="pos">n.</td><td class="cn">安赫尔瀑布</td></tr>
+        <tr><td class="num">66</td><td class="word">Mount Qomolangma</td><td class="ipa">/ˈtʃəʊməʊˌlɑːŋmə/</td><td class="pos">n.</td><td class="cn">珠穆朗玛峰</td></tr>
+        <tr><td class="num">67</td><td class="word">Dead Sea</td><td class="ipa dim">—</td><td class="pos">n.</td><td class="cn">死海</td></tr>
+        <tr><td class="num">68</td><td class="word">Sahara Desert</td><td class="ipa">/səˈhɑːrə/</td><td class="pos">n.</td><td class="cn">撒哈拉沙漠</td></tr>
+        <tr><td class="num">69</td><td class="word">Mariana Trench</td><td class="ipa">/ˌmæriˈænə trentʃ/</td><td class="pos">n.</td><td class="cn">马里亚纳海沟</td></tr>
+        <tr><td class="num">70</td><td class="word">Titanic</td><td class="ipa">/taɪˈtænɪk/</td><td class="pos">n.</td><td class="cn">泰坦尼克号</td></tr>
+        <tr><td class="num">71</td><td class="word">Yangtze River</td><td class="ipa">/ˈjæŋtsi/</td><td class="pos">n.</td><td class="cn">长江</td></tr>
+        <tr><td class="num">72</td><td class="word">Egypt</td><td class="ipa">/ˈiːdʒɪpt/</td><td class="pos">n.</td><td class="cn">埃及</td></tr>
+        <tr><td class="num">73</td><td class="word">Taklimakan Desert</td><td class="ipa">/ˌtækləˈmɑːkæn/</td><td class="pos">n.</td><td class="cn">塔克拉玛干沙漠</td></tr>
+        <tr><td class="num">74</td><td class="word">Mount Kilimanjaro</td><td class="ipa">/ˌkɪlɪmənˈdʒɑːrəʊ/</td><td class="pos">n.</td><td class="cn">乞力马扎罗山</td></tr>
+        <tr><td class="num">75</td><td class="word">Inga Falls</td><td class="ipa">/ˈɪŋɡə/</td><td class="pos">n.</td><td class="cn">英加瀑布</td></tr>
+        <tr><td class="num">76</td><td class="word">East African Rift Valley</td><td class="ipa">/rɪft ˈvæli/</td><td class="pos">n.</td><td class="cn">东非大裂谷</td></tr>
+        <tr><td class="num">77</td><td class="word">Victoria Falls</td><td class="ipa">/vɪkˈtɔːriə/</td><td class="pos">n.</td><td class="cn">维多利亚瀑布</td></tr>
+        <tr><td class="num">78</td><td class="word">George Mallory</td><td class="ipa">/dʒɔːdʒ ˈmæləri/</td><td class="pos">n.</td><td class="cn">乔治·马洛里</td></tr>
+        <tr><td class="num">79</td><td class="word">Siberia</td><td class="ipa">/saɪˈbɪəriə/</td><td class="pos">n.</td><td class="cn">西伯利亚</td></tr>
+        <tr><td class="num">80</td><td class="word">Lake Baikal</td><td class="ipa">/ˈbaɪkæl/</td><td class="pos">n.</td><td class="cn">贝加尔湖</td></tr>
+        <tr><td class="num">81</td><td class="word">Belgium</td><td class="ipa">/ˈbeldʒəm/</td><td class="pos">n.</td><td class="cn">比利时</td></tr>
+        <tr><td class="num">82</td><td class="word">Great Barrier Reef</td><td class="ipa">/ˈbæriə(r)/</td><td class="pos">n.</td><td class="cn">大堡礁</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-title">🔁 二、小学已学基础词（教材 Vocabulary from Primary School · Unit 4）</div>
+  <div class="legend">教材本单元仅回溯 <b>2</b> 个小学已学词，其余均为本单元新学词</div>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>#</th><th>单词</th><th>音标（英式）</th><th>词性</th><th>释义</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="word">its</td><td class="ipa">/ɪts/</td><td class="pos">pron.</td><td class="cn">它的；他的；她的</td></tr>
+        <tr><td class="num">2</td><td class="word">photograph</td><td class="ipa">/ˈfəʊtəɡrɑːf/</td><td class="pos">v. &amp; n.</td><td class="cn">拍照；照相；照片；相片</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-title">🗣️ 三、重点句型（教材 Grammar Focus 原句）</div>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>#</th><th>句型</th><th>释义</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="word">What is the biggest desert in the world? — It is the Sahara Desert.</td><td class="cn">世界上最大的沙漠是哪个？——是撒哈拉沙漠。</td></tr>
+        <tr><td class="num">2</td><td class="word">How big is it? — It is about 9,000,000 square kilometres in size.</td><td class="cn">它有多大？——面积约 900 万平方千米。</td></tr>
+        <tr><td class="num">3</td><td class="word">Where is the deepest point in the ocean? — It is in the Mariana Trench.</td><td class="cn">海洋最深处在哪里？——在马里亚纳海沟。</td></tr>
+        <tr><td class="num">4</td><td class="word">How deep is it? — It is about 11,000 metres deep.</td><td class="cn">它有多深？——深约 11,000 米。</td></tr>
+        <tr><td class="num">5</td><td class="word">Some deep-sea animals are blind, but they can “see” as well as others.</td><td class="cn">有些深海动物眼睛看不见，但它们能像其他动物一样「看见」。</td></tr>
+        <tr><td class="num">6</td><td class="word">Mount Qomolangma is one of the greatest wonders of the world, and it is still growing taller.</td><td class="cn">珠穆朗玛峰是世界上最伟大的奇观之一，而且它还在不断升高。</td></tr>
+        <tr><td class="num">7</td><td class="word">The Yangtze River travels the farthest in China and is about 6,300 kilometres long.</td><td class="cn">长江在中国流经的距离最远，全长约 6,300 千米。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    💡 说明：本表依据 2026 秋人教版（2024 新版，人教新目标版）义务教育教科书《英语》八年级下册 Unit 4《The Wonders of Nature》书末「Vocabulary in Each Unit / Vocabulary from Primary School」整理，词条顺序与教材完全一致，音标采用教材标注的英式（DJ）音标。<span class="star" style="vertical-align:0;">★</span>为教材按《义务教育英语课程标准（2022年版）》加粗显示的重点词汇（共 34 个）。复合地名（Nile River / Mariana Trench / Mount Qomolangma / East African Rift Valley / Great Barrier Reef 等）教材按词分段标注音标，本表已合并词头并保留教材所标读音；短语教材未给音标，用「—」表示。
+  </div>
+
+  <footer>© 2026 两英豆豆教练 · 人教版八年级下册 Unit 4 课标单词表</footer>
+<a class="back-home" href="../index.html">🏠 返回主页</a>
+</div>
+<script>
+(function(){
+  "use strict";
+  function makeToggle(btnId, cls, showText, hideText, tipOnHide){
+    var btn = document.getElementById(btnId);
+    if(!btn) return;
+    function sync(){
+      var on = document.body.classList.contains(cls);
+      btn.textContent = on ? showText : hideText;
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.title = on ? tipOnHide : '';
+    }
+    btn.addEventListener('click', function(){
+      document.body.classList.toggle(cls);
+      sync();
+    });
+    sync();
+  }
+  makeToggle('btnToggleWord', 'hide-word', '显示单词列', '隐藏单词列', '当前已隐藏单词列，点击恢复');
+  makeToggle('btnToggleCn', 'hide-cn', '显示释义列', '隐藏释义列', '当前已隐藏释义列，点击恢复');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2ebd85">
+<title>Growing Up · 语法精读</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--green:#2ebd85;--blue:#2f9df0;--text:#33434b;--card:#ffffff;--shadow:0 8px 22px rgba(47,157,240,.10);--radius:16px}
+body{font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);color:var(--text);line-height:1.9;min-height:100vh;display:flex;justify-content:center;padding:28px 16px 60px}
+.container{width:100%;max-width:800px}
+.title-card{position:relative;width:100%;background:linear-gradient(135deg,#35d29a 0%,#2f9df0 100%);border-radius:22px;padding:32px 20px 28px;text-align:center;color:#fff;overflow:hidden;box-shadow:0 14px 30px rgba(47,157,240,.25)}
+.title-card::before,.title-card::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
+.title-card::before{width:120px;height:120px;top:-40px;right:-30px}
+.title-card::after{width:70px;height:70px;bottom:-24px;left:-16px}
+.title-card h1{position:relative;font-size:22px;letter-spacing:2px;font-weight:700}
+.title-card .sub{position:relative;margin-top:10px;font-size:13px;letter-spacing:3px;opacity:.94}
+.title-card .meta{position:relative;margin-top:14px;font-size:12px;opacity:.88}
+.sec{background:#fff;border-radius:var(--radius);padding:24px 24px 20px;margin-top:18px;box-shadow:var(--shadow)}
+.sec h2{font-size:17px;color:#2f6ba3;display:flex;align-items:center;gap:8px;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid #e8f2ec}
+.sec h2 .no{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;font-size:14px;flex-shrink:0}
+.sec h3{font-size:15px;color:#1fa873;margin:18px 0 8px}
+.sec p{font-size:14.5px;color:#4a5a63;margin:8px 0}
+.sec ul{margin:8px 0 8px 4px;padding-left:4px;list-style:none}
+.sec ul li{font-size:14px;color:#4a5a63;padding:6px 0 6px 26px;position:relative}
+.sec ul li::before{content:"";position:absolute;left:6px;top:13px;width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#35d29a,#2f9df0)}
+.sec ul li b{color:#2f6ba3}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+thead th{background:#f0faf6;color:#1fa873;padding:10px 12px;text-align:left;border-bottom:2px solid #d9f2e8;font-weight:600}
+tbody td{padding:9px 12px;border-bottom:1px solid #eef4f2;color:#4a5a63;vertical-align:top}
+tbody td.sen{font-size:13.5px;line-height:1.7;color:#33434b}
+tbody td.gram{font-size:13px;color:#5a6c76;min-width:160px}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:#fafdfc}
+.tag{display:inline-block;background:#eef4fb;border:1px solid #d3e5f6;border-radius:6px;padding:1px 8px;font-size:12px;color:#2f6ba3;font-weight:600;margin:1px 2px}
+.tag.g{background:#eefaf4;border-color:#cdeee0;color:#1fa873}
+.tag.r{background:#fff8ef;border-color:#fbd9a8;color:#c07a1a}
+.sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+@media(max-width:560px){.sum-grid{grid-template-columns:1fr}}
+.sum-item{background:linear-gradient(180deg,#f7fcf9,#eef6f2);border:1.5px solid #d9efe4;border-radius:12px;padding:14px 16px}
+.sum-item .label{font-size:12px;color:#6b7c86;margin-bottom:4px}
+.sum-item .value{font-size:15px;font-weight:700;color:#2f6ba3}
+footer{text-align:center;font-size:12px;color:#a8bcb4;margin-top:28px}
+@media print{body{background:#fff}.sec{box-shadow:none;border:1px solid #ddd}}
+@media(max-width:560px){
+  body{padding:20px 12px 48px}
+  .title-card{padding:26px 16px 24px}
+  .title-card h1{font-size:20px}
+  .title-card .sub{font-size:12px;letter-spacing:2px}
+  .sec{padding:20px 14px 16px}
+  .sec h2{font-size:16px}
+  thead th{padding:9px}
+  tbody td{padding:8px 9px}
+  tbody td.sen{font-size:13px}
+  tbody td.gram{font-size:12.5px;min-width:0}
+}
+
+  /* 底部导航：返回主页 / 跟读练习 / 演讲稿 / 单词表 */
+  .page-footer{
+    max-width:760px;
+    margin:18px auto calc(28px + env(safe-area-inset-bottom));
+    padding:14px 12px 18px;
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+  }
+  .page-footer a{
+    flex:1 1 130px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:42px;padding:10px 14px;border-radius:14px;font-size:14px;font-weight:700;
+    text-decoration:none;color:#fff;background:linear-gradient(135deg,#2e9e6b,#3bb98a);
+    box-shadow:0 4px 12px rgba(46,158,107,.18);transition:transform .15s,box-shadow .15s;
+    -webkit-tap-highlight-color:transparent;white-space:nowrap;
+  }
+  .page-footer a:active{transform:scale(.97);}
+  .page-footer a.home,
+  .page-footer a.follow,
+  .page-footer a.oral,
+  .page-footer a.speech,
+  .page-footer a.words,
+  .page-footer a.spelling{
+    background:#fff;color:#2e9e6b;border:1.5px solid #2e9e6b;
+    box-shadow:0 2px 6px rgba(46,158,107,.10);
+  }
+  @media print{.page-footer{display:none}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header class="title-card"><h1>🌱 Growing Up</h1><p class="sub">八年级下册 · 语法精读与搭配分类</p><p class="meta">2024新版 · 人教 PEP · 78 个课标单词 · 63 句逐句精读</p></header>
+<section class="sec"><h2><span class="no">一</span>语法要点逐段解读</h2>
+<p style="font-size:13.5px;color:#6b7c86">按跟读页的卡片顺序逐句排列，共 63 句；右侧为该句最值得注意的语法点。</p>
+<h3>开场 · 点题</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Good morning, everyone!</td><td class="gram">问候语（everyone 作呼语，前后用逗号）</td></tr><tr><td class="sen">Today my topic is Growing Up.</td><td class="gram">主系表（my topic <b>is</b> Growing Up）· 动名词短语作表语</td></tr><tr><td class="sen">Growing up is not only about getting taller.</td><td class="gram"><b>动名词 Growing up 作主语</b>，谓语用单数 is · <b>not only about</b>（不仅仅关乎）</td></tr><tr><td class="sen">It is about learning to deal with our emotions, and that is the hardest lesson of all.</td><td class="gram"><b>be about + 动名词</b>（关乎）· <b>that is the hardest lesson of all</b>：最高级 + of all 表范围</td></tr></tbody></table>
+<h3>朋友搬走之后</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Last term my best friend moved to another city.</td><td class="gram">Last term · <b>move to + 地点</b>（搬去）</td></tr><tr><td class="sen">For weeks I felt lonely and upset.</td><td class="gram"><b>For weeks</b> 持续数周 · <b>feel lonely and upset</b>：feel 系动词 + 两个形容词</td></tr><tr><td class="sen">When my classmates laughed behind my back, I thought their words were hurtful, and my anger was hard to control.</td><td class="gram">when 时间从句 · <b>laugh behind my back</b>（背着我笑）· <b>thought their words were hurtful</b> 宾语从句 · <b>hard to control</b>（形容词 + 不定式）</td></tr><tr><td class="sen">Our head teacher, Mr Thompson, noticed it.</td><td class="gram">Our head teacher 与 Mr Thompson 是<b>同位语</b> · noticed it（it 指前面的情况）</td></tr><tr><td class="sen">He advised me to speak out.</td><td class="gram"><b>advise sb to do sth</b>（建议我做某事，不能接 advise sb do）</td></tr><tr><td class="sen">"If you shut your feelings inside, nobody can help you," he said.</td><td class="gram"><b>If you shut your feelings inside</b> 条件从句 · nobody can help you（nobody 单数）</td></tr><tr><td class="sen">"Never shut yourself away."</td><td class="gram"><b>Never shut yourself away</b>：否定祈使 + 反身代词（把自己封闭起来）</td></tr><tr><td class="sen">So I learned to say what I felt clearly and to get my feelings across in a calm voice, so that others could understand me.</td><td class="gram"><b>learned to say what I felt</b>（what 宾语从句）· <b>get my feelings across</b> 把感受表达清楚 · <b>so that others could understand</b> 目的状语从句 · in a calm voice</td></tr></tbody></table>
+<h3>不是你的错</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">At first I thought it was all my fault, and I apologized to people who had done nothing wrong.</td><td class="gram">At first · <b>thought it was all my fault</b> 宾语从句 · <b>apologize to sb</b>（向…道歉）· <b>who had done nothing wrong</b>：who 定语从句 + 过去完成时</td></tr><tr><td class="sen">Later I learned to take back my words when they were too sharp.</td><td class="gram"><b>take back my words</b>（收回说过的话）· when they were too sharp（too + 形容词）</td></tr><tr><td class="sen">One afternoon a boy knocked my books off the desk on purpose.</td><td class="gram"><b>knock … off</b>（把书从桌上碰下去）· <b>on purpose</b>＝故意（对比 by accident）</td></tr><tr><td class="sen">I wanted to shout at him, but I took a breath instead.</td><td class="gram"><b>wanted to shout at him</b> · but I <b>took a breath</b> instead（instead 副词置句末，表“而是”）</td></tr><tr><td class="sen">We talked after class, and talking really helps us clear the air.</td><td class="gram"><b>talking really helps us clear the air</b>：动名词作主语（谓语 helps）+ help sb do · <b>clear the air</b> 消除隔阂</td></tr><tr><td class="sen">It is not easy to forgive, but it is the first step.</td><td class="gram"><b>It is not easy to forgive</b>：it 形式主语，真正主语是 to forgive · but it is the first step</td></tr></tbody></table>
+<h3>换一双别人的鞋</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Mr Thompson also taught us to put ourselves in other people's shoes.</td><td class="gram"><b>teach sb to do sth</b> · <b>put ourselves in other people's shoes</b> 设身处地（固定比喻）</td></tr><tr><td class="sen">"People who seem mean are often just tired," he said.</td><td class="gram"><b>People who seem mean are often just tired</b>：who 定语从句 · seem 作系动词 + 形容词</td></tr><tr><td class="sen">"Do not be hard on them."</td><td class="gram"><b>Do not be hard on them</b>：否定祈使 + <b>be hard on sb</b>（对某人苛刻）</td></tr><tr><td class="sen">Even though I was mad at first, I slowly began to behave differently.</td><td class="gram"><b>Even though</b> 引导让步状语从句（尽管）· was mad at first · <b>began to behave differently</b></td></tr></tbody></table>
+<h3>班里的小霸王</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">There was a bully in our class.</td><td class="gram"><b>There was a bully</b>：there be 的过去式</td></tr><tr><td class="sen">He said negative things about the boys who were quiet, and nobody wanted to sit near him.</td><td class="gram">said negative things about sth · <b>the boys who were quiet</b>（who 定语从句）· nobody wanted to sit near him</td></tr><tr><td class="sen">"Everybody feels sad sometimes," Mr Thompson said.</td><td class="gram"><b>Everybody feels</b>：everybody 作主语视为单数</td></tr><tr><td class="sen">"Anybody can be angry, but not everybody can be joyful."</td><td class="gram"><b>Anybody can be angry, but not everybody can be joyful</b>：anybody 与 not everybody 对照（“谁都会生气，但不是人人都会快乐”）</td></tr><tr><td class="sen">He asked us to be thankful for what we have, and to remain kind even when others are not.</td><td class="gram"><b>ask sb to do sth</b> · <b>be thankful for what we have</b>（what 宾语从句）· <b>remain kind even when others are not</b>：even when 让步 + are not 后省略 kind</td></tr></tbody></table>
+<h3>成长的压力</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Growing up also brings pressure.</td><td class="gram"><b>动名词 Growing up 作主语</b>，谓语 brings（单数）· pressure 不可数</td></tr><tr><td class="sen">Our school keeps a high standard, and every term we must present a project in front of the class.</td><td class="gram"><b>keep a high standard</b> · every term · <b>must present a project</b> · <b>in front of the class</b></td></tr><tr><td class="sen">Last year I won an award for my physics project.</td><td class="gram"><b>win an award for sth</b>（因…获奖）</td></tr><tr><td class="sen">My purpose was simple: I wanted to show how a rainbow is made.</td><td class="gram">冒号后解释 purpose · <b>how a rainbow is made</b>：how 宾语从句 + 被动语态</td></tr><tr><td class="sen">Feelings change like weather.</td><td class="gram"><b>change like weather</b>：like 是介词（像），不是动词</td></tr><tr><td class="sen">Some days I feel blue for no reason; on other days I am on top of the world.</td><td class="gram"><b>feel blue</b>（情绪低落）· <b>for no reason</b>（无缘无故）· <b>on top of the world</b>（高兴极了）</td></tr><tr><td class="sen">My mother says, "Look on the bright side when you are in low spirits."</td><td class="gram"><b>Look on the bright side</b> 祈使句（往好处想）· <b>in low spirits</b>（情绪低落）</td></tr><tr><td class="sen">After a good sleep I am usually all smiles again.</td><td class="gram"><b>After a good sleep</b> · <b>all smiles</b>：名词短语作表语（满脸笑容）</td></tr><tr><td class="sen">Plenty of fresh air helps too, and there are plenty of trees around our school.</td><td class="gram"><b>Plenty of + 不可数</b> → 谓语 helps（单数）· 后半句 plenty of trees 接复数 → there are（数随名词变）</td></tr></tbody></table>
+<h3>决赛那天</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Last month our class played in the school final.</td><td class="gram"><b>play in the final</b>（打决赛）· in 表参加</td></tr><tr><td class="sen">Our best player hurt his ankle, and the referee stopped the game.</td><td class="gram">hurt his ankle（hurt 过去式同形）· the referee stopped the game</td></tr><tr><td class="sen">The score was 20 to 22, and our coach looked worried.</td><td class="gram"><b>The score was 20 to 22</b>（比分用 to）· <b>looked worried</b>（look 系动词 + 形容词）</td></tr><tr><td class="sen">He made a quick decision: I would play in his place.</td><td class="gram"><b>made a quick decision</b> · 冒号后 I would play：宾语从句用 would，时态呼应 · <b>in his place</b>（代替他）</td></tr><tr><td class="sen">I did not dare to enter the court at first.</td><td class="gram"><b>did not dare to enter</b>（dare 的否定式后接 to do）· at first</td></tr><tr><td class="sen">"Just repeat what we practised," he said.</td><td class="gram">祈使句 Just repeat · <b>what we practised</b>（what 宾语从句）</td></tr><tr><td class="sen">We pulled together and found a solution: pass more, shoot less.</td><td class="gram"><b>pull together</b> 齐心协力 · <b>found a solution</b> · 冒号后 pass more, shoot less：两个祈使动词 + 比较级并列</td></tr><tr><td class="sen">When the bell began to ring, we were one point ahead.</td><td class="gram"><b>When the bell began to ring</b> 时间从句 · <b>one point ahead</b>（领先一分）</td></tr><tr><td class="sen">My father said he was proud of me, and I was proud too.</td><td class="gram"><b>said he was proud of me</b>（宾语从句，时态呼应）· <b>be proud of</b> · I was proud too</td></tr><tr><td class="sen">My little brother came to watch as well.</td><td class="gram"><b>came to watch</b>（不定式表目的）· <b>as well</b>＝也（句末）</td></tr><tr><td class="sen">He was a bit nervous, sitting alone on the bench.</td><td class="gram"><b>a bit nervous</b>（a bit 修饰形容词）· <b>sitting alone on the bench</b>：现在分词作伴随状语</td></tr><tr><td class="sen">"Don't let down the team," he said.</td><td class="gram"><b>Don't let down the team</b>：否定祈使 + <b>let sb down</b>（让某人失望）</td></tr><tr><td class="sen">I told him that things can go wrong, but we try again.</td><td class="gram"><b>told him that things can go wrong</b> 宾语从句 · but we try again</td></tr><tr><td class="sen">That night I could not sleep.</td><td class="gram">That night · could not sleep</td></tr><tr><td class="sen">I was still awake at midnight, and I had to lie quietly in the dark.</td><td class="gram"><b>was still awake at midnight</b> · <b>had to lie quietly in the dark</b></td></tr><tr><td class="sen">In the morning I did not want to wake up, and I was a bit tired in class.</td><td class="gram">did not want to wake up · <b>a bit tired in class</b></td></tr><tr><td class="sen">After a hot shower I felt relaxed again.</td><td class="gram"><b>After a hot shower</b> · <b>felt relaxed</b>：feel + 过去分词作表语（感到放松）</td></tr></tbody></table>
+<h3>累是正常的</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Now I know that feeling tired is normal.</td><td class="gram"><b>know that feeling tired is normal</b>：that 宾语从句，从句内动名词 feeling tired 作主语</td></tr><tr><td class="sen">From time to time I take a deep breath and count to ten.</td><td class="gram"><b>From time to time</b> 时不时 · <b>take a deep breath</b> · <b>count to ten</b></td></tr><tr><td class="sen">Last winter my grandmother was very ill, and we were afraid she would pass away.</td><td class="gram">Last winter · <b>was very ill</b> · <b>were afraid she would pass away</b>：宾语从句 + would 表当时对将来的担忧 · <b>pass away</b> 去世（委婉语）</td></tr><tr><td class="sen">The night was deep and quiet, and not a sound came from the street.</td><td class="gram">was deep and quiet 并列表语 · <b>not a sound came from the street</b>（否定主语前置，突出“一点声音都没有”）</td></tr><tr><td class="sen">I learned that love can remain long after a person leaves.</td><td class="gram"><b>learned that love can remain …</b> 宾语从句 · <b>long after a person leaves</b>（after 从句用一般现在时）</td></tr><tr><td class="sen">It was hard, though I never gave up.</td><td class="gram"><b>It was hard, though I never gave up</b>：though 引出让步分句（＝but）</td></tr><tr><td class="sen">Lastly, let me tell you about a small test.</td><td class="gram"><b>Lastly</b> 序列副词收尾 · let me tell you about</td></tr><tr><td class="sen">Our physics teacher cut an apple in half to show us the seeds inside.</td><td class="gram"><b>cut an apple in half</b>（切成两半）· <b>to show us the seeds inside</b> 目的不定式 · inside 后置</td></tr><tr><td class="sen">I was surprised to see how neat it was, and shocked to learn that one tiny seed can grow into a whole tree.</td><td class="gram"><b>was surprised to see</b>（be surprised to do）· <b>how neat it was</b>（how 从句）· <b>shocked to learn that …</b>（that 从句）· <b>grow into</b>（长成）</td></tr><tr><td class="sen">In future I want to be a teacher like Mr Thompson, because growing up is not only about good marks but also about a kind heart.</td><td class="gram"><b>In future</b>（今后）· <b>want to be a teacher like Mr Thompson</b> · because 原因从句 · <b>not only … but also …</b>（不仅…而且）连接两个 about 短语</td></tr></tbody></table>
+</section>
+<section class="sec"><h2><span class="no">二</span>固定搭配分类整理</h2>
+<h3>① 动词短语（情绪与相处）</h3>
+<table><thead><tr><th style="width:36%">短语</th><th style="width:26%">释义</th><th style="width:38%">文中语境</th></tr></thead><tbody><tr><td><b>deal with</b></td><td>应对；处理</td><td class="sen">learning to deal with our emotions</td></tr><tr><td><b>speak out</b></td><td>把心里话说出来</td><td class="sen">He advised me to speak out.</td></tr><tr><td><b>shut … inside</b></td><td>把…憋在心里</td><td class="sen">shut your feelings inside</td></tr><tr><td><b>shut oneself away</b></td><td>把自己封闭起来</td><td class="sen">Never shut yourself away.</td></tr><tr><td><b>get sth across</b></td><td>把…表达清楚</td><td class="sen">get my feelings across</td></tr><tr><td><b>apologize to sb</b></td><td>向某人道歉</td><td class="sen">I apologized to people</td></tr><tr><td><b>take back one's words</b></td><td>收回说过的话</td><td class="sen">take back my words</td></tr><tr><td><b>knock … off</b></td><td>把…碰掉</td><td class="sen">knocked my books off the desk</td></tr><tr><td><b>shout at sb</b></td><td>冲某人大喊</td><td class="sen">I wanted to shout at him</td></tr><tr><td><b>take a breath</b></td><td>吸一口气</td><td class="sen">I took a breath instead</td></tr><tr><td><b>clear the air</b></td><td>消除隔阂</td><td class="sen">talking really helps us clear the air</td></tr><tr><td><b>put oneself in sb's shoes</b></td><td>设身处地</td><td class="sen">put ourselves in other people's shoes</td></tr><tr><td><b>be hard on sb</b></td><td>对某人苛刻</td><td class="sen">Do not be hard on them.</td></tr><tr><td><b>be thankful for</b></td><td>对…心存感激</td><td class="sen">be thankful for what we have</td></tr><tr><td><b>pull together</b></td><td>齐心协力</td><td class="sen">We pulled together.</td></tr><tr><td><b>find a solution</b></td><td>找到解决办法</td><td class="sen">found a solution</td></tr><tr><td><b>let sb down</b></td><td>让某人失望</td><td class="sen">Don't let down the team.</td></tr><tr><td><b>pass away</b></td><td>去世（委婉语）</td><td class="sen">we were afraid she would pass away</td></tr><tr><td><b>cut sth in half</b></td><td>把…切成两半</td><td class="sen">cut an apple in half</td></tr><tr><td><b>grow into</b></td><td>长成</td><td class="sen">grow into a whole tree</td></tr></tbody></table>
+<h3>② 介词短语与表语结构</h3>
+<table><thead><tr><th style="width:52%">搭配</th><th style="width:48%">释义</th></tr></thead><tbody><tr><td><b>behind my back</b></td><td>背着我</td></tr><tr><td><b>in a calm voice</b></td><td>用平静的声音</td></tr><tr><td><b>on purpose</b></td><td>故意（对比 by accident）</td></tr><tr><td><b>in front of the class</b></td><td>在全班面前</td></tr><tr><td><b>for no reason</b></td><td>无缘无故</td></tr><tr><td><b>on top of the world</b></td><td>高兴极了</td></tr><tr><td><b>in low spirits</b></td><td>情绪低落</td></tr><tr><td><b>in his place</b></td><td>代替他</td></tr><tr><td><b>at midnight / in the dark</b></td><td>在午夜／在黑暗中</td></tr><tr><td><b>from time to time</b></td><td>时不时</td></tr><tr><td><b>in future</b></td><td>今后</td></tr><tr><td><b>for weeks</b></td><td>持续数周</td></tr></tbody></table>
+<h3>③ 数量、程度与否定</h3>
+<table><thead><tr><th style="width:52%">结构</th><th style="width:48%">用法</th></tr></thead><tbody><tr><td><b>plenty of</b></td><td>大量（可数不可数皆可，谓语随名词）</td></tr><tr><td><b>a bit + 形容词</b></td><td>有点…（a bit tired）</td></tr><tr><td><b>all smiles</b></td><td>满脸笑容（名词短语作表语）</td></tr><tr><td><b>not a sound</b></td><td>一点声音也没有（否定主语前置）</td></tr><tr><td><b>every + 单数</b></td><td>每一个（every term）</td></tr><tr><td><b>not everybody</b></td><td>并非人人（部分否定）</td></tr><tr><td><b>too sharp</b></td><td>太尖锐（too + 形容词）</td></tr></tbody></table>
+<h3>④ 连接词与句式骨架</h3>
+<table><thead><tr><th style="width:52%">结构</th><th style="width:48%">功能</th></tr></thead><tbody><tr><td><b>so that + 从句</b></td><td>目的状语从句</td></tr><tr><td><b>even though / though</b></td><td>让步（＝although，不与 but 连用）</td></tr><tr><td><b>even when + 从句</b></td><td>即使当…时</td></tr><tr><td><b>not only … but also …</b></td><td>不仅…而且…</td></tr><tr><td><b>what 宾语从句</b></td><td>say what I felt / what we practised</td></tr><tr><td><b>who 定语从句</b></td><td>people who seem mean</td></tr><tr><td><b>how 宾语从句</b></td><td>show how a rainbow is made</td></tr><tr><td><b>动名词作主语</b></td><td>Growing up brings pressure / talking helps</td></tr><tr><td><b>现在分词作伴随状语</b></td><td>sitting alone on the bench</td></tr><tr><td><b>it 形式主语</b></td><td>It is not easy to forgive.</td></tr></tbody></table>
+</section>
+<section class="sec"><h2><span class="no">三</span>语法核心总结</h2><h3>时态与情态</h3>
+<table><thead><tr><th style="width:22%">项目</th><th style="width:32%">分布</th><th style="width:46%">典型例句</th></tr></thead><tbody><tr><td><span class="tag g">一般过去时</span></td><td>主体：上学期到决赛的几段经历</td><td class="sen">moved / felt / noticed / knocked / played / won</td></tr><tr><td><span class="tag g">一般现在时</span></td><td>讲道理、讲现状</td><td class="sen">brings / feels / helps / says / know</td></tr><tr><td><span class="tag g">现在完成时</span></td><td>1 处：至今</td><td class="sen">who had done nothing wrong（过去完成）</td></tr><tr><td><span class="tag g">过去完成时</span></td><td>1 处：比过去更早</td><td class="sen">people who had done nothing wrong</td></tr><tr><td><span class="tag g">一般将来时</span></td><td>结尾的志向</td><td class="sen">I want to be a teacher（志向用现在时表达）</td></tr></tbody></table>
+<p style="font-size:14px;color:#4a5a63">这一篇的情感线全靠时态推进：<b>一般过去时</b>讲“朋友搬走、被嘲笑、决赛上场”的具体事件；一旦转入讲道理（“情绪会像天气一样变”“累是正常的”），立刻换成<b>一般现在时</b>。结尾“我将来想当老师”用 want to be，是英语表达志向的常规写法。</p>
+<h3>从句与非谓语</h3>
+<table><thead><tr><th style="width:32%">结构</th><th style="width:12%">数量</th><th style="width:56%">文例</th></tr></thead><tbody><tr><td>so that 目的状语从句</td><td>1</td><td class="sen">so that others could understand me</td></tr><tr><td>even though 让步状语从句</td><td>1</td><td class="sen">Even though I was mad at first</td></tr><tr><td>even when 让步</td><td>1</td><td class="sen">remain kind even when others are not</td></tr><tr><td>not only … but also</td><td>1</td><td class="sen">not only about good marks but also about a kind heart</td></tr><tr><td>what 宾语从句</td><td>2</td><td class="sen">say what I felt / what we practised</td></tr><tr><td>who 定语从句</td><td>3</td><td class="sen">people who seem mean / the boys who were quiet</td></tr><tr><td>how 宾语从句</td><td>2</td><td class="sen">show how a rainbow is made / how neat it was</td></tr><tr><td>动名词作主语</td><td>3</td><td class="sen">Growing up brings pressure / talking helps / feeling tired is normal</td></tr><tr><td>现在分词作伴随状语</td><td>1</td><td class="sen">sitting alone on the bench</td></tr><tr><td>it 形式主语</td><td>1</td><td class="sen">It is not easy to forgive.</td></tr><tr><td>否定祈使句</td><td>3</td><td class="sen">Never shut yourself away. / Do not be hard on them.</td></tr><tr><td>过去完成时</td><td>1</td><td class="sen">who had done nothing wrong</td></tr></tbody></table>
+<h3>统计</h3><div class="sum-grid">
+<div class="sum-item"><div class="label">时态</div><div class="value">4 种（一般过去 / 一般现在 / 过去完成 / want to 表志向）</div></div>
+<div class="sum-item"><div class="label">从句</div><div class="value">5 类 9 处（so that / even though / what / who / how）</div></div>
+<div class="sum-item"><div class="label">非谓语</div><div class="value">动名词作主语 3 处 + 现在分词 1 处</div></div>
+<div class="sum-item"><div class="label">句式</div><div class="value">not only … but also、it 形式主语、否定祈使 3 处</div></div>
+</div>
+<h3>备考要点</h3><ul>
+<li><b>advise sb to do</b> 与 <b>suggest doing</b>：advise 后接不定式，suggest 后接动名词（不能说 suggest sb to do）。</li>
+<li><b>so that 与 so … that</b>：前者引导目的（常带 can / could / would），后者引导结果（so + 形容词 + that）。</li>
+<li><b>even though / though / although</b>：都引导让步从句，主句不再加 but；even though 语气最强。</li>
+<li><b>not only … but also</b>：连接并列成分；连接主语时，谓语与靠近的那一部分一致。</li>
+<li><b>plenty of</b>：可接不可数也可接复数，谓语随后面的名词变（Plenty of air helps / Plenty of trees are）。</li>
+<li><b>dare 的用法</b>：作实义动词时否定与疑问要借助 do（did not dare to enter）；作情态动词时直接加 not（daren't enter）。</li>
+<li><b>be proud of ＝ take pride in</b>：一个形容词短语、一个动词短语，写作时可换用。</li>
+</ul></section>
+<footer>© 2026 两英豆豆教练 · 八年级下册 · 语法精读分析</footer>
+  <nav class="page-footer" aria-label="页面导航">
+  <a href="index.html" class="home">🏠 返回主页</a>
+  <a href="8b-unit3.html" class="follow">🎧 跟读练习</a>
+  <a href="8b-unit3-oral-test.html" class="oral">🎤 口语测评</a>
+  <a href="8b-unit3-spelling.html" class="spelling">✏️ 拼写练习</a>
+</nav>
+</div>
+</body></html>

@@ -2,49 +2,461 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#2ebd85">
-<title>七年级下册 Unit 8 - 短文听读说写训练</title>
+<title>七年级下册 Unit 8 · Once upon a Time · 跟读 H5</title>
 <style>
+  :root{
+    --bg:#eef4f0;--card:#ffffff;--ink:#22303a;--muted:#6b7c86;
+    --red:#d4372a;--accent:#1fa873;--accent2:#2ebd85;--blue:#2f9df0;
+    --cn-bg:#f1f6fb;--cn-line:#4a90d9;--hi-en:#e9faf2;--hi-cn:#e3f2fd;--hi-cn-line:#1e88e5;
+  }
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
   body{
-    font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
-    background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);
-    min-height:100vh;
-    display:flex;justify-content:center;align-items:center;
-    padding:20px;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",Roboto,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.8;
+    padding-bottom:96px;-webkit-font-smoothing:antialiased;
   }
+  header{
+    background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;
+    padding:20px 16px 16px;text-align:center;
+    box-shadow:0 6px 20px rgba(47,157,240,.22);
+  }
+  header .badge{
+    display:inline-block;background:rgba(255,255,255,.22);border-radius:999px;
+    padding:3px 12px;font-size:11.5px;letter-spacing:.6px;margin-bottom:8px;
+  }
+  header h1{margin:0;font-size:19px;font-weight:700;letter-spacing:.4px;}
+  header p{margin:5px 0 0;font-size:12px;opacity:.94;}
+  .top-toggle{
+    margin-top:11px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:38px;padding:0 18px;border:1.5px solid rgba(255,255,255,.85);
+    background:rgba(255,255,255,.16);color:#fff;border-radius:20px;
+    font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;
+    transition:background .2s,transform .08s;touch-action:manipulation;user-select:none;
+  }
+  .top-toggle:active{transform:scale(.97);}
+  @media (hover:hover){.top-toggle:hover{background:rgba(255,255,255,.3);}}
+
+  .wrap{max-width:760px;margin:0 auto;padding:14px 12px 0;}
+  .legend{
+    display:flex;flex-wrap:wrap;gap:5px 8px;justify-content:center;
+    font-size:11.5px;color:var(--muted);margin:0 0 12px;
+  }
+  .legend span{display:inline-flex;align-items:center;gap:4px;}
+  .dot{width:9px;height:9px;border-radius:3px;display:inline-block;}
+  .dot.red{background:var(--red);}
+  .dot.blue{background:var(--cn-line);}
+
   .card{
-    width:100%;max-width:420px;
-    background:#fff;border-radius:20px;
-    box-shadow:0 10px 30px rgba(47,157,240,.12);
-    padding:52px 30px 44px;text-align:center;
+    background:var(--card);border-radius:16px;padding:15px 13px 13px;margin:0 0 14px;
+    box-shadow:0 4px 16px rgba(47,157,240,.08);border:1px solid #e8f1ee;
   }
-  .badge{
-    display:inline-block;
-    background:linear-gradient(135deg,#35d29a,#2f9df0);
-    color:#fff;border-radius:999px;
-    padding:6px 16px;font-size:13px;letter-spacing:1px;
+  .card-title{
+    font-size:13px;font-weight:700;color:var(--accent);margin:0 0 6px;
+    padding-left:10px;border-left:4px solid var(--accent2);line-height:1.5;
   }
-  h1{font-size:22px;color:#33434b;margin:20px 0 12px;}
-  .tip{font-size:16px;color:#8aa09a;letter-spacing:2px;}
-  .back{
-    display:inline-block;margin-top:32px;
-    padding:11px 28px;border-radius:12px;
-    background:#e8f7f0;color:#1fa873;
-    text-decoration:none;font-size:14px;font-weight:600;
-    transition:transform .15s ease;
-    touch-action:manipulation;
+  .en-sentence{
+    position:relative;padding:11px 12px 10px;margin:8px 0;border-radius:11px;
+    background:#fbfdfc;border:1px solid #eef3f1;font-size:16px;line-height:1.8;
+    transition:background .25s,box-shadow .25s;cursor:pointer;
   }
-  .back:active{transform:scale(.95);}
+  .en-sentence em{font-style:italic;}
+  .en-sentence.speaking{background:var(--hi-en);box-shadow:inset 0 0 0 2px var(--accent2);}
+  .word{font-weight:700;color:#16242c;}
+  .ref{color:var(--red);font-size:12.5px;font-weight:600;white-space:normal;margin:0 2px;transition:opacity .2s;}
+  body.hide-ph .ref{display:none;}
+
+  .ctl{display:inline-flex;gap:6px;margin-left:8px;vertical-align:middle;white-space:nowrap;}
+  .btn{
+    min-height:34px;padding:0 12px;border-radius:999px;border:none;
+    font-family:inherit;font-size:12.5px;font-weight:700;
+    display:inline-flex;align-items:center;justify-content:center;gap:4px;
+    cursor:pointer;transition:transform .08s,filter .2s,opacity .2s;
+    touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  }
+  .btn:active{transform:scale(.95);}
+  .btn-play{background:var(--accent2);color:#fff;}
+  .btn-pause{background:#fff;color:var(--accent);border:1.5px solid var(--accent2);}
+  .btn-pause:disabled{opacity:.38;cursor:default;}
+
+  .cn{
+    background:var(--cn-bg);border-left:4px solid var(--cn-line);border-radius:0 10px 10px 0;
+    padding:10px 12px;margin:10px 0 2px;color:#4a5a66;font-size:14.5px;
+    transition:background .25s,border-color .25s;
+  }
+  .cn.cn-speaking{background:var(--hi-cn);border-left-color:var(--hi-cn-line);color:#1b3a52;}
+
+  .hint{text-align:center;font-size:12px;color:var(--muted);margin:4px 2px 14px;line-height:1.7;}
+
+  .full-translation{
+    background:var(--card);border-radius:16px;padding:16px 15px;margin:0 0 14px;
+    box-shadow:0 4px 16px rgba(47,157,240,.08);border:1px solid #e8f1ee;
+  }
+  .full-translation h2{
+    font-size:14px;color:var(--cn-line);margin:0 0 4px;padding-left:10px;
+    border-left:4px solid var(--cn-line);font-weight:700;
+  }
+  .full-translation .sub{text-align:center;font-size:12.5px;color:#8aa09a;margin:0 0 8px;}
+  .full-translation p{margin:10px 0;color:#4a5a66;font-size:14.5px;line-height:1.85;}
+
+  .global-bar{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;
+    background:rgba(255,255,255,.97);backdrop-filter:blur(8px);
+    border-top:1px solid #e3eae6;box-shadow:0 -3px 16px rgba(30,50,40,.10);
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+    display:flex;gap:10px;align-items:center;max-width:760px;margin:0 auto;
+  }
+  .global-bar .gbtn{
+    flex:1;min-height:46px;border:none;border-radius:12px;font-family:inherit;
+    font-size:15px;font-weight:700;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    transition:transform .08s,filter .2s;touch-action:manipulation;
+  }
+  .global-bar .gbtn:active{transform:scale(.97);}
+  .gbtn-loop{background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;box-shadow:0 4px 12px rgba(47,157,240,.22);}
+  .gbtn-stop{background:#fdecec;color:var(--red);border:1.5px solid #f4b9b9;}
+  .loop-info{
+    position:absolute;top:-23px;left:50%;transform:translateX(-50%);
+    font-size:11px;color:var(--muted);background:#fff;padding:2px 10px;
+    border-radius:10px;border:1px solid #e3eae6;white-space:nowrap;
+  }
+
+  .page-footer{
+    max-width:760px;margin:16px auto 0;padding:0 12px 18px;
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+  }
+  .page-footer a{
+    flex:1 1 130px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:42px;padding:10px 14px;border-radius:14px;font-size:13.5px;font-weight:700;
+    text-decoration:none;color:var(--accent);background:#fff;border:1.5px solid var(--accent2);
+    box-shadow:0 2px 8px rgba(46,158,107,.10);transition:transform .15s;white-space:nowrap;
+  }
+  .page-footer a:active{transform:scale(.97);}
+  .copyright{text-align:center;font-size:11.5px;color:#9aaba4;padding:0 12px 4px;letter-spacing:.5px;}
+
+  @media (max-width:600px){
+    body{line-height:1.75;}
+    .en-sentence{font-size:15px;padding:10px 11px 9px;}
+    .ref{font-size:11.5px;}
+    .cn{font-size:13.5px;}
+    .full-translation p{font-size:13.5px;}
+    .btn{min-height:32px;padding:0 10px;font-size:12px;}
+    header h1{font-size:17.5px;}
+  }
+  @media (min-width:760px){
+    .en-sentence{font-size:17px;}
+    .card{padding:20px 22px;}
+    .cn{font-size:15px;}
+  }
 </style>
 </head>
 <body>
-<div class="card">
-  <span class="badge">七年级下册</span>
-  <h1>📖 Unit 8</h1>
-  <p class="tip">🔨 网页开发中...</p>
-  <a class="back" href="index.html">← 返回导航</a>
+
+<header>
+  <span class="badge">人教新目标 · 七年级下册 Unit 8</span>
+  <h1>Once upon a Time · 跟读 H5</h1>
+  <p>汕头 2027 中考口语 · 美式女声单句跟读 · 65 个课标单词</p>
+  <button class="top-toggle" id="btnTogglePh" type="button">隐藏音标注释</button>
+</header>
+
+<div class="wrap" id="content">
+
+  <div class="legend">
+    <span><i class="dot" style="background:#16242c"></i>加粗＝重点词</span>
+    <span><i class="dot red"></i>红字＝音标·词性·释义</span>
+    <span><i class="dot blue"></i>蓝框＝中文翻译</span>
+  </div>
+
+  <div class="card">
+    <div class="card-title">开场 · 点题</div>
+    <div class="en-sentence" data-spoken="Good morning, my dear teachers and friends!">Good morning, my dear teachers and friends!</div>
+    <div class="en-sentence" data-spoken="Once upon a time, people sat around a fire and told stories."><span class="word">Once upon a time</span><span class="ref"> /ˌwʌns əpɒn ə ˈtaɪm/ phr. 从前；很久以前</span>, people sat around a fire and told stories.</div>
+    <div class="en-sentence" data-spoken="Today I want to tell you three of them.">Today I want to tell you three of them.</div>
+    <div class="cn">尊敬的老师们，亲爱的同学们，早上好！很久以前，人们围着火堆讲故事。今天我想讲三个。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">① 狮子与老鼠</div>
+    <div class="en-sentence" data-spoken="Long ago, a lion catches a mouse."><span class="word">Long ago</span><span class="ref"> /ˌlɒŋ əˈɡəʊ/ phr. 很久以前</span>, a lion catches a mouse.</div>
+    <div class="en-sentence" data-spoken="The mouse says, “Set me free, and I will help you one day.”">The mouse says, “<span class="word">Set me free</span><span class="ref"> /ˌset … ˈfriː/ phr. 释放</span>, and I will help you one day.”</div>
+    <div class="en-sentence" data-spoken="The lion does not bite the mouse; he only laughs and lets it go.">The lion does not <span class="word">bite</span><span class="ref"> /baɪt/ v. 咬；咬伤（过去式 bit）</span> the mouse; he only laughs and lets it go.</div>
+    <div class="en-sentence" data-spoken="That night a hunter comes with a net.">That night a <span class="word">hunter</span><span class="ref"> /ˈhʌntə(r)/ n. 猎人；搜寻者</span> comes with a <span class="word">net</span><span class="ref"> /net/ n. 网；网状物</span>.</div>
+    <div class="en-sentence" data-spoken="The mouse is small enough to bite through the net with its sharp teeth, and the lion is able to get out.">The mouse is small enough to <span class="word">bite through</span><span class="ref"> /ˈbaɪt θruː/ phr. 咬穿</span> the net with its sharp teeth, and the lion is able to <span class="word">get out</span><span class="ref"> /ˌɡet ˈaʊt/ phr. 逃脱；离开</span>.</div>
+    <div class="en-sentence" data-spoken="A promise is a promise, even a small friend can save a king.">A <span class="word">promise</span><span class="ref"> /ˈprɒmɪs/ v. &amp; n. 承诺；保证；诺言</span> is a promise — even a small friend can save a <span class="word">king</span><span class="ref"> /kɪŋ/ n. 君主；国王</span>.</div>
+    <div class="cn">很久以前，一头狮子抓住一只老鼠。老鼠说：“放了我吧，总有一天我会帮你的。”狮子没有咬它，只是笑了笑就放它走了。那天夜里，一个猎人带着网来了。老鼠身子小，能用尖牙咬穿那张网，狮子也能逃出来。承诺就是承诺——再小的朋友也能救一位国王。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">② 皇帝的新装</div>
+    <div class="en-sentence" data-spoken="The second story is by Hans Christian Andersen.">The second story is by <span class="word">Hans Christian Andersen</span><span class="ref"> /hænz ˈkrɪstʃən ˈændəsən/ n. 汉斯·克里斯蒂安·安徒生</span>.</div>
+    <div class="en-sentence" data-spoken="An emperor loves fine clothes.">An <span class="word">emperor</span><span class="ref"> /ˈempərə(r)/ n. 皇帝</span> loves fine clothes.</div>
+    <div class="en-sentence" data-spoken="Two men pretend to make him a magic coat.">Two men <span class="word">pretend</span><span class="ref"> /prɪˈtend/ v. 假装；伪装</span> to make him a magic coat.</div>
+    <div class="en-sentence" data-spoken="“Only if you are wise,” they say, “can you see it.”">“<span class="word">Only if</span><span class="ref"> /ˈəʊnli ɪf/ phr. 只有</span> you are <span class="word">wise</span><span class="ref"> /waɪz/ adj. 明智的；高明的</span>,” they say, “can you see it.”</div>
+    <div class="en-sentence" data-spoken="The emperor can see nothing, but he is afraid to say so.">The emperor can see nothing, but he is <span class="word">afraid</span><span class="ref"> /əˈfreɪd/ adj. 害怕的；担心的</span> to say so.</div>
+    <div class="en-sentence" data-spoken="An official and a neighbour both praise the coat.">An <span class="word">official</span><span class="ref"> /əˈfɪʃl/ n. 官员；高级职员</span> and a <span class="word">neighbour</span><span class="ref"> /ˈneɪbə(r)/ n. 邻居</span> both <span class="word">praise</span><span class="ref"> /preɪz/ v. &amp; n. 赞美；表扬</span> the coat.</div>
+    <div class="en-sentence" data-spoken="At first people lie, because nobody wants to look silly."><span class="word">At first</span><span class="ref"> /ət ˈfɜːst/ phr. 起初；最初</span> people <span class="word">lie</span><span class="ref"> /laɪ/ v. &amp; n. 撒谎；谎言</span>, because nobody wants to look <span class="word">silly</span><span class="ref"> /ˈsɪli/ adj. 愚蠢的；傻的</span>.</div>
+    <div class="en-sentence" data-spoken="Then a child suddenly speaks up quickly: “He has nothing on!”">Then a child <span class="word">suddenly</span><span class="ref"> /ˈsʌdənli/ adv. 突然地；出乎意料地</span> speaks up <span class="word">quickly</span><span class="ref"> /ˈkwɪkli/ adv. 快速地；很快</span>: “He has nothing on!”</div>
+    <div class="en-sentence" data-spoken="The truth will come out, and the emperor has to decide what to do.">The <span class="word">truth</span><span class="ref"> /truːθ/ n. 真相；事实</span> will <span class="word">come out</span><span class="ref"> /ˌkʌm ˈaʊt/ phr. 出现；盛开</span>, and the emperor has to <span class="word">decide</span><span class="ref"> /dɪˈsaɪd/ v. 决定</span> what to do.</div>
+    <div class="en-sentence" data-spoken="It is always better to tell the truth: a true friend tells you what he thinks, and we hate a kind lie.">It is always better to <span class="word">tell the truth</span><span class="ref"> /ˌtel ðə ˈtruːθ/ phr. 说实话</span>: a <span class="word">true</span><span class="ref"> /truː/ adj. 符合事实的；真正的</span> friend tells you what he thinks, and we <span class="word">hate</span><span class="ref"> /heɪt/ v. 不喜欢；厌恶；讨厌</span> a kind lie.</div>
+    <div class="cn">第二个故事是安徒生写的。一位皇帝喜爱华服。两个人假装为他做一件魔法外套。“只有明智的人才看得见它。”他们说。皇帝什么也看不见，却不敢说。一位官员和一位邻居都称赞这件外套。起初人们说谎，因为谁也不想显得愚蠢。后来一个孩子突然脱口而出：“他什么也没穿！”真相总会露出来，皇帝不得不决定怎么办。说实话总是更好：真正的朋友会告诉你他的想法，而我们厌恶那种善意的谎言。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">③ 丑小鸭</div>
+    <div class="en-sentence" data-spoken="The third story is about an ugly duckling.">The third story is about an <span class="word">ugly</span><span class="ref"> /ˈʌɡli/ adj. 丑陋的；难看的</span> <span class="word">duckling</span><span class="ref"> /ˈdʌklɪŋ/ n. 小鸭子</span>.</div>
+    <div class="en-sentence" data-spoken="All over the farm, animals laugh at him."><span class="word">All over</span><span class="ref"> /ˌɔːl ˈəʊvə(r)/ phr. 到处；遍及</span> the farm, animals <span class="word">laugh at</span><span class="ref"> /ˈlɑːf ət/ phr. 嘲笑</span> him.</div>
+    <div class="en-sentence" data-spoken="“Go away!”">“<span class="word">Go away</span><span class="ref"> /ˌɡəʊ əˈweɪ/ phr. 走开</span>!”</div>
+    <div class="en-sentence" data-spoken="they say.">they say.</div>
+    <div class="en-sentence" data-spoken="He has to search for a home, and he wants to search for friends, but nobody wants him.">He has to <span class="word">search</span><span class="ref"> /sɜːtʃ/ v. 寻找；搜寻</span> for a home, and he wants to <span class="word">search for</span><span class="ref"> /ˈsɜːtʃ fə(r)/ phr. 寻找</span> friends, but nobody wants him.</div>
+    <div class="en-sentence" data-spoken="A hen says, “You cannot lay eggs.”">A <span class="word">hen</span><span class="ref"> /hen/ n. 母鸡</span> says, “You cannot <span class="word">lay</span><span class="ref"> /leɪ/ v. 下（蛋）；放置；搁（过去式 laid）</span> eggs.”</div>
+    <div class="en-sentence" data-spoken="A cat can only purr.">A cat can only <span class="word">purr</span><span class="ref"> /pɜː(r)/ v. （猫）发出呼噜声</span>.</div>
+    <div class="en-sentence" data-spoken="He waits all winter.">He waits all winter.</div>
+    <div class="en-sentence" data-spoken="Hopefully, the warm days will return soon."><span class="word">Hopefully</span><span class="ref"> /ˈhəʊpfəli/ adv. 有希望地</span>, the warm days will return soon.</div>
+    <div class="en-sentence" data-spoken="In spring he looks at the water and sees a beautiful swan.">In spring he looks at the water and sees a beautiful <span class="word">swan</span><span class="ref"> /swɒn/ n. 天鹅</span>.</div>
+    <div class="en-sentence" data-spoken="Every feather is white.">Every <span class="word">feather</span><span class="ref"> /ˈfeðə/ n. 羽毛</span> is white.</div>
+    <div class="en-sentence" data-spoken="To his surprise, the ugly duckling has been a swan all along."><span class="word">To his surprise</span><span class="ref"> /tə ˈsɜːpraɪz/ phr. 出乎某人的意料</span>, the ugly duckling has been a swan all along.</div>
+    <div class="cn">第三个故事讲一只丑小鸭。整个农场的动物都嘲笑他。“走开！”它们说。他只得四处找家，想找些朋友，可是没人要他。一只母鸡说：“你又不会下蛋。”一只猫只会打呼噜。他等了一整个冬天，盼望暖和的日子早点回来。春天，他看着水面，看见了一只美丽的天鹅。每一根羽毛都是白的。出乎他的意料，那只丑小鸭一直就是天鹅。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">④ 渔夫与瓶子</div>
+    <div class="en-sentence" data-spoken="The last story comes from a fisherman.">The last story comes from a <span class="word">fisherman</span><span class="ref"> /ˈfɪʃəmən/ n. 渔夫（复数 fishermen）</span>.</div>
+    <div class="en-sentence" data-spoken="One morning he goes fishing and pulls up a small bottle.">One morning he goes <span class="word">fishing</span><span class="ref"> /ˈfɪʃɪŋ/ n. 钓鱼；捕鱼</span> and pulls up a small bottle.</div>
+    <div class="en-sentence" data-spoken="A genie appears and says, “Make me a promise: let me go, and I will make you rich.”">A <span class="word">genie</span><span class="ref"> /ˈdʒiːni/ n. 妖怪；鬼</span> appears and says, “<span class="word">Make me a promise</span><span class="ref"> /ˌmeɪk ə ˈprɒmɪs/ phr. 许下诺言</span>: let me go, and I will make you <span class="word">rich</span><span class="ref"> /rɪtʃ/ adj. 富有的；富含……的</span>.”</div>
+    <div class="en-sentence" data-spoken="The fisherman is not powerful, and he does not want to make money from a trick.">The fisherman is not <span class="word">powerful</span><span class="ref"> /ˈpaʊəfl/ adj. 强大的；有影响力的</span>, and he does not want to <span class="word">make money</span><span class="ref"> /ˌmeɪk ˈmʌni/ phr. 赚钱</span> from a trick.</div>
+    <div class="en-sentence" data-spoken="He asks the genie to go back into the bottle, and the genie has to obey.">He asks the genie to go back into the bottle, and the genie has to obey.</div>
+    <div class="en-sentence" data-spoken="Instead of a reward, the fisherman keeps his freedom."><span class="word">Instead of</span><span class="ref"> /ɪnˈsted əv/ phr. 而不是；代替</span> a reward, the fisherman keeps his freedom.</div>
+    <div class="cn">最后一个故事来自一个渔夫。一天早上他去捕鱼，捞上来一个小瓶子。一个妖怪出现了，说：“跟我许个诺：放我出去，我就让你富有。”渔夫并不强大，也不想靠诡计赚钱。他让妖怪回到瓶子里去，妖怪只能服从。没有得到奖赏，渔夫保住的是自由。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">我们为什么讲故事</div>
+    <div class="en-sentence" data-spoken="Why do we tell stories?">Why do we tell stories?</div>
+    <div class="en-sentence" data-spoken="A story can set us thinking, and it can make us smile.">A story can <span class="word">set</span><span class="ref"> /set/ v. 使处于某种状况；使开始</span> us thinking, and it can make us <span class="word">smile</span><span class="ref"> /smaɪl/ v. &amp; n. 微笑；笑容</span>.</div>
+    <div class="en-sentence" data-spoken="Upon every page a new world waits."><span class="word">Upon</span><span class="ref"> /əˈpɒn/ prep. 在……上</span> every page a new world waits.</div>
+    <div class="en-sentence" data-spoken="Someone once said that anyone can tell a story; the only question is whether we dare."><span class="word">Someone</span><span class="ref"> /ˈsʌmwʌn/ pron. 某人；有人</span> once said that <span class="word">anyone</span><span class="ref"> /ˈeniwʌn/ pron. 任何人；某个人</span> can tell a story; the only question is whether we dare.</div>
+    <div class="en-sentence" data-spoken="An artist draws with one line, and a story is drawn word after word.">An <span class="word">artist</span><span class="ref"> /ˈɑːtɪst/ n. 美术家；艺术家</span> draws with one line, and a story is drawn word after word.</div>
+    <div class="en-sentence" data-spoken="The coat looks the right size, but it is not real, and the emperor makes a fool of himself.">The coat looks the right <span class="word">size</span><span class="ref"> /saɪz/ n. 大小；尺寸</span>, but it is not <span class="word">real</span><span class="ref"> /rɪəl/ adj. 真的；真正的</span>, and the emperor makes a fool of <span class="word">himself</span><span class="ref"> /hɪmˈself/ pron. 他自己；他本人</span>.</div>
+    <div class="en-sentence" data-spoken="In the end, the truth is stronger than a lie, and a kind heart is the best gift of all."><span class="word">In the end</span><span class="ref"> /in ði ˈend/ phr. 最后；终究</span>, the truth is stronger than a lie, and a kind heart is the best gift of all.</div>
+    <div class="en-sentence" data-spoken="Only those who try can succeed in touching another heart.">Only those who try can <span class="word">succeed in touching</span><span class="ref"> /səkˈsiːd ɪn ˈduːɪŋ/ phr. 成功做成某事</span> another heart.</div>
+    <div class="en-sentence" data-spoken="Some stories are about war; all of them are about people.">Some stories are about <span class="word">war</span><span class="ref"> /wɔː(r)/ n. 战争</span>; all of them are about people.</div>
+    <div class="en-sentence" data-spoken="In the old tales, heroes never really die. They wait for us to open the book again.">In the old tales, heroes never really <span class="word">die</span><span class="ref"> /daɪ/ v. 死亡；消失</span> — they wait for us to open the book again.</div>
+    <div class="cn">我们为什么要讲故事？故事能让我们思考，也能让我们微笑。书页之上，一个新的世界在等待。曾有人说，任何人都能讲故事，唯一的问题是敢不敢讲。艺术家用一条线作画，而故事是一念接一念画出来的。那件外套看起来尺寸正好，却不是真的，皇帝让自己成了傻瓜。到最后，真相胜过谎言，而一颗善良的心是最高明的本领。只有肯尝试的人，才能真正打动另一颗心。有些故事讲战争，而所有故事都讲人。在古老的故事里，英雄从不真正死去——他们在等我们再次翻开那本书。</div>
+  </div>
+
+  <p class="hint">点句子或【播放】跟读单句，点【暂停】停在当前句；红色小字只作注释，不会被朗读。</p>
+
+  <div class="full-translation" id="fullTranslation">
+    <h2>整篇中文翻译</h2>
+    <p class="sub">《故事与寓意 · 从前有个故事》</p>
+    <p>尊敬的老师们，亲爱的同学们，早上好！很久以前，人们围着火堆讲故事。今天我想讲三个。</p>
+    <p>很久以前，一头狮子抓住一只老鼠。老鼠说：“放了我吧，总有一天我会帮你的。”狮子没有咬它，只是笑了笑就放它走了。那天夜里，一个猎人带着网来了。老鼠身子小，能用尖牙咬穿那张网，狮子也能逃出来。承诺就是承诺——再小的朋友也能救一位国王。</p>
+    <p>第二个故事是安徒生写的。一位皇帝喜爱华服。两个人假装为他做一件魔法外套。“只有明智的人才看得见它。”他们说。皇帝什么也看不见，却不敢说。一位官员和一位邻居都称赞这件外套。起初人们说谎，因为谁也不想显得愚蠢。后来一个孩子突然脱口而出：“他什么也没穿！”真相总会露出来，皇帝不得不决定怎么办。说实话总是更好：真正的朋友会告诉你他的想法，而我们厌恶那种善意的谎言。</p>
+    <p>第三个故事讲一只丑小鸭。整个农场的动物都嘲笑他。“走开！”它们说。他只得四处找家，想找些朋友，可是没人要他。一只母鸡说：“你又不会下蛋。”一只猫只会打呼噜。他等了一整个冬天，盼望暖和的日子早点回来。春天，他看着水面，看见了一只美丽的天鹅。每一根羽毛都是白的。出乎他的意料，那只丑小鸭一直就是天鹅。</p>
+    <p>最后一个故事来自一个渔夫。一天早上他去捕鱼，捞上来一个小瓶子。一个妖怪出现了，说：“跟我许个诺：放我出去，我就让你富有。”渔夫并不强大，也不想靠诡计赚钱。他让妖怪回到瓶子里去，妖怪只能服从。没有得到奖赏，渔夫保住的是自由。</p>
+    <p>我们为什么要讲故事？故事能让我们思考，也能让我们微笑。书页之上，一个新的世界在等待。曾有人说，任何人都能讲故事，唯一的问题是敢不敢讲。艺术家用一条线作画，而故事是一念接一念画出来的。那件外套看起来尺寸正好，却不是真的，皇帝让自己成了傻瓜。到最后，真相胜过谎言，而一颗善良的心是最高明的本领。只有肯尝试的人，才能真正打动另一颗心。有些故事讲战争，而所有故事都讲人。在古老的故事里，英雄从不真正死去——他们在等我们再次翻开那本书。</p>
+  </div>
+
 </div>
+
+<div class="global-bar">
+  <span class="loop-info" id="loopInfo">未播放</span>
+  <button class="gbtn gbtn-loop" id="btnLoop" type="button">▶ 全文循环播放</button>
+  <button class="gbtn gbtn-stop" id="btnStop" type="button">■ 停止全部朗读</button>
+</div>
+
+<nav class="page-footer" aria-label="页面导航">
+  <a href="index.html" class="home">🏠 返回主页</a>
+  <a href="7b-unit8-grammar.html" class="grammar">📖 语法解读</a>
+  <a href="7b-unit8-oral-test.html" class="oral">🎤 口语测评</a>
+  <a href="7b-unit8-spelling.html" class="spelling">✏️ 拼写练习</a>
+</nav>
+<div class="copyright">© 2026 两英豆豆教练 · 汕头 2027 中考口语演讲训练</div>
+
+<script>
+(function(){
+  "use strict";
+  var synth = window.speechSynthesis;
+  var MAX_LOOP = 10;
+  var sentences = Array.prototype.slice.call(document.querySelectorAll('.en-sentence'));
+  var loopInfo = document.getElementById('loopInfo');
+  var mode = 'idle', currentIdx = -1, paused = false, token = 0, loopCount = 0, voiceCache = null;
+
+  /* 每句末尾挂【播放】【暂停】 */
+  sentences.forEach(function(el, i){
+    var ctl = document.createElement('span');
+    ctl.className = 'ctl';
+    var bPlay = document.createElement('button');
+    bPlay.type = 'button'; bPlay.className = 'btn btn-play'; bPlay.textContent = '▶ 播放';
+    var bPause = document.createElement('button');
+    bPause.type = 'button'; bPause.className = 'btn btn-pause'; bPause.textContent = '⏸ 暂停'; bPause.disabled = true;
+    bPlay.setAttribute('aria-label', '播放第 ' + (i+1) + ' 句');
+    bPause.setAttribute('aria-label', '暂停第 ' + (i+1) + ' 句');
+    ctl.appendChild(bPlay); ctl.appendChild(bPause);
+    el.appendChild(ctl);
+    bPlay.addEventListener('click', function(e){ e.stopPropagation(); e.preventDefault(); playSingle(i); });
+    bPause.addEventListener('click', function(e){ e.stopPropagation(); e.preventDefault(); pauseAt(i); });
+    el.addEventListener('click', function(e){
+      if(e.target && e.target.closest && e.target.closest('.ctl')) return;
+      playSingle(i);
+    });
+  });
+
+  function pickVoice(){
+    if(!synth) return null;
+    if(voiceCache) return voiceCache;
+    var vs = synth.getVoices() || [];
+    if(!vs.length) return null;
+    var us = vs.filter(function(v){ return /^en[-_]us/i.test(v.lang || ''); });
+    var pool = us.length ? us : vs.filter(function(v){ return /^en/i.test(v.lang || ''); });
+    if(!pool.length) return null;
+    var female = /(female|samantha|zira|aria|jenny|michelle|ava|allison|susan|karen|tessa|victoria|google us english)/i;
+    var pick = null, k;
+    for(k = 0; k < pool.length; k++){
+      if(female.test(pool[k].name || '')){ pick = pool[k]; break; }
+    }
+    if(!pick) pick = pool[0];
+    voiceCache = pick;
+    return pick;
+  }
+
+  function clearHighlight(){
+    sentences.forEach(function(s){ s.classList.remove('speaking'); });
+    document.querySelectorAll('.cn').forEach(function(c){ c.classList.remove('cn-speaking'); });
+  }
+  function highlight(i){
+    clearHighlight();
+    var s = sentences[i];
+    if(!s) return;
+    s.classList.add('speaking');
+    var card = s.closest('.card');
+    if(card){
+      var cn = card.querySelector('.cn');
+      if(cn) cn.classList.add('cn-speaking');
+    }
+    if(s.scrollIntoView){
+      s.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+  }
+  function refresh(){
+    var btnLoopEl = document.getElementById('btnLoop');
+    if(btnLoopEl){
+      btnLoopEl.textContent = (mode === 'all')
+        ? (paused ? '▶ 继续循环' : '⏸ 暂停循环')
+        : '▶ 全文循环播放';
+    }
+    sentences.forEach(function(el, i){
+      var cur = (mode !== 'idle' && i === currentIdx);
+      var bp = el.querySelector('.btn-pause');
+      var bl = el.querySelector('.btn-play');
+      if(bp) bp.disabled = !(cur && !paused);
+      if(bl) bl.textContent = (cur && paused) ? '▶ 继续' : '▶ 播放';
+    });
+  }
+  function finish(){
+    mode = 'idle'; currentIdx = -1; paused = false;
+    clearHighlight(); refresh();
+  }
+  function speak(index, nextMode){
+    if(!synth){ alert('当前浏览器不支持语音朗读，请改用 Chrome / Edge / Safari 打开。'); return; }
+    synth.cancel();
+    var myToken = ++token;
+    currentIdx = index; mode = nextMode; paused = false;
+    var el = sentences[index];
+    var text = el.getAttribute('data-spoken') || el.textContent;
+    highlight(index); refresh();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = 0.9;
+    u.pitch = 1.02;
+    u.volume = 1;
+    var v = pickVoice();
+    if(v) u.voice = v;
+    u.onend = function(){
+      if(myToken !== token) return;
+      if(mode === 'all') advanceAll(); else finish();
+    };
+    u.onerror = function(){ if(myToken !== token) return; finish(); };
+    var wasActive = !!synth.speaking;
+    function fire(){
+      if(myToken !== token) return;
+      try { synth.speak(u); } catch(err){ finish(); }
+    }
+    /* 空闲时立即朗读（保留 iOS 的用户手势授权）；从上一句切过来才延迟，规避 Chrome 丢音 */
+    if(wasActive){ setTimeout(fire, 40); } else { fire(); }
+  }
+  function advanceAll(){
+    if(mode !== 'all') return;
+    var next = currentIdx + 1;
+    if(next < sentences.length){ speak(next, 'all'); return; }
+    loopCount++;
+    if(loopCount < MAX_LOOP){
+      loopInfo.textContent = '第 ' + (loopCount + 1) + ' / ' + MAX_LOOP + ' 轮';
+      speak(0, 'all');
+    } else {
+      loopInfo.textContent = '已完成 ' + MAX_LOOP + ' 轮';
+      finish();
+    }
+  }
+  function playSingle(i){
+    if(mode !== 'idle' && currentIdx === i && paused){
+      if(synth) synth.resume();
+      paused = false; refresh(); return;
+    }
+    loopCount = 0;
+    loopInfo.textContent = '单句跟读';
+    speak(i, 'single');
+  }
+  function pauseAt(i){
+    if(mode === 'idle' || currentIdx !== i || paused) return;
+    if(synth && synth.speaking && !synth.paused){
+      synth.pause(); paused = true;
+      if(mode === 'all') loopInfo.textContent = '已暂停';
+      refresh();
+    }
+  }
+  function stopAll(){
+    if(synth) synth.cancel();
+    token++; loopCount = 0;
+    loopInfo.textContent = '已停止';
+    finish();
+  }
+
+  var btnLoop = document.getElementById('btnLoop');
+  var btnStop = document.getElementById('btnStop');
+  btnLoop.addEventListener('click', function(){
+    if(mode === 'all' && !paused){
+      if(synth && synth.speaking && !synth.paused){ synth.pause(); paused = true; loopInfo.textContent = '已暂停'; refresh(); }
+      return;
+    }
+    if(mode === 'all' && paused){
+      if(synth) synth.resume();
+      paused = false; refresh();
+      loopInfo.textContent = '第 ' + (loopCount + 1) + ' / ' + MAX_LOOP + ' 轮';
+      return;
+    }
+    loopCount = 0;
+    loopInfo.textContent = '第 1 / ' + MAX_LOOP + ' 轮';
+    speak(0, 'all');
+  });
+  btnStop.addEventListener('click', stopAll);
+
+  var btnTogglePh = document.getElementById('btnTogglePh');
+  function syncLabel(){
+    btnTogglePh.textContent = document.body.classList.contains('hide-ph') ? '显示音标注释' : '隐藏音标注释';
+  }
+  btnTogglePh.addEventListener('click', function(){
+    document.body.classList.toggle('hide-ph');
+    syncLabel();
+  });
+  syncLabel();
+
+  if(synth && typeof synth.onvoiceschanged !== 'undefined'){
+    synth.onvoiceschanged = function(){ voiceCache = null; };
+  }
+})();
+</script>
 </body>
 </html>

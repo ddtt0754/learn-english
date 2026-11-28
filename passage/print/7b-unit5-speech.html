@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2ebd85">
+<title>七年级下册 Unit 5 英语演讲稿 · Here and Now</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{
+    font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+    background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);
+    min-height:100vh;
+    padding:24px 14px 60px;
+    color:#33434b;
+    line-height:1.8;
+  }
+  .wrap{max-width:780px;margin:0 auto;}
+  header{
+    text-align:center;
+    background:linear-gradient(135deg,#35d29a,#2f9df0);
+    color:#fff;border-radius:18px;
+    padding:30px 22px 26px;
+    box-shadow:0 10px 30px rgba(47,157,240,.18);
+  }
+  header .badge{
+    display:inline-block;background:rgba(255,255,255,.22);
+    border-radius:999px;padding:4px 14px;font-size:12.5px;letter-spacing:1px;
+    margin-bottom:12px;
+  }
+  header h1{font-size:23px;margin-bottom:8px;}
+  header p{font-size:14px;opacity:.92;}
+  .speech{
+    background:#fff;border-radius:16px;
+    padding:34px 30px 30px;margin-top:20px;
+    box-shadow:0 4px 16px rgba(47,157,240,.08);
+    font-size:16.5px;letter-spacing:.2px;
+  }
+  .speech .title{font-size:19px;font-weight:700;color:#2f6ba3;text-align:center;margin-bottom:6px;}
+  .speech .greet{text-align:center;color:#8aa09a;font-size:14px;margin-bottom:18px;}
+  .speech p{margin:14px 0;text-align:left;}
+  .word{font-weight:700;color:#1f3a5c;}
+  .ref{color:#d4372a;font-size:13px;font-weight:600;white-space:normal;}
+  .ref .ipa{font-family:"Segoe UI",Georgia,serif;}
+  .trans{
+    background:#fff;border-radius:16px;padding:28px 30px;margin-top:16px;
+    box-shadow:0 4px 16px rgba(47,157,240,.08);
+  }
+  .trans .t-title{
+    font-size:15px;font-weight:700;color:#1fa873;
+    border-bottom:2px solid #d9f2e8;padding-bottom:8px;margin-bottom:12px;
+  }
+  .trans p{margin:12px 0;font-size:15px;color:#4a5a63;text-align:justify;}
+  .trans .t-greet{color:#8aa09a;text-align:center;font-size:13.5px;margin-bottom:14px;}
+  .note{
+    background:#fff8ef;border-left:4px solid #f5a623;
+    border-radius:0 10px 10px 0;padding:12px 16px;margin:16px 0 4px;
+    font-size:13px;line-height:1.9;color:#7a5b23;
+  }
+  footer{text-align:center;font-size:12px;color:#8aa09a;margin-top:28px;letter-spacing:1px;}
+  @media print{
+    body{background:#fff;padding:0;}
+    header{box-shadow:none;}
+    .speech,.trans{box-shadow:none;border:1px solid #ddd;}
+  }
+
+  /* 隐藏/显示音标注释切换按钮 */
+  .top-toggle{
+    margin-top:12px;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    min-height:38px;
+    padding:0 18px;
+    border:1.5px solid rgba(255,255,255,.85);
+    background:rgba(255,255,255,.16);
+    color:#fff;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    transition:background .2s,transform .08s;
+    touch-action:manipulation;
+    user-select:none;
+    -webkit-user-select:none;
+  }
+  .top-toggle:active{transform:scale(.97);}
+  @media (hover:hover){
+    .top-toggle:hover{background:rgba(255,255,255,.30);}
+  }
+  /* 一键隐藏红色音标词性释义小字（加粗单词保留） */
+  body.hide-ph .ref{display:none;}
+
+  .grammar-btn{display:block;text-align:center;margin:12px 0 0}
+  .grammar-btn a{display:inline-flex;align-items:center;gap:6px;padding:10px 26px;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;border-radius:999px;font-size:13.5px;font-weight:600;text-decoration:none;box-shadow:0 4px 14px rgba(102,126,234,.25);transition:transform .08s}
+  .grammar-btn a:active{transform:scale(.97)}
+  @media(hover:hover){.grammar-btn a:hover{box-shadow:0 6px 20px rgba(102,126,234,.35)}}
+  @media print{.grammar-btn{display:none}}
+  /* 底部返回主页按钮（链接至 passage/index.html） */
+  .back-home{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    width:max-content;margin:18px auto 0;padding:12px 34px;
+    background:#fff;color:#1fa873;border:1.5px solid #2e9e6b;border-radius:14px;
+    font-size:14.5px;font-weight:700;text-decoration:none;
+    box-shadow:0 4px 12px rgba(46,158,107,.12);
+    transition:transform .15s;touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  }
+  .back-home:active{transform:scale(.97);}
+  /* 打印时隐藏返回主页按钮（纸面不留交互元素） */
+  @media print{.back-home{display:none!important}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">2026秋 · 人教新目标版（2024新版）· 汕头2027中考口语演讲</span>
+    <h1>英语演讲稿 · 七年级下册 Unit 5 Here and Now</h1>
+    <p>全覆盖 64 个课标单词（加粗 + 红色音标 / 词性 / 释义）</p>
+      <button class="top-toggle" id="btnTogglePh" type="button">隐藏音标注释</button>
+</header>
+
+  <div class="speech">
+    <div class="title">Here and Now</div>
+    <div class="greet">此刻正在发生的事 · 世界正在动</div>
+
+    <p>Good morning, my dear teachers and friends! <span class="word">Right now</span><span class="ref"> /ˌraɪt ˈnaʊ/ phr. 现在；立刻</span>, at this very <span class="word">moment</span><span class="ref"> /ˈməʊmənt/ n. 某个时刻；片刻；瞬间</span>, millions of people are doing different things. Let me take you on a short trip <span class="word">around the world</span><span class="ref"> /əˌraʊnd ðə ˈwɜːld/ phr. 世界各地</span>.</p>
+
+    <p>The phone rings. “Hello, <span class="word">could</span><span class="ref"> /kʊd; kəd/ modal v. 能；可以</span> I speak to <span class="word">Beth</span><span class="ref"> /beθ/ n. 贝丝</span>, please?” “<span class="word">Hold on</span><span class="ref"> /ˌhəʊld ˈɒn/ phr. 别挂断电话；等一等</span>, please.” A soft <span class="word">voice</span><span class="ref"> /vɔɪs/ n. 嗓音；声音</span> answers, “She is out. Can I <span class="word">take a message</span><span class="ref"> /ˌteɪk ə ˈmesɪdʒ/ phr. 捎个口信</span>?” “Yes, please ask her to <span class="word">call back</span><span class="ref"> /ˌkɔːl ˈbæk/ phr. 回电话</span>.” “Would you like to <span class="word">leave a message</span><span class="ref"> /ˌliːv ə ˈmesɪdʒ/ phr. 留个口信</span>?” “No, thanks. I will call again.” My mother smiles at me. “<span class="word">Darling</span><span class="ref"> /ˈdɑːlɪŋ/ n. 亲爱的；宝贝</span>, it is for you.” <span class="word">Somebody</span><span class="ref"> /ˈsʌmbədi/ pron. 某人；有人</span> from my class is on the phone, and I write the <span class="word">message</span><span class="ref"> /ˈmesɪdʒ/ n. 消息；信息</span> on a small card.</p>
+
+    <p>Today is the <span class="word">Dragon Boat Festival</span><span class="ref"> /ˌdræɡən ˈbəʊt festɪvl/ n. 端午节</span>. During this <span class="word">festival</span><span class="ref"> /ˈfestɪvl/ n. 节日</span>, people <span class="word">hold</span><span class="ref"> /həʊld/ v. 拿着；抓住</span> a boat <span class="word">race</span><span class="ref"> /reɪs/ n. 比赛；竞赛</span> on the river. The boats are painted in <span class="word">bright</span><span class="ref"> /braɪt/ adj. 鲜艳的；明亮的；聪明的</span> colours; every boat looks like a <span class="word">dragon</span><span class="ref"> /ˈdræɡən/ n. 龙</span>, and the teams paddle hard while the oars <span class="word">kick</span><span class="ref"> /kɪk/ v. 踢；踹</span> up white water. “<span class="word">Wow</span><span class="ref"> /waʊ/ interj. 哇；呀</span>! Look at that <span class="word">sight</span><span class="ref"> /saɪt/ n. 名胜；风景；视力</span>!” my sister shouts. On the bank, children play with a <span class="word">shuttlecock</span><span class="ref"> /ˈʃʌtlkɒk/ n. 羽毛球</span>.</p>
+
+    <p>This morning our class took an <span class="word">online</span><span class="ref"> /ˌɒnˈlaɪn/ adj. 在线的</span> <span class="word">tour</span><span class="ref"> /tʊə(r)/ n. &amp; v. 旅行；旅游</span>. Our teacher can <span class="word">explain</span><span class="ref"> /ɪkˈspleɪn/ v. 解释；说明</span> every picture to us. First we visited <span class="word">Nairobi</span><span class="ref"> /naɪˈrəʊbi/ n. 内罗毕（肯尼亚首都）</span> in <span class="word">Kenya</span><span class="ref"> /ˈkenjə/ n. 肯尼亚</span>. Because of the <span class="word">time zone</span><span class="ref"> /ˈtaɪm zəʊn/ n. 时区</span>, it was early morning there, and the city was in another <span class="word">zone</span><span class="ref"> /zəʊn/ n. 地区；地带；区域</span> of light.</p>
+
+    <p>Then we flew to <span class="word">New York</span><span class="ref"> /ˌnjuːˈjɔːk/ n. 纽约</span> in the <span class="word">USA</span><span class="ref"> /ˌjuːesˈeɪ/ n. 美国</span>. In <span class="word">Central Park</span><span class="ref"> /ˌsentrəl ˈpɑːk/ n. 中央公园</span>, people were running <span class="word">side by side</span><span class="ref"> /ˌsaɪd baɪ ˈsaɪd/ phr. 并排；并肩地</span> along a <span class="word">central</span><span class="ref"> /ˈsentrəl/ adj. 中心的；中央的</span> path. An old man showed us his <span class="word">painting</span><span class="ref"> /ˈpeɪntɪŋ/ n. 绘画作品；绘画；油画</span> of the park. Near the <span class="word">market</span><span class="ref"> /ˈmɑːkɪt/ n. 市场</span> on the <span class="word">side</span><span class="ref"> /saɪd/ n. 边；侧</span> of the street, it was <span class="word">rush hour</span><span class="ref"> /ˈrʌʃ aʊə(r)/ n. （上下班时的）交通高峰期</span>, the time when people <span class="word">rush</span><span class="ref"> /rʌʃ/ v. &amp; n. 冲；奔</span> to work. A bus stopped to <span class="word">drop off</span><span class="ref"> /ˌdrɒp ˈɒf/ phr. （开车）把某人送到某处</span> a <span class="word">passenger</span><span class="ref"> /ˈpæsɪndʒə(r)/ n. 乘客</span>. Some people take the <span class="word">subway</span><span class="ref"> /ˈsʌbweɪ/ n. 地铁</span>; others <span class="word">ride</span><span class="ref"> /raɪd/ v. &amp; n. 骑；旅程</span> a bike. Everyone is <span class="word">in a hurry</span><span class="ref"> /ɪn ə ˈhʌri/ phr. 匆忙</span>.</p>
+
+    <p>Here at home, things <span class="word">happen</span><span class="ref"> /ˈhæpən/ v. 发生</span> every minute. Our English <span class="word">exam</span><span class="ref"> /ɪɡˈzæm/ n. 考试（= examination）</span> is on Friday, and I <span class="word">hope</span><span class="ref"> /həʊp/ v. &amp; n. 希望</span> to do well. I <span class="word">look forward to</span><span class="ref"> /ˌlʊk ˈfɔːwəd tə/ phr. 盼望</span> the summer holiday. One step <span class="word">forward</span><span class="ref"> /ˈfɔːwəd/ adv. 向前</span> is enough each day. I want to <span class="word">take part in</span><span class="ref"> /ˌteɪk ˈpɑːt ɪn/ phr. 参加</span> the sports meeting, and I play many games, <span class="word">such as</span><span class="ref"> /ˈsʌtʃ əz/ phr. 例如</span> basketball and badminton. <span class="word">Such</span><span class="ref"> /sʌtʃ/ adj. &amp; pron. 这样的；那样的；这样（那样）的人或事物</span> a day is full of fun. The sun begins to <span class="word">shine</span><span class="ref"> /ʃaɪn/ v. &amp; n. 发光；照耀；光亮</span> <span class="word">brightly</span><span class="ref"> /ˈbraɪtli/ adv. 明亮地</span>, the market is <span class="word">colourful</span><span class="ref"> /ˈkʌləfl/ adj. 色彩鲜艳的</span>, and we sit in the <span class="word">sunshine</span><span class="ref"> /ˈsʌnʃaɪn/ n. 阳光</span> watching the boats go <span class="word">slowly</span><span class="ref"> /ˈsləʊli/ adv. 缓慢地</span> by.</p>
+
+    <p><span class="word">At the moment</span><span class="ref"> /ət ðə ˈməʊmənt/ phr. 现在；此刻</span>, what are my friends doing? <span class="word">Adam</span><span class="ref"> /ˈædəm/ n. 亚当</span> wants to <span class="word">work on</span><span class="ref"> /ˈwɜːk ɒn/ phr. 做；从事</span> a model plane. Lily is learning to <span class="word">skate</span><span class="ref"> /skeɪt/ v. 滑冰</span>. My uncle can <span class="word">drive</span><span class="ref"> /draɪv/ v. 开车；驾驶</span> a taxi, and yellow leaves <span class="word">drop</span><span class="ref"> /drɒp/ v. &amp; n. 运送；落下；滴；下降</span> from the trees along the road.</p>
+  </div>
+
+  <div class="trans">
+    <div class="t-title">📄 整篇中文翻译</div>
+    <p class="t-greet">《此刻正在发生的事 · 世界正在动》</p>
+    <p>尊敬的老师们，亲爱的同学们，早上好！就在此刻，千百万人正做着不同的事。让我带你们做一次环游世界之旅。</p>
+    <p>电话响了。“您好，我可以和贝丝通话吗？”“请稍等。”一个温柔的声音回答：“她出去了，要我捎个口信吗？”“好的，请让她回电话。”“您想留个口信吗？”“不用了，谢谢，我待会儿再打。”妈妈对我笑：“亲爱的，是找你的。”我班上有人打来电话，我把消息写在一张小卡片上。</p>
+    <p>今天是端午节。节日里，人们在江上举行龙舟赛。船漆成鲜亮的颜色，每一条都像一条龙；各队奋力划桨，船桨拍打水面，溅起白色水花。“哇！看那景象！”妹妹喊道。岸上，孩子们在踢毽子。</p>
+    <p>今天上午我们班进行了一次在线游览。老师能给我们讲解每一张图片。我们先到了肯尼亚的内罗毕。由于时差，那里还是清晨，整座城市在另一片光里。</p>
+    <p>接着我们飞到美国的纽约。在中央公园，人们并肩跑在一条中央小道上。一位老人给我们看他的公园画作。街边市场一带正是交通高峰——正是人们赶着上班的时候。一辆公交车停下，放下一位乘客。有人坐地铁，有人骑车。每个人都匆匆忙忙。</p>
+    <p>在家里，事情每分钟都在发生。周五有英语考试，我希望能考好。我盼望着暑假。每天向前一步就够了。我想参加运动会，我玩很多运动，比如篮球和羽毛球。这样的日子充满乐趣。太阳开始明亮地照，市场色彩缤纷，我们坐在阳光里，看船只缓缓驶过。</p>
+    <p>此刻，我的朋友们在做什么？亚当想做一个模型飞机。莉莉在学滑板。我叔叔会开出租车，路边的树上黄叶正在飘落。</p>
+  </div>
+
+  <div class="note">
+    ✅ 词汇全覆盖检查（64 / 64，按教材词表顺序）：right now / ride / moment / at the moment / work on / dragon / festival / hold / hold on / voice / race / darling / somebody / could / message / take a message / leave a message / call back / kick / wow / online / shuttlecock / sight / exam / hope / forward / look forward to / skate / happen / zone / time zone / around the world / rush / in a hurry / shine / brightly / colourful / slowly / such / such as / painting / market / side / side by side / rush hour / subway / bright / drop / drop off / passenger / central / explain / take part in / tour / sunshine / drive / Adam / Dragon Boat Festival / Beth / Nairobi / New York / Kenya / USA / Central Park —— 全部嵌入正文，均加粗并附红色音标 / 词性 / 释义，无遗漏、无粘连。
+  </div>
+
+    <div class="grammar-btn">
+    <a href="7b-unit5-words.html">📖 本单元课标单词表 · 音标 / 词性 / 释义</a>
+  </div>
+
+<footer>© 2026 两英豆豆教练 · 汕头 2027 中考口语演讲训练 · 人教七年级下册 Unit 5</footer>
+<a class="back-home" href="../index.html">🏠 返回主页</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var btnTogglePh = document.getElementById('btnTogglePh');
+  if(!btnTogglePh) return;
+  function syncLabel(){
+    btnTogglePh.textContent = document.body.classList.contains('hide-ph') ? '显示音标注释' : '隐藏音标注释';
+  }
+  btnTogglePh.addEventListener('click', function(){
+    document.body.classList.toggle('hide-ph');
+    syncLabel();
+  });
+  syncLabel();
+})();
+</script>
+</body>
+</html>

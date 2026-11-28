@@ -2,49 +2,504 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#2ebd85">
-<title>八年级下册 Unit 6 - 短文听读说写训练</title>
+<title>八年级下册 Unit 6 · Crossing Cultures · 跟读 H5</title>
 <style>
+  :root{
+    --bg:#eef4f0;--card:#ffffff;--ink:#22303a;--muted:#6b7c86;
+    --red:#d4372a;--accent:#1fa873;--accent2:#2ebd85;--blue:#2f9df0;
+    --cn-bg:#f1f6fb;--cn-line:#4a90d9;--hi-en:#e9faf2;--hi-cn:#e3f2fd;--hi-cn-line:#1e88e5;
+  }
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
   body{
-    font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
-    background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);
-    min-height:100vh;
-    display:flex;justify-content:center;align-items:center;
-    padding:20px;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",Roboto,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.8;
+    padding-bottom:96px;-webkit-font-smoothing:antialiased;
   }
+  header{
+    background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;
+    padding:20px 16px 16px;text-align:center;
+    box-shadow:0 6px 20px rgba(47,157,240,.22);
+  }
+  header .badge{
+    display:inline-block;background:rgba(255,255,255,.22);border-radius:999px;
+    padding:3px 12px;font-size:11.5px;letter-spacing:.6px;margin-bottom:8px;
+  }
+  header h1{margin:0;font-size:19px;font-weight:700;letter-spacing:.4px;}
+  header p{margin:5px 0 0;font-size:12px;opacity:.94;}
+  .top-toggle{
+    margin-top:11px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:38px;padding:0 18px;border:1.5px solid rgba(255,255,255,.85);
+    background:rgba(255,255,255,.16);color:#fff;border-radius:20px;
+    font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;
+    transition:background .2s,transform .08s;touch-action:manipulation;user-select:none;
+  }
+  .top-toggle:active{transform:scale(.97);}
+  @media (hover:hover){.top-toggle:hover{background:rgba(255,255,255,.3);}}
+
+  .wrap{max-width:760px;margin:0 auto;padding:14px 12px 0;}
+  .legend{
+    display:flex;flex-wrap:wrap;gap:5px 8px;justify-content:center;
+    font-size:11.5px;color:var(--muted);margin:0 0 12px;
+  }
+  .legend span{display:inline-flex;align-items:center;gap:4px;}
+  .dot{width:9px;height:9px;border-radius:3px;display:inline-block;}
+  .dot.red{background:var(--red);}
+  .dot.blue{background:var(--cn-line);}
+
   .card{
-    width:100%;max-width:420px;
-    background:#fff;border-radius:20px;
-    box-shadow:0 10px 30px rgba(47,157,240,.12);
-    padding:52px 30px 44px;text-align:center;
+    background:var(--card);border-radius:16px;padding:15px 13px 13px;margin:0 0 14px;
+    box-shadow:0 4px 16px rgba(47,157,240,.08);border:1px solid #e8f1ee;
   }
-  .badge{
-    display:inline-block;
-    background:linear-gradient(135deg,#35d29a,#2f9df0);
-    color:#fff;border-radius:999px;
-    padding:6px 16px;font-size:13px;letter-spacing:1px;
+  .card-title{
+    font-size:13px;font-weight:700;color:var(--accent);margin:0 0 6px;
+    padding-left:10px;border-left:4px solid var(--accent2);line-height:1.5;
   }
-  h1{font-size:22px;color:#33434b;margin:20px 0 12px;}
-  .tip{font-size:16px;color:#8aa09a;letter-spacing:2px;}
-  .back{
-    display:inline-block;margin-top:32px;
-    padding:11px 28px;border-radius:12px;
-    background:#e8f7f0;color:#1fa873;
-    text-decoration:none;font-size:14px;font-weight:600;
-    transition:transform .15s ease;
-    touch-action:manipulation;
+  .en-sentence{
+    position:relative;padding:11px 12px 10px;margin:8px 0;border-radius:11px;
+    background:#fbfdfc;border:1px solid #eef3f1;font-size:16px;line-height:1.8;
+    transition:background .25s,box-shadow .25s;cursor:pointer;
   }
-  .back:active{transform:scale(.95);}
+  .en-sentence em{font-style:italic;}
+  .en-sentence.speaking{background:var(--hi-en);box-shadow:inset 0 0 0 2px var(--accent2);}
+  .word{font-weight:700;color:#16242c;}
+  .ref{color:var(--red);font-size:12.5px;font-weight:600;white-space:normal;margin:0 2px;transition:opacity .2s;}
+  body.hide-ph .ref{display:none;}
+
+  .ctl{display:inline-flex;gap:6px;margin-left:8px;vertical-align:middle;white-space:nowrap;}
+  .btn{
+    min-height:34px;padding:0 12px;border-radius:999px;border:none;
+    font-family:inherit;font-size:12.5px;font-weight:700;
+    display:inline-flex;align-items:center;justify-content:center;gap:4px;
+    cursor:pointer;transition:transform .08s,filter .2s,opacity .2s;
+    touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  }
+  .btn:active{transform:scale(.95);}
+  .btn-play{background:var(--accent2);color:#fff;}
+  .btn-pause{background:#fff;color:var(--accent);border:1.5px solid var(--accent2);}
+  .btn-pause:disabled{opacity:.38;cursor:default;}
+
+  .cn{
+    background:var(--cn-bg);border-left:4px solid var(--cn-line);border-radius:0 10px 10px 0;
+    padding:10px 12px;margin:10px 0 2px;color:#4a5a66;font-size:14.5px;
+    transition:background .25s,border-color .25s;
+  }
+  .cn.cn-speaking{background:var(--hi-cn);border-left-color:var(--hi-cn-line);color:#1b3a52;}
+
+  .hint{text-align:center;font-size:12px;color:var(--muted);margin:4px 2px 14px;line-height:1.7;}
+
+  .full-translation{
+    background:var(--card);border-radius:16px;padding:16px 15px;margin:0 0 14px;
+    box-shadow:0 4px 16px rgba(47,157,240,.08);border:1px solid #e8f1ee;
+  }
+  .full-translation h2{
+    font-size:14px;color:var(--cn-line);margin:0 0 4px;padding-left:10px;
+    border-left:4px solid var(--cn-line);font-weight:700;
+  }
+  .full-translation .sub{text-align:center;font-size:12.5px;color:#8aa09a;margin:0 0 8px;}
+  .full-translation p{margin:10px 0;color:#4a5a66;font-size:14.5px;line-height:1.85;}
+
+  .global-bar{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;
+    background:rgba(255,255,255,.97);backdrop-filter:blur(8px);
+    border-top:1px solid #e3eae6;box-shadow:0 -3px 16px rgba(30,50,40,.10);
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+    display:flex;gap:10px;align-items:center;max-width:760px;margin:0 auto;
+  }
+  .global-bar .gbtn{
+    flex:1;min-height:46px;border:none;border-radius:12px;font-family:inherit;
+    font-size:15px;font-weight:700;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    transition:transform .08s,filter .2s;touch-action:manipulation;
+  }
+  .global-bar .gbtn:active{transform:scale(.97);}
+  .gbtn-loop{background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;box-shadow:0 4px 12px rgba(47,157,240,.22);}
+  .gbtn-stop{background:#fdecec;color:var(--red);border:1.5px solid #f4b9b9;}
+  .loop-info{
+    position:absolute;top:-23px;left:50%;transform:translateX(-50%);
+    font-size:11px;color:var(--muted);background:#fff;padding:2px 10px;
+    border-radius:10px;border:1px solid #e3eae6;white-space:nowrap;
+  }
+
+  .page-footer{
+    max-width:760px;margin:16px auto 0;padding:0 12px 18px;
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+  }
+  .page-footer a{
+    flex:1 1 130px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:42px;padding:10px 14px;border-radius:14px;font-size:13.5px;font-weight:700;
+    text-decoration:none;color:var(--accent);background:#fff;border:1.5px solid var(--accent2);
+    box-shadow:0 2px 8px rgba(46,158,107,.10);transition:transform .15s;white-space:nowrap;
+  }
+  .page-footer a:active{transform:scale(.97);}
+  .copyright{text-align:center;font-size:11.5px;color:#9aaba4;padding:0 12px 4px;letter-spacing:.5px;}
+
+  @media (max-width:600px){
+    body{line-height:1.75;}
+    .en-sentence{font-size:15px;padding:10px 11px 9px;}
+    .ref{font-size:11.5px;}
+    .cn{font-size:13.5px;}
+    .full-translation p{font-size:13.5px;}
+    .btn{min-height:32px;padding:0 10px;font-size:12px;}
+    header h1{font-size:17.5px;}
+  }
+  @media (min-width:760px){
+    .en-sentence{font-size:17px;}
+    .card{padding:20px 22px;}
+    .cn{font-size:15px;}
+  }
 </style>
 </head>
 <body>
-<div class="card">
-  <span class="badge">八年级下册</span>
-  <h1>📖 Unit 6</h1>
-  <p class="tip">🔨 网页开发中...</p>
-  <a class="back" href="index.html">← 返回导航</a>
+
+<header>
+  <span class="badge">人教新目标 · 八年级下册 Unit 6</span>
+  <h1>Crossing Cultures · 跟读 H5</h1>
+  <p>汕头 2027 中考口语 · 美式女声单句跟读 · 72 个课标单词</p>
+  <button class="top-toggle" id="btnTogglePh" type="button">隐藏音标注释</button>
+</header>
+
+<div class="wrap" id="content">
+
+  <div class="legend">
+    <span><i class="dot" style="background:#16242c"></i>加粗＝重点词</span>
+    <span><i class="dot red"></i>红字＝音标·词性·释义</span>
+    <span><i class="dot blue"></i>蓝框＝中文翻译</span>
+  </div>
+
+  <div class="card">
+    <div class="card-title">开场 · 点题</div>
+    <div class="en-sentence" data-spoken="Good morning, everyone!">Good morning, everyone!</div>
+    <div class="en-sentence" data-spoken="Today my topic is Crossing Cultures.">Today my topic is <em>Crossing Cultures</em>.</div>
+    <div class="en-sentence" data-spoken="Last month our school held an exchange week, and students from Türkiye, Mexico, Peru and Germany came to visit us.">Last month our school held an exchange week, and students from <span class="word">Türkiye</span><span class="ref"> /ˈtʊəkijə/ n. 土耳其</span>, <span class="word">Mexico</span><span class="ref"> /ˈmeksɪkəʊ/ n. 墨西哥</span>, <span class="word">Peru</span><span class="ref"> /pəˈruː/ n. 秘鲁</span> and <span class="word">Germany</span><span class="ref"> /ˈdʒɜːməni/ n. 德国</span> came to visit us.</div>
+    <div class="cn">各位老师、同学们，早上好！今天我演讲的题目是《跨文化》。上个月我们学校举办了交流周，来自土耳其、墨西哥、秘鲁和德国的同学来访问我们。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">① 不同的问候</div>
+    <div class="en-sentence" data-spoken="The first thing I noticed was how people greet each other.">The first thing I noticed was how people greet each other.</div>
+    <div class="en-sentence" data-spoken="My new friend Kaito from Japan bowed when we met.">My new friend <span class="word">Kaito</span><span class="ref"> /ˈkaɪtəʊ/ n. 海斗（日本人名）</span> from Japan <span class="word">bowed</span><span class="ref"> /baʊ/ v. &amp; n. 鞠躬</span> when we met.</div>
+    <div class="en-sentence" data-spoken="A girl from Paris gave me a light kiss on both cheeks, and I was so embarrassed that I did not know where to look.">A girl from <span class="word">Paris</span><span class="ref"> /ˈpærɪs/ n. 巴黎（法国首都）</span> gave me a light <span class="word">kiss</span><span class="ref"> /kɪs/ v. &amp; n. 亲吻；吻</span> on both <span class="word">cheeks</span><span class="ref"> /tʃiːk/ n. 脸颊</span>, and I was so <span class="word">embarrassed</span><span class="ref"> /ɪmˈbærəst/ adj. 尴尬的</span> that I did not know where to look.</div>
+    <div class="en-sentence" data-spoken="A boy from India put his palms together and said, &quot;Namaste!&quot;">A boy from India put his <span class="word">palms</span><span class="ref"> /pɑːm/ n. 手掌</span> together and said, "<span class="word">Namaste</span><span class="ref"> /nɑːˈmɑːste/ interj. 有礼了（印度人行合十礼时口中所念之词）</span>!"</div>
+    <div class="en-sentence" data-spoken="My Asian classmates laughed at my red face.">My <span class="word">Asian</span><span class="ref"> /ˈeɪʒn; ˈeɪʃn/ adj. &amp; n. 亚洲的；亚洲人</span> classmates laughed at my red face.</div>
+    <div class="en-sentence" data-spoken="I answered with a polite shake, because that is what we do here.">I answered with a polite <span class="word">shake</span><span class="ref"> /ʃeɪk/ v. &amp; n. 与（某人）握手；摇动；奶昔（过去式 shook /ʃʊk/，过去分词 shaken /ˈʃeɪkən/）</span>, because that is what we do here.</div>
+    <div class="en-sentence" data-spoken="Some of these greetings looked uncommon to me, and some were really confusing.">Some of these greetings looked <span class="word">uncommon</span><span class="ref"> /ʌnˈkɒmən/ adj. 罕见的；不寻常的</span> to me, and some were really <span class="word">confusing</span><span class="ref"> /kənˈfjuːzɪŋ/ adj. 令人困惑的；难以理解的</span>.</div>
+    <div class="en-sentence" data-spoken="But none of them was rude.">But none of them was rude.</div>
+    <div class="en-sentence" data-spoken="A fist bump, a warm hug, a quick touch of hands, every country has its own way.">A <span class="word">fist</span><span class="ref"> /fɪst/ n. 拳头</span> <span class="word">bump</span><span class="ref"> /bʌmp/ v. &amp; n. 碰；撞；碰撞；（撞击造成的）肿块</span>, a warm <span class="word">hug</span><span class="ref"> /hʌɡ/ v. &amp; n. 拥抱</span>, a quick touch of hands — every country has its own way.</div>
+    <div class="en-sentence" data-spoken="When in Rome, do as the Romans do.">When in Rome, do as the Romans do.</div>
+    <div class="en-sentence" data-spoken="A greeting also gives a first impression.">A greeting also gives a first <span class="word">impression</span><span class="ref"> /ɪmˈpreʃn/ n. 印象</span>.</div>
+    <div class="en-sentence" data-spoken="Stand up, look at the person and use his family name.">Stand up, look at the person and use his family name.</div>
+    <div class="en-sentence" data-spoken="Do not rub your eyes or turn your back while someone is speaking to you.">Do not <span class="word">rub</span><span class="ref"> /rʌb/ v. 摩擦；揉</span> your eyes or turn your back while someone is speaking to you.</div>
+    <div class="en-sentence" data-spoken="It is improper to look at your phone when a guest is talking.">It is <span class="word">improper</span><span class="ref"> /ɪmˈprɒpə(r)/ adj. 不合适的</span> to look at your phone when a guest is talking.</div>
+    <div class="cn">我注意到的第一件事，是人们打招呼的方式。我的新朋友、来自日本的海斗见面时鞠了一躬。一位来自巴黎的女孩在我两边脸颊上轻轻吻了一下，我尴尬得不知道往哪儿看。一个印度男孩双手合十，说了一声“有礼了”。我伸手和他握了握，因为这是我们这里的做法。这些问候方式有些在我看来很罕见，有些真的让人困惑。但没有一种是粗鲁的。碰拳、拥抱、轻轻碰一下手——每个国家都有自己的方式。入乡随俗。一次问候也在给人第一印象。站起来，看着对方，用他的姓称呼他。别人跟你说话时，别揉眼睛、别转过身去。客人讲话时看手机是不合适的。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">② 餐桌上的差别</div>
+    <div class="en-sentence" data-spoken="At dinner the differences were even bigger.">At dinner the differences were even bigger.</div>
+    <div class="en-sentence" data-spoken="In China we use chopsticks, and we put serving chopsticks on the table for our guests.">In China we use <span class="word">chopsticks</span><span class="ref"> /ˈtʃɒpstɪk/ n. 筷子（通常用复数）</span>, and we put <span class="word">serving chopsticks</span><span class="ref"> /ˈsɜːvɪŋ ˌtʃɒpstɪks/ n. 公筷</span> on the table for our guests.</div>
+    <div class="en-sentence" data-spoken="A serving spoon sits beside every dish.">A <span class="word">serving</span><span class="ref"> /ˈsɜːvɪŋ/ adj. &amp; n. 分菜用的；一份食物</span> spoon sits beside every dish.</div>
+    <div class="en-sentence" data-spoken="In India many people eat with their fingers, so a fork is not always needed.">In India many people eat with their fingers, so a <span class="word">fork</span><span class="ref"> /fɔːk/ n. 叉子</span> is not always needed.</div>
+    <div class="en-sentence" data-spoken="The Indian curry was wonderful, but I was confused about which hand to use.">The <span class="word">Indian</span><span class="ref"> /ˈɪndiən/ adj. &amp; n. 印度的；印度人的；印度人</span> <span class="word">curry</span><span class="ref"> /ˈkʌri/ n. 咖喱菜</span> was wonderful, but I was <span class="word">confused</span><span class="ref"> /kənˈfjuːzd/ adj. 困惑的</span> about which hand to use.</div>
+    <div class="en-sentence" data-spoken="Table manners are deeply cultural."><span class="word">Table manners</span><span class="ref"> /ˈteɪbl ˌmænəz/ n. 餐桌礼仪</span> are deeply <span class="word">cultural</span><span class="ref"> /ˈkʌltʃərəl/ adj. 与文化有关的；文化的</span>.</div>
+    <div class="en-sentence" data-spoken="You should sit up and keep your elbows off the table.">You should <span class="word">sit up</span><span class="ref"> /ˌsɪt ˈʌp/ phr. 坐直</span> and <span class="word">keep your elbows off</span><span class="ref"> /ˌkiːp ˈɒf/ phr. 使不碰到；使避开</span> the table.</div>
+    <div class="en-sentence" data-spoken="Your elbow should never point at the person beside you.">Your <span class="word">elbow</span><span class="ref"> /ˈelbəʊ/ n. 肘；肘部</span> should never point at the person beside you.</div>
+    <div class="en-sentence" data-spoken="Unless you know the custom, watch what others do and follow them."><span class="word">Unless</span><span class="ref"> /ənˈles/ conj. 除非；如果不</span> you know the custom, watch what others do and follow them.</div>
+    <div class="en-sentence" data-spoken="That is the proper way to behave.">That is the <span class="word">proper</span><span class="ref"> /ˈprɒpə(r)/ adj. 恰当的；正确的</span> way to behave.</div>
+    <div class="en-sentence" data-spoken="On the last evening our teacher talked about food traditions.">On the last evening our teacher talked about food traditions.</div>
+    <div class="en-sentence" data-spoken="&quot;A meal is not only food,&quot; she said.">"A meal is not only food," she said.</div>
+    <div class="en-sentence" data-spoken="&quot;It is an occasion for people to meet.&quot;">"It is an <span class="word">occasion</span><span class="ref"> /əˈkeɪʒn/ n. 场合；重大活动</span> for people to meet."</div>
+    <div class="en-sentence" data-spoken="My friend Marie wore a white blouse and behaved nicely and spoke in a friendly manner all evening.">My friend <span class="word">Marie</span><span class="ref"> /məˈriː/ n. 玛丽</span> wore a white <span class="word">blouse</span><span class="ref"> /blaʊz/ n. （女式）衬衫或短上衣</span> and behaved <span class="word">nicely</span><span class="ref"> /ˈnaɪsli/ adv. 漂亮地；令人愉快地</span> and spoke in a friendly <span class="word">manner</span><span class="ref"> /ˈmænə(r)/ n. 方式；礼仪（复数 manners）</span> all evening.</div>
+    <div class="en-sentence" data-spoken="She is a private person, so I did not ask whether she was married.">She is a <span class="word">private</span><span class="ref"> /ˈpraɪvət/ adj. 不喜欢谈论私事的；私人的</span> person, so I did not ask <span class="word">whether</span><span class="ref"> /ˈweðə(r)/ conj. 是否</span> she was <span class="word">married</span><span class="ref"> /ˈmærid/ adj. 已婚的；婚姻的</span>.</div>
+    <div class="cn">吃饭时的差别更大。在中国我们用筷子，还会在桌上摆公筷给客人。在印度很多人用手吃饭，所以不一定需要叉子。印度咖喱很好吃，可我搞不清该用哪只手。餐桌礼仪最能体现文化差异。你要坐直，手肘不要搁在桌上，肘尖也不能对着旁边的人。除非你懂那个习俗，否则就看别人怎么做，跟着做。那才是恰当的做法。最后一天晚上，老师讲了饮食传统。“一顿饭不只是食物，”她说，“它是人们相聚的场合。”我的朋友玛丽穿了一件白衬衫，整晚举止得体。她不喜欢谈私事，所以我没问她是否已婚。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">③ 写邮件与说小词</div>
+    <div class="en-sentence" data-spoken="I also learned to write a good email.">I also learned to write a good email.</div>
+    <div class="en-sentence" data-spoken="Firstly, use a correct title and the person&#x27;s full name."><span class="word">Firstly</span><span class="ref"> /ˈfɜːstli/ adv. 第一；首先</span>, use a <span class="word">correct</span><span class="ref"> /kəˈrekt/ adj. 正确的；恰当的</span> title and the person's full name.</div>
+    <div class="en-sentence" data-spoken="Secondly, keep the main point short."><span class="word">Secondly</span><span class="ref"> /ˈsekəndli/ adv. 第二；其次</span>, keep the <span class="word">main</span><span class="ref"> /meɪn/ adj. 主要的</span> point short.</div>
+    <div class="en-sentence" data-spoken="Thirdly, choose the right sign-off: &quot;Yours sincerely&quot; for a formal letter, and &quot;Cheers&quot; for a friend."><span class="word">Thirdly</span><span class="ref"> /ˈθɜːdli/ adv. 第三</span>, choose the right <span class="word">sign-off</span><span class="ref"> /ˈsaɪnɒf/ n. （信件或广播的）结束语；收尾</span>: "Yours sincerely" for a <span class="word">formal</span><span class="ref"> /ˈfɔːml/ adj. 正式的</span> letter, and "<span class="word">Cheers</span><span class="ref"> /tʃɪəz/ interj. 再见；干杯</span>" for a friend.</div>
+    <div class="en-sentence" data-spoken="If you receive an email, answer it within a day.">If you <span class="word">receive</span><span class="ref"> /rɪˈsiːv/ v. 收到</span> an email, answer it within a day.</div>
+    <div class="en-sentence" data-spoken="Small words travel far.">Small words travel far.</div>
+    <div class="en-sentence" data-spoken="In France I learned to say &quot;Merci&quot; for &quot;thank you&quot; and &quot;Au revoir&quot; when I left a shop.">In France I learned to say "<span class="word">Merci</span><span class="ref"> /merˈsiː/ interj. 谢谢（法语）</span>" for "thank you" and "<span class="word">Au revoir</span><span class="ref"> /ˌəʊ rəˈvwɑː(r)/ phr. 再见（法语）</span>" when I left a shop.</div>
+    <div class="en-sentence" data-spoken="A kind word will go a long way, even if your accent is not perfect.">A kind word will <span class="word">go a long way</span><span class="ref"> /ˌɡəʊ ə ˈlɒŋ weɪ/ phr. 帮助很大</span>, even if your accent is not perfect.</div>
+    <div class="cn">我还学会了写一封得体的邮件。首先，用正确的称呼和对方的全名。其次，主要的意思要短。第三，选对结束语：正式信件用“您诚挚的”，朋友之间用“再会”。收到邮件，一天内回复。小小的词能走很远。在法国，我学会了说“谢谢”和离开商店时说“再见”。一句好话会帮上大忙，哪怕你的口音不完美。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">④ 衣服也会说话</div>
+    <div class="en-sentence" data-spoken="Clothes can send a false message too.">Clothes can send a <span class="word">false</span><span class="ref"> /fɔːls/ adj. 错误的；不真实的</span> message too.</div>
+    <div class="en-sentence" data-spoken="Jeans are fine at a picnic but strange at a wedding."><span class="word">Jeans</span><span class="ref"> /dʒiːnz/ n. 牛仔裤（通常用复数）</span> are fine at a picnic but strange at a wedding.</div>
+    <div class="en-sentence" data-spoken="Informal language is fine with friends, but it may seem rude in a letter to a stranger."><span class="word">Informal</span><span class="ref"> /ɪnˈfɔːml/ adj. 非正式的</span> language is fine with friends, but it may seem <span class="word">rude</span><span class="ref"> /ruːd/ adj. 粗鲁的</span> in a letter to a stranger.</div>
+    <div class="en-sentence" data-spoken="Taking photos of people without asking is unsafe and unkind.">Taking photos of people without asking is <span class="word">unsafe</span><span class="ref"> /ʌnˈseɪf/ adj. 不安全的；危险的</span> and unkind.</div>
+    <div class="cn">衣服也会传递错误的信息。牛仔裤野餐时没问题，婚礼上就奇怪了。非正式的说法对朋友没问题，写在给陌生人的信里就可能显得无礼。不经同意拍别人的照片既不安全也不友善。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⑤ 韩国朋友的纸牌</div>
+    <div class="en-sentence" data-spoken="Ji-Hoon comes from Korea."><span class="word">Ji-Hoon</span><span class="ref"> /ˈdʒiːˌhuːn/ n. 智勋（朝鲜或韩国人名）</span> comes from Korea.</div>
+    <div class="en-sentence" data-spoken="He taught us a card game, and we got along well from the very first day.">He taught us a card game, and we got along well from the very first day.</div>
+    <div class="en-sentence" data-spoken="&quot;When you marry,&quot; he said, &quot;you will bow to your parents and thank them.&quot;">"When you <span class="word">marry</span><span class="ref"> /ˈmæri/ v. 结婚；娶；嫁</span>," he said, "you will bow to your parents and thank them."</div>
+    <div class="en-sentence" data-spoken="I think that is beautiful.">I think that is beautiful.</div>
+    <div class="cn">智勋来自韩国。他教我们玩一种纸牌游戏，我们从第一天就相处得很好。“等你结婚的时候，”他说，“你要给父母鞠躬，谢谢他们。”我觉得这是很美的传统。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⑥ 谢谢英语老师</div>
+    <div class="en-sentence" data-spoken="I want to congratulate our English teacher.">I want to <span class="word">congratulate</span><span class="ref"> /kənˈɡrætʃəleɪt/ v. 祝贺</span> our English teacher.</div>
+    <div class="en-sentence" data-spoken="She planned everything correctly, and not one guest felt lost.">She planned everything <span class="word">correctly</span><span class="ref"> /kəˈrektli/ adv. 正确地；恰当地</span>, and not one guest felt lost.</div>
+    <div class="en-sentence" data-spoken="We did not always understand each other, but now I am used to the mix of languages, and I like it.">We did not always understand each other, but now I am <span class="word">used to</span><span class="ref"> /bi ˈjuːst tə/ phr. 习惯于</span> the mix of languages, and I like it.</div>
+    <div class="cn">我要祝贺我们的英语老师。她把一切安排得准确无误，没有一位客人感到不知所措。我们并不总能听懂彼此，但现在我习惯了这种语言的混合，而且我喜欢它。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⑦ 尴尬时刻</div>
+    <div class="en-sentence" data-spoken="Surprising as it may seem, the embarrassing moments taught me the most."><span class="word">Surprising</span><span class="ref"> /səˈpraɪzɪŋ/ adj. 出人意料的；令人吃惊的</span> as it may seem, the <span class="word">embarrassing</span><span class="ref"> /ɪmˈbærəsɪŋ/ adj. 使人难堪的</span> moments taught me the most.</div>
+    <div class="en-sentence" data-spoken="I once used the wrong hand at dinner and everybody laughed.">I once used the wrong hand at dinner and everybody laughed.</div>
+    <div class="en-sentence" data-spoken="Nobody was angry, and that night I learned more than in a whole term of lessons.">Nobody was angry, and that night I learned more than in a whole term of lessons.</div>
+    <div class="cn">说来令人意外，那些尴尬的时刻教给我的最多。有一次吃饭我用错了手，大家都笑了。没有人生气，而那一晚我学到的比一整学期的课还多。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⑧ 和 Marie 的通信</div>
+    <div class="en-sentence" data-spoken="I still hear from Marie now and then.">I still <span class="word">hear from</span><span class="ref"> /ˈhɪə(r) frəm/ phr. 得到……消息</span> Marie now and then.</div>
+    <div class="en-sentence" data-spoken="She writes about her school in Germany, and I write about mine.">She writes about her school in Germany, and I write about mine.</div>
+    <div class="en-sentence" data-spoken="Our letters are short, but they cover a lot of distance.">Our letters are short, but they cover a lot of distance.</div>
+    <div class="cn">我至今不时会收到玛丽的信。她写她在德国的学校，我写我的。信很短，却跨过了很长的距离。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">别丢掉自己的文化</div>
+    <div class="en-sentence" data-spoken="Crossing cultures does not mean forgetting your own.">Crossing cultures does not mean forgetting your own.</div>
+    <div class="en-sentence" data-spoken="Keep your own tradition and respect other people&#x27;s.">Keep your own <span class="word">tradition</span><span class="ref"> /trəˈdɪʃn/ n. 传统</span> and respect other people's.</div>
+    <div class="en-sentence" data-spoken="A custom is only strange until you know its story.">A <span class="word">custom</span><span class="ref"> /ˈkʌstəm/ n. 习俗</span> is only strange until you know its story.</div>
+    <div class="en-sentence" data-spoken="When we get along, the world becomes a smaller and warmer place.">When we <span class="word">get along</span><span class="ref"> /ˌɡet əˈlɒŋ/ phr. 相处融洽；进展</span>, the world becomes a smaller and warmer place.</div>
+    <div class="cn">跨文化不是丢掉自己的文化。守住自己的传统，也尊重别人的。一种习俗之所以奇怪，只是因为你还不了解它的故事。当我们相处融洽，世界就变得更小、更暖。</div>
+  </div>
+
+  <p class="hint">点句子或【播放】跟读单句，点【暂停】停在当前句；红色小字只作注释，不会被朗读。</p>
+
+  <div class="full-translation" id="fullTranslation">
+    <h2>整篇中文翻译</h2>
+    <p class="sub">《跨文化 · 礼仪不同，善意相通》</p>
+    <p>各位老师、同学们，早上好！今天我演讲的题目是《跨文化》。上个月我们学校举办了交流周，来自土耳其、墨西哥、秘鲁和德国的同学来访问我们。</p>
+    <p>我注意到的第一件事，是人们打招呼的方式。我的新朋友、来自日本的海斗见面时鞠了一躬。一位来自巴黎的女孩在我两边脸颊上轻轻吻了一下，我尴尬得不知道往哪儿看。一个印度男孩双手合十，说了一声“有礼了”。我伸手和他握了握，因为这是我们这里的做法。</p>
+    <p>这些问候方式有些在我看来很罕见，有些真的让人困惑。但没有一种是粗鲁的。碰拳、拥抱、轻轻碰一下手——每个国家都有自己的方式。入乡随俗。</p>
+    <p>一次问候也在给人第一印象。站起来，看着对方，用他的姓称呼他。别人跟你说话时，别揉眼睛、别转过身去。客人讲话时看手机是不合适的。</p>
+    <p>吃饭时的差别更大。在中国我们用筷子，还会在桌上摆公筷给客人。在印度很多人用手吃饭，所以不一定需要叉子。印度咖喱很好吃，可我搞不清该用哪只手。</p>
+    <p>餐桌礼仪最能体现文化差异。你要坐直，手肘不要搁在桌上，肘尖也不能对着旁边的人。除非你懂那个习俗，否则就看别人怎么做，跟着做。那才是恰当的做法。</p>
+    <p>最后一天晚上，老师讲了饮食传统。“一顿饭不只是食物，”她说，“它是人们相聚的场合。”我的朋友玛丽穿了一件白衬衫，整晚举止得体。她不喜欢谈私事，所以我没问她是否已婚。</p>
+    <p>我还学会了写一封得体的邮件。首先，用正确的称呼和对方的全名。其次，主要的意思要短。第三，选对结束语：正式信件用“您诚挚的”，朋友之间用“再会”。收到邮件，一天内回复。</p>
+    <p>小小的词能走很远。在法国，我学会了说“谢谢”和离开商店时说“再见”。一句好话会帮上大忙，哪怕你的口音不完美。</p>
+    <p>衣服也会传递错误的信息。牛仔裤野餐时没问题，婚礼上就奇怪了。非正式的说法对朋友没问题，写在给陌生人的信里就可能显得无礼。不经同意拍别人的照片既不安全也不友善。</p>
+    <p>智勋来自韩国。他教我们玩一种纸牌游戏，我们从第一天就相处得很好。“等你结婚的时候，”他说，“你要给父母鞠躬，谢谢他们。”我觉得这是很美的传统。</p>
+    <p>我要祝贺我们的英语老师。她把一切安排得准确无误，没有一位客人感到不知所措。我们并不总能听懂彼此，但现在我习惯了这种语言的混合，而且我喜欢它。</p>
+    <p>说来令人意外，那些尴尬的时刻教给我的最多。有一次吃饭我用错了手，大家都笑了。没有人生气，而那一晚我学到的比一整学期的课还多。</p>
+    <p>我至今不时会收到玛丽的信。她写她在德国的学校，我写我的。信很短，却跨过了很长的距离。</p>
+    <p>跨文化不是丢掉自己的文化。守住自己的传统，也尊重别人的。一种习俗之所以奇怪，只是因为你还不了解它的故事。当我们相处融洽，世界就变得更小、更暖。</p>
+  </div>
+
 </div>
+
+<div class="global-bar">
+  <span class="loop-info" id="loopInfo">未播放</span>
+  <button class="gbtn gbtn-loop" id="btnLoop" type="button">▶ 全文循环播放</button>
+  <button class="gbtn gbtn-stop" id="btnStop" type="button">■ 停止全部朗读</button>
+</div>
+
+<nav class="page-footer" aria-label="页面导航">
+  <a href="index.html" class="home">🏠 返回主页</a>
+  <a href="8b-unit6-grammar.html" class="grammar">📖 语法解读</a>
+  <a href="8b-unit6-oral-test.html" class="oral">🎤 口语测评</a>
+  <a href="8b-unit6-spelling.html" class="spelling">✏️ 拼写练习</a>
+</nav>
+<div class="copyright">© 2026 两英豆豆教练 · 汕头 2027 中考口语演讲训练</div>
+
+<script>
+(function(){
+  "use strict";
+  var synth = window.speechSynthesis;
+  var MAX_LOOP = 10;
+  var sentences = Array.prototype.slice.call(document.querySelectorAll('.en-sentence'));
+  var loopInfo = document.getElementById('loopInfo');
+  var mode = 'idle', currentIdx = -1, paused = false, token = 0, loopCount = 0, voiceCache = null;
+
+  /* 每句末尾挂【播放】【暂停】 */
+  sentences.forEach(function(el, i){
+    var ctl = document.createElement('span');
+    ctl.className = 'ctl';
+    var bPlay = document.createElement('button');
+    bPlay.type = 'button'; bPlay.className = 'btn btn-play'; bPlay.textContent = '▶ 播放';
+    var bPause = document.createElement('button');
+    bPause.type = 'button'; bPause.className = 'btn btn-pause'; bPause.textContent = '⏸ 暂停'; bPause.disabled = true;
+    bPlay.setAttribute('aria-label', '播放第 ' + (i+1) + ' 句');
+    bPause.setAttribute('aria-label', '暂停第 ' + (i+1) + ' 句');
+    ctl.appendChild(bPlay); ctl.appendChild(bPause);
+    el.appendChild(ctl);
+    bPlay.addEventListener('click', function(e){ e.stopPropagation(); e.preventDefault(); playSingle(i); });
+    bPause.addEventListener('click', function(e){ e.stopPropagation(); e.preventDefault(); pauseAt(i); });
+    el.addEventListener('click', function(e){
+      if(e.target && e.target.closest && e.target.closest('.ctl')) return;
+      playSingle(i);
+    });
+  });
+
+  function pickVoice(){
+    if(!synth) return null;
+    if(voiceCache) return voiceCache;
+    var vs = synth.getVoices() || [];
+    if(!vs.length) return null;
+    var us = vs.filter(function(v){ return /^en[-_]us/i.test(v.lang || ''); });
+    var pool = us.length ? us : vs.filter(function(v){ return /^en/i.test(v.lang || ''); });
+    if(!pool.length) return null;
+    var female = /(female|samantha|zira|aria|jenny|michelle|ava|allison|susan|karen|tessa|victoria|google us english)/i;
+    var pick = null, k;
+    for(k = 0; k < pool.length; k++){
+      if(female.test(pool[k].name || '')){ pick = pool[k]; break; }
+    }
+    if(!pick) pick = pool[0];
+    voiceCache = pick;
+    return pick;
+  }
+
+  function clearHighlight(){
+    sentences.forEach(function(s){ s.classList.remove('speaking'); });
+    document.querySelectorAll('.cn').forEach(function(c){ c.classList.remove('cn-speaking'); });
+  }
+  function highlight(i){
+    clearHighlight();
+    var s = sentences[i];
+    if(!s) return;
+    s.classList.add('speaking');
+    var card = s.closest('.card');
+    if(card){
+      var cn = card.querySelector('.cn');
+      if(cn) cn.classList.add('cn-speaking');
+    }
+    if(s.scrollIntoView){
+      s.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+  }
+  function refresh(){
+    var btnLoopEl = document.getElementById('btnLoop');
+    if(btnLoopEl){
+      btnLoopEl.textContent = (mode === 'all')
+        ? (paused ? '▶ 继续循环' : '⏸ 暂停循环')
+        : '▶ 全文循环播放';
+    }
+    sentences.forEach(function(el, i){
+      var cur = (mode !== 'idle' && i === currentIdx);
+      var bp = el.querySelector('.btn-pause');
+      var bl = el.querySelector('.btn-play');
+      if(bp) bp.disabled = !(cur && !paused);
+      if(bl) bl.textContent = (cur && paused) ? '▶ 继续' : '▶ 播放';
+    });
+  }
+  function finish(){
+    mode = 'idle'; currentIdx = -1; paused = false;
+    clearHighlight(); refresh();
+  }
+  function speak(index, nextMode){
+    if(!synth){ alert('当前浏览器不支持语音朗读，请改用 Chrome / Edge / Safari 打开。'); return; }
+    synth.cancel();
+    var myToken = ++token;
+    currentIdx = index; mode = nextMode; paused = false;
+    var el = sentences[index];
+    var text = el.getAttribute('data-spoken') || el.textContent;
+    highlight(index); refresh();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = 0.9;
+    u.pitch = 1.02;
+    u.volume = 1;
+    var v = pickVoice();
+    if(v) u.voice = v;
+    u.onend = function(){
+      if(myToken !== token) return;
+      if(mode === 'all') advanceAll(); else finish();
+    };
+    u.onerror = function(){ if(myToken !== token) return; finish(); };
+    var wasActive = !!synth.speaking;
+    function fire(){
+      if(myToken !== token) return;
+      try { synth.speak(u); } catch(err){ finish(); }
+    }
+    /* 空闲时立即朗读（保留 iOS 的用户手势授权）；从上一句切过来才延迟，规避 Chrome 丢音 */
+    if(wasActive){ setTimeout(fire, 40); } else { fire(); }
+  }
+  function advanceAll(){
+    if(mode !== 'all') return;
+    var next = currentIdx + 1;
+    if(next < sentences.length){ speak(next, 'all'); return; }
+    loopCount++;
+    if(loopCount < MAX_LOOP){
+      loopInfo.textContent = '第 ' + (loopCount + 1) + ' / ' + MAX_LOOP + ' 轮';
+      speak(0, 'all');
+    } else {
+      loopInfo.textContent = '已完成 ' + MAX_LOOP + ' 轮';
+      finish();
+    }
+  }
+  function playSingle(i){
+    if(mode !== 'idle' && currentIdx === i && paused){
+      if(synth) synth.resume();
+      paused = false; refresh(); return;
+    }
+    loopCount = 0;
+    loopInfo.textContent = '单句跟读';
+    speak(i, 'single');
+  }
+  function pauseAt(i){
+    if(mode === 'idle' || currentIdx !== i || paused) return;
+    if(synth && synth.speaking && !synth.paused){
+      synth.pause(); paused = true;
+      if(mode === 'all') loopInfo.textContent = '已暂停';
+      refresh();
+    }
+  }
+  function stopAll(){
+    if(synth) synth.cancel();
+    token++; loopCount = 0;
+    loopInfo.textContent = '已停止';
+    finish();
+  }
+
+  var btnLoop = document.getElementById('btnLoop');
+  var btnStop = document.getElementById('btnStop');
+  btnLoop.addEventListener('click', function(){
+    if(mode === 'all' && !paused){
+      if(synth && synth.speaking && !synth.paused){ synth.pause(); paused = true; loopInfo.textContent = '已暂停'; refresh(); }
+      return;
+    }
+    if(mode === 'all' && paused){
+      if(synth) synth.resume();
+      paused = false; refresh();
+      loopInfo.textContent = '第 ' + (loopCount + 1) + ' / ' + MAX_LOOP + ' 轮';
+      return;
+    }
+    loopCount = 0;
+    loopInfo.textContent = '第 1 / ' + MAX_LOOP + ' 轮';
+    speak(0, 'all');
+  });
+  btnStop.addEventListener('click', stopAll);
+
+  var btnTogglePh = document.getElementById('btnTogglePh');
+  function syncLabel(){
+    btnTogglePh.textContent = document.body.classList.contains('hide-ph') ? '显示音标注释' : '隐藏音标注释';
+  }
+  btnTogglePh.addEventListener('click', function(){
+    document.body.classList.toggle('hide-ph');
+    syncLabel();
+  });
+  syncLabel();
+
+  if(synth && typeof synth.onvoiceschanged !== 'undefined'){
+    synth.onvoiceschanged = function(){ voiceCache = null; };
+  }
+})();
+</script>
 </body>
 </html>

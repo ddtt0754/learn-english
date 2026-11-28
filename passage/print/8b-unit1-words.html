@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2ebd85">
+<title>八年级下册 Unit 1 课标单词表 · Time to Relax</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{
+    font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+    background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);
+    min-height:100vh;
+    padding:24px 14px 60px;
+    color:#33434b;
+  }
+  .wrap{max-width:760px;margin:0 auto;}
+  header{
+    text-align:center;
+    background:linear-gradient(135deg,#35d29a,#2f9df0);
+    color:#fff;border-radius:18px;
+    padding:30px 22px 26px;
+    box-shadow:0 10px 30px rgba(47,157,240,.18);
+  }
+  header .badge{
+    display:inline-block;background:rgba(255,255,255,.22);
+    border-radius:999px;padding:4px 14px;font-size:13px;letter-spacing:1px;
+    margin-bottom:12px;
+  }
+  header h1{font-size:24px;margin-bottom:8px;}
+  header p{font-size:14px;opacity:.92;}
+  .toggle-row{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px;
+  }
+  .tip{
+    background:#fff;border-radius:14px;padding:14px 18px;
+    margin:18px 0 8px;font-size:14px;line-height:1.9;
+    box-shadow:0 4px 14px rgba(47,157,240,.08);
+  }
+  .tip b{color:#1fa873;}
+  .section-title{
+    font-size:18px;margin:26px 0 12px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .section-title::before{
+    content:"";width:5px;height:20px;border-radius:3px;
+    background:linear-gradient(180deg,#35d29a,#2f9df0);
+  }
+  .legend{
+    font-size:12.5px;color:#8aa09a;margin:-4px 0 10px 13px;line-height:1.7;
+  }
+  .legend .star{vertical-align:0;}
+  .card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(47,157,240,.08);}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;}
+  thead th{
+    background:#f0faf6;color:#1fa873;font-size:13.5px;
+    padding:11px 10px;text-align:left;white-space:nowrap;
+    border-bottom:2px solid #d9f2e8;
+  }
+  tbody td{
+    padding:11px 10px;border-bottom:1px solid #eef4f2;vertical-align:top;
+  }
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:nth-child(even){background:#fafdfb;}
+  .num{color:#8aa09a;font-size:12.5px;width:40px;}
+  .word{font-weight:700;font-size:16px;color:#2f6ba3;}
+  .ipa{color:#b05a2e;font-family:"Segoe UI",Georgia,serif;white-space:nowrap;}
+  .pos{color:#1fa873;font-weight:600;white-space:nowrap;}
+  .cn{color:#4a5a63;}
+  .star{color:#2f9df0;font-size:11px;margin-right:3px;vertical-align:2px;}
+  .dim{color:#b9c7c2;}
+  .note{
+    background:#fff8ef;border-left:4px solid #f5a623;
+    border-radius:0 10px 10px 0;padding:12px 16px;margin:16px 0 4px;
+    font-size:13.5px;line-height:1.9;color:#7a5b23;
+  }
+  footer{text-align:center;font-size:12px;color:#8aa09a;margin-top:30px;letter-spacing:1px;}
+  /* 窄屏自适应：允许音标/词性换行、词头断词，卡片横向滚动兜底 */
+  @media (max-width:600px){
+    table{font-size:12px;}
+    thead th{padding:8px 5px;font-size:11px;white-space:normal;}
+    tbody td{padding:8px 5px;}
+    .num{width:20px;font-size:10.5px;}
+    .word{font-size:13px;}
+    .word-table{table-layout:fixed;}
+    .word-table th:nth-child(1),.word-table td:nth-child(1){width:20px;}
+    .word-table th:nth-child(2),.word-table td:nth-child(2){width:30%;}
+    .word-table th:nth-child(3),.word-table td:nth-child(3){width:25%;}
+    .word-table th:nth-child(4),.word-table td:nth-child(4){width:13%;}
+    .ipa{font-size:11px;white-space:nowrap;}
+    .pos{font-size:11px;white-space:normal;}
+    .cn{font-size:12px;}
+    .card{overflow-x:auto;}
+  }
+  @media print{
+    body{background:#fff;padding:0;}
+    header{box-shadow:none;}
+    .card{box-shadow:none;border:1px solid #ddd;}
+    .toggle-row{display:none;}
+  }
+
+  /* 隐藏/显示列 切换按钮 */
+  .top-toggle{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    min-height:38px;
+    padding:0 16px;
+    border:1.5px solid rgba(255,255,255,.85);
+    background:rgba(255,255,255,.16);
+    color:#fff;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    transition:background .2s,transform .08s;
+    touch-action:manipulation;
+    user-select:none;
+    -webkit-user-select:none;
+  }
+  .top-toggle:active{transform:scale(.97);}
+  @media (hover:hover){
+    .top-toggle:hover{background:rgba(255,255,255,.30);}
+  }
+  /* 一键隐藏/恢复 单词列（主词表第 2 列） */
+  body.hide-word .word-table th:nth-child(2),
+  body.hide-word .word-table td:nth-child(2){display:none;}
+  /* 一键隐藏/恢复 释义列（主词表第 5 列） */
+  body.hide-cn .word-table th:nth-child(5),
+  body.hide-cn .word-table td:nth-child(5){display:none;}
+  /* 底部返回主页按钮（链接至 passage/index.html） */
+  .back-home{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    width:max-content;margin:18px auto 0;padding:12px 34px;
+    background:#fff;color:#1fa873;border:1.5px solid #2e9e6b;border-radius:14px;
+    font-size:14.5px;font-weight:700;text-decoration:none;
+    box-shadow:0 4px 12px rgba(46,158,107,.12);
+    transition:transform .15s;touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  }
+  .back-home:active{transform:scale(.97);}
+  /* 打印时隐藏返回主页按钮（纸面不留交互元素） */
+  @media print{.back-home{display:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">2026秋 · 人教新目标版（2024新版）· 新课标</span>
+    <h1>八年级下册 Unit 1 Time to Relax</h1>
+    <p>放松时光 · 课标单词表（含音标 / 词性 / 释义）</p>
+    <div class="toggle-row">
+      <button class="top-toggle" id="btnToggleWord" type="button">隐藏单词列</button>
+      <button class="top-toggle" id="btnToggleCn" type="button">隐藏释义列</button>
+    </div>
+  </header>
+
+  <div class="tip">
+    本单元话题为 <b>闲暇时间与兴趣爱好（Time to Relax）</b>，围绕谈论空闲时间做什么、描述不同的业余活动与爱好、用动词不定式表示目的或补充说明宾语，以及探讨「人为什么需要时间放松」展开。教材词汇表共 <b>59 个词条</b>，其中按《义务教育英语课程标准（2022年版）》加粗标注的重点词汇 <b>33 个</b>。
+  </div>
+
+  <div class="section-title">📖 一、课标单词表（教材词汇表 59 词条）</div>
+  <div class="legend"><span class="star">★</span>标记为教材加粗的课标重点词汇（共 33 个）；音标为教材标注的英式（DJ）音标，短语教材未给音标，用「—」表示</div>
+  <div class="card">
+    <table class="word-table">
+      <thead>
+        <tr><th>#</th><th>单词</th><th>音标（英式）</th><th>词性</th><th>释义</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="word">calligraphy</td><td class="ipa">/kəˈlɪɡrəfi/</td><td class="pos">n.</td><td class="cn">书法</td></tr>
+        <tr><td class="num">2</td><td class="word"><span class="star">★</span>ski</td><td class="ipa">/skiː/</td><td class="pos">v.</td><td class="cn">滑雪</td></tr>
+        <tr><td class="num">3</td><td class="word"><span class="star">★</span>program</td><td class="ipa">/ˈprəʊɡræm/</td><td class="pos">v. &amp; n.</td><td class="cn">编写程序；程序；节目；项目（= programme）</td></tr>
+        <tr><td class="num">4</td><td class="word"><span class="star">★</span>express</td><td class="ipa">/ɪkˈspres/</td><td class="pos">v.</td><td class="cn">表达；表示</td></tr>
+        <tr><td class="num">5</td><td class="word">ice skating</td><td class="ipa">/ˈaɪsˌskeɪtɪŋ/</td><td class="pos">n.</td><td class="cn">滑冰；溜冰</td></tr>
+        <tr><td class="num">6</td><td class="word"><span class="star">★</span>instructor</td><td class="ipa">/ɪnˈstrʌktə(r)/</td><td class="pos">n.</td><td class="cn">教练；指导者</td></tr>
+        <tr><td class="num">7</td><td class="word">give up</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">放弃</td></tr>
+        <tr><td class="num">8</td><td class="word"><span class="star">★</span>scared</td><td class="ipa">/skeəd/</td><td class="pos">adj.</td><td class="cn">害怕的；对……感到惊慌的</td></tr>
+        <tr><td class="num">9</td><td class="word">scared of</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">害怕；恐惧</td></tr>
+        <tr><td class="num">10</td><td class="word"><span class="star">★</span>fear</td><td class="ipa">/fɪə(r)/</td><td class="pos">n. &amp; v.</td><td class="cn">害怕；担忧</td></tr>
+        <tr><td class="num">11</td><td class="word">get over</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">克服（困难）；解决（问题）</td></tr>
+        <tr><td class="num">12</td><td class="word">up to</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">正在做；由某人决定</td></tr>
+        <tr><td class="num">13</td><td class="word"><span class="star">★</span>poem</td><td class="ipa">/ˈpəʊɪm/</td><td class="pos">n.</td><td class="cn">诗</td></tr>
+        <tr><td class="num">14</td><td class="word"><span class="star">★</span>single</td><td class="ipa">/ˈsɪŋɡl/</td><td class="pos">adj.</td><td class="cn">单个的；单身的</td></tr>
+        <tr><td class="num">15</td><td class="word">stroke</td><td class="ipa">/strəʊk/</td><td class="pos">n.</td><td class="cn">笔画；击球</td></tr>
+        <tr><td class="num">16</td><td class="word">ink</td><td class="ipa">/ɪŋk/</td><td class="pos">n.</td><td class="cn">墨水</td></tr>
+        <tr><td class="num">17</td><td class="word"><span class="star">★</span>return</td><td class="ipa">/rɪˈtɜːn/</td><td class="pos">n. &amp; v.</td><td class="cn">回来；归还</td></tr>
+        <tr><td class="num">18</td><td class="word">in return</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">作为回报</td></tr>
+        <tr><td class="num">19</td><td class="word"><span class="star">★</span>deal</td><td class="ipa">/diːl/</td><td class="pos">n. &amp; v.</td><td class="cn">交易；协议；对付（过去式与过去分词 dealt /delt/）</td></tr>
+        <tr><td class="num">20</td><td class="word"><span class="star">★</span>manage</td><td class="ipa">/ˈmænɪdʒ/</td><td class="pos">v.</td><td class="cn">完成（困难的事）；管理</td></tr>
+        <tr><td class="num">21</td><td class="word">ice-skate</td><td class="ipa">/ˈaɪsskeɪt/</td><td class="pos">v.</td><td class="cn">滑冰；溜冰</td></tr>
+        <tr><td class="num">22</td><td class="word">get into</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">开始做某事；进入</td></tr>
+        <tr><td class="num">23</td><td class="word">give it a go</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">试一试某事</td></tr>
+        <tr><td class="num">24</td><td class="word"><span class="star">★</span>kung fu</td><td class="ipa">/ˌkʌŋˈfuː/</td><td class="pos">n.</td><td class="cn">功夫</td></tr>
+        <tr><td class="num">25</td><td class="word"><span class="star">★</span>push</td><td class="ipa">/pʊʃ/</td><td class="pos">v. &amp; n.</td><td class="cn">鞭策；推</td></tr>
+        <tr><td class="num">26</td><td class="word">once in a while</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">偶尔；间或</td></tr>
+        <tr><td class="num">27</td><td class="word"><span class="star">★</span>chat</td><td class="ipa">/tʃæt/</td><td class="pos">v. &amp; n.</td><td class="cn">闲聊</td></tr>
+        <tr><td class="num">28</td><td class="word"><span class="star">★</span>outing</td><td class="ipa">/ˈaʊtɪŋ/</td><td class="pos">n.</td><td class="cn">出外游玩；远足</td></tr>
+        <tr><td class="num">29</td><td class="word">go on an outing</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">出外游玩</td></tr>
+        <tr><td class="num">30</td><td class="word"><span class="star">★</span>reduce</td><td class="ipa">/rɪˈdjuːs/</td><td class="pos">v.</td><td class="cn">减少</td></tr>
+        <tr><td class="num">31</td><td class="word"><span class="star">★</span>stress</td><td class="ipa">/stres/</td><td class="pos">n.</td><td class="cn">精神压力；紧张</td></tr>
+        <tr><td class="num">32</td><td class="word">yoga</td><td class="ipa">/ˈjəʊɡə/</td><td class="pos">n.</td><td class="cn">瑜伽</td></tr>
+        <tr><td class="num">33</td><td class="word"><span class="star">★</span>object</td><td class="ipa">/ˈɒbdʒɪkt/</td><td class="pos">n.</td><td class="cn">物品；宾语</td></tr>
+        <tr><td class="num">34</td><td class="word">Italian</td><td class="ipa">/ɪˈtæliən/</td><td class="pos">adj. &amp; n.</td><td class="cn">意大利的；意大利人的；意大利语的；意大利人；意大利语</td></tr>
+        <tr><td class="num">35</td><td class="word"><span class="star">★</span>programmer</td><td class="ipa">/ˈprəʊɡræmə(r)/</td><td class="pos">n.</td><td class="cn">程序设计员</td></tr>
+        <tr><td class="num">36</td><td class="word"><span class="star">★</span>allow</td><td class="ipa">/əˈlaʊ/</td><td class="pos">v.</td><td class="cn">使……成为可能；允许</td></tr>
+        <tr><td class="num">37</td><td class="word"><span class="star">★</span>achievement</td><td class="ipa">/əˈtʃiːvmənt/</td><td class="pos">n.</td><td class="cn">成就</td></tr>
+        <tr><td class="num">38</td><td class="word"><span class="star">★</span>coin</td><td class="ipa">/kɔɪn/</td><td class="pos">n.</td><td class="cn">硬币</td></tr>
+        <tr><td class="num">39</td><td class="word"><span class="star">★</span>stamp</td><td class="ipa">/stæmp/</td><td class="pos">n.</td><td class="cn">邮票</td></tr>
+        <tr><td class="num">40</td><td class="word"><span class="star">★</span>teenage</td><td class="ipa">/ˈtiːneɪdʒ/</td><td class="pos">adj.</td><td class="cn">青少年的</td></tr>
+        <tr><td class="num">41</td><td class="word"><span class="star">★</span>postcard</td><td class="ipa">/ˈpəʊstkɑːd/</td><td class="pos">n.</td><td class="cn">明信片</td></tr>
+        <tr><td class="num">42</td><td class="word"><span class="star">★</span>rather</td><td class="ipa">/ˈrɑːðə(r)/</td><td class="pos">adv.</td><td class="cn">相当；更准确地说</td></tr>
+        <tr><td class="num">43</td><td class="word">old-fashioned</td><td class="ipa">/ˌəʊldˈfæʃnd/</td><td class="pos">adj.</td><td class="cn">过时的；守旧的</td></tr>
+        <tr><td class="num">44</td><td class="word"><span class="star">★</span>foreign</td><td class="ipa">/ˈfɒrən/</td><td class="pos">adj.</td><td class="cn">外国的；国外的</td></tr>
+        <tr><td class="num">45</td><td class="word">dream of</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">梦想；希望</td></tr>
+        <tr><td class="num">46</td><td class="word"><span class="star">★</span>suggestion</td><td class="ipa">/səˈdʒestʃən/</td><td class="pos">n.</td><td class="cn">建议；提议</td></tr>
+        <tr><td class="num">47</td><td class="word"><span class="star">★</span>failure</td><td class="ipa">/ˈfeɪljə(r)/</td><td class="pos">n.</td><td class="cn">失败</td></tr>
+        <tr><td class="num">48</td><td class="word">inspiration</td><td class="ipa">/ˌɪnspəˈreɪʃn/</td><td class="pos">n.</td><td class="cn">鼓舞人心或启发灵感的人（或事物）；灵感</td></tr>
+        <tr><td class="num">49</td><td class="word"><span class="star">★</span>strict</td><td class="ipa">/strɪkt/</td><td class="pos">adj.</td><td class="cn">严厉的；严格的</td></tr>
+        <tr><td class="num">50</td><td class="word"><span class="star">★</span>surprisingly</td><td class="ipa">/səˈpraɪzɪŋli/</td><td class="pos">adv.</td><td class="cn">出人意料地；惊人地</td></tr>
+        <tr><td class="num">51</td><td class="word">so far</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">到目前为止</td></tr>
+        <tr><td class="num">52</td><td class="word"><span class="star">★</span>stage</td><td class="ipa">/steɪdʒ/</td><td class="pos">n.</td><td class="cn">舞台；阶段</td></tr>
+        <tr><td class="num">53</td><td class="word"><span class="star">★</span>importantly</td><td class="ipa">/ɪmˈpɔːtntli/</td><td class="pos">adv.</td><td class="cn">重要地</td></tr>
+        <tr><td class="num">54</td><td class="word">Luca</td><td class="ipa">/ˈluːkə/</td><td class="pos">n.</td><td class="cn">卢卡</td></tr>
+        <tr><td class="num">55</td><td class="word">Bruno</td><td class="ipa">/ˈbruːnəʊ/</td><td class="pos">n.</td><td class="cn">布鲁诺</td></tr>
+        <tr><td class="num">56</td><td class="word">India</td><td class="ipa">/ˈɪndiə/</td><td class="pos">n.</td><td class="cn">印度</td></tr>
+        <tr><td class="num">57</td><td class="word">Maya</td><td class="ipa">/ˈmaɪə/</td><td class="pos">n.</td><td class="cn">马娅</td></tr>
+        <tr><td class="num">58</td><td class="word">Badal</td><td class="ipa">/ˈbɑːdl/</td><td class="pos">n.</td><td class="cn">巴达尔</td></tr>
+        <tr><td class="num">59</td><td class="word">Mogao Caves</td><td class="ipa">/keɪvz/</td><td class="pos">n.</td><td class="cn">莫高窟</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-title">🔁 二、小学已学基础词（教材 Vocabulary from Primary School · Unit 1）</div>
+  <div class="legend">教材本单元仅回溯 <b>1</b> 个小学已学词，其余均为本单元新学词</div>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>#</th><th>单词</th><th>音标（英式）</th><th>词性</th><th>释义</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="word">moon</td><td class="ipa">/muːn/</td><td class="pos">n.</td><td class="cn">月亮</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-title">🗣️ 三、重点句型（教材 Section A / Section B 原句）</div>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>#</th><th>句型</th><th>释义</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="word">How do you spend your free time?</td><td class="cn">你怎样度过你的空闲时间？</td></tr>
+        <tr><td class="num">2</td><td class="word">What do you do in your free time?</td><td class="cn">你空闲时间做什么？</td></tr>
+        <tr><td class="num">3</td><td class="word">Why do you do it? &#8212; I do it to relax.</td><td class="cn">你为什么做这件事？——我做它是为了放松。</td></tr>
+        <tr><td class="num">4</td><td class="word">I play the flute to relax.</td><td class="cn">我吹长笛来放松。</td></tr>
+        <tr><td class="num">5</td><td class="word">How did you spend your weekend?</td><td class="cn">你周末是怎么过的？</td></tr>
+        <tr><td class="num">6</td><td class="word">I went to the sports centre to ice-skate.</td><td class="cn">我去体育中心滑冰了。</td></tr>
+        <tr><td class="num">7</td><td class="word">How did you get into painting?</td><td class="cn">你是怎么喜欢上画画的？</td></tr>
+        <tr><td class="num">8</td><td class="word">I decided to give it a go.</td><td class="cn">我决定试一试。</td></tr>
+        <tr><td class="num">9</td><td class="word">She told me not to give up so easily.</td><td class="cn">她告诉我不要那么轻易放弃。</td></tr>
+        <tr><td class="num">10</td><td class="word">What helped you to get over your fear?</td><td class="cn">是什么帮助你克服了恐惧？</td></tr>
+        <tr><td class="num">11</td><td class="word">Fu Xing used to be scared of water.</td><td class="cn">付星过去害怕水。</td></tr>
+        <tr><td class="num">12</td><td class="word">The first step is always the hardest.</td><td class="cn">第一步总是最难的。</td></tr>
+        <tr><td class="num">13</td><td class="word">It's a deal!</td><td class="cn">一言为定！</td></tr>
+        <tr><td class="num">14</td><td class="word">What are you up to?</td><td class="cn">你在忙什么？</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    💡 说明：本表依据 2026 秋人教版（2024 新版，人教新目标版）义务教育教科书《英语》八年级下册 Unit 1《Time to Relax》书末「Vocabulary in Each Unit / Vocabulary from Primary School」整理，词条顺序与教材完全一致，音标采用教材标注的英式（DJ）音标。<span class="star" style="vertical-align:0;">★</span>为教材按《义务教育英语课程标准（2022年版）》加粗显示的重点词汇（共 33 个）。专有名词（Luca / Bruno / India / Maya / Badal / Mogao Caves）教材未标注词性，本表按 n. 标注；短语教材未给音标，用「—」表示（Mogao Caves 教材仅标注 Caves 部分 /keɪvz/）；deal 的过去式与过去分词 dealt /delt/ 已并入释义。
+  </div>
+
+  <footer>© 2026 两英豆豆教练 · 人教版八年级下册 Unit 1 课标单词表</footer>
+<a class="back-home" href="../index.html">🏠 返回主页</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  function makeToggle(btnId, cls, showText, hideText, tipOnHide){
+    var btn = document.getElementById(btnId);
+    if(!btn) return;
+    function sync(){
+      var on = document.body.classList.contains(cls);
+      btn.textContent = on ? showText : hideText;
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.title = on ? tipOnHide : '';
+    }
+    btn.addEventListener('click', function(){
+      document.body.classList.toggle(cls);
+      sync();
+    });
+    sync();
+  }
+  makeToggle('btnToggleWord', 'hide-word', '显示单词列', '隐藏单词列', '当前已隐藏单词列，点击恢复');
+  makeToggle('btnToggleCn', 'hide-cn', '显示释义列', '隐藏释义列', '当前已隐藏释义列，点击恢复');
+})();
+</script>
+</body>
+</html>

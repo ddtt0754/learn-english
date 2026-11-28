@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2ebd85">
+<title>Eat Well · 语法精读</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--green:#2ebd85;--blue:#2f9df0;--text:#33434b;--card:#ffffff;--shadow:0 8px 22px rgba(47,157,240,.10);--radius:16px}
+body{font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);color:var(--text);line-height:1.9;min-height:100vh;display:flex;justify-content:center;padding:28px 16px 60px}
+.container{width:100%;max-width:800px}
+.title-card{position:relative;width:100%;background:linear-gradient(135deg,#35d29a 0%,#2f9df0 100%);border-radius:22px;padding:32px 20px 28px;text-align:center;color:#fff;overflow:hidden;box-shadow:0 14px 30px rgba(47,157,240,.25)}
+.title-card::before,.title-card::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
+.title-card::before{width:120px;height:120px;top:-40px;right:-30px}
+.title-card::after{width:70px;height:70px;bottom:-24px;left:-16px}
+.title-card h1{position:relative;font-size:22px;letter-spacing:2px;font-weight:700}
+.title-card .sub{position:relative;margin-top:10px;font-size:13px;letter-spacing:3px;opacity:.94}
+.title-card .meta{position:relative;margin-top:14px;font-size:12px;opacity:.88}
+.sec{background:#fff;border-radius:var(--radius);padding:24px 24px 20px;margin-top:18px;box-shadow:var(--shadow)}
+.sec h2{font-size:17px;color:#2f6ba3;display:flex;align-items:center;gap:8px;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid #e8f2ec}
+.sec h2 .no{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;font-size:14px;flex-shrink:0}
+.sec h3{font-size:15px;color:#1fa873;margin:18px 0 8px}
+.sec p{font-size:14.5px;color:#4a5a63;margin:8px 0}
+.sec ul{margin:8px 0 8px 4px;padding-left:4px;list-style:none}
+.sec ul li{font-size:14px;color:#4a5a63;padding:6px 0 6px 26px;position:relative}
+.sec ul li::before{content:"";position:absolute;left:6px;top:13px;width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#35d29a,#2f9df0)}
+.sec ul li b{color:#2f6ba3}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+thead th{background:#f0faf6;color:#1fa873;padding:10px 12px;text-align:left;border-bottom:2px solid #d9f2e8;font-weight:600}
+tbody td{padding:9px 12px;border-bottom:1px solid #eef4f2;color:#4a5a63;vertical-align:top}
+tbody td.sen{font-size:13.5px;line-height:1.7;color:#33434b}
+tbody td.gram{font-size:13px;color:#5a6c76;min-width:160px}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:#fafdfc}
+.tag{display:inline-block;background:#eef4fb;border:1px solid #d3e5f6;border-radius:6px;padding:1px 8px;font-size:12px;color:#2f6ba3;font-weight:600;margin:1px 2px}
+.tag.g{background:#eefaf4;border-color:#cdeee0;color:#1fa873}
+.tag.r{background:#fff8ef;border-color:#fbd9a8;color:#c07a1a}
+.sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+@media(max-width:560px){.sum-grid{grid-template-columns:1fr}}
+.sum-item{background:linear-gradient(180deg,#f7fcf9,#eef6f2);border:1.5px solid #d9efe4;border-radius:12px;padding:14px 16px}
+.sum-item .label{font-size:12px;color:#6b7c86;margin-bottom:4px}
+.sum-item .value{font-size:15px;font-weight:700;color:#2f6ba3}
+footer{text-align:center;font-size:12px;color:#a8bcb4;margin-top:28px}
+@media print{body{background:#fff}.sec{box-shadow:none;border:1px solid #ddd}}
+@media(max-width:560px){
+  body{padding:20px 12px 48px}
+  .title-card{padding:26px 16px 24px}
+  .title-card h1{font-size:20px}
+  .title-card .sub{font-size:12px;letter-spacing:2px}
+  .sec{padding:20px 14px 16px}
+  .sec h2{font-size:16px}
+  thead th{padding:9px}
+  tbody td{padding:8px 9px}
+  tbody td.sen{font-size:13px}
+  tbody td.gram{font-size:12.5px;min-width:0}
+}
+
+  /* 底部导航：返回主页 / 跟读练习 / 演讲稿 / 单词表 */
+  .page-footer{
+    max-width:760px;
+    margin:18px auto calc(28px + env(safe-area-inset-bottom));
+    padding:14px 12px 18px;
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+  }
+  .page-footer a{
+    flex:1 1 130px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:42px;padding:10px 14px;border-radius:14px;font-size:14px;font-weight:700;
+    text-decoration:none;color:#fff;background:linear-gradient(135deg,#2e9e6b,#3bb98a);
+    box-shadow:0 4px 12px rgba(46,158,107,.18);transition:transform .15s,box-shadow .15s;
+    -webkit-tap-highlight-color:transparent;white-space:nowrap;
+  }
+  .page-footer a:active{transform:scale(.97);}
+  .page-footer a.home,
+  .page-footer a.follow,
+  .page-footer a.oral,
+  .page-footer a.speech,
+  .page-footer a.words,
+  .page-footer a.spelling{
+    background:#fff;color:#2e9e6b;border:1.5px solid #2e9e6b;
+    box-shadow:0 2px 6px rgba(46,158,107,.10);
+  }
+  @media print{.page-footer{display:none}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header class="title-card"><h1>🥗 Eat Well</h1><p class="sub">七年级下册 · 语法精读与搭配分类</p><p class="meta">2024新版 · 人教 PEP · 60 个课标单词 · 35 句逐句精读</p></header>
+<section class="sec"><h2><span class="no">一</span>语法要点逐段解读</h2>
+<p style="font-size:13.5px;color:#6b7c86">按跟读页的卡片顺序逐句排列，共 35 句；右侧为该句最值得注意的语法点。</p>
+<h3>开场 · 点题</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Good morning, my dear teachers and friends!</td><td class="gram">问候语 + 呼语：称呼语前后用逗号；teachers / friends 并列复数</td></tr><tr><td class="sen">Today my topic is Eat Well.</td><td class="gram">主系表；标题 Eat Well 作表语（实词首字母大写）</td></tr><tr><td class="sen">Good food gives us a strong body and a clear mind.</td><td class="gram"><b>give sb sth</b> 双宾语（gives us a strong body and a clear mind）· and 并列两个宾语</td></tr></tbody></table>
+<h3>小餐馆里的菜单</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Last Saturday my family went to a small restaurant.</td><td class="gram">一般过去时 went · <b>a small restaurant</b> 介词短语作后置定语</td></tr><tr><td class="sen">A waiter brought us the menu and asked, “What would you like, sir?”</td><td class="gram"><b>bring sb sth</b>（brought us the menu）· and 并列两个谓语 · 引语里 <b>Would you like …?</b> 是委婉请求</td></tr><tr><td class="sen">My father read it for a long time; he had a difficult choice to make.</td><td class="gram"><b>分号</b>连接两个分句 · <b>不定式 to make 作后置定语</b>（a difficult choice to make）</td></tr><tr><td class="sen">“What about Gongbao chicken?”</td><td class="gram"><b>What about + 名词/动名词?</b> 提建议的固定句式</td></tr><tr><td class="sen">I said.</td><td class="gram">一般过去时 I said，交代说话人</td></tr><tr><td class="sen">“It is my favourite dish.”</td><td class="gram">主系表；favourite 形容词作定语（前不加 the）</td></tr><tr><td class="sen">The waitress smiled.</td><td class="gram">一般过去时；smile 是不及物动词</td></tr><tr><td class="sen">“We serve it with rice.</td><td class="gram"><b>serve sth with sth</b>（配着米饭上）· it 指 Gongbao chicken</td></tr><tr><td class="sen">Would you like anything to drink?”</td><td class="gram"><b>Would you like sth?</b> 委婉邀请 · <b>anything</b> 用于疑问句（代替 something）</td></tr></tbody></table>
+<h3>东坡肉与邻桌</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">We also ordered Dongpo pork, a famous dish from Hangzhou.</td><td class="gram">Dongpo pork 与 a famous dish 是<b>同位语</b> · ordered 一般过去时</td></tr><tr><td class="sen">At the next table, a customer asked for the bill.</td><td class="gram">方位介词 at the next table · <b>ask for</b>＝要求、索要（the bill 账单）</td></tr></tbody></table>
+<h3>家里的餐桌</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">At home we eat many things: watermelon in summer, cabbage and onion in soup, mutton and pork at festivals, and dumpling soup on cold nights.</td><td class="gram">冒号后多项并列（watermelon in summer, cabbage …, and dumpling soup …）· soup / mutton / pork 都是不可数名词</td></tr><tr><td class="sen">My father drinks coffee every morning, and he likes to tell us that coffee comes from a bean.</td><td class="gram">第三人称单数 drinks · <b>like to do sth</b> · <b>that 引导宾语从句</b>（coffee comes from a bean）</td></tr><tr><td class="sen">I like strawberry ice cream, and a pear is my favourite fruit after a meal.</td><td class="gram">主系表 + and 并列两个分句 · a pear 作主语，谓语用 is</td></tr><tr><td class="sen">My sister once baked a cookie as big as my hand.</td><td class="gram"><b>once</b> 在此表“曾经一次” · <b>as + 形容词原级 + as</b>（as big as my hand）同级比较</td></tr><tr><td class="sen">We shared a plate of fish and chips, and every chip was golden.</td><td class="gram">share 及物；<b>every + 单数</b> → 谓语 was（此处 chip 指每一片）· golden 作表语</td></tr><tr><td class="sen">I can taste the salt in the soup, so I ask for a salad and a bowl of porridge instead.</td><td class="gram"><b>can taste</b> 感官动词 · so 引出结果 · <b>ask for</b> · <b>instead</b> 副词置于句末（而是）</td></tr></tbody></table>
+<h3>糖与盐</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Too much sugar is bad for our teeth, and too much salt is bad for our heart.</td><td class="gram"><b>too much + 不可数名词</b>（sugar / salt）· <b>be bad for</b>＝对…有害 · and 并列两个分句</td></tr><tr><td class="sen">In America, people eat a lot of fast food.</td><td class="gram">in America 地点状语 · <b>a lot of</b> 可接不可数也可接复数</td></tr><tr><td class="sen">A hamburger is quick and cheap, but it can cause health problems and make us put on weight.</td><td class="gram">quick and cheap 并列作表语 · but 转折 · <b>make us put on weight</b>：make + 宾语 + 动词原形（宾补）</td></tr><tr><td class="sen">Too much fat makes us slow and sleepy, and a balanced meal keeps us strong.</td><td class="gram">too much fat 不可数作主语 → 谓语 makes（单数）· <b>keep us strong</b>（keep + 宾语 + 形容词）· and 前后对比</td></tr><tr><td class="sen">Some students are too tired to listen in class.</td><td class="gram"><b>too … to …</b> 结构：too tired to listen（太累而不能听）· some students 复数</td></tr><tr><td class="sen">After all, our body is not a machine. It needs care, and poor eating habits come at a price.</td><td class="gram"><b>after all</b> 插入语（毕竟）· it 指 our body · <b>come at a price</b>＝要付出代价</td></tr><tr><td class="sen">Stay away from cola and candy, and the result will surprise you.</td><td class="gram"><b>祈使句 + and + 陈述句</b>：Stay away from cola and candy, and the result will surprise you（＝If you …, the result will …）</td></tr></tbody></table>
+<h3>校报上的那篇文章</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">This week our school newsletter printed an article about food.</td><td class="gram">一般过去时 printed · an article about sth 关于…的文章</td></tr><tr><td class="sen">It says that a common mistake is eating too fast.</td><td class="gram"><b>It says that …</b> 宾语从句 · <b>动名词 eating too fast 作表语</b></td></tr><tr><td class="sen">Among all the drinks, water is the best.</td><td class="gram"><b>among</b> 表范围（在所有饮料之中）· <b>最高级 the best</b>，前加 the</td></tr><tr><td class="sen">A soft drink is sweet, but it is not enough for a thirsty body.</td><td class="gram">but 转折 · <b>enough for</b>（形容词 + for，够…用）</td></tr><tr><td class="sen">Vegetables go with every dish.</td><td class="gram"><b>go with</b>＝与…相配 · every dish 单数</td></tr><tr><td class="sen">Soft music and a slow meal help us eat less.</td><td class="gram"><b>help sb (to) do sth</b>（帮助我们吃得少些）· less 是 little 的比较级，修饰不可数</td></tr><tr><td class="sen">The Joy Clinic gives us one simple rule: eat a little of everything.</td><td class="gram">冒号后是 rule 的同位语 · <b>a little of + 不可数</b>（每样吃一点）</td></tr><tr><td class="sen">Little by little, we can improve our eating habit.</td><td class="gram"><b>little by little</b>＝一点一点地 · can + 原形 · improve 及物</td></tr></tbody></table>
+</section>
+<section class="sec"><h2><span class="no">二</span>固定搭配分类整理</h2>
+<h3>① 动词短语（点菜与饮食）</h3>
+<table><thead><tr><th style="width:34%">短语</th><th style="width:28%">释义</th><th style="width:38%">文中语境</th></tr></thead><tbody><tr><td><b>give sb sth</b></td><td>给某人某物</td><td class="sen">gives us a strong body</td></tr><tr><td><b>bring sb sth</b></td><td>给某人端来／拿来</td><td class="sen">brought us the menu</td></tr><tr><td><b>ask for</b></td><td>要；索要</td><td class="sen">asked for the bill / ask for a salad</td></tr><tr><td><b>serve sth with sth</b></td><td>配着…上菜</td><td class="sen">We serve it with rice.</td></tr><tr><td><b>be bad for</b></td><td>对…有害</td><td class="sen">bad for our teeth / our heart</td></tr><tr><td><b>put on weight</b></td><td>增重；发胖</td><td class="sen">make us put on weight</td></tr><tr><td><b>stay away from</b></td><td>远离</td><td class="sen">Stay away from cola and candy</td></tr><tr><td><b>go with</b></td><td>与…相配</td><td class="sen">Vegetables go with every dish.</td></tr><tr><td><b>help sb (to) do</b></td><td>帮助某人做</td><td class="sen">help us eat less</td></tr><tr><td><b>come at a price</b></td><td>要付出代价</td><td class="sen">poor eating habits come at a price</td></tr><tr><td><b>improve</b></td><td>改善；改进</td><td class="sen">improve our eating habit</td></tr></tbody></table>
+<h3>② 介词短语与表语结构</h3>
+<table><thead><tr><th style="width:52%">搭配</th><th style="width:48%">释义</th></tr></thead><tbody><tr><td><b>at the next table</b></td><td>在邻桌</td></tr><tr><td><b>in summer / at festivals</b></td><td>在夏天／在节日</td></tr><tr><td><b>on cold nights</b></td><td>在寒冷的夜晚</td></tr><tr><td><b>after a meal</b></td><td>饭后</td></tr><tr><td><b>in America</b></td><td>在美国</td></tr><tr><td><b>among all the drinks</b></td><td>在所有饮料之中（among 表范围）</td></tr><tr><td><b>a plate of / a bowl of</b></td><td>一盘／一碗（量词 + of）</td></tr><tr><td><b>as big as</b></td><td>和…一样大（同级比较）</td></tr></tbody></table>
+<h3>③ 数量、程度与否定</h3>
+<table><thead><tr><th style="width:52%">结构</th><th style="width:48%">用法</th></tr></thead><tbody><tr><td><b>too much + 不可数</b></td><td>太多（sugar / salt / fat）</td></tr><tr><td><b>too many + 复数</b></td><td>太多（可数名词）</td></tr><tr><td><b>too … to …</b></td><td>太…而不能…</td></tr><tr><td><b>a little of + 不可数</b></td><td>一点点…</td></tr><tr><td><b>a lot of</b></td><td>许多（可数、不可数皆可）</td></tr><tr><td><b>less</b></td><td>更少（little 的比较级）</td></tr><tr><td><b>every + 单数</b></td><td>每一个…（谓语用单数）</td></tr><tr><td><b>little by little</b></td><td>一点一点地；逐渐</td></tr></tbody></table>
+<h3>④ 连接词与句式骨架</h3>
+<table><thead><tr><th style="width:52%">结构</th><th style="width:48%">功能</th></tr></thead><tbody><tr><td><b>What about …?</b></td><td>提建议（后接名词或动名词）</td></tr><tr><td><b>Would you like …?</b></td><td>委婉邀请／请求</td></tr><tr><td><b>that 宾语从句</b></td><td>It says that a common mistake is …</td></tr><tr><td><b>同位语</b></td><td>Dongpo pork, a famous dish from Hangzhou</td></tr><tr><td><b>不定式作后置定语</b></td><td>a difficult choice to make</td></tr><tr><td><b>祈使句 + and + 陈述句</b></td><td>＝If you …, the result will …</td></tr><tr><td><b>动名词作表语</b></td><td>a common mistake is eating too fast</td></tr><tr><td><b>分号</b></td><td>连接两个关系紧密的分句</td></tr></tbody></table>
+</section>
+<section class="sec"><h2><span class="no">三</span>语法核心总结</h2><h3>时态与情态</h3>
+<table><thead><tr><th style="width:22%">项目</th><th style="width:32%">分布</th><th style="width:46%">典型例句</th></tr></thead><tbody><tr><td><span class="tag g">一般现在时</span></td><td>主体：饮食习惯、健康道理</td><td class="sen">drinks / is / makes / keeps / go with</td></tr><tr><td><span class="tag g">一般过去时</span></td><td>上周六在小餐馆的一次经历</td><td class="sen">went / brought / asked / ordered / shared / printed</td></tr><tr><td><span class="tag g">一般将来时</span></td><td>1 处：预告结果</td><td class="sen">the result will surprise you</td></tr><tr><td><span class="tag g">情态动词</span></td><td>can / would</td><td class="sen">can taste / can improve / What would you like</td></tr></tbody></table>
+<p style="font-size:14px;color:#4a5a63">说理部分全用<b>一般现在时</b>（“糖吃多了对牙不好”是普遍事实）；只有“上周六去小餐馆”那一段切到<b>一般过去时</b>。最后一句 <span class='tag'>祈使句 + and + 将来时</span> 是英语讲道理最常用的句型。</p>
+<h3>从句与非谓语</h3>
+<table><thead><tr><th style="width:32%">结构</th><th style="width:12%">数量</th><th style="width:56%">文例</th></tr></thead><tbody><tr><td>that 宾语从句</td><td>2</td><td class="sen">he likes to tell us that coffee comes from a bean / It says that …</td></tr><tr><td>too … to … 结构</td><td>1</td><td class="sen">Some students are too tired to listen in class</td></tr><tr><td>同级比较 as … as</td><td>1</td><td class="sen">a cookie as big as my hand</td></tr><tr><td>最高级</td><td>1</td><td class="sen">Among all the drinks, water is the best</td></tr><tr><td>祈使句 + and + 陈述句</td><td>1</td><td class="sen">Stay away from cola and candy, and the result will surprise you</td></tr><tr><td>不定式作后置定语</td><td>1</td><td class="sen">a difficult choice to make</td></tr><tr><td>动名词作表语</td><td>1</td><td class="sen">a common mistake is eating too fast</td></tr><tr><td>双宾语 give / bring sb sth</td><td>2</td><td class="sen">gives us a strong body / brought us the menu</td></tr><tr><td>宾补 make / keep + 宾语 + 形容词</td><td>2</td><td class="sen">make us put on weight / keep us strong</td></tr><tr><td>同位语</td><td>2</td><td class="sen">Dongpo pork, a famous dish from Hangzhou</td></tr></tbody></table>
+<h3>统计</h3><div class="sum-grid">
+<div class="sum-item"><div class="label">时态</div><div class="value">3 种（一般现在 / 一般过去 / 一般将来）</div></div>
+<div class="sum-item"><div class="label">名词</div><div class="value">可数与不可数分流（too much / too many）</div></div>
+<div class="sum-item"><div class="label">从句</div><div class="value">1 类 2 处（that 宾语从句）</div></div>
+<div class="sum-item"><div class="label">句式</div><div class="value">祈使句 + and、too … to …、as … as、最高级</div></div>
+</div>
+<h3>备考要点</h3><ul>
+<li><b>可数 vs 不可数</b>：sugar / salt / fat / soup / porridge 不可数 → <b>too much</b>；hamburger / vegetable / chip 可数 → <b>too many</b>。</li>
+<li><b>too much / too many / much too</b>：前两个接名词（不可数／可数复数），much too 接形容词（much too hot）。</li>
+<li><b>too … to … 与 so … that …</b>：He is too tired to listen ＝ He is so tired that he can't listen。</li>
+<li><b>make / keep + 宾语 + 形容词或动词原形</b>：make us put on weight、keep us strong —— 宾补是中考高频。</li>
+<li><b>Would you like …? / What about …?</b>：前者接名词或 to do，后者接名词或动名词（What about having some soup?）。</li>
+<li><b>同级比较</b>：as + 形容词原级 + as（as big as my hand），否定用 not as … as。</li>
+<li><b>祈使句 + and/or + 陈述句</b>：and 表“这样就会”，or 表“否则”，是写作提建议的万能句式。</li>
+</ul></section>
+<footer>© 2026 两英豆豆教练 · 七年级下册 · 语法精读分析</footer>
+  <nav class="page-footer" aria-label="页面导航">
+  <a href="index.html" class="home">🏠 返回主页</a>
+  <a href="7b-unit4.html" class="follow">🎧 跟读练习</a>
+  <a href="7b-unit4-oral-test.html" class="oral">🎤 口语测评</a>
+  <a href="7b-unit4-spelling.html" class="spelling">✏️ 拼写练习</a>
+</nav>
+</div>
+</body></html>

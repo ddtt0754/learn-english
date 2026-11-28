@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2ebd85">
+<title>A Good Read · 语法精读</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--green:#2ebd85;--blue:#2f9df0;--text:#33434b;--card:#ffffff;--shadow:0 8px 22px rgba(47,157,240,.10);--radius:16px}
+body{font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);color:var(--text);line-height:1.9;min-height:100vh;display:flex;justify-content:center;padding:28px 16px 60px}
+.container{width:100%;max-width:800px}
+.title-card{position:relative;width:100%;background:linear-gradient(135deg,#35d29a 0%,#2f9df0 100%);border-radius:22px;padding:32px 20px 28px;text-align:center;color:#fff;overflow:hidden;box-shadow:0 14px 30px rgba(47,157,240,.25)}
+.title-card::before,.title-card::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
+.title-card::before{width:120px;height:120px;top:-40px;right:-30px}
+.title-card::after{width:70px;height:70px;bottom:-24px;left:-16px}
+.title-card h1{position:relative;font-size:22px;letter-spacing:2px;font-weight:700}
+.title-card .sub{position:relative;margin-top:10px;font-size:13px;letter-spacing:3px;opacity:.94}
+.title-card .meta{position:relative;margin-top:14px;font-size:12px;opacity:.88}
+.sec{background:#fff;border-radius:var(--radius);padding:24px 24px 20px;margin-top:18px;box-shadow:var(--shadow)}
+.sec h2{font-size:17px;color:#2f6ba3;display:flex;align-items:center;gap:8px;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid #e8f2ec}
+.sec h2 .no{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;font-size:14px;flex-shrink:0}
+.sec h3{font-size:15px;color:#1fa873;margin:18px 0 8px}
+.sec p{font-size:14.5px;color:#4a5a63;margin:8px 0}
+.sec ul{margin:8px 0 8px 4px;padding-left:4px;list-style:none}
+.sec ul li{font-size:14px;color:#4a5a63;padding:6px 0 6px 26px;position:relative}
+.sec ul li::before{content:"";position:absolute;left:6px;top:13px;width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#35d29a,#2f9df0)}
+.sec ul li b{color:#2f6ba3}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+thead th{background:#f0faf6;color:#1fa873;padding:10px 12px;text-align:left;border-bottom:2px solid #d9f2e8;font-weight:600}
+tbody td{padding:9px 12px;border-bottom:1px solid #eef4f2;color:#4a5a63;vertical-align:top}
+tbody td.sen{font-size:13.5px;line-height:1.7;color:#33434b}
+tbody td.gram{font-size:13px;color:#5a6c76;min-width:160px}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:#fafdfc}
+.tag{display:inline-block;background:#eef4fb;border:1px solid #d3e5f6;border-radius:6px;padding:1px 8px;font-size:12px;color:#2f6ba3;font-weight:600;margin:1px 2px}
+.tag.g{background:#eefaf4;border-color:#cdeee0;color:#1fa873}
+.tag.r{background:#fff8ef;border-color:#fbd9a8;color:#c07a1a}
+.sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+@media(max-width:560px){.sum-grid{grid-template-columns:1fr}}
+.sum-item{background:linear-gradient(180deg,#f7fcf9,#eef6f2);border:1.5px solid #d9efe4;border-radius:12px;padding:14px 16px}
+.sum-item .label{font-size:12px;color:#6b7c86;margin-bottom:4px}
+.sum-item .value{font-size:15px;font-weight:700;color:#2f6ba3}
+footer{text-align:center;font-size:12px;color:#a8bcb4;margin-top:28px}
+@media print{body{background:#fff}.sec{box-shadow:none;border:1px solid #ddd}}
+@media(max-width:560px){
+  body{padding:20px 12px 48px}
+  .title-card{padding:26px 16px 24px}
+  .title-card h1{font-size:20px}
+  .title-card .sub{font-size:12px;letter-spacing:2px}
+  .sec{padding:20px 14px 16px}
+  .sec h2{font-size:16px}
+  thead th{padding:9px}
+  tbody td{padding:8px 9px}
+  tbody td.sen{font-size:13px}
+  tbody td.gram{font-size:12.5px;min-width:0}
+}
+
+  /* 底部导航：返回主页 / 跟读练习 / 演讲稿 / 单词表 */
+  .page-footer{
+    max-width:760px;
+    margin:18px auto calc(28px + env(safe-area-inset-bottom));
+    padding:14px 12px 18px;
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+  }
+  .page-footer a{
+    flex:1 1 130px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:42px;padding:10px 14px;border-radius:14px;font-size:14px;font-weight:700;
+    text-decoration:none;color:#fff;background:linear-gradient(135deg,#2e9e6b,#3bb98a);
+    box-shadow:0 4px 12px rgba(46,158,107,.18);transition:transform .15s,box-shadow .15s;
+    -webkit-tap-highlight-color:transparent;white-space:nowrap;
+  }
+  .page-footer a:active{transform:scale(.97);}
+  .page-footer a.home,
+  .page-footer a.follow,
+  .page-footer a.oral,
+  .page-footer a.speech,
+  .page-footer a.words,
+  .page-footer a.spelling{
+    background:#fff;color:#2e9e6b;border:1.5px solid #2e9e6b;
+    box-shadow:0 2px 6px rgba(46,158,107,.10);
+  }
+  @media print{.page-footer{display:none}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header class="title-card"><h1>📚 A Good Read</h1><p class="sub">八年级下册 · 语法精读与搭配分类</p><p class="meta">2024新版 · 人教 PEP · 89 个课标单词 · 53 句逐句精读</p></header>
+<section class="sec"><h2><span class="no">一</span>语法要点逐段解读</h2>
+<p style="font-size:13.5px;color:#6b7c86">按跟读页的卡片顺序逐句排列，共 53 句；右侧为该句最值得注意的语法点。</p>
+<h3>开场 · 点题</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Good morning, everyone!</td><td class="gram">问候语（everyone 作呼语，前后用逗号）</td></tr><tr><td class="sen">Today my topic is A Good Read.</td><td class="gram">主系表；A Good Read 作表语（书名式标题，实词首字母大写）</td></tr><tr><td class="sen">Last week our library held a book week, and every class had to recommend one title.</td><td class="gram">Last week · <b>held a book week</b> · <b>every class had to recommend one title</b>（have to 表规定）</td></tr><tr><td class="sen">Our librarian began with a simple question: what makes a good read?</td><td class="gram"><b>began with a simple question</b>（以…开始）· 冒号后 <b>what makes a good read?</b> 是特殊疑问句，what 作主语</td></tr></tbody></table>
+<h3>该读什么</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">The answer depends on what you enjoy.</td><td class="gram"><b>depends on</b>（取决于）· <b>what you enjoy</b>（what 引导宾语从句）</td></tr><tr><td class="sen">If you like adventure, open Treasure Island.</td><td class="gram"><b>If you like adventure</b> 条件从句 · <b>open Treasure Island</b> 祈使句（给读者下指令）</td></tr><tr><td class="sen">If you like fantasy, try Alice's Adventures in Wonderland by Lewis Carroll.</td><td class="gram">try + 书名 · <b>by Lewis Carroll</b>（by 表作者）</td></tr><tr><td class="sen">If you like mystery and a clever detective, meet Sherlock Holmes in The Final Problem.</td><td class="gram"><b>meet Sherlock Holmes in …</b>（在书中“见到”人物，拟人）</td></tr><tr><td class="sen">Some readers love fiction about the future.</td><td class="gram"><b>fiction about the future</b>（about 短语作后置定语）</td></tr><tr><td class="sen">The Time Machine takes us far into the future, and The Three-Body Problem brings aliens down from space.</td><td class="gram"><b>takes us far into the future</b> · <b>brings aliens down from space</b>（bring … down 带下来）· 两个分句并列对照</td></tr><tr><td class="sen">Others love historical stories: Red Star over China, My Childhood, and The Romance of the Three Kingdoms, where great armies meet and heroes defeat their enemies.</td><td class="gram">Others love historical stories · 冒号后三个书名并列 · <b>where great armies meet</b>（where 引导定语从句）· <b>defeat their enemies</b></td></tr></tbody></table>
+<h3>小说与社会</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Novels also show us a whole society.</td><td class="gram"><b>show us a whole society</b>：show sb sth 双宾语</td></tr><tr><td class="sen">Charles Dickens wrote Oliver Twist to show how hard life was for poor children, and Outlaws of the Marsh and A Dream of Red Mansions are two of the greatest literary works in Chinese.</td><td class="gram"><b>wrote … to show how hard life was</b>（不定式表目的 + how 宾语从句）· <b>two of the greatest literary works</b>（最高级 + of 范围）</td></tr><tr><td class="sen">Younger readers may prefer Journey to the West, Harry Potter and the Philosopher's Stone, The Little Prince, The Little Match Girl, The Adventures of Tom Sawyer, The Wonderful Wizard of Oz or Around the World in Eighty Days.</td><td class="gram"><b>may prefer</b>（may 表可能）· 七个书名用逗号并列、最后加 or（长句不必切开，书名罗列本身就是一个整体）</td></tr></tbody></table>
+<h3>故事的骨架</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Our teacher explained the basic parts of a story.</td><td class="gram"><b>explained the basic parts of a story</b>（explain 及物，不加 to）</td></tr><tr><td class="sen">The introduction tells us who the people are and where they live.</td><td class="gram"><b>tells us who the people are and where they live</b>：两个宾语从句并列（均用陈述语序）</td></tr><tr><td class="sen">Then the problems come, and the build-up makes us worry.</td><td class="gram">the problems come · <b>the build-up makes us worry</b>：make + 宾语 + 动词原形</td></tr><tr><td class="sen">At the climax everything is decided.</td><td class="gram">At the climax · <b>everything is decided</b>（被动语态，表“一切已成定局”）</td></tr><tr><td class="sen">A good ending has a deep effect on the reader.</td><td class="gram"><b>has a deep effect on sb</b>（对…有深远影响）</td></tr></tbody></table>
+<h3>一个习语，一个故事</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">A single idiom can carry a whole story in a few words.</td><td class="gram">A single idiom can carry a whole story <b>in a few words</b>（用几个字）</td></tr><tr><td class="sen">To get lost in a book means to read with all your heart.</td><td class="gram"><b>To get lost in a book means to read with all your heart</b>：不定式作主语 + <b>mean to do</b>（意味着）+ with all your heart（全心全意）</td></tr><tr><td class="sen">Recently I was lost in one for a whole afternoon, and I forgot my dinner.</td><td class="gram">Recently · <b>was lost in one</b>（be lost in＝沉浸于）· for a whole afternoon · forgot my dinner</td></tr><tr><td class="sen">A summary is useful, but it can never take the place of the book itself.</td><td class="gram">is useful · but <b>it can never take the place of the book itself</b>（take the place of 取代）· itself 加强语气</td></tr></tbody></table>
+<h3>我的最爱：秘密花园</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Now let me tell you about my favourite.</td><td class="gram"><b>let me tell you about my favourite</b>（favourite 作名词＝最爱的书）</td></tr><tr><td class="sen">The Secret Garden was written by Frances Hodgson Burnett.</td><td class="gram"><b>was written by</b>（被动语态 + by 引出作者）</td></tr><tr><td class="sen">It begins when Mary Lennox, a spoiled and selfish girl, is sent to live with her uncle, Mr Craven.</td><td class="gram"><b>It begins when …</b>（when 时间从句）· <b>a spoiled and selfish girl</b> 作同位语 · <b>is sent to live with her uncle</b>（被动 + 不定式）</td></tr><tr><td class="sen">The big house is full of hidden rooms, and one door is locked.</td><td class="gram"><b>is full of hidden rooms</b>（hidden 过去分词作定语）· <b>one door is locked</b>（被动表状态）</td></tr><tr><td class="sen">Nobody will tell her what is behind it.</td><td class="gram"><b>Nobody will tell her what is behind it</b>（what 宾语从句；nobody 单数）</td></tr><tr><td class="sen">One morning she finds an old key and unlocks the door.</td><td class="gram">finds an old key and unlocks the door（两个谓语并列）</td></tr><tr><td class="sen">Behind it lies a garden that has been closed for ten years.</td><td class="gram"><b>Behind it lies a garden</b>：地点状语前置的<b>完全倒装</b> · <b>that has been closed for ten years</b>（现在完成时被动 + for 时间段）</td></tr><tr><td class="sen">Every afternoon she slips out and secretly works in it.</td><td class="gram">Every afternoon · <b>slips out</b>（溜出去）· <b>secretly works in it</b>（副词修饰动词）</td></tr><tr><td class="sen">There she meets Dickon, a boy who can talk to animals, and her cousin Colin, who is weak and believes he will die.</td><td class="gram"><b>There she meets Dickon, a boy who can talk to animals</b>（同位语 + who 定语从句）· <b>her cousin Colin, who is weak and believes he will die</b>（who 从句 + 宾语从句）</td></tr><tr><td class="sen">Day by day the three of them dig and plant, and at last the boy gets to his feet.</td><td class="gram"><b>Day by day</b>（一天天）· <b>the three of them dig and plant</b>（the three of them 作主语）· at last · <b>gets to his feet</b>（站起来）</td></tr><tr><td class="sen">The story proves that a painful state of mind can change.</td><td class="gram"><b>proves that a painful state of mind can change</b>（that 宾语从句）</td></tr><tr><td class="sen">Colin is not really ill; he is only afraid.</td><td class="gram"><b>is not really ill</b> · <b>he is only afraid</b>（only 限定“只是”）</td></tr><tr><td class="sen">Therefore the garden is not just a place but a medicine.</td><td class="gram"><b>Therefore</b> 因果副词 · <b>not just a place but a medicine</b>（not just … but … 递进）</td></tr><tr><td class="sen">I doubt that any reader can finish the book without smiling, and in time you will consider it a friend.</td><td class="gram"><b>I doubt that any reader can finish the book without smiling</b>（doubt that + without 动名词）· <b>in time</b>（总有一天）· <b>consider it a friend</b>（consider + 宾语 + 名词）</td></tr></tbody></table>
+<h3>老人与海</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">The Old Man and the Sea by Ernest Hemingway won the Pulitzer Prize.</td><td class="gram"><b>won the Pulitzer Prize</b>（win 的过去式 won）· by Ernest Hemingway 表作者</td></tr><tr><td class="sen">An old fisherman sails out alone and fights a huge fish for three days.</td><td class="gram"><b>sails out alone and fights a huge fish for three days</b>（两个谓语并列 + for 时间段）</td></tr><tr><td class="sen">Sharks come and attack it, and they nearly destroy it.</td><td class="gram">come and attack it · <b>nearly destroy it</b>（nearly 程度副词）</td></tr><tr><td class="sen">He brings home nothing but bones.</td><td class="gram"><b>nothing but bones</b>（nothing but＝只有）</td></tr><tr><td class="sen">"A man can be destroyed but not defeated," he says.</td><td class="gram">引语用<b>被动语态</b>：A man can be destroyed but not defeated · 被动 + but not 对照</td></tr></tbody></table>
+<h3>真实故事与思考</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Have you ever heard of a book that was based on a true story?</td><td class="gram"><b>Have you ever heard of</b>（现在完成时问经历 + hear of 听说）· <b>a book that was based on a true story</b>（that 定语从句 + be based on）</td></tr><tr><td class="sen">Writers often base a story on something they have seen.</td><td class="gram"><b>base a story on something</b>（把故事建立在…之上）· <b>they have seen</b>（省略关系代词的定语从句 + 现在完成时）</td></tr><tr><td class="sen">In old tales a man may steal a horse, and the king will punish him.</td><td class="gram"><b>a man may steal … and the king will punish him</b>（may 表可能，will 表结果）</td></tr><tr><td class="sen">A whole kingdom can turn on one small choice.</td><td class="gram"><b>A whole kingdom can turn on one small choice</b>（turn on＝取决于）</td></tr><tr><td class="sen">A book can also force us to think.</td><td class="gram"><b>force us to think</b>（force sb to do sth）</td></tr><tr><td class="sen">Since I began reading every night, I sleep better.</td><td class="gram"><b>Since I began reading every night</b>：since 引导时间从句，主句用一般现在时表现在的状态 · <b>I sleep better</b>（比较级作状语）</td></tr><tr><td class="sen">I lock up the classroom for my teacher every afternoon, and then I read for twenty minutes before I go home.</td><td class="gram"><b>lock up the classroom</b>（锁好）· <b>for my teacher</b>（替老师）· <b>before I go home</b>（before 时间从句）</td></tr><tr><td class="sen">Stories inspire me to be braver than I am.</td><td class="gram"><b>inspire me to be braver than I am</b>：inspire sb to do + 比较级 + than 从句（比现在的我更勇敢）</td></tr></tbody></table>
+<h3>每个角色都在教我们</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Some characters are naughty and some are gentle, but all of them teach us something.</td><td class="gram"><b>Some … some …</b> 对照 · but <b>all of them teach us something</b>（all of them 作主语，谓语复数）</td></tr><tr><td class="sen">That is my recommendation to you: read one book this month, and let it change one idea.</td><td class="gram">That is my recommendation to you · 冒号后两个祈使句并列 · <b>let it change one idea</b>（let + 宾语 + 动词原形）</td></tr><tr><td class="sen">An American writer once said that a room without books is like a body without a soul.</td><td class="gram">once said <b>that a room without books is like a body without a soul</b>（that 宾语从句 + 两个 without 短语对照，谚语式收尾）</td></tr></tbody></table>
+</section>
+<section class="sec"><h2><span class="no">二</span>固定搭配分类整理</h2>
+<h3>① 动词短语（读书与写作）</h3>
+<table><thead><tr><th style="width:36%">短语</th><th style="width:26%">释义</th><th style="width:38%">文中语境</th></tr></thead><tbody><tr><td><b>recommend a title</b></td><td>推荐一本书</td><td class="sen">every class had to recommend one title</td></tr><tr><td><b>begin with</b></td><td>以…开始</td><td class="sen">began with a simple question</td></tr><tr><td><b>depend on</b></td><td>取决于</td><td class="sen">The answer depends on what you enjoy.</td></tr><tr><td><b>have an effect on</b></td><td>对…有影响</td><td class="sen">has a deep effect on the reader</td></tr><tr><td><b>get lost in</b></td><td>沉浸于</td><td class="sen">get lost in a book</td></tr><tr><td><b>take the place of</b></td><td>取代</td><td class="sen">take the place of the book itself</td></tr><tr><td><b>be written by</b></td><td>由…所写</td><td class="sen">was written by Frances Hodgson Burnett</td></tr><tr><td><b>slip out</b></td><td>溜出去</td><td class="sen">she slips out and secretly works in it</td></tr><tr><td><b>get to one's feet</b></td><td>站起来</td><td class="sen">the boy gets to his feet</td></tr><tr><td><b>consider sb/sth + 名词</b></td><td>认为…是</td><td class="sen">you will consider it a friend</td></tr><tr><td><b>sail out</b></td><td>出海</td><td class="sen">An old fisherman sails out alone.</td></tr><tr><td><b>hear of</b></td><td>听说</td><td class="sen">heard of a book</td></tr><tr><td><b>be based on</b></td><td>以…为基础</td><td class="sen">a book that was based on a true story</td></tr><tr><td><b>force sb to do</b></td><td>迫使某人做</td><td class="sen">force us to think</td></tr><tr><td><b>lock up</b></td><td>锁好</td><td class="sen">I lock up the classroom</td></tr><tr><td><b>inspire sb to do</b></td><td>激励某人做</td><td class="sen">Stories inspire me to be braver.</td></tr></tbody></table>
+<h3>② 介词短语与表语结构</h3>
+<table><thead><tr><th style="width:52%">搭配</th><th style="width:48%">释义</th></tr></thead><tbody><tr><td><b>in a few words</b></td><td>用几个字</td></tr><tr><td><b>with all your heart</b></td><td>全心全意地</td></tr><tr><td><b>for a whole afternoon</b></td><td>整整一下午</td></tr><tr><td><b>behind it</b></td><td>在它后面</td></tr><tr><td><b>day by day</b></td><td>一天天地</td></tr><tr><td><b>at last</b></td><td>终于</td></tr><tr><td><b>in time</b></td><td>总有一天；及时</td></tr><tr><td><b>for three days</b></td><td>持续三天</td></tr><tr><td><b>nothing but</b></td><td>只有</td></tr><tr><td><b>at the climax</b></td><td>在情节高潮处</td></tr></tbody></table>
+<h3>③ 数量、程度与否定</h3>
+<table><thead><tr><th style="width:52%">结构</th><th style="width:48%">用法</th></tr></thead><tbody><tr><td><b>a single + 单数</b></td><td>仅仅一个（强调）</td></tr><tr><td><b>two of the greatest</b></td><td>最…的两个（最高级 + of）</td></tr><tr><td><b>all of them</b></td><td>它们全部（谓语用复数）</td></tr><tr><td><b>nearly destroy</b></td><td>几乎毁掉（nearly 程度副词）</td></tr><tr><td><b>not just … but …</b></td><td>不只是…而是…</td></tr><tr><td><b>only afraid</b></td><td>只是害怕（only 限定）</td></tr><tr><td><b>braver than I am</b></td><td>比较级 + than 从句</td></tr></tbody></table>
+<h3>④ 连接词与句式骨架</h3>
+<table><thead><tr><th style="width:52%">结构</th><th style="width:48%">功能</th></tr></thead><tbody><tr><td><b>被动语态</b></td><td>be + 过去分词（was written / is locked / was based on）</td></tr><tr><td><b>现在完成时</b></td><td>has been closed for ten years</td></tr><tr><td><b>since + 从句</b></td><td>自从…（主句用现在完成或一般现在时）</td></tr><tr><td><b>定语从句（who / that / where）</b></td><td>a boy who can talk to animals</td></tr><tr><td><b>what / who / where 宾语从句</b></td><td>tells us who the people are</td></tr><tr><td><b>不定式作主语</b></td><td>To get lost in a book means …</td></tr><tr><td><b>完全倒装</b></td><td>Behind it lies a garden.</td></tr><tr><td><b>make / let / consider + 宾语 + 补语</b></td><td>makes us worry / let it change one idea</td></tr><tr><td><b>祈使句 + and</b></td><td>read one book this month, and let it change one idea</td></tr></tbody></table>
+</section>
+<section class="sec"><h2><span class="no">三</span>语法核心总结</h2><h3>时态与情态</h3>
+<table><thead><tr><th style="width:22%">项目</th><th style="width:32%">分布</th><th style="width:46%">典型例句</th></tr></thead><tbody><tr><td><span class="tag g">一般现在时</span></td><td>主体：介绍书籍与阅读建议</td><td class="sen">depends / makes / means / proves / teaches</td></tr><tr><td><span class="tag g">一般过去时</span></td><td>上周书展、最近的读书经历、作家往事</td><td class="sen">held / wrote / won / found / forgot</td></tr><tr><td><span class="tag g">现在完成时</span></td><td>2 处：延续到现在</td><td class="sen">has been closed for ten years / Have you ever heard of</td></tr><tr><td><span class="tag g">被动语态</span></td><td>4 处以上：书与人的关系</td><td class="sen">was written by / is sent to / is locked / was based on</td></tr></tbody></table>
+<p style="font-size:14px;color:#4a5a63">书评类文章有个通用套路：<b>一般现在时</b>介绍书的内容（“这本书讲的是…”），<b>一般过去时</b>讲作者与写作背景，涉及“书被人写、被人锁起来”时用<b>被动语态</b>。本篇把这三种用法都摆了出来，可以直接当模板。</p>
+<h3>从句与非谓语</h3>
+<table><thead><tr><th style="width:32%">结构</th><th style="width:12%">数量</th><th style="width:56%">文例</th></tr></thead><tbody><tr><td>被动语态</td><td>6</td><td class="sen">was written by / is sent to live / is locked / was based on</td></tr><tr><td>现在完成时</td><td>2</td><td class="sen">has been closed for ten years / Have you ever heard of</td></tr><tr><td>who 定语从句</td><td>2</td><td class="sen">a boy who can talk to animals / Colin, who is weak</td></tr><tr><td>that 定语从句</td><td>1</td><td class="sen">a book that was based on a true story</td></tr><tr><td>where 定语从句</td><td>1</td><td class="sen">The Romance of the Three Kingdoms, where great armies meet</td></tr><tr><td>what / who / where 宾语从句</td><td>3</td><td class="sen">tells us who the people are and where they live</td></tr><tr><td>不定式作主语</td><td>1</td><td class="sen">To get lost in a book means to read with all your heart.</td></tr><tr><td>完全倒装</td><td>1</td><td class="sen">Behind it lies a garden.</td></tr><tr><td>make / let + 宾语 + 动词原形</td><td>2</td><td class="sen">makes us worry / let it change one idea</td></tr><tr><td>consider + 宾语 + 名词</td><td>1</td><td class="sen">you will consider it a friend</td></tr><tr><td>not just … but …</td><td>1</td><td class="sen">not just a place but a medicine</td></tr><tr><td>since 时间状语从句</td><td>1</td><td class="sen">Since I began reading every night, I sleep better.</td></tr></tbody></table>
+<h3>统计</h3><div class="sum-grid">
+<div class="sum-item"><div class="label">时态</div><div class="value">3 种（现在 / 过去 / 现在完成）</div></div>
+<div class="sum-item"><div class="label">语态</div><div class="value">被动语态 6 处（书评类文章的标志）</div></div>
+<div class="sum-item"><div class="label">从句</div><div class="value">5 类 7 处（who / that / where / what / since）</div></div>
+<div class="sum-item"><div class="label">句式</div><div class="value">不定式作主语、完全倒装、consider + 宾补、not just … but</div></div>
+</div>
+<h3>备考要点</h3><ul>
+<li><b>被动语态</b>：be + 过去分词；执行者用 by 引出（was written by Burnett）；含情态时用 can be destroyed。</li>
+<li><b>现在完成时的被动</b>：has/have been + 过去分词（has been closed for ten years）。</li>
+<li><b>since 从句</b>：since + 过去时从句，主句用现在完成时或一般现在时（Since I began reading, I sleep better）。</li>
+<li><b>定语从句关系词</b>：人用 who/that，物用 that/which，地点名词后可用 where（the kingdom, where armies meet）。</li>
+<li><b>不定式作主语</b>：To get lost in a book means …（也可用 It means … to get lost，避免头重脚轻）。</li>
+<li><b>take the place of ＝ replace</b>：注意 place 前有 the，of 后接被取代的对象。</li>
+<li><b>be based on</b>：以…为基础/取材于（The film is based on a true story）。</li>
+</ul></section>
+<footer>© 2026 两英豆豆教练 · 八年级下册 · 语法精读分析</footer>
+  <nav class="page-footer" aria-label="页面导航">
+  <a href="index.html" class="home">🏠 返回主页</a>
+  <a href="8b-unit7.html" class="follow">🎧 跟读练习</a>
+  <a href="8b-unit7-oral-test.html" class="oral">🎤 口语测评</a>
+  <a href="8b-unit7-spelling.html" class="spelling">✏️ 拼写练习</a>
+</nav>
+</div>
+</body></html>

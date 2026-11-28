@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2ebd85">
+<title>七年级下册 Unit 3 课标单词表 · Keep Fit</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{
+    font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+    background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);
+    min-height:100vh;
+    padding:24px 14px 60px;
+    color:#33434b;
+  }
+  .wrap{max-width:760px;margin:0 auto;}
+  header{
+    text-align:center;
+    background:linear-gradient(135deg,#35d29a,#2f9df0);
+    color:#fff;border-radius:18px;
+    padding:30px 22px 26px;
+    box-shadow:0 10px 30px rgba(47,157,240,.18);
+  }
+  header .badge{
+    display:inline-block;background:rgba(255,255,255,.22);
+    border-radius:999px;padding:4px 14px;font-size:13px;letter-spacing:1px;
+    margin-bottom:12px;
+  }
+  header h1{font-size:24px;margin-bottom:8px;}
+  header p{font-size:14px;opacity:.92;}
+  .toggle-row{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px;
+  }
+  .tip{
+    background:#fff;border-radius:14px;padding:14px 18px;
+    margin:18px 0 8px;font-size:14px;line-height:1.9;
+    box-shadow:0 4px 14px rgba(47,157,240,.08);
+  }
+  .tip b{color:#1fa873;}
+  .section-title{
+    font-size:18px;margin:26px 0 12px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .section-title::before{
+    content:"";width:5px;height:20px;border-radius:3px;
+    background:linear-gradient(180deg,#35d29a,#2f9df0);
+  }
+  .legend{
+    font-size:12.5px;color:#8aa09a;margin:-4px 0 10px 13px;line-height:1.7;
+  }
+  .legend .star{vertical-align:0;}
+  .card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(47,157,240,.08);}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;}
+  thead th{
+    background:#f0faf6;color:#1fa873;font-size:13.5px;
+    padding:11px 10px;text-align:left;white-space:nowrap;
+    border-bottom:2px solid #d9f2e8;
+  }
+  tbody td{
+    padding:11px 10px;border-bottom:1px solid #eef4f2;vertical-align:top;
+  }
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:nth-child(even){background:#fafdfb;}
+  .num{color:#8aa09a;font-size:12.5px;width:40px;}
+  .word{font-weight:700;font-size:16px;color:#2f6ba3;}
+  .ipa{color:#b05a2e;font-family:"Segoe UI",Georgia,serif;white-space:nowrap;}
+  .pos{color:#1fa873;font-weight:600;}
+  .cn{color:#4a5a63;}
+  .star{color:#2f9df0;font-size:11px;margin-right:3px;vertical-align:2px;}
+  .dim{color:#b9c7c2;}
+  .note{
+    background:#fff8ef;border-left:4px solid #f5a623;
+    border-radius:0 10px 10px 0;padding:12px 16px;margin:16px 0 4px;
+    font-size:13.5px;line-height:1.9;color:#7a5b23;
+  }
+  footer{text-align:center;font-size:12px;color:#8aa09a;margin-top:30px;letter-spacing:1px;}
+  @media print{
+    body{background:#fff;padding:0;}
+    header{box-shadow:none;}
+    .card{box-shadow:none;border:1px solid #ddd;}
+    .toggle-row{display:none;}
+  }
+
+  /* 隐藏/显示列 切换按钮 */
+  .top-toggle{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    min-height:38px;
+    padding:0 16px;
+    border:1.5px solid rgba(255,255,255,.85);
+    background:rgba(255,255,255,.16);
+    color:#fff;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    transition:background .2s,transform .08s;
+    touch-action:manipulation;
+    user-select:none;
+    -webkit-user-select:none;
+  }
+  .top-toggle:active{transform:scale(.97);}
+  @media (hover:hover){
+    .top-toggle:hover{background:rgba(255,255,255,.30);}
+  }
+  /* 一键隐藏/恢复 单词列（主词表第 2 列） */
+  body.hide-word .word-table th:nth-child(2),
+  body.hide-word .word-table td:nth-child(2){display:none;}
+  /* 一键隐藏/恢复 释义列（主词表第 5 列） */
+  body.hide-cn .word-table th:nth-child(5),
+  body.hide-cn .word-table td:nth-child(5){display:none;}
+  /* 底部返回主页按钮（链接至 passage/index.html） */
+  .back-home{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    width:max-content;margin:18px auto 0;padding:12px 34px;
+    background:#fff;color:#1fa873;border:1.5px solid #2e9e6b;border-radius:14px;
+    font-size:14.5px;font-weight:700;text-decoration:none;
+    box-shadow:0 4px 12px rgba(46,158,107,.12);
+    transition:transform .15s;touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  }
+  .back-home:active{transform:scale(.97);}
+  /* 打印时隐藏返回主页按钮（纸面不留交互元素） */
+  @media print{.back-home{display:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">2026秋 · 人教新目标版（2024新版）· 新课标</span>
+    <h1>七年级下册 Unit 3 Keep Fit</h1>
+    <p>健康与运动 · 课标单词表（含音标 / 词性 / 释义）</p>
+    <div class="toggle-row">
+      <button class="top-toggle" id="btnToggleWord" type="button">隐藏单词列</button>
+      <button class="top-toggle" id="btnToggleCn" type="button">隐藏释义列</button>
+    </div>
+  </header>
+
+  <div class="tip">
+    本单元话题为 <b>健康与运动（Keep Fit）</b>，围绕「如何保持健康」展开：谈论常做的运动与锻炼频率，用名词性物主代词确认物品归属，并探讨运动对健康的作用。教材词汇表共 <b>55 个词条</b>，其中按《义务教育英语课程标准（2022年版）》加粗标注的重点词汇 <b>36 个</b>。
+  </div>
+
+  <div class="section-title">📖 一、课标单词表（教材词汇表 55 词条）</div>
+  <div class="legend"><span class="star">★</span>标记为教材加粗的课标重点词汇（共 36 个）</div>
+  <div class="card">
+    <table class="word-table">
+      <thead>
+        <tr><th>#</th><th>单词</th><th>音标（英式）</th><th>词性</th><th>释义</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="word"><span class="star">★</span>fit</td><td class="ipa">/fɪt/</td><td class="pos">adj. &amp; v.</td><td class="cn">健康的；健壮的；适合</td></tr>
+        <tr><td class="num">2</td><td class="word"><span class="star">★</span>baseball</td><td class="ipa">/ˈbeɪsbɔːl/</td><td class="pos">n.</td><td class="cn">棒球（运动）</td></tr>
+        <tr><td class="num">3</td><td class="word"><span class="star">★</span>glove</td><td class="ipa">/ɡlʌv/</td><td class="pos">n.</td><td class="cn">（手指分开的）手套</td></tr>
+        <tr><td class="num">4</td><td class="word">mat</td><td class="ipa">/mæt/</td><td class="pos">n.</td><td class="cn">垫子</td></tr>
+        <tr><td class="num">5</td><td class="word"><span class="star">★</span>rope</td><td class="ipa">/rəʊp/</td><td class="pos">n.</td><td class="cn">绳子；粗绳</td></tr>
+        <tr><td class="num">6</td><td class="word">jump rope</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">跳绳用的绳子；跳绳（运动）</td></tr>
+        <tr><td class="num">7</td><td class="word">racket</td><td class="ipa">/ˈrækɪt/</td><td class="pos">n.</td><td class="cn">（网球；、；羽毛球等的）；球拍</td></tr>
+        <tr><td class="num">8</td><td class="word"><span class="star">★</span>hardly</td><td class="ipa">/ˈhɑːdli/</td><td class="pos">adv.</td><td class="cn">几乎不；几乎没有</td></tr>
+        <tr><td class="num">9</td><td class="word"><span class="star">★</span>ever</td><td class="ipa">/ˈevə(r)/</td><td class="pos">adv.</td><td class="cn">在任何时候；从来；曾经</td></tr>
+        <tr><td class="num">10</td><td class="word">hardly ever</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">几乎从不</td></tr>
+        <tr><td class="num">11</td><td class="word"><span class="star">★</span>once</td><td class="ipa">/wʌns/</td><td class="pos">adv. &amp; conj.</td><td class="cn">一次；曾经；一旦</td></tr>
+        <tr><td class="num">12</td><td class="word">twice</td><td class="ipa">/twaɪs/</td><td class="pos">adv.</td><td class="cn">两次；两倍</td></tr>
+        <tr><td class="num">13</td><td class="word"><span class="star">★</span>mine</td><td class="ipa">/maɪn/</td><td class="pos">pron.</td><td class="cn">我的（所有物）</td></tr>
+        <tr><td class="num">14</td><td class="word"><span class="star">★</span>hers</td><td class="ipa">/hɜːz; ɜːz/</td><td class="pos">pron.</td><td class="cn">她的（所有物）</td></tr>
+        <tr><td class="num">15</td><td class="word"><span class="star">★</span>maybe</td><td class="ipa">/ˈmeɪbi/</td><td class="pos">adv.</td><td class="cn">也许；大概</td></tr>
+        <tr><td class="num">16</td><td class="word">well-used</td><td class="ipa">/ˌwelˈjuːzd/</td><td class="pos">adj.</td><td class="cn">使用得多的</td></tr>
+        <tr><td class="num">17</td><td class="word"><span class="star">★</span>practice</td><td class="ipa">/ˈpræktɪs/</td><td class="pos">n.</td><td class="cn">练习；实践</td></tr>
+        <tr><td class="num">18</td><td class="word"><span class="star">★</span>perfect</td><td class="ipa">/ˈpɜːfɪkt/</td><td class="pos">adj.</td><td class="cn">完美的；极好的</td></tr>
+        <tr><td class="num">19</td><td class="word"><span class="star">★</span>seldom</td><td class="ipa">/ˈseldəm/</td><td class="pos">adv.</td><td class="cn">很少；不常</td></tr>
+        <tr><td class="num">20</td><td class="word"><span class="star">★</span>badminton</td><td class="ipa">/ˈbædmɪntən/</td><td class="pos">n.</td><td class="cn">羽毛球运动</td></tr>
+        <tr><td class="num">21</td><td class="word"><span class="star">★</span>double</td><td class="ipa">/ˈdʌbl/</td><td class="pos">n. &amp; adj.</td><td class="cn">双打；两倍；成双的；两倍的（复数 doubles）</td></tr>
+        <tr><td class="num">22</td><td class="word">sometime</td><td class="ipa">/ˈsʌmtaɪm/</td><td class="pos">adv.</td><td class="cn">在某个时候</td></tr>
+        <tr><td class="num">23</td><td class="word"><span class="star">★</span>volleyball</td><td class="ipa">/ˈvɒlibɔːl/</td><td class="pos">n.</td><td class="cn">排球（运动）</td></tr>
+        <tr><td class="num">24</td><td class="word"><span class="star">★</span>theirs</td><td class="ipa">/ðeəz/</td><td class="pos">pron.</td><td class="cn">他们的，她们的，；它们的（所有物）</td></tr>
+        <tr><td class="num">25</td><td class="word"><span class="star">★</span>ours</td><td class="ipa">/ˈaʊəz; ɑːz/</td><td class="pos">pron.</td><td class="cn">我们的（所有物）</td></tr>
+        <tr><td class="num">26</td><td class="word"><span class="star">★</span>jog</td><td class="ipa">/dʒɒɡ/</td><td class="pos">v.</td><td class="cn">慢跑</td></tr>
+        <tr><td class="num">27</td><td class="word"><span class="star">★</span>few</td><td class="ipa">/fjuː/</td><td class="pos">adj.</td><td class="cn">（表示否定的）很少的；几乎没有的</td></tr>
+        <tr><td class="num">28</td><td class="word">a few</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">少数；几个</td></tr>
+        <tr><td class="num">29</td><td class="word"><span class="star">★</span>excuse</td><td class="ipa">/ɪkˈskjuːz/</td><td class="pos">v.</td><td class="cn">原谅；宽恕</td></tr>
+        <tr><td class="num">30</td><td class="word">excuse me</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">劳驾；请原谅</td></tr>
+        <tr><td class="num">31</td><td class="word">over there</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">在那边</td></tr>
+        <tr><td class="num">32</td><td class="word"><span class="star">★</span>just</td><td class="ipa">/dʒʌst/</td><td class="pos">adv.</td><td class="cn">只是；正好</td></tr>
+        <tr><td class="num">33</td><td class="word"><span class="star">★</span>T-shirt</td><td class="ipa">/ˈtiː ʃɜːt/</td><td class="pos">n.</td><td class="cn">T恤衫</td></tr>
+        <tr><td class="num">34</td><td class="word"><span class="star">★</span>belong</td><td class="ipa">/bɪˈlɒŋ/</td><td class="pos">v.</td><td class="cn">应在（某处）</td></tr>
+        <tr><td class="num">35</td><td class="word">belong to</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">属于（某人）</td></tr>
+        <tr><td class="num">36</td><td class="word"><span class="star">★</span>working</td><td class="ipa">/ˈwɜːkɪŋ/</td><td class="pos">adj.</td><td class="cn">工作的</td></tr>
+        <tr><td class="num">37</td><td class="word">working day</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">工作日</td></tr>
+        <tr><td class="num">38</td><td class="word">full of</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">有许多；充满</td></tr>
+        <tr><td class="num">39</td><td class="word"><span class="star">★</span>energy</td><td class="ipa">/ˈenədʒi/</td><td class="pos">n.</td><td class="cn">精力；能量</td></tr>
+        <tr><td class="num">40</td><td class="word"><span class="star">★</span>group</td><td class="ipa">/ɡruːp/</td><td class="pos">n.</td><td class="cn">组；群</td></tr>
+        <tr><td class="num">41</td><td class="word">skateboard</td><td class="ipa">/ˈskeɪtbɔːd/</td><td class="pos">n.</td><td class="cn">滑板</td></tr>
+        <tr><td class="num">42</td><td class="word"><span class="star">★</span>encourage</td><td class="ipa">/ɪnˈkʌrɪdʒ/</td><td class="pos">v.</td><td class="cn">鼓励；激励</td></tr>
+        <tr><td class="num">43</td><td class="word">trick</td><td class="ipa">/trɪk/</td><td class="pos">n.</td><td class="cn">技巧；戏法</td></tr>
+        <tr><td class="num">44</td><td class="word"><span class="star">★</span>succeed</td><td class="ipa">/səkˈsiːd/</td><td class="pos">v.</td><td class="cn">成功；达到目标</td></tr>
+        <tr><td class="num">45</td><td class="word">skateboarding</td><td class="ipa">/ˈskeɪtbɔːdɪŋ/</td><td class="pos">n.</td><td class="cn">滑板运动</td></tr>
+        <tr><td class="num">46</td><td class="word"><span class="star">★</span>goal</td><td class="ipa">/ɡəʊl/</td><td class="pos">n.</td><td class="cn">目标；目的</td></tr>
+        <tr><td class="num">47</td><td class="word">sit-up</td><td class="ipa">/ˈsɪtʌp/</td><td class="pos">n.</td><td class="cn">仰卧起坐</td></tr>
+        <tr><td class="num">48</td><td class="word">work out</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">锻炼</td></tr>
+        <tr><td class="num">49</td><td class="word"><span class="star">★</span>app</td><td class="ipa">/æp/</td><td class="pos">n.</td><td class="cn">应用程序（= application）</td></tr>
+        <tr><td class="num">50</td><td class="word"><span class="star">★</span>progress</td><td class="ipa">/ˈprəʊɡres/</td><td class="pos">n.</td><td class="cn">进步；进展</td></tr>
+        <tr><td class="num">51</td><td class="word"><span class="star">★</span>match</td><td class="ipa">/mætʃ/</td><td class="pos">n.</td><td class="cn">比赛；竞赛</td></tr>
+        <tr><td class="num">52</td><td class="word"><span class="star">★</span>team</td><td class="ipa">/tiːm/</td><td class="pos">n.</td><td class="cn">队；组</td></tr>
+        <tr><td class="num">53</td><td class="word"><span class="star">★</span>lose</td><td class="ipa">/luːz/</td><td class="pos">v.</td><td class="cn">输掉；丢失</td></tr>
+        <tr><td class="num">54</td><td class="word"><span class="star">★</span>teenager</td><td class="ipa">/ˈtiːneɪdʒə(r)/</td><td class="pos">n.</td><td class="cn">青少年</td></tr>
+        <tr><td class="num">55</td><td class="word">Steve</td><td class="ipa">/stiːv/</td><td class="pos">n.</td><td class="cn">史蒂夫</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-title">🔁 二、小学已学基础词（教材 Vocabulary from Primary School · Unit 3）</div>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>类别</th><th>单词（音标 / 词性 / 释义）</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="pos" style="white-space:normal;">名词</td><td class="cn">air /eə(r)/ n. 空气；evening /ˈiːvnɪŋ/ n. 晚上；body /ˈbɒdi/ n. 身体</td></tr>
+        <tr><td class="pos" style="white-space:normal;">动词</td><td class="cn">win /wɪn/ v. 获胜；赢；try /traɪ/ v. &amp; n. 尝试；努力</td></tr>
+        <tr><td class="pos" style="white-space:normal;">形容词</td><td class="cn">tired /ˈtaɪəd/ adj. 累的；疲倦的；healthy /ˈhelθi/ adj. 健康的</td></tr>
+        <tr><td class="pos" style="white-space:normal;">其他（副词 · 介词 · 连词等）</td><td class="cn">over /ˈəʊvə(r)/ adv. &amp; prep. 在另一边；在……上方；超过；near /nɪə(r)/ prep. &amp; adv. &amp; adj. 接近；在……附近；在近处；近的</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-title">🗣️ 三、重点句型（教材 Section A / Section B 原句）</div>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>#</th><th>句型</th><th>释义</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="word">How do we keep fit?</td><td class="cn">我们怎样保持健康？</td></tr>
+        <tr><td class="num">2</td><td class="word">Whose football is it?</td><td class="cn">这是谁的足球？</td></tr>
+        <tr><td class="num">3</td><td class="word">Whose baseball glove is it?</td><td class="cn">这是谁的棒球手套？</td></tr>
+        <tr><td class="num">4</td><td class="word">How often do you do sport or exercise?</td><td class="cn">你多久做一次运动或锻炼？</td></tr>
+        <tr><td class="num">5</td><td class="word">I play it three times a week.</td><td class="cn">我一周打三次。</td></tr>
+        <tr><td class="num">6</td><td class="word">Do you have a ping-pong bat?</td><td class="cn">你有乒乓球拍吗？</td></tr>
+        <tr><td class="num">7</td><td class="word">Is it yours?</td><td class="cn">它是你的吗？</td></tr>
+        <tr><td class="num">8</td><td class="word">No, it isn't mine. Is it Ella's?</td><td class="cn">不，不是我的。是埃拉的吗？</td></tr>
+        <tr><td class="num">9</td><td class="word">Maybe it's Yaming's.</td><td class="cn">也许是亚明的。</td></tr>
+        <tr><td class="num">10</td><td class="word">Not at all.</td><td class="cn">不用谢；一点也不。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    💡 说明：本表依据 2026 秋人教版（2024 新版，人教新目标版）义务教育教科书《英语》七年级下册 Unit 3《Keep Fit》书末「Vocabulary in Each Unit / Vocabulary from Primary School」整理，音标采用教材标注的英式（DJ）音标。<span class="star" style="vertical-align:0;">★</span>为教材按《义务教育英语课程标准（2022年版）》加粗显示的重点词汇；专有名词（人名、地名、节日名等）教材未标注词性，本表按 n. 标注；短语无独立音标，用「—」表示。
+  </div>
+
+  <footer>© 2026 豆豆助理 · 人教版七年级下册 Unit 3 课标单词表</footer>
+<a class="back-home" href="../index.html">🏠 返回主页</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  function makeToggle(btnId, cls, showText, hideText, tipOnHide){
+    var btn = document.getElementById(btnId);
+    if(!btn) return;
+    function sync(){
+      var on = document.body.classList.contains(cls);
+      btn.textContent = on ? showText : hideText;
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.title = on ? tipOnHide : '';
+    }
+    btn.addEventListener('click', function(){
+      document.body.classList.toggle(cls);
+      sync();
+    });
+    sync();
+  }
+  makeToggle('btnToggleWord', 'hide-word', '显示单词列', '隐藏单词列', '当前已隐藏单词列，点击恢复');
+  makeToggle('btnToggleCn', 'hide-cn', '显示释义列', '隐藏释义列', '当前已隐藏释义列，点击恢复');
+})();
+</script>
+</body>
+</html>

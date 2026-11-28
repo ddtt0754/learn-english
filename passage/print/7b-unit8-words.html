@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2ebd85">
+<title>七年级下册 Unit 8 课标单词表 · Once upon a Time</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{
+    font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+    background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);
+    min-height:100vh;
+    padding:24px 14px 60px;
+    color:#33434b;
+  }
+  .wrap{max-width:760px;margin:0 auto;}
+  header{
+    text-align:center;
+    background:linear-gradient(135deg,#35d29a,#2f9df0);
+    color:#fff;border-radius:18px;
+    padding:30px 22px 26px;
+    box-shadow:0 10px 30px rgba(47,157,240,.18);
+  }
+  header .badge{
+    display:inline-block;background:rgba(255,255,255,.22);
+    border-radius:999px;padding:4px 14px;font-size:13px;letter-spacing:1px;
+    margin-bottom:12px;
+  }
+  header h1{font-size:24px;margin-bottom:8px;}
+  header p{font-size:14px;opacity:.92;}
+  .toggle-row{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px;
+  }
+  .tip{
+    background:#fff;border-radius:14px;padding:14px 18px;
+    margin:18px 0 8px;font-size:14px;line-height:1.9;
+    box-shadow:0 4px 14px rgba(47,157,240,.08);
+  }
+  .tip b{color:#1fa873;}
+  .section-title{
+    font-size:18px;margin:26px 0 12px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .section-title::before{
+    content:"";width:5px;height:20px;border-radius:3px;
+    background:linear-gradient(180deg,#35d29a,#2f9df0);
+  }
+  .legend{
+    font-size:12.5px;color:#8aa09a;margin:-4px 0 10px 13px;line-height:1.7;
+  }
+  .legend .star{vertical-align:0;}
+  .card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(47,157,240,.08);}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;}
+  thead th{
+    background:#f0faf6;color:#1fa873;font-size:13.5px;
+    padding:11px 10px;text-align:left;white-space:nowrap;
+    border-bottom:2px solid #d9f2e8;
+  }
+  tbody td{
+    padding:11px 10px;border-bottom:1px solid #eef4f2;vertical-align:top;
+  }
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:nth-child(even){background:#fafdfb;}
+  .num{color:#8aa09a;font-size:12.5px;width:40px;}
+  .word{font-weight:700;font-size:16px;color:#2f6ba3;}
+  .ipa{color:#b05a2e;font-family:"Segoe UI",Georgia,serif;white-space:nowrap;}
+  .pos{color:#1fa873;font-weight:600;}
+  .cn{color:#4a5a63;}
+  .star{color:#2f9df0;font-size:11px;margin-right:3px;vertical-align:2px;}
+  .dim{color:#b9c7c2;}
+  .note{
+    background:#fff8ef;border-left:4px solid #f5a623;
+    border-radius:0 10px 10px 0;padding:12px 16px;margin:16px 0 4px;
+    font-size:13.5px;line-height:1.9;color:#7a5b23;
+  }
+  footer{text-align:center;font-size:12px;color:#8aa09a;margin-top:30px;letter-spacing:1px;}
+  @media print{
+    body{background:#fff;padding:0;}
+    header{box-shadow:none;}
+    .card{box-shadow:none;border:1px solid #ddd;}
+    .toggle-row{display:none;}
+  }
+
+  /* 隐藏/显示列 切换按钮 */
+  .top-toggle{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    min-height:38px;
+    padding:0 16px;
+    border:1.5px solid rgba(255,255,255,.85);
+    background:rgba(255,255,255,.16);
+    color:#fff;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    transition:background .2s,transform .08s;
+    touch-action:manipulation;
+    user-select:none;
+    -webkit-user-select:none;
+  }
+  .top-toggle:active{transform:scale(.97);}
+  @media (hover:hover){
+    .top-toggle:hover{background:rgba(255,255,255,.30);}
+  }
+  /* 一键隐藏/恢复 单词列（主词表第 2 列） */
+  body.hide-word .word-table th:nth-child(2),
+  body.hide-word .word-table td:nth-child(2){display:none;}
+  /* 一键隐藏/恢复 释义列（主词表第 5 列） */
+  body.hide-cn .word-table th:nth-child(5),
+  body.hide-cn .word-table td:nth-child(5){display:none;}
+  /* 底部返回主页按钮（链接至 passage/index.html） */
+  .back-home{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    width:max-content;margin:18px auto 0;padding:12px 34px;
+    background:#fff;color:#1fa873;border:1.5px solid #2e9e6b;border-radius:14px;
+    font-size:14.5px;font-weight:700;text-decoration:none;
+    box-shadow:0 4px 12px rgba(46,158,107,.12);
+    transition:transform .15s;touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  }
+  .back-home:active{transform:scale(.97);}
+  /* 打印时隐藏返回主页按钮（纸面不留交互元素） */
+  @media print{.back-home{display:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">2026秋 · 人教新目标版（2024新版）· 新课标</span>
+    <h1>七年级下册 Unit 8 Once upon a Time</h1>
+    <p>故事与寓意 · 课标单词表（含音标 / 词性 / 释义）</p>
+    <div class="toggle-row">
+      <button class="top-toggle" id="btnToggleWord" type="button">隐藏单词列</button>
+      <button class="top-toggle" id="btnToggleCn" type="button">隐藏释义列</button>
+    </div>
+  </header>
+
+  <div class="tip">
+    本单元话题为 <b>故事与寓意（Once upon a Time）</b>，围绕故事展开：讲述故事并思考其中的道理，用一般过去时和一般现在时讲故事，为故事编写结尾，了解不同文化中的故事。教材词汇表共 <b>65 个词条</b>，其中按《义务教育英语课程标准（2022年版）》加粗标注的重点词汇 <b>35 个</b>。
+  </div>
+
+  <div class="section-title">📖 一、课标单词表（教材词汇表 65 词条）</div>
+  <div class="legend"><span class="star">★</span>标记为教材加粗的课标重点词汇（共 35 个）</div>
+  <div class="card">
+    <table class="word-table">
+      <thead>
+        <tr><th>#</th><th>单词</th><th>音标（英式）</th><th>词性</th><th>释义</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="word"><span class="star">★</span>upon</td><td class="ipa">/əˈpɒn/</td><td class="pos">prep.</td><td class="cn">在……上</td></tr>
+        <tr><td class="num">2</td><td class="word">once upon a time</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">从前；很久以前</td></tr>
+        <tr><td class="num">3</td><td class="word">bite</td><td class="ipa">/baɪt/</td><td class="pos">v.</td><td class="cn">咬；咬伤（过去式 bit）</td></tr>
+        <tr><td class="num">4</td><td class="word">bite through</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">咬穿</td></tr>
+        <tr><td class="num">5</td><td class="word">net</td><td class="ipa">/net/</td><td class="pos">n.</td><td class="cn">网；网状物</td></tr>
+        <tr><td class="num">6</td><td class="word"><span class="star">★</span>hunter</td><td class="ipa">/ˈhʌntə(r)/</td><td class="pos">n.</td><td class="cn">猎人；搜寻者</td></tr>
+        <tr><td class="num">7</td><td class="word"><span class="star">★</span>promise</td><td class="ipa">/ˈprɒmɪs/</td><td class="pos">v. &amp; n.</td><td class="cn">承诺；保证；承诺；诺言</td></tr>
+        <tr><td class="num">8</td><td class="word">long ago</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">很久以前</td></tr>
+        <tr><td class="num">9</td><td class="word"><span class="star">★</span>war</td><td class="ipa">/wɔː(r)/</td><td class="pos">n.</td><td class="cn">战争</td></tr>
+        <tr><td class="num">10</td><td class="word"><span class="star">★</span>neighbour</td><td class="ipa">/ˈneɪbə(r)/</td><td class="pos">n.</td><td class="cn">邻居</td></tr>
+        <tr><td class="num">11</td><td class="word"><span class="star">★</span>wise</td><td class="ipa">/waɪz/</td><td class="pos">adj.</td><td class="cn">明智的；高明的</td></tr>
+        <tr><td class="num">12</td><td class="word"><span class="star">★</span>emperor</td><td class="ipa">/ˈempərə(r)/</td><td class="pos">n.</td><td class="cn">皇帝</td></tr>
+        <tr><td class="num">13</td><td class="word"><span class="star">★</span>lie</td><td class="ipa">/laɪ/</td><td class="pos">v. &amp; n.</td><td class="cn">撒谎；谎言</td></tr>
+        <tr><td class="num">14</td><td class="word">pretend</td><td class="ipa">/prɪˈtend/</td><td class="pos">v.</td><td class="cn">假装；伪装</td></tr>
+        <tr><td class="num">15</td><td class="word">official</td><td class="ipa">/əˈfɪʃl/</td><td class="pos">n.</td><td class="cn">官员；高级职员</td></tr>
+        <tr><td class="num">16</td><td class="word"><span class="star">★</span>silly</td><td class="ipa">/ˈsɪli/</td><td class="pos">adj.</td><td class="cn">愚蠢的；傻的</td></tr>
+        <tr><td class="num">17</td><td class="word"><span class="star">★</span>decide</td><td class="ipa">/dɪˈsaɪd/</td><td class="pos">v.</td><td class="cn">决定</td></tr>
+        <tr><td class="num">18</td><td class="word"><span class="star">★</span>praise</td><td class="ipa">/preɪz/</td><td class="pos">v. &amp; n.</td><td class="cn">赞美；表扬</td></tr>
+        <tr><td class="num">19</td><td class="word"><span class="star">★</span>afraid</td><td class="ipa">/əˈfreɪd/</td><td class="pos">adj.</td><td class="cn">害怕的；担心的</td></tr>
+        <tr><td class="num">20</td><td class="word"><span class="star">★</span>suddenly</td><td class="ipa">/ˈsʌdənli/</td><td class="pos">adv.</td><td class="cn">突然地；出乎意料地</td></tr>
+        <tr><td class="num">21</td><td class="word">at first</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">起初；最初</td></tr>
+        <tr><td class="num">22</td><td class="word"><span class="star">★</span>truth</td><td class="ipa">/truːθ/</td><td class="pos">n.</td><td class="cn">真相；事实</td></tr>
+        <tr><td class="num">23</td><td class="word">tell the truth</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">说实话</td></tr>
+        <tr><td class="num">24</td><td class="word">make money</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">赚钱</td></tr>
+        <tr><td class="num">25</td><td class="word"><span class="star">★</span>true</td><td class="ipa">/truː/</td><td class="pos">adj.</td><td class="cn">符合事实的；真正的</td></tr>
+        <tr><td class="num">26</td><td class="word"><span class="star">★</span>hate</td><td class="ipa">/heɪt/</td><td class="pos">v.</td><td class="cn">不喜欢；厌恶；讨厌</td></tr>
+        <tr><td class="num">27</td><td class="word">get out</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">逃脱；离开</td></tr>
+        <tr><td class="num">28</td><td class="word"><span class="star">★</span>king</td><td class="ipa">/kɪŋ/</td><td class="pos">n.</td><td class="cn">君主；国王</td></tr>
+        <tr><td class="num">29</td><td class="word"><span class="star">★</span>artist</td><td class="ipa">/ˈɑːtɪst/</td><td class="pos">n.</td><td class="cn">美术家；艺术家</td></tr>
+        <tr><td class="num">30</td><td class="word"><span class="star">★</span>quickly</td><td class="ipa">/ˈkwɪkli/</td><td class="pos">adv.</td><td class="cn">快速地；很快</td></tr>
+        <tr><td class="num">31</td><td class="word"><span class="star">★</span>smile</td><td class="ipa">/smaɪl/</td><td class="pos">v. &amp; n.</td><td class="cn">微笑；微笑；笑容</td></tr>
+        <tr><td class="num">32</td><td class="word">all over</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">到处；遍及</td></tr>
+        <tr><td class="num">33</td><td class="word"><span class="star">★</span>ugly</td><td class="ipa">/ˈʌɡli/</td><td class="pos">adj.</td><td class="cn">丑陋的；难看的</td></tr>
+        <tr><td class="num">34</td><td class="word">duckling</td><td class="ipa">/ˈdʌklɪŋ/</td><td class="pos">n.</td><td class="cn">小鸭子</td></tr>
+        <tr><td class="num">35</td><td class="word"><span class="star">★</span>real</td><td class="ipa">/rɪəl/</td><td class="pos">adj.</td><td class="cn">真的；真正的</td></tr>
+        <tr><td class="num">36</td><td class="word">laugh at</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">嘲笑</td></tr>
+        <tr><td class="num">37</td><td class="word">go away</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">走开</td></tr>
+        <tr><td class="num">38</td><td class="word"><span class="star">★</span>search</td><td class="ipa">/sɜːtʃ/</td><td class="pos">v.</td><td class="cn">寻找；搜寻</td></tr>
+        <tr><td class="num">39</td><td class="word">search for</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">寻找</td></tr>
+        <tr><td class="num">40</td><td class="word"><span class="star">★</span>hen</td><td class="ipa">/hen/</td><td class="pos">n.</td><td class="cn">母鸡</td></tr>
+        <tr><td class="num">41</td><td class="word"><span class="star">★</span>hopefully</td><td class="ipa">/ˈhəʊpfəli/</td><td class="pos">adv.</td><td class="cn">有希望地</td></tr>
+        <tr><td class="num">42</td><td class="word">purr</td><td class="ipa">/pɜː(r)/</td><td class="pos">v.</td><td class="cn">（猫）发出呼噜声</td></tr>
+        <tr><td class="num">43</td><td class="word"><span class="star">★</span>lay</td><td class="ipa">/leɪ/</td><td class="pos">v.</td><td class="cn">下（蛋）；放置；搁（过去式 laid）</td></tr>
+        <tr><td class="num">44</td><td class="word">swan</td><td class="ipa">/swɒn/</td><td class="pos">n.</td><td class="cn">天鹅</td></tr>
+        <tr><td class="num">45</td><td class="word">feather</td><td class="ipa">/ˈfeðə/</td><td class="pos">n.</td><td class="cn">羽毛</td></tr>
+        <tr><td class="num">46</td><td class="word">to sb’s surprise</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">出乎某人的意料</td></tr>
+        <tr><td class="num">47</td><td class="word"><span class="star">★</span>size</td><td class="ipa">/saɪz/</td><td class="pos">n.</td><td class="cn">大小；尺寸</td></tr>
+        <tr><td class="num">48</td><td class="word">only if</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">只有</td></tr>
+        <tr><td class="num">49</td><td class="word">fisherman</td><td class="ipa">/ˈfɪʃəmən/</td><td class="pos">n.</td><td class="cn">渔夫（复数 fishermen）</td></tr>
+        <tr><td class="num">50</td><td class="word"><span class="star">★</span>fishing</td><td class="ipa">/ˈfɪʃɪŋ/</td><td class="pos">n.</td><td class="cn">钓鱼；捕鱼</td></tr>
+        <tr><td class="num">51</td><td class="word">come out</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">出现；盛开</td></tr>
+        <tr><td class="num">52</td><td class="word">genie</td><td class="ipa">/ˈdʒiːni/</td><td class="pos">n.</td><td class="cn">妖怪；鬼</td></tr>
+        <tr><td class="num">53</td><td class="word"><span class="star">★</span>die</td><td class="ipa">/daɪ/</td><td class="pos">v.</td><td class="cn">死亡；消失</td></tr>
+        <tr><td class="num">54</td><td class="word">make a promise</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">许下诺言</td></tr>
+        <tr><td class="num">55</td><td class="word"><span class="star">★</span>someone</td><td class="ipa">/ˈsʌmwʌn/</td><td class="pos">pron.</td><td class="cn">某人；有人</td></tr>
+        <tr><td class="num">56</td><td class="word"><span class="star">★</span>set</td><td class="ipa">/set/</td><td class="pos">v.</td><td class="cn">使处于某种状况；使开始</td></tr>
+        <tr><td class="num">57</td><td class="word">set … free</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">释放</td></tr>
+        <tr><td class="num">58</td><td class="word"><span class="star">★</span>rich</td><td class="ipa">/rɪtʃ/</td><td class="pos">adj.</td><td class="cn">富有的；富含……的</td></tr>
+        <tr><td class="num">59</td><td class="word"><span class="star">★</span>powerful</td><td class="ipa">/ˈpaʊəfl/</td><td class="pos">adj.</td><td class="cn">强大的；有影响力的</td></tr>
+        <tr><td class="num">60</td><td class="word"><span class="star">★</span>anyone</td><td class="ipa">/ˈeniwʌn/</td><td class="pos">pron.</td><td class="cn">任何人；某个人</td></tr>
+        <tr><td class="num">61</td><td class="word">instead of</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">而不是；代替</td></tr>
+        <tr><td class="num">62</td><td class="word">succeed in doing sth</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">成功做成某事</td></tr>
+        <tr><td class="num">63</td><td class="word"><span class="star">★</span>himself</td><td class="ipa">/hɪmˈself/</td><td class="pos">pron.</td><td class="cn">他自己；他本人</td></tr>
+        <tr><td class="num">64</td><td class="word">in the end</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">最后；终究</td></tr>
+        <tr><td class="num">65</td><td class="word">Hans Christian Andersen</td><td class="ipa">/hænz ˈkrɪstʃən ˈændəsən/</td><td class="pos">n.</td><td class="cn">汉斯·克里斯蒂安·安徒生</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-title">🔁 二、小学已学基础词（教材 Vocabulary from Primary School · Unit 8）</div>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>类别</th><th>单词（音标 / 词性 / 释义）</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="pos" style="white-space:normal;">名词</td><td class="cn">arm /ɑːm/ n. 手臂；上肢；leg /leɡ/ n. 腿；money /ˈmʌni/ n. 钱；财富</td></tr>
+        <tr><td class="pos" style="white-space:normal;">动词</td><td class="cn">catch /kætʃ/ v. 捕捉；接住（过去式 caught /kɔːt/）；sell /sel/ v. 出售（过去式 sold /səʊld/）；cry /kraɪ/ v. 大叫；哭</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-title">🗣️ 三、重点句型（教材 Section A / Section B 原句）</div>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>#</th><th>句型</th><th>释义</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="word">Why do we tell stories?</td><td class="cn">我们为什么要讲故事？</td></tr>
+        <tr><td class="num">2</td><td class="word">What are your favourite stories?</td><td class="cn">你最喜欢的故事是什么？</td></tr>
+        <tr><td class="num">3</td><td class="word">Do you like the story about the lion and the mouse?</td><td class="cn">你喜欢狮子和老鼠的故事吗？</td></tr>
+        <tr><td class="num">4</td><td class="word">The lion caught the mouse.</td><td class="cn">狮子抓住了老鼠。</td></tr>
+        <tr><td class="num">5</td><td class="word">The mouse promised to help the lion.</td><td class="cn">老鼠答应帮助狮子。</td></tr>
+        <tr><td class="num">6</td><td class="word">The mouse bit through the net.</td><td class="cn">老鼠咬穿了网。</td></tr>
+        <tr><td class="num">7</td><td class="word">The lion let the mouse go.</td><td class="cn">狮子放走了老鼠。</td></tr>
+        <tr><td class="num">8</td><td class="word">The hunter caught the lion.</td><td class="cn">猎人抓住了狮子。</td></tr>
+        <tr><td class="num">9</td><td class="word">No one wanted to look silly.</td><td class="cn">没有人想显得愚蠢。</td></tr>
+        <tr><td class="num">10</td><td class="word">The emperor decided to show everyone his new clothes.</td><td class="cn">皇帝决定向大家展示他的新衣服。</td></tr>
+        <tr><td class="num">11</td><td class="word">Here's The Emperor's New Clothes by Hans Christian Andersen.</td><td class="cn">这是安徒生的《皇帝的新装》。</td></tr>
+        <tr><td class="num">12</td><td class="word">Everyone looked at one another.</td><td class="cn">大家面面相觑。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    💡 说明：本表依据 2026 秋人教版（2024 新版，人教新目标版）义务教育教科书《英语》七年级下册 Unit 8《Once upon a Time》书末「Vocabulary in Each Unit / Vocabulary from Primary School」整理，音标采用教材标注的英式（DJ）音标。<span class="star" style="vertical-align:0;">★</span>为教材按《义务教育英语课程标准（2022年版）》加粗显示的重点词汇；专有名词（人名、地名、节日名等）教材未标注词性，本表按 n. 标注；短语无独立音标，用「—」表示。
+  </div>
+
+  <footer>© 2026 豆豆助理 · 人教版七年级下册 Unit 8 课标单词表</footer>
+<a class="back-home" href="../index.html">🏠 返回主页</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  function makeToggle(btnId, cls, showText, hideText, tipOnHide){
+    var btn = document.getElementById(btnId);
+    if(!btn) return;
+    function sync(){
+      var on = document.body.classList.contains(cls);
+      btn.textContent = on ? showText : hideText;
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.title = on ? tipOnHide : '';
+    }
+    btn.addEventListener('click', function(){
+      document.body.classList.toggle(cls);
+      sync();
+    });
+    sync();
+  }
+  makeToggle('btnToggleWord', 'hide-word', '显示单词列', '隐藏单词列', '当前已隐藏单词列，点击恢复');
+  makeToggle('btnToggleCn', 'hide-cn', '显示释义列', '隐藏释义列', '当前已隐藏释义列，点击恢复');
+})();
+</script>
+</body>
+</html>

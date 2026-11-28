@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2ebd85">
+<title>七年级下册 Unit 1 课标单词表 · Animal Friends</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{
+    font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+    background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);
+    min-height:100vh;
+    padding:24px 14px 60px;
+    color:#33434b;
+  }
+  .wrap{max-width:760px;margin:0 auto;}
+  header{
+    text-align:center;
+    background:linear-gradient(135deg,#35d29a,#2f9df0);
+    color:#fff;border-radius:18px;
+    padding:30px 22px 26px;
+    box-shadow:0 10px 30px rgba(47,157,240,.18);
+  }
+  header .badge{
+    display:inline-block;background:rgba(255,255,255,.22);
+    border-radius:999px;padding:4px 14px;font-size:13px;letter-spacing:1px;
+    margin-bottom:12px;
+  }
+  header h1{font-size:24px;margin-bottom:8px;}
+  header p{font-size:14px;opacity:.92;}
+  .toggle-row{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px;
+  }
+  .tip{
+    background:#fff;border-radius:14px;padding:14px 18px;
+    margin:18px 0 8px;font-size:14px;line-height:1.9;
+    box-shadow:0 4px 14px rgba(47,157,240,.08);
+  }
+  .tip b{color:#1fa873;}
+  .section-title{
+    font-size:18px;margin:26px 0 12px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .section-title::before{
+    content:"";width:5px;height:20px;border-radius:3px;
+    background:linear-gradient(180deg,#35d29a,#2f9df0);
+  }
+  .legend{
+    font-size:12.5px;color:#8aa09a;margin:-4px 0 10px 13px;line-height:1.7;
+  }
+  .legend .star{vertical-align:0;}
+  .card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(47,157,240,.08);}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;}
+  thead th{
+    background:#f0faf6;color:#1fa873;font-size:13.5px;
+    padding:11px 10px;text-align:left;white-space:nowrap;
+    border-bottom:2px solid #d9f2e8;
+  }
+  tbody td{
+    padding:11px 10px;border-bottom:1px solid #eef4f2;vertical-align:top;
+  }
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:nth-child(even){background:#fafdfb;}
+  .num{color:#8aa09a;font-size:12.5px;width:40px;}
+  .word{font-weight:700;font-size:16px;color:#2f6ba3;}
+  .ipa{color:#b05a2e;font-family:"Segoe UI",Georgia,serif;white-space:nowrap;}
+  .pos{color:#1fa873;font-weight:600;}
+  .cn{color:#4a5a63;}
+  .star{color:#2f9df0;font-size:11px;margin-right:3px;vertical-align:2px;}
+  .dim{color:#b9c7c2;}
+  .note{
+    background:#fff8ef;border-left:4px solid #f5a623;
+    border-radius:0 10px 10px 0;padding:12px 16px;margin:16px 0 4px;
+    font-size:13.5px;line-height:1.9;color:#7a5b23;
+  }
+  footer{text-align:center;font-size:12px;color:#8aa09a;margin-top:30px;letter-spacing:1px;}
+  @media print{
+    body{background:#fff;padding:0;}
+    header{box-shadow:none;}
+    .card{box-shadow:none;border:1px solid #ddd;}
+    .toggle-row{display:none;}
+  }
+
+  /* 隐藏/显示列 切换按钮 */
+  .top-toggle{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    min-height:38px;
+    padding:0 16px;
+    border:1.5px solid rgba(255,255,255,.85);
+    background:rgba(255,255,255,.16);
+    color:#fff;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    transition:background .2s,transform .08s;
+    touch-action:manipulation;
+    user-select:none;
+    -webkit-user-select:none;
+  }
+  .top-toggle:active{transform:scale(.97);}
+  @media (hover:hover){
+    .top-toggle:hover{background:rgba(255,255,255,.30);}
+  }
+  /* 一键隐藏/恢复 单词列（主词表第 2 列） */
+  body.hide-word .word-table th:nth-child(2),
+  body.hide-word .word-table td:nth-child(2){display:none;}
+  /* 一键隐藏/恢复 释义列（主词表第 5 列） */
+  body.hide-cn .word-table th:nth-child(5),
+  body.hide-cn .word-table td:nth-child(5){display:none;}
+  /* 底部返回主页按钮（链接至 passage/index.html） */
+  .back-home{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    width:max-content;margin:18px auto 0;padding:12px 34px;
+    background:#fff;color:#1fa873;border:1.5px solid #2e9e6b;border-radius:14px;
+    font-size:14.5px;font-weight:700;text-decoration:none;
+    box-shadow:0 4px 12px rgba(46,158,107,.12);
+    transition:transform .15s;touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  }
+  .back-home:active{transform:scale(.97);}
+  /* 打印时隐藏返回主页按钮（纸面不留交互元素） */
+  @media print{.back-home{display:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">2026秋 · 人教新目标版（2024新版）· 新课标</span>
+    <h1>七年级下册 Unit 1 Animal Friends</h1>
+    <p>动物朋友 · 课标单词表（含音标 / 词性 / 释义）</p>
+    <div class="toggle-row">
+      <button class="top-toggle" id="btnToggleWord" type="button">隐藏单词列</button>
+      <button class="top-toggle" id="btnToggleCn" type="button">隐藏释义列</button>
+    </div>
+  </header>
+
+  <div class="tip">
+    本单元话题为 <b>动物与关爱动物（Animal Friends）</b>，围绕谈论不同动物、介绍自己最喜欢的动物、用形容词描述动物，以及理解「关爱动物」的意义展开。教材词汇表共 <b>48 个词条</b>，其中按《义务教育英语课程标准（2022年版）》加粗标注的重点词汇 <b>30 个</b>。
+  </div>
+
+  <div class="section-title">📖 一、课标单词表（教材词汇表 48 词条）</div>
+  <div class="legend"><span class="star">★</span>标记为教材加粗的课标重点词汇（共 30 个）</div>
+  <div class="card">
+    <table class="word-table">
+      <thead>
+        <tr><th>#</th><th>单词</th><th>音标（英式）</th><th>词性</th><th>释义</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="word"><span class="star">★</span>fox</td><td class="ipa">/fɒks/</td><td class="pos">n.</td><td class="cn">狐狸</td></tr>
+        <tr><td class="num">2</td><td class="word"><span class="star">★</span>giraffe</td><td class="ipa">/dʒəˈrɑːf/</td><td class="pos">n.</td><td class="cn">长颈鹿</td></tr>
+        <tr><td class="num">3</td><td class="word"><span class="star">★</span>eagle</td><td class="ipa">/ˈiːɡl/</td><td class="pos">n.</td><td class="cn">雕；鹰</td></tr>
+        <tr><td class="num">4</td><td class="word"><span class="star">★</span>wolf</td><td class="ipa">/wʊlf/</td><td class="pos">n.</td><td class="cn">狼（复数 wolves /wʊlvz/）</td></tr>
+        <tr><td class="num">5</td><td class="word"><span class="star">★</span>penguin</td><td class="ipa">/ˈpeŋɡwɪn/</td><td class="pos">n.</td><td class="cn">企鹅</td></tr>
+        <tr><td class="num">6</td><td class="word"><span class="star">★</span>care</td><td class="ipa">/keə(r)/</td><td class="pos">n. &amp; v.</td><td class="cn">照顾；护理；关心；在乎</td></tr>
+        <tr><td class="num">7</td><td class="word">take care of</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">照顾；处理</td></tr>
+        <tr><td class="num">8</td><td class="word"><span class="star">★</span>sandwich</td><td class="ipa">/ˈsænwɪtʃ; ˈsænwɪdʒ/</td><td class="pos">n.</td><td class="cn">三明治</td></tr>
+        <tr><td class="num">9</td><td class="word"><span class="star">★</span>snake</td><td class="ipa">/sneɪk/</td><td class="pos">n.</td><td class="cn">蛇</td></tr>
+        <tr><td class="num">10</td><td class="word"><span class="star">★</span>scary</td><td class="ipa">/ˈskeəri/</td><td class="pos">adj.</td><td class="cn">吓人的；恐怖的</td></tr>
+        <tr><td class="num">11</td><td class="word"><span class="star">★</span>neck</td><td class="ipa">/nek/</td><td class="pos">n.</td><td class="cn">脖子</td></tr>
+        <tr><td class="num">12</td><td class="word"><span class="star">★</span>guess</td><td class="ipa">/ɡes/</td><td class="pos">v.</td><td class="cn">猜测；估计</td></tr>
+        <tr><td class="num">13</td><td class="word"><span class="star">★</span>shark</td><td class="ipa">/ʃɑːk/</td><td class="pos">n.</td><td class="cn">鲨鱼</td></tr>
+        <tr><td class="num">14</td><td class="word"><span class="star">★</span>whale</td><td class="ipa">/weɪl/</td><td class="pos">n.</td><td class="cn">鲸</td></tr>
+        <tr><td class="num">15</td><td class="word"><span class="star">★</span>huge</td><td class="ipa">/hjuːdʒ/</td><td class="pos">adj.</td><td class="cn">巨大的；极多的</td></tr>
+        <tr><td class="num">16</td><td class="word"><span class="star">★</span>dangerous</td><td class="ipa">/ˈdeɪndʒərəs/</td><td class="pos">adj.</td><td class="cn">危险的；有危害的</td></tr>
+        <tr><td class="num">17</td><td class="word"><span class="star">★</span>save</td><td class="ipa">/seɪv/</td><td class="pos">v.</td><td class="cn">救；储蓄；保存</td></tr>
+        <tr><td class="num">18</td><td class="word"><span class="star">★</span>luck</td><td class="ipa">/lʌk/</td><td class="pos">n.</td><td class="cn">幸运；运气</td></tr>
+        <tr><td class="num">19</td><td class="word">Thai</td><td class="ipa">/taɪ/</td><td class="pos">adj. &amp; n.</td><td class="cn">泰国的；泰国人的；泰国人；泰语</td></tr>
+        <tr><td class="num">20</td><td class="word">trunk</td><td class="ipa">/trʌŋk/</td><td class="pos">n.</td><td class="cn">象鼻</td></tr>
+        <tr><td class="num">21</td><td class="word"><span class="star">★</span>pick</td><td class="ipa">/pɪk/</td><td class="pos">v.</td><td class="cn">捡；摘</td></tr>
+        <tr><td class="num">22</td><td class="word">pick up</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">拿起；举起；接载</td></tr>
+        <tr><td class="num">23</td><td class="word"><span class="star">★</span>carry</td><td class="ipa">/ˈkæri/</td><td class="pos">v.</td><td class="cn">拿；提</td></tr>
+        <tr><td class="num">24</td><td class="word"><span class="star">★</span>playful</td><td class="ipa">/ˈpleɪfl/</td><td class="pos">adj.</td><td class="cn">爱嬉戏的；爱玩的</td></tr>
+        <tr><td class="num">25</td><td class="word"><span class="star">★</span>swimmer</td><td class="ipa">/ˈswɪmə(r)/</td><td class="pos">n.</td><td class="cn">游泳者</td></tr>
+        <tr><td class="num">26</td><td class="word">one another</td><td class="ipa dim">—</td><td class="pos">pron.</td><td class="cn">互相</td></tr>
+        <tr><td class="num">27</td><td class="word">look after</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">照顾</td></tr>
+        <tr><td class="num">28</td><td class="word"><span class="star">★</span>culture</td><td class="ipa">/ˈkʌltʃə(r)/</td><td class="pos">n.</td><td class="cn">文化；文明</td></tr>
+        <tr><td class="num">29</td><td class="word"><span class="star">★</span>however</td><td class="ipa">/haʊˈevə(r)/</td><td class="pos">adv.</td><td class="cn">然而；不过</td></tr>
+        <tr><td class="num">30</td><td class="word"><span class="star">★</span>danger</td><td class="ipa">/ˈdeɪndʒə(r)/</td><td class="pos">n.</td><td class="cn">危险</td></tr>
+        <tr><td class="num">31</td><td class="word">in danger</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">处于危险之中</td></tr>
+        <tr><td class="num">32</td><td class="word"><span class="star">★</span>forest</td><td class="ipa">/ˈfɒrɪst/</td><td class="pos">n.</td><td class="cn">森林</td></tr>
+        <tr><td class="num">33</td><td class="word">cut down</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">砍伐；减少</td></tr>
+        <tr><td class="num">34</td><td class="word">too many</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">太多</td></tr>
+        <tr><td class="num">35</td><td class="word"><span class="star">★</span>kill</td><td class="ipa">/kɪl/</td><td class="pos">v.</td><td class="cn">杀死；弄死</td></tr>
+        <tr><td class="num">36</td><td class="word">ivory</td><td class="ipa">/ˈaɪvəri/</td><td class="pos">n.</td><td class="cn">象牙</td></tr>
+        <tr><td class="num">37</td><td class="word">made of</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">由……制成的</td></tr>
+        <tr><td class="num">38</td><td class="word"><span class="star">★</span>friendly</td><td class="ipa">/ˈfrendli/</td><td class="pos">adj.</td><td class="cn">友好的</td></tr>
+        <tr><td class="num">39</td><td class="word"><span class="star">★</span>quite</td><td class="ipa">/kwaɪt/</td><td class="pos">adv.</td><td class="cn">相当；完全</td></tr>
+        <tr><td class="num">40</td><td class="word">quite a</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">相当；非常</td></tr>
+        <tr><td class="num">41</td><td class="word">not … at all</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">一点也不；完全不</td></tr>
+        <tr><td class="num">42</td><td class="word">fur</td><td class="ipa">/fɜː(r)/</td><td class="pos">n.</td><td class="cn">（动物浓厚的）软毛</td></tr>
+        <tr><td class="num">43</td><td class="word"><span class="star">★</span>blind</td><td class="ipa">/blaɪnd/</td><td class="pos">adj.</td><td class="cn">瞎的；失明的</td></tr>
+        <tr><td class="num">44</td><td class="word"><span class="star">★</span>hearing</td><td class="ipa">/ˈhɪərɪŋ/</td><td class="pos">n.</td><td class="cn">听力；听觉</td></tr>
+        <tr><td class="num">45</td><td class="word">Antarctica</td><td class="ipa">/ænˈtɑːktɪkə/</td><td class="pos">n.</td><td class="cn">南极洲</td></tr>
+        <tr><td class="num">46</td><td class="word">Africa</td><td class="ipa">/ˈæfrɪkə/</td><td class="pos">n.</td><td class="cn">非洲</td></tr>
+        <tr><td class="num">47</td><td class="word">Malee</td><td class="ipa">/mɑːˈliː/</td><td class="pos">n.</td><td class="cn">马莉（人名）</td></tr>
+        <tr><td class="num">48</td><td class="word">Thailand</td><td class="ipa">/ˈtaɪlænd/</td><td class="pos">n.</td><td class="cn">泰国</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-title">🔁 二、小学已学基础词（教材 Vocabulary from Primary School · Unit 1）</div>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>类别</th><th>单词（音标 / 词性 / 释义）</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="pos" style="white-space:normal;">动物</td><td class="cn">lion /ˈlaɪən/ n. 狮子；tiger /ˈtaɪɡə(r)/ n. 老虎；monkey /ˈmʌŋki/ n. 猴子；mouse /maʊs/ n. 老鼠（复数 mice /maɪs/）；bear /beə(r)/ n. 熊；elephant /ˈelɪfənt/ n. 象</td></tr>
+        <tr><td class="pos" style="white-space:normal;">形容词</td><td class="cn">cool /kuːl/ adj. 妙极的；酷的；lovely /ˈlʌvli/ adj. 优美的；迷人的；cold /kəʊld/ adj. 寒冷的；warm /wɔːm/ adj. 温暖的；暖和的；strong /strɒŋ/ adj. 强壮的；强健的；heavy /ˈhevi/ adj. 重的；沉的；safe /seɪf/ adj. 安全的；close /kləʊs/ adj. 亲密的；接近的（adv. 紧挨着；靠近）</td></tr>
+        <tr><td class="pos" style="white-space:normal;">动词<br>&amp; 情态动词</td><td class="cn">should /ʃʊd/ modal v. 应该；应当；stand /stænd/ v. 站立；look /lʊk/ n. 看；瞧（复数 looks 相貌；容貌）；cut /kʌt/ v. 砍；切</td></tr>
+        <tr><td class="pos" style="white-space:normal;">名词</td><td class="cn">sea /siː/ n. 海；海洋；tail /teɪl/ n. 尾巴；ear /ɪə(r)/ n. 耳朵；water /ˈwɔːtə(r)/ n. 水</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-title">🗣️ 三、重点句型（教材 Section A / Section B 原句）</div>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>#</th><th>句型</th><th>释义</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="word">What's your favourite animal?</td><td class="cn">你最喜欢的动物是什么？</td></tr>
+        <tr><td class="num">2</td><td class="word">Why do you like monkeys?</td><td class="cn">你为什么喜欢猴子？</td></tr>
+        <tr><td class="num">3</td><td class="word">Because they're clever and funny.</td><td class="cn">因为它们聪明又有趣。</td></tr>
+        <tr><td class="num">4</td><td class="word">What does it look like?</td><td class="cn">它长什么样子？</td></tr>
+        <tr><td class="num">5</td><td class="word">Where is it from? / Where does it usually live?</td><td class="cn">它来自哪里？／它通常住在哪里？</td></tr>
+        <tr><td class="num">6</td><td class="word">What does it usually eat?</td><td class="cn">它通常吃什么？</td></tr>
+        <tr><td class="num">7</td><td class="word">What can it do?</td><td class="cn">它会做什么？</td></tr>
+        <tr><td class="num">8</td><td class="word">Elephants are an important part of Thai life and culture.</td><td class="cn">大象是泰国生活和文化的重要组成部分。</td></tr>
+        <tr><td class="num">9</td><td class="word">They are in danger. Let's save the forests and not buy things made of ivory.</td><td class="cn">它们正处于危险之中。让我们保护森林，不买象牙制品。</td></tr>
+        <tr><td class="num">10</td><td class="word">Every elephant counts.</td><td class="cn">每一头大象都很重要。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    💡 说明：本表依据 2026 秋人教版（2024 新版，人教新目标版）义务教育教科书《英语》七年级下册 Unit 1《Animal Friends》书末「Vocabulary in Each Unit / Vocabulary from Primary School」整理，音标采用教材标注的英式（DJ）音标。<span class="star" style="vertical-align:0;">★</span>为教材按《义务教育英语课程标准（2022年版）》加粗显示的重点词汇；专有名词（Antarctica / Africa / Malee / Thailand）教材未标注词性，本表按 n. 标注；短语无独立音标，用「—」表示。
+  </div>
+
+  <footer>© 2026 豆豆助理 · 人教版七年级下册 Unit 1 课标单词表</footer>
+<a class="back-home" href="../index.html">🏠 返回主页</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  function makeToggle(btnId, cls, showText, hideText, tipOnHide){
+    var btn = document.getElementById(btnId);
+    if(!btn) return;
+    function sync(){
+      var on = document.body.classList.contains(cls);
+      btn.textContent = on ? showText : hideText;
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.title = on ? tipOnHide : '';
+    }
+    btn.addEventListener('click', function(){
+      document.body.classList.toggle(cls);
+      sync();
+    });
+    sync();
+  }
+  makeToggle('btnToggleWord', 'hide-word', '显示单词列', '隐藏单词列', '当前已隐藏单词列，点击恢复');
+  makeToggle('btnToggleCn', 'hide-cn', '显示释义列', '隐藏释义列', '当前已隐藏释义列，点击恢复');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2ebd85">
+<title>八年级下册 Unit 5 课标单词表 · Nature's Temper</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{
+    font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+    background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);
+    min-height:100vh;
+    padding:24px 14px 60px;
+    color:#33434b;
+  }
+  .wrap{max-width:760px;margin:0 auto;}
+  header{
+    text-align:center;
+    background:linear-gradient(135deg,#35d29a,#2f9df0);
+    color:#fff;border-radius:18px;
+    padding:30px 22px 26px;
+    box-shadow:0 10px 30px rgba(47,157,240,.18);
+  }
+  header .badge{
+    display:inline-block;background:rgba(255,255,255,.22);
+    border-radius:999px;padding:4px 14px;font-size:13px;letter-spacing:1px;
+    margin-bottom:12px;
+  }
+  header h1{font-size:24px;margin-bottom:8px;}
+  header p{font-size:14px;opacity:.92;}
+  .toggle-row{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px;
+  }
+  .tip{
+    background:#fff;border-radius:14px;padding:14px 18px;
+    margin:18px 0 8px;font-size:14px;line-height:1.9;
+    box-shadow:0 4px 14px rgba(47,157,240,.08);
+  }
+  .tip b{color:#1fa873;}
+  .section-title{
+    font-size:18px;margin:26px 0 12px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .section-title::before{
+    content:"";width:5px;height:20px;border-radius:3px;
+    background:linear-gradient(180deg,#35d29a,#2f9df0);
+  }
+  .legend{
+    font-size:12.5px;color:#8aa09a;margin:-4px 0 10px 13px;line-height:1.7;
+  }
+  .legend .star{vertical-align:0;}
+  .card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(47,157,240,.08);}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;}
+  thead th{
+    background:#f0faf6;color:#1fa873;font-size:13.5px;
+    padding:11px 10px;text-align:left;white-space:nowrap;
+    border-bottom:2px solid #d9f2e8;
+  }
+  tbody td{
+    padding:11px 10px;border-bottom:1px solid #eef4f2;vertical-align:top;
+  }
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:nth-child(even){background:#fafdfb;}
+  .num{color:#8aa09a;font-size:12.5px;width:40px;}
+  .word{font-weight:700;font-size:16px;color:#2f6ba3;}
+  .ipa{color:#b05a2e;font-family:"Segoe UI",Georgia,serif;white-space:nowrap;}
+  .pos{color:#1fa873;font-weight:600;white-space:nowrap;}
+  .cn{color:#4a5a63;}
+  .star{color:#2f9df0;font-size:11px;margin-right:3px;vertical-align:2px;}
+  .dim{color:#b9c7c2;}
+  .note{
+    background:#fff8ef;border-left:4px solid #f5a623;
+    border-radius:0 10px 10px 0;padding:12px 16px;margin:16px 0 4px;
+    font-size:13.5px;line-height:1.9;color:#7a5b23;
+  }
+  footer{text-align:center;font-size:12px;color:#8aa09a;margin-top:30px;letter-spacing:1px;}
+  /* 窄屏自适应：允许音标/词性换行、词头断词，卡片横向滚动兜底 */
+  @media (max-width:600px){
+    table{font-size:12px;}
+    thead th{padding:8px 5px;font-size:11px;white-space:normal;}
+    tbody td{padding:8px 5px;}
+    .num{width:20px;font-size:10.5px;}
+    .word{font-size:13px;}
+    .word-table{table-layout:fixed;}
+    .word-table th:nth-child(1),.word-table td:nth-child(1){width:20px;}
+    .word-table th:nth-child(2),.word-table td:nth-child(2){width:30%;}
+    .word-table th:nth-child(3),.word-table td:nth-child(3){width:25%;}
+    .word-table th:nth-child(4),.word-table td:nth-child(4){width:13%;}
+    .ipa{font-size:11px;white-space:nowrap;}
+    .pos{font-size:11px;white-space:normal;}
+    .cn{font-size:12px;}
+    .card{overflow-x:auto;}
+  }
+  @media print{
+    body{background:#fff;padding:0;}
+    header{box-shadow:none;}
+    .card{box-shadow:none;border:1px solid #ddd;}
+    .toggle-row{display:none;}
+  }
+
+  /* 隐藏/显示列 切换按钮 */
+  .top-toggle{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    min-height:38px;
+    padding:0 16px;
+    border:1.5px solid rgba(255,255,255,.85);
+    background:rgba(255,255,255,.16);
+    color:#fff;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    transition:background .2s,transform .08s;
+    touch-action:manipulation;
+    user-select:none;
+    -webkit-user-select:none;
+  }
+  .top-toggle:active{transform:scale(.97);}
+  @media (hover:hover){
+    .top-toggle:hover{background:rgba(255,255,255,.30);}
+  }
+  /* 一键隐藏/恢复 单词列（主词表第 2 列） */
+  body.hide-word .word-table th:nth-child(2),
+  body.hide-word .word-table td:nth-child(2){display:none;}
+  /* 一键隐藏/恢复 释义列（主词表第 5 列） */
+  body.hide-cn .word-table th:nth-child(5),
+  body.hide-cn .word-table td:nth-child(5){display:none;}
+  /* 底部返回主页按钮（链接至 passage/index.html） */
+  .back-home{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    width:max-content;margin:18px auto 0;padding:12px 34px;
+    background:#fff;color:#1fa873;border:1.5px solid #2e9e6b;border-radius:14px;
+    font-size:14.5px;font-weight:700;text-decoration:none;
+    box-shadow:0 4px 12px rgba(46,158,107,.12);
+    transition:transform .15s;touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  }
+  .back-home:active{transform:scale(.97);}
+  /* 打印时隐藏返回主页按钮（纸面不留交互元素） */
+  @media print{.back-home{display:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">2026秋 · 人教新目标版（2024新版）· 新课标</span>
+    <h1>八年级下册 Unit 5 Nature's Temper</h1>
+    <p>大自然的脾气 · 课标单词表（含音标 / 词性 / 释义）</p>
+    <div class="toggle-row">
+      <button class="top-toggle" id="btnToggleWord" type="button">隐藏单词列</button>
+      <button class="top-toggle" id="btnToggleCn" type="button">隐藏释义列</button>
+    </div>
+  </header>
+
+  <div class="tip">
+    本单元话题为 <b>自然灾害与安全防护（Nature's Temper）</b>，围绕地震、台风、洪水、野火等灾害的发生经过，用过去进行时搭配 when / while 叙述正在发生的动作，学习灾害预警与自救常识，以及探讨「自然灾害如何影响我们的生活」展开。教材词汇表共 <b>73 个词条</b>，其中按《义务教育英语课程标准（2022年版）》加粗标注的重点词汇 <b>32 个</b>。
+  </div>
+
+  <div class="section-title">📖 一、课标单词表（教材词汇表 73 词条）</div>
+  <div class="legend"><span class="star">★</span>标记为教材加粗的课标重点词汇（共 32 个）；音标为教材标注的英式（DJ）音标，短语教材未给音标，用「—」表示</div>
+  <div class="card">
+    <table class="word-table">
+      <thead>
+        <tr><th>#</th><th>单词</th><th>音标（英式）</th><th>词性</th><th>释义</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="word">temper</td><td class="ipa">/ˈtempə(r)/</td><td class="pos">n.</td><td class="cn">脾气；怒气</td></tr>
+        <tr><td class="num">2</td><td class="word"><span class="star">★</span>earthquake</td><td class="ipa">/ˈɜːθkweɪk/</td><td class="pos">n.</td><td class="cn">地震</td></tr>
+        <tr><td class="num">3</td><td class="word">typhoon</td><td class="ipa">/taɪˈfuːn/</td><td class="pos">n.</td><td class="cn">台风</td></tr>
+        <tr><td class="num">4</td><td class="word">wildfire</td><td class="ipa">/ˈwaɪldfaɪə(r)/</td><td class="pos">n.</td><td class="cn">野火</td></tr>
+        <tr><td class="num">5</td><td class="word">snowstorm</td><td class="ipa">/ˈsnəʊstɔːm/</td><td class="pos">n.</td><td class="cn">雪暴；暴风雪</td></tr>
+        <tr><td class="num">6</td><td class="word"><span class="star">★</span>flood</td><td class="ipa">/flʌd/</td><td class="pos">n. & v.</td><td class="cn">水灾；洪水；泛滥；淹没</td></tr>
+        <tr><td class="num">7</td><td class="word">drought</td><td class="ipa">/draʊt/</td><td class="pos">n.</td><td class="cn">旱灾；干旱</td></tr>
+        <tr><td class="num">8</td><td class="word"><span class="star">★</span>warn</td><td class="ipa">/wɔːn/</td><td class="pos">v.</td><td class="cn">警告；提醒注意</td></tr>
+        <tr><td class="num">9</td><td class="word">do chores</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">做家务</td></tr>
+        <tr><td class="num">10</td><td class="word"><span class="star">★</span>wave</td><td class="ipa">/weɪv/</td><td class="pos">n. & v.</td><td class="cn">波浪；波；挥手；挥舞</td></tr>
+        <tr><td class="num">11</td><td class="word">tsunami</td><td class="ipa">/tsuːˈnɑːmi/</td><td class="pos">n.</td><td class="cn">海啸</td></tr>
+        <tr><td class="num">12</td><td class="word"><span class="star">★</span>interview</td><td class="ipa">/ˈɪntəvjuː/</td><td class="pos">n. & v.</td><td class="cn">采访；面试</td></tr>
+        <tr><td class="num">13</td><td class="word">slow down</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">（使）慢下来；（使）减速</td></tr>
+        <tr><td class="num">14</td><td class="word"><span class="star">★</span>neighbourhood</td><td class="ipa">/ˈneɪbəhʊd/</td><td class="pos">n.</td><td class="cn">街区；临近的地方（= neighborhood）</td></tr>
+        <tr><td class="num">15</td><td class="word">roof</td><td class="ipa">/ruːf/</td><td class="pos">n.</td><td class="cn">屋顶；顶部</td></tr>
+        <tr><td class="num">16</td><td class="word"><span class="star">★</span>nearly</td><td class="ipa">/ˈnɪəli/</td><td class="pos">adv.</td><td class="cn">几乎；差不多；将近</td></tr>
+        <tr><td class="num">17</td><td class="word">come off</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">（从某物上）脱落；掉落</td></tr>
+        <tr><td class="num">18</td><td class="word"><span class="star">★</span>report</td><td class="ipa">/rɪˈpɔːt/</td><td class="pos">n. & v.</td><td class="cn">报道；汇报</td></tr>
+        <tr><td class="num">19</td><td class="word"><span class="star">★</span>trouble</td><td class="ipa">/ˈtrʌbl/</td><td class="pos">n. & v.</td><td class="cn">苦恼；困难；使忧虑、苦恼；劳驾；麻烦</td></tr>
+        <tr><td class="num">20</td><td class="word"><span class="star">★</span>relative</td><td class="ipa">/ˈrelətɪv/</td><td class="pos">n.</td><td class="cn">亲戚；亲属</td></tr>
+        <tr><td class="num">21</td><td class="word"><span class="star">★</span>truck</td><td class="ipa">/trʌk/</td><td class="pos">n.</td><td class="cn">卡车</td></tr>
+        <tr><td class="num">22</td><td class="word">supply</td><td class="ipa">/səˈplaɪ/</td><td class="pos">n. & v.</td><td class="cn">供应（量）；补给（品）；供应；供给（复数 supplies）</td></tr>
+        <tr><td class="num">23</td><td class="word"><span class="star">★</span>preparation</td><td class="ipa">/ˌprepəˈreɪʃn/</td><td class="pos">n.</td><td class="cn">准备（工作）；预备</td></tr>
+        <tr><td class="num">24</td><td class="word">make preparations</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">作准备</td></tr>
+        <tr><td class="num">25</td><td class="word"><span class="star">★</span>power</td><td class="ipa">/ˈpaʊə(r)/</td><td class="pos">n.</td><td class="cn">电力供应；能量；力量</td></tr>
+        <tr><td class="num">26</td><td class="word"><span class="star">★</span>soundly</td><td class="ipa">/ˈsaʊndli/</td><td class="pos">adv.</td><td class="cn">（睡觉）酣畅地；可靠地；完全彻底地</td></tr>
+        <tr><td class="num">27</td><td class="word"><span class="star">★</span>thick</td><td class="ipa">/θɪk/</td><td class="pos">adj.</td><td class="cn">厚的；浓密的</td></tr>
+        <tr><td class="num">28</td><td class="word"><span class="star">★</span>beat</td><td class="ipa">/biːt/</td><td class="pos">v. & n.</td><td class="cn">敲；打；敲击；跳动（过去式 beat，过去分词 beaten /ˈbiːtn/）</td></tr>
+        <tr><td class="num">29</td><td class="word"><span class="star">★</span>hide</td><td class="ipa">/haɪd/</td><td class="pos">v.</td><td class="cn">躲藏；隐蔽（过去式 hid /hɪd/，过去分词 hidden /ˈhɪdn/）</td></tr>
+        <tr><td class="num">30</td><td class="word">tornado</td><td class="ipa">/tɔːˈneɪdəʊ/</td><td class="pos">n.</td><td class="cn">龙卷风；旋风</td></tr>
+        <tr><td class="num">31</td><td class="word"><span class="star">★</span>worst</td><td class="ipa">/wɜːst/</td><td class="pos">adj. & adv.</td><td class="cn">（bad 和 badly 的最高级）最坏（的）；最糟（的）</td></tr>
+        <tr><td class="num">32</td><td class="word">schoolgirl</td><td class="ipa">/ˈskuːlɡɜːl/</td><td class="pos">n.</td><td class="cn">（学校的）女生</td></tr>
+        <tr><td class="num">33</td><td class="word">froth</td><td class="ipa">/frɒθ/</td><td class="pos">n.</td><td class="cn">泡；泡沫</td></tr>
+        <tr><td class="num">34</td><td class="word">unfortunately</td><td class="ipa">/ʌnˈfɔːtʃənətli/</td><td class="pos">adv.</td><td class="cn">不幸地；可惜地</td></tr>
+        <tr><td class="num">35</td><td class="word"><span class="star">★</span>refuse</td><td class="ipa">/reˈfjuːz/</td><td class="pos">v.</td><td class="cn">拒绝；退却</td></tr>
+        <tr><td class="num">36</td><td class="word">security</td><td class="ipa">/sɪˈkjʊərəti/</td><td class="pos">n.</td><td class="cn">安全；保安；保障</td></tr>
+        <tr><td class="num">37</td><td class="word"><span class="star">★</span>guard</td><td class="ipa">/ɡɑːd/</td><td class="pos">n. & v.</td><td class="cn">卫兵；保卫</td></tr>
+        <tr><td class="num">38</td><td class="word">security guard</td><td class="ipa dim">—</td><td class="pos">n.</td><td class="cn">保安人员</td></tr>
+        <tr><td class="num">39</td><td class="word">nearby</td><td class="ipa">/ˌnɪəˈbaɪ/</td><td class="pos">adj. & adv.</td><td class="cn">附近的；在附近</td></tr>
+        <tr><td class="num">40</td><td class="word">scream</td><td class="ipa">/skriːm/</td><td class="pos">v.</td><td class="cn">尖叫</td></tr>
+        <tr><td class="num">41</td><td class="word"><span class="star">★</span>thankfully</td><td class="ipa">/ˈθæŋkfəli/</td><td class="pos">adv.</td><td class="cn">幸亏；感激地</td></tr>
+        <tr><td class="num">42</td><td class="word"><span class="star">★</span>knowledge</td><td class="ipa">/ˈnɒlɪdʒ/</td><td class="pos">n.</td><td class="cn">知识；学问</td></tr>
+        <tr><td class="num">43</td><td class="word"><span class="star">★</span>thinking</td><td class="ipa">/ˈθɪŋkɪŋ/</td><td class="pos">n.</td><td class="cn">思考；想法</td></tr>
+        <tr><td class="num">44</td><td class="word">as soon as</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">一……就……</td></tr>
+        <tr><td class="num">45</td><td class="word"><span class="star">★</span>hero</td><td class="ipa">/ˈhɪərəʊ/</td><td class="pos">n.</td><td class="cn">英雄；男主角；偶像（复数 heroes /ˈhɪərəʊz/）</td></tr>
+        <tr><td class="num">46</td><td class="word">landslide</td><td class="ipa">/ˈlændslaɪd/</td><td class="pos">n.</td><td class="cn">滑坡；塌方</td></tr>
+        <tr><td class="num">47</td><td class="word">safeguard</td><td class="ipa">/ˈseɪfɡɑːd/</td><td class="pos">v.</td><td class="cn">保护；捍卫</td></tr>
+        <tr><td class="num">48</td><td class="word">floodwater</td><td class="ipa">/ˈflʌdwɔːtə(r)/</td><td class="pos">n.</td><td class="cn">洪水</td></tr>
+        <tr><td class="num">49</td><td class="word">manpower</td><td class="ipa">/ˈmænpaʊə(r)/</td><td class="pos">n.</td><td class="cn">劳动力；人力</td></tr>
+        <tr><td class="num">50</td><td class="word">heartbeat</td><td class="ipa">/ˈhɑːtbiːt/</td><td class="pos">n.</td><td class="cn">心跳（声）</td></tr>
+        <tr><td class="num">51</td><td class="word">rescue</td><td class="ipa">/ˈreskjuː/</td><td class="pos">n. & v.</td><td class="cn">救援；营救</td></tr>
+        <tr><td class="num">52</td><td class="word">heatwave</td><td class="ipa">/ˈhiːtweɪv/</td><td class="pos">n.</td><td class="cn">热浪</td></tr>
+        <tr><td class="num">53</td><td class="word">southwestern</td><td class="ipa">/ˌsaʊθˈwestən/</td><td class="pos">adj.</td><td class="cn">西南的；西南方向的</td></tr>
+        <tr><td class="num">54</td><td class="word">firefighter</td><td class="ipa">/ˈfaɪəfaɪtə(r)/</td><td class="pos">n.</td><td class="cn">消防队员</td></tr>
+        <tr><td class="num">55</td><td class="word"><span class="star">★</span>volunteer</td><td class="ipa">/ˌvɒlənˈtɪə(r)/</td><td class="pos">n. & v.</td><td class="cn">志愿者；自告奋勇者；自愿做；义务做</td></tr>
+        <tr><td class="num">56</td><td class="word"><span class="star">★</span>terribly</td><td class="ipa">/ˈterəbli/</td><td class="pos">adv.</td><td class="cn">非常糟地；非常</td></tr>
+        <tr><td class="num">57</td><td class="word"><span class="star">★</span>alarm</td><td class="ipa">/əˈlɑːm/</td><td class="pos">n.</td><td class="cn">警报（器）；惊恐</td></tr>
+        <tr><td class="num">58</td><td class="word">alarm clock</td><td class="ipa dim">—</td><td class="pos">n.</td><td class="cn">闹钟</td></tr>
+        <tr><td class="num">59</td><td class="word">go off</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">（警报器等）发出响声</td></tr>
+        <tr><td class="num">60</td><td class="word"><span class="star">★</span>review</td><td class="ipa">/rɪˈvjuː/</td><td class="pos">v. & n.</td><td class="cn">复习；回顾；复查；回顾；审查</td></tr>
+        <tr><td class="num">61</td><td class="word"><span class="star">★</span>sudden</td><td class="ipa">/ˈsʌdn/</td><td class="pos">adj.</td><td class="cn">突然的；骤然的</td></tr>
+        <tr><td class="num">62</td><td class="word">all of a sudden</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">突然；猛地</td></tr>
+        <tr><td class="num">63</td><td class="word"><span class="star">★</span>thunder</td><td class="ipa">/ˈθʌndə(r)/</td><td class="pos">n. & v.</td><td class="cn">雷；雷声；打雷；发出雷鸣般响声</td></tr>
+        <tr><td class="num">64</td><td class="word">by the time</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">到……的时候</td></tr>
+        <tr><td class="num">65</td><td class="word"><span class="star">★</span>usual</td><td class="ipa">/ˈjuːʒuəl/</td><td class="pos">adj.</td><td class="cn">通常的；寻常的</td></tr>
+        <tr><td class="num">66</td><td class="word">out of breath</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">上气不接下气</td></tr>
+        <tr><td class="num">67</td><td class="word">rainstorm</td><td class="ipa">/ˈreɪnstɔːm/</td><td class="pos">n.</td><td class="cn">暴风雨</td></tr>
+        <tr><td class="num">68</td><td class="word">as a result</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">因此</td></tr>
+        <tr><td class="num">69</td><td class="word"><span class="star">★</span>unlucky</td><td class="ipa">/ʌnˈlʌki/</td><td class="pos">adj.</td><td class="cn">不幸的；不顺利的；不吉利的</td></tr>
+        <tr><td class="num">70</td><td class="word">Tilly</td><td class="ipa">/ˈtɪli/</td><td class="pos">n.</td><td class="cn">蒂莉</td></tr>
+        <tr><td class="num">71</td><td class="word">Phuket</td><td class="ipa">/ˌpuːˈket/</td><td class="pos">n.</td><td class="cn">普吉岛</td></tr>
+        <tr><td class="num">72</td><td class="word">Indonesia</td><td class="ipa">/ˌɪndəˈniːʒə/</td><td class="pos">n.</td><td class="cn">印度尼西亚</td></tr>
+        <tr><td class="num">73</td><td class="word">Japan</td><td class="ipa">/dʒəˈpæn/</td><td class="pos">n.</td><td class="cn">日本</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-title">🔁 二、小学已学基础词（教材 Vocabulary from Primary School · Unit 5）</div>
+  <div class="legend">教材本单元仅回溯 <b>2</b> 个小学已学词，其余均为本单元新学词</div>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>#</th><th>单词</th><th>音标（英式）</th><th>词性</th><th>释义</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="word">chore</td><td class="ipa">/tʃɔː(r)/</td><td class="pos">n.</td><td class="cn">日常事务；琐事</td></tr>
+        <tr><td class="num">2</td><td class="word">police</td><td class="ipa">/pəˈliːs/</td><td class="pos">n.</td><td class="cn">警察部门；警方</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-title">🗣️ 三、重点句型（教材 Grammar Focus 原句）</div>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>#</th><th>句型</th><th>释义</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="word">What were you doing while it was snowing heavily? — I was travelling on the train then.</td><td class="cn">大雪纷飞的时候你在做什么？——我当时正坐火车赶路。</td></tr>
+        <tr><td class="num">2</td><td class="word">What were your family doing when the typhoon hit? — My children and I were reading together.</td><td class="cn">台风来袭时你的家人在做什么？——我和孩子们正在一起看书。</td></tr>
+        <tr><td class="num">3</td><td class="word">When my neighbour called, my family were having dinner.</td><td class="cn">邻居打电话来时，我们一家人正在吃晚饭。</td></tr>
+        <tr><td class="num">4</td><td class="word">We were driving home when the strong winds started.</td><td class="cn">我们正开车回家，这时刮起了大风。</td></tr>
+        <tr><td class="num">5</td><td class="word">While we were driving home, the strong winds started.</td><td class="cn">我们开车回家的路上，大风刮了起来。</td></tr>
+        <tr><td class="num">6</td><td class="word">It was raining hard while we were driving back.</td><td class="cn">我们开车返回时，雨下得很大。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    💡 说明：本表依据 2026 秋人教版（2024 新版，人教新目标版）义务教育教科书《英语》八年级下册 Unit 5《Nature's Temper》书末「Vocabulary in Each Unit / Vocabulary from Primary School」整理，词条顺序与教材完全一致，音标采用教材标注的英式（DJ）音标。<span class="star" style="vertical-align:0;">★</span>为教材按《义务教育英语课程标准（2022年版）》加粗显示的重点词汇（共 32 个）。人名与地名（Tilly / Phuket / Indonesia / Japan）教材未标注词性，本表按 n. 标注；短语教材未给音标，用「—」表示；beat / hide / shake 等不规则动词的变化形式，以及 bad、badly 的最高级 worst 已并入释义。
+  </div>
+
+  <footer>© 2026 两英豆豆教练 · 人教版八年级下册 Unit 5 课标单词表</footer>
+<a class="back-home" href="../index.html">🏠 返回主页</a>
+</div>
+<script>
+(function(){
+  "use strict";
+  function makeToggle(btnId, cls, showText, hideText, tipOnHide){
+    var btn = document.getElementById(btnId);
+    if(!btn) return;
+    function sync(){
+      var on = document.body.classList.contains(cls);
+      btn.textContent = on ? showText : hideText;
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.title = on ? tipOnHide : '';
+    }
+    btn.addEventListener('click', function(){
+      document.body.classList.toggle(cls);
+      sync();
+    });
+    sync();
+  }
+  makeToggle('btnToggleWord', 'hide-word', '显示单词列', '隐藏单词列', '当前已隐藏单词列，点击恢复');
+  makeToggle('btnToggleCn', 'hide-cn', '显示释义列', '隐藏释义列', '当前已隐藏释义列，点击恢复');
+})();
+</script>
+</body>
+</html>

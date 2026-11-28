@@ -2,49 +2,515 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#2ebd85">
-<title>八年级下册 Unit 2 - 短文听读说写训练</title>
+<title>八年级下册 Unit 2 · Stay Healthy · 跟读 H5</title>
 <style>
+  :root{
+    --bg:#eef4f0;--card:#ffffff;--ink:#22303a;--muted:#6b7c86;
+    --red:#d4372a;--accent:#1fa873;--accent2:#2ebd85;--blue:#2f9df0;
+    --cn-bg:#f1f6fb;--cn-line:#4a90d9;--hi-en:#e9faf2;--hi-cn:#e3f2fd;--hi-cn-line:#1e88e5;
+  }
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
   body{
-    font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
-    background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);
-    min-height:100vh;
-    display:flex;justify-content:center;align-items:center;
-    padding:20px;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",Roboto,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.8;
+    padding-bottom:96px;-webkit-font-smoothing:antialiased;
   }
+  header{
+    background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;
+    padding:20px 16px 16px;text-align:center;
+    box-shadow:0 6px 20px rgba(47,157,240,.22);
+  }
+  header .badge{
+    display:inline-block;background:rgba(255,255,255,.22);border-radius:999px;
+    padding:3px 12px;font-size:11.5px;letter-spacing:.6px;margin-bottom:8px;
+  }
+  header h1{margin:0;font-size:19px;font-weight:700;letter-spacing:.4px;}
+  header p{margin:5px 0 0;font-size:12px;opacity:.94;}
+  .top-toggle{
+    margin-top:11px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:38px;padding:0 18px;border:1.5px solid rgba(255,255,255,.85);
+    background:rgba(255,255,255,.16);color:#fff;border-radius:20px;
+    font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;
+    transition:background .2s,transform .08s;touch-action:manipulation;user-select:none;
+  }
+  .top-toggle:active{transform:scale(.97);}
+  @media (hover:hover){.top-toggle:hover{background:rgba(255,255,255,.3);}}
+
+  .wrap{max-width:760px;margin:0 auto;padding:14px 12px 0;}
+  .legend{
+    display:flex;flex-wrap:wrap;gap:5px 8px;justify-content:center;
+    font-size:11.5px;color:var(--muted);margin:0 0 12px;
+  }
+  .legend span{display:inline-flex;align-items:center;gap:4px;}
+  .dot{width:9px;height:9px;border-radius:3px;display:inline-block;}
+  .dot.red{background:var(--red);}
+  .dot.blue{background:var(--cn-line);}
+
   .card{
-    width:100%;max-width:420px;
-    background:#fff;border-radius:20px;
-    box-shadow:0 10px 30px rgba(47,157,240,.12);
-    padding:52px 30px 44px;text-align:center;
+    background:var(--card);border-radius:16px;padding:15px 13px 13px;margin:0 0 14px;
+    box-shadow:0 4px 16px rgba(47,157,240,.08);border:1px solid #e8f1ee;
   }
-  .badge{
-    display:inline-block;
-    background:linear-gradient(135deg,#35d29a,#2f9df0);
-    color:#fff;border-radius:999px;
-    padding:6px 16px;font-size:13px;letter-spacing:1px;
+  .card-title{
+    font-size:13px;font-weight:700;color:var(--accent);margin:0 0 6px;
+    padding-left:10px;border-left:4px solid var(--accent2);line-height:1.5;
   }
-  h1{font-size:22px;color:#33434b;margin:20px 0 12px;}
-  .tip{font-size:16px;color:#8aa09a;letter-spacing:2px;}
-  .back{
-    display:inline-block;margin-top:32px;
-    padding:11px 28px;border-radius:12px;
-    background:#e8f7f0;color:#1fa873;
-    text-decoration:none;font-size:14px;font-weight:600;
-    transition:transform .15s ease;
-    touch-action:manipulation;
+  .en-sentence{
+    position:relative;padding:11px 12px 10px;margin:8px 0;border-radius:11px;
+    background:#fbfdfc;border:1px solid #eef3f1;font-size:16px;line-height:1.8;
+    transition:background .25s,box-shadow .25s;cursor:pointer;
   }
-  .back:active{transform:scale(.95);}
+  .en-sentence em{font-style:italic;}
+  .en-sentence.speaking{background:var(--hi-en);box-shadow:inset 0 0 0 2px var(--accent2);}
+  .word{font-weight:700;color:#16242c;}
+  .ref{color:var(--red);font-size:12.5px;font-weight:600;white-space:normal;margin:0 2px;transition:opacity .2s;}
+  body.hide-ph .ref{display:none;}
+
+  .ctl{display:inline-flex;gap:6px;margin-left:8px;vertical-align:middle;white-space:nowrap;}
+  .btn{
+    min-height:34px;padding:0 12px;border-radius:999px;border:none;
+    font-family:inherit;font-size:12.5px;font-weight:700;
+    display:inline-flex;align-items:center;justify-content:center;gap:4px;
+    cursor:pointer;transition:transform .08s,filter .2s,opacity .2s;
+    touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  }
+  .btn:active{transform:scale(.95);}
+  .btn-play{background:var(--accent2);color:#fff;}
+  .btn-pause{background:#fff;color:var(--accent);border:1.5px solid var(--accent2);}
+  .btn-pause:disabled{opacity:.38;cursor:default;}
+
+  .cn{
+    background:var(--cn-bg);border-left:4px solid var(--cn-line);border-radius:0 10px 10px 0;
+    padding:10px 12px;margin:10px 0 2px;color:#4a5a66;font-size:14.5px;
+    transition:background .25s,border-color .25s;
+  }
+  .cn.cn-speaking{background:var(--hi-cn);border-left-color:var(--hi-cn-line);color:#1b3a52;}
+
+  .hint{text-align:center;font-size:12px;color:var(--muted);margin:4px 2px 14px;line-height:1.7;}
+
+  .full-translation{
+    background:var(--card);border-radius:16px;padding:16px 15px;margin:0 0 14px;
+    box-shadow:0 4px 16px rgba(47,157,240,.08);border:1px solid #e8f1ee;
+  }
+  .full-translation h2{
+    font-size:14px;color:var(--cn-line);margin:0 0 4px;padding-left:10px;
+    border-left:4px solid var(--cn-line);font-weight:700;
+  }
+  .full-translation .sub{text-align:center;font-size:12.5px;color:#8aa09a;margin:0 0 8px;}
+  .full-translation p{margin:10px 0;color:#4a5a66;font-size:14.5px;line-height:1.85;}
+
+  .global-bar{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;
+    background:rgba(255,255,255,.97);backdrop-filter:blur(8px);
+    border-top:1px solid #e3eae6;box-shadow:0 -3px 16px rgba(30,50,40,.10);
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+    display:flex;gap:10px;align-items:center;max-width:760px;margin:0 auto;
+  }
+  .global-bar .gbtn{
+    flex:1;min-height:46px;border:none;border-radius:12px;font-family:inherit;
+    font-size:15px;font-weight:700;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    transition:transform .08s,filter .2s;touch-action:manipulation;
+  }
+  .global-bar .gbtn:active{transform:scale(.97);}
+  .gbtn-loop{background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;box-shadow:0 4px 12px rgba(47,157,240,.22);}
+  .gbtn-stop{background:#fdecec;color:var(--red);border:1.5px solid #f4b9b9;}
+  .loop-info{
+    position:absolute;top:-23px;left:50%;transform:translateX(-50%);
+    font-size:11px;color:var(--muted);background:#fff;padding:2px 10px;
+    border-radius:10px;border:1px solid #e3eae6;white-space:nowrap;
+  }
+
+  .page-footer{
+    max-width:760px;margin:16px auto 0;padding:0 12px 18px;
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+  }
+  .page-footer a{
+    flex:1 1 130px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:42px;padding:10px 14px;border-radius:14px;font-size:13.5px;font-weight:700;
+    text-decoration:none;color:var(--accent);background:#fff;border:1.5px solid var(--accent2);
+    box-shadow:0 2px 8px rgba(46,158,107,.10);transition:transform .15s;white-space:nowrap;
+  }
+  .page-footer a:active{transform:scale(.97);}
+  .copyright{text-align:center;font-size:11.5px;color:#9aaba4;padding:0 12px 4px;letter-spacing:.5px;}
+
+  @media (max-width:600px){
+    body{line-height:1.75;}
+    .en-sentence{font-size:15px;padding:10px 11px 9px;}
+    .ref{font-size:11.5px;}
+    .cn{font-size:13.5px;}
+    .full-translation p{font-size:13.5px;}
+    .btn{min-height:32px;padding:0 10px;font-size:12px;}
+    header h1{font-size:17.5px;}
+  }
+  @media (min-width:760px){
+    .en-sentence{font-size:17px;}
+    .card{padding:20px 22px;}
+    .cn{font-size:15px;}
+  }
 </style>
 </head>
 <body>
-<div class="card">
-  <span class="badge">八年级下册</span>
-  <h1>📖 Unit 2</h1>
-  <p class="tip">🔨 网页开发中...</p>
-  <a class="back" href="index.html">← 返回导航</a>
+
+<header>
+  <span class="badge">人教新目标 · 八年级下册 Unit 2</span>
+  <h1>Stay Healthy · 跟读 H5</h1>
+  <p>汕头 2027 中考口语 · 美式女声单句跟读 · 87 个课标单词</p>
+  <button class="top-toggle" id="btnTogglePh" type="button">隐藏音标注释</button>
+</header>
+
+<div class="wrap" id="content">
+
+  <div class="legend">
+    <span><i class="dot" style="background:#16242c"></i>加粗＝重点词</span>
+    <span><i class="dot red"></i>红字＝音标·词性·释义</span>
+    <span><i class="dot blue"></i>蓝框＝中文翻译</span>
+  </div>
+
+  <div class="card">
+    <div class="card-title">开场 · 点题</div>
+    <div class="en-sentence" data-spoken="Good morning, everyone!">Good morning, everyone!</div>
+    <div class="en-sentence" data-spoken="Today my topic is Stay Healthy.">Today my topic is <em>Stay Healthy</em>.</div>
+    <div class="en-sentence" data-spoken="We think about our marks every day, but we often forget to look after ourselves.">We think about our marks every day, but we often forget to look after <span class="word">ourselves</span><span class="ref"> /ˌaʊəˈselvz; ɑːˈselvz/ pron. 我们自己</span>.</div>
+    <div class="en-sentence" data-spoken="Relaxing is part of health too, on Friday my family often eat out at a small restaurant near the park.">Relaxing is part of health too — on Friday my family often <span class="word">eat out</span><span class="ref"> /ˌiːt ˈaʊt/ phr. 上馆子吃饭；在外用餐</span> at a small restaurant near the park.</div>
+    <div class="en-sentence" data-spoken="Health is not a small thing.">Health is not a small thing.</div>
+    <div class="en-sentence" data-spoken="It is the ground we stand on.">It is the ground we stand on.</div>
+    <div class="cn">各位老师、同学们，早上好！今天我演讲的题目是《保持健康》。我们每天想着分数，却常常忘了照顾自己。健康不是小事，它是我们站立的地面。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">① 生病与就医</div>
+    <div class="en-sentence" data-spoken="Last Monday I had a terrible morning.">Last Monday I had a terrible morning.</div>
+    <div class="en-sentence" data-spoken="I had a headache, a sore throat and a runny nose, and I had a bad cough too.">I had a <span class="word">headache</span><span class="ref"> /ˈhedeɪk/ n. 头痛</span>, a <span class="word">sore</span><span class="ref"> /sɔː(r)/ adj. 疼痛的；酸痛的</span> <span class="word">throat</span><span class="ref"> /θrəʊt/ n. 喉咙</span> and a <span class="word">runny</span><span class="ref"> /ˈrʌni/ adj. 流鼻涕的；流眼泪的</span> nose, and I had a bad <span class="word">cough</span><span class="ref"> /kɒf/ n. &amp; v. 咳嗽</span> too.</div>
+    <div class="en-sentence" data-spoken="My mother took me to the clinic.">My mother took me to the clinic.</div>
+    <div class="en-sentence" data-spoken="&quot;Please take a seat here,&quot; the nurse said kindly, and she helped me take my temperature.">"Please <span class="word">take a seat</span><span class="ref"> /ˌteɪk ə ˈsiːt/ phr. 坐下</span> here," the nurse said kindly, and she helped me <span class="word">take my temperature</span><span class="ref"> /ˌteɪk sʌmbədiz ˈtemprətʃə(r)/ phr. 给某人量体温</span>.</div>
+    <div class="en-sentence" data-spoken="It was 38.5 degrees, so I had a fever.">It was 38.5 degrees, so I had a <span class="word">fever</span><span class="ref"> /ˈfiːvə(r)/ n. 发烧</span>.</div>
+    <div class="en-sentence" data-spoken="The doctor asked me to open my mouth wide.">The doctor asked me to open my mouth wide.</div>
+    <div class="en-sentence" data-spoken="Then he touched my stomach gently and asked, &quot;Does it hurt here?&quot;">Then he touched my <span class="word">stomach</span><span class="ref"> /ˈstʌmək/ n. 胃；腹部</span> gently and asked, "Does it hurt here?"</div>
+    <div class="en-sentence" data-spoken="&quot;You have the flu,&quot; he said.">"You have the <span class="word">flu</span><span class="ref"> /fluː/ n. 流行性感冒</span>," he said.</div>
+    <div class="en-sentence" data-spoken="&quot;Your illness is not serious, but you must rest for two days.&quot;">"Your <span class="word">illness</span><span class="ref"> /ˈɪlnəs/ n. 疾病</span> is not serious, but you must rest for two days."</div>
+    <div class="en-sentence" data-spoken="He wrote a short description of my problem and gave me some medicine.">He wrote a short <span class="word">description</span><span class="ref"> /dɪˈskrɪpʃn/ n. 描写；形容</span> of my problem and gave me some <span class="word">medicine</span><span class="ref"> /ˈmedsn/ n. 药；医学</span>.</div>
+    <div class="en-sentence" data-spoken="He also told me to wear a mask in class, so the virus would not reach my friends.">He also told me to wear a <span class="word">mask</span><span class="ref"> /mɑːsk/ n. 口罩</span> in class, so the <span class="word">virus</span><span class="ref"> /ˈvaɪrəs/ n. 病毒</span> would not reach my friends.</div>
+    <div class="en-sentence" data-spoken="Two months ago I had a toothache that kept me awake all night.">Two months ago I had a <span class="word">toothache</span><span class="ref"> /ˈtuːθeɪk/ n. 牙痛</span> that kept me awake all night.</div>
+    <div class="en-sentence" data-spoken="The dentist took an X-ray and found a small hole in one tooth.">The <span class="word">dentist</span><span class="ref"> /ˈdentɪst/ n. 牙科医生</span> took an <span class="word">X-ray</span><span class="ref"> /ˈeksreɪ/ n. X 射线检查；X 射线</span> and found a small hole in one tooth.</div>
+    <div class="en-sentence" data-spoken="&quot;You must be more careful,&quot; she said with a smile.">"You must be more careful," she said with a smile.</div>
+    <div class="en-sentence" data-spoken="&quot;Brush your teeth twice a day, and do not eat sweets before bed.&quot;">"Brush your teeth twice a day, and do not eat sweets before bed."</div>
+    <div class="en-sentence" data-spoken="From that day I brush my teeth slowly and well.">From that day I brush my teeth slowly and well.</div>
+    <div class="cn">上周一我过得糟透了。我头痛、喉咙痛、流鼻涕，还咳得厉害。妈妈带我去了诊所。“请坐。”护士温和地说，并帮我量了体温。38.5 度，我发烧了。医生让我把嘴张大，然后轻轻按了按我的肚子，问：“这里疼吗？”“你得了流感，”他说，“病不重，但必须休息两天。”他把我的病情简单写了下来，给了我一些药。他还让我上课戴口罩，免得病毒传给同学。两个月前我牙疼得整夜睡不着。牙医拍了 X 光片，发现一颗牙上有个小洞。“你得更小心才行。”她笑着说，“每天刷两次牙，睡前别吃甜食。”从那天起，我刷牙又慢又认真。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">② 小痛与流鼻血</div>
+    <div class="en-sentence" data-spoken="Some pains come and go.">Some pains come and go.</div>
+    <div class="en-sentence" data-spoken="A stomachache after a big lunch, a backache after sitting too long, every ache is a message from your body.">A <span class="word">stomachache</span><span class="ref"> /ˈstʌməkeɪk/ n. 胃痛；肚子疼（= stomach ache）</span> after a big lunch, a <span class="word">backache</span><span class="ref"> /ˈbækeɪk/ n. 背痛；腰痛</span> after sitting too long — every <span class="word">ache</span><span class="ref"> /eɪk/ n. &amp; v. 疼痛</span> is a message from your body.</div>
+    <div class="en-sentence" data-spoken="Pain is never a sign of weakness; it is a call for help."><span class="word">Pain</span><span class="ref"> /peɪn/ n. 疼痛；痛苦</span> is never a sign of weakness; it is a call for help.</div>
+    <div class="en-sentence" data-spoken="Many old people suffer quietly.">Many old people <span class="word">suffer</span><span class="ref"> /ˈsʌfə(r)/ v. 受苦；遭受</span> quietly.</div>
+    <div class="en-sentence" data-spoken="My grandpa suffers from a bad back, and he never complains.">My grandpa <span class="word">suffers from</span><span class="ref"> /ˈsʌfə(r) frəm/ phr. 受苦；受折磨</span> a bad back, and he never complains.</div>
+    <div class="en-sentence" data-spoken="&quot;Be patient,&quot; he tells me.">"Be <span class="word">patient</span><span class="ref"> /ˈpeɪʃnt/ n. &amp; adj. 病人；有耐心的</span>," he tells me.</div>
+    <div class="en-sentence" data-spoken="&quot;The body heals slowly.&quot;">"The body heals slowly."</div>
+    <div class="en-sentence" data-spoken="A nosebleed looks scary, but it is easy to stop.">A <span class="word">nosebleed</span><span class="ref"> /ˈnəʊzbliːd/ n. 鼻出血</span> looks scary, but it is easy to stop.</div>
+    <div class="en-sentence" data-spoken="Sit up, press the soft part of your nose and wait for five minutes.">Sit up, <span class="word">press</span><span class="ref"> /pres/ v. 压；按</span> the soft part of your nose and wait for five minutes.</div>
+    <div class="en-sentence" data-spoken="Do not put your head back, and do not run to the washroom.">Do not put your head back, and do not run to the washroom.</div>
+    <div class="cn">有些疼来了又走。大吃一顿后的胃疼，坐太久的背疼——每一种疼痛都是身体发来的消息。很多老人默默忍着。我爷爷背不好，却从不抱怨。“要有耐心，”他对我说，“身体恢复得慢。”流鼻血看着吓人，其实很容易止住。坐直，捏住鼻子柔软的部分，等五分钟。别把头往后仰，也别跑向洗手间。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">③ 厨房里的火</div>
+    <div class="en-sentence" data-spoken="Many problems start in the kitchen.">Many problems start in the kitchen.</div>
+    <div class="en-sentence" data-spoken="A sharp knife can cut your finger, and a small injury can happen in a second.">A sharp <span class="word">knife</span><span class="ref"> /naɪf/ n. 刀（复数 knives /naɪvz/）</span> can cut your finger, and a small <span class="word">injury</span><span class="ref"> /ˈɪndʒəri/ n. 伤害；损伤</span> can happen in a second.</div>
+    <div class="en-sentence" data-spoken="To avoid it, wash the knife and put it away at once.">To <span class="word">avoid</span><span class="ref"> /əˈvɔɪd/ v. 避免；防止</span> it, wash the knife and put it away at once.</div>
+    <div class="en-sentence" data-spoken="Safety comes first, so never be careless with hot water or a hot pan."><span class="word">Safety</span><span class="ref"> /ˈseɪfti/ n. 安全；安全处所</span> comes first, so never be <span class="word">careless</span><span class="ref"> /ˈkeələs/ adj. 不小心的；粗心的</span> with hot water or a hot pan.</div>
+    <div class="en-sentence" data-spoken="Last month I fell off my bike, and my knee was bruised for a week.">Last month I fell off my bike, and my knee was <span class="word">bruised</span><span class="ref"> /bruːzd/ adj. 受了瘀伤的</span> for a week.</div>
+    <div class="en-sentence" data-spoken="Fire is another danger.">Fire is another danger.</div>
+    <div class="en-sentence" data-spoken="One evening my neighbour Nancy was frying fish for dinner.">One evening my neighbour <span class="word">Nancy</span><span class="ref"> /ˈnænsi/ n. 南希</span> was <span class="word">frying</span><span class="ref"> /fraɪ/ v. 油炸；油煎；油炒</span> fish for dinner.</div>
+    <div class="en-sentence" data-spoken="She turned on the stove and poured oil into the pan.">She <span class="word">turned on</span><span class="ref"> /ˌtɜːn ˈɒn/ phr. 接通（电流、煤气、水等）；打开</span> the <span class="word">stove</span><span class="ref"> /stəʊv/ n. 厨房灶具；炉子</span> and poured oil into the pan.</div>
+    <div class="en-sentence" data-spoken="Then the phone rang, and she walked away.">Then the phone rang, and she walked away.</div>
+    <div class="en-sentence" data-spoken="In less than a minute the pan was on fire.">In less than a minute the pan was <span class="word">on fire</span><span class="ref"> /ˌɒn ˈfaɪə(r)/ phr. 着火；起火</span>.</div>
+    <div class="en-sentence" data-spoken="Never let hot oil catch fire: it happens faster than you think.">Never let hot oil <span class="word">catch fire</span><span class="ref"> /ˌkætʃ ˈfaɪə(r)/ phr. 着火</span>: it happens faster than you think.</div>
+    <div class="en-sentence" data-spoken="Smoke filled the kitchen, and tall flames climbed the wall."><span class="word">Smoke</span><span class="ref"> /sməʊk/ n. &amp; v. 烟；吸烟；冒烟</span> filled the kitchen, and tall <span class="word">flames</span><span class="ref"> /fleɪm/ n. 火焰</span> climbed the wall.</div>
+    <div class="en-sentence" data-spoken="Smoke can hit your lungs in seconds, so stay low.">Smoke can <span class="word">hit</span><span class="ref"> /hɪt/ v. &amp; n. 碰撞；击；打；击；击中（过去式与过去分词 hit）</span> your lungs in seconds, so stay low.</div>
+    <div class="en-sentence" data-spoken="Panic helps nobody at a moment like that."><span class="word">Panic</span><span class="ref"> /ˈpænɪk/ n. 惊恐；恐慌</span> helps nobody at a moment like that.</div>
+    <div class="en-sentence" data-spoken="Her son Jeff was about to run in, but he stopped short at the door.">Her son <span class="word">Jeff</span><span class="ref"> /dʒef/ n. 杰夫</span> was <span class="word">about to</span><span class="ref"> /bi əˈbaʊt tə/ phr. 即将；正要（做某事）</span> run in, but he <span class="word">stopped short</span><span class="ref"> /ˌstɒp ˈʃɔːt/ phr. 突然停住</span> at the door.</div>
+    <div class="en-sentence" data-spoken="&quot;Do not throw water on it!&quot;">"Do not <span class="word">throw</span><span class="ref"> /θrəʊ/ v. &amp; n. 猛动（身体部位）；扔；抛；扔；投（球）（过去式 threw /θruː/，过去分词 thrown /θrəʊn/）</span> water on it!"</div>
+    <div class="en-sentence" data-spoken="he shouted.">he shouted.</div>
+    <div class="en-sentence" data-spoken="A lid can stop the fire from spreading, but water makes an oil fire worse.">A lid can <span class="word">stop the fire from spreading</span><span class="ref"> /ˈstɒp frəm ˈduːɪŋ/ phr. 防止……；阻止……</span>, but water makes an oil fire worse.</div>
+    <div class="en-sentence" data-spoken="No way should you try it."><span class="word">No way</span><span class="ref"> /ˌnəʊ ˈweɪ/ phr. 不可能；没门</span> should you try it.</div>
+    <div class="en-sentence" data-spoken="Luckily, his father Cooper was at home."><span class="word">Luckily</span><span class="ref"> /ˈlʌkɪli/ adv. 幸运地</span>, his father <span class="word">Cooper</span><span class="ref"> /ˈkuːpə(r)/ n. 库珀</span> was at home.</div>
+    <div class="en-sentence" data-spoken="He was quick and calm.">He was quick and calm.</div>
+    <div class="en-sentence" data-spoken="He turned off the gas, put a lid onto the pan and carried it outside.">He turned off the <span class="word">gas</span><span class="ref"> /ɡæs/ n. 气体；燃气</span>, put a lid <span class="word">onto</span><span class="ref"> /ˈɒntu;ˈɒntə/ prep. 向；朝</span> the pan and carried it outside.</div>
+    <div class="en-sentence" data-spoken="Then he opened every window to clear the smoke.">Then he opened every window to clear the smoke.</div>
+    <div class="en-sentence" data-spoken="Every floor of our building has a fire extinguisher near the stairs.">Every floor of our building has a fire <span class="word">extinguisher</span><span class="ref"> /ɪkˈstɪŋɡwɪʃə(r)/ n. 灭火器</span> near the stairs.</div>
+    <div class="en-sentence" data-spoken="Our school teaches first aid every term, and that lesson helped the whole family.">Our school teaches <span class="word">first aid</span><span class="ref"> /ˌfɜːst ˈeɪd/ n. 急救</span> every term, and that lesson helped the whole family.</div>
+    <div class="cn">很多事故都从厨房开始。一把锋利的刀能割破手指，一处小伤一秒钟就能发生。要避免它，用完刀立刻洗净收好。安全第一，用热水、端热锅时千万别大意。火是另一种危险。一天傍晚，我的邻居南希在煎鱼当晚饭。她打开炉子，往锅里倒油。这时电话响了，她走开了。不到一分钟，锅就着了火。别让热油着火：它比你想象的快得多。烟充满了厨房，高高的火苗顺着墙往上爬。那种时刻，慌乱帮不了任何人。她的儿子杰夫正要冲进去，却在门口猛地停住。“别往上面泼水！”他喊道。盖上锅盖能阻止火势蔓延，而水只会让油火更糟。千万别试。幸运的是，他爸爸库珀在家。他动作快又冷静。他关掉煤气，把锅盖扣在锅上，端到屋外。然后打开所有窗户把烟放出去。我们学校每学期都教急救，那节课救了这一家人。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">④ 烧伤急救与急救包</div>
+    <div class="en-sentence" data-spoken="If your sleeve ever starts to burn, do not run.">If your sleeve ever starts to burn, do not run.</div>
+    <div class="en-sentence" data-spoken="Stop, drop and roll on the floor.">Stop, drop and <span class="word">roll</span><span class="ref"> /rəʊl/ v. （使）翻滚；滚动</span> on the floor.</div>
+    <div class="en-sentence" data-spoken="Running only makes the burn worse.">Running only makes the burn worse.</div>
+    <div class="en-sentence" data-spoken="If you burn your hand, hold it under cold water for ten minutes.">If you <span class="word">burn</span><span class="ref"> /bɜːn/ v. &amp; n. 燃烧；着火；烧伤（过去式与过去分词 burnt /bɜːnt/）</span> your hand, hold it under cold water for ten minutes.</div>
+    <div class="en-sentence" data-spoken="If a cut starts to bleed, press it with a clean cloth.">If a cut starts to <span class="word">bleed</span><span class="ref"> /bliːd/ v. 流血；出血（过去式与过去分词 bled /bled/）</span>, press it with a clean cloth.</div>
+    <div class="en-sentence" data-spoken="If a friend falls and is badly hurt, shout for aid at once.">If a friend falls and is <span class="word">badly</span><span class="ref"> /ˈbædli/ adv. 严重地（比较级 worse /wɜːs/，最高级 worst /wɜːst/）</span> hurt, shout for <span class="word">aid</span><span class="ref"> /eɪd/ n. &amp; v. 帮助；援助</span> at once.</div>
+    <div class="en-sentence" data-spoken="My friend Ben keeps a small box of plasters in his bag.">My friend <span class="word">Ben</span><span class="ref"> /ben/ n. 本</span> keeps a small box of plasters in his bag.</div>
+    <div class="en-sentence" data-spoken="My classmate Allen is allergic to peanuts.">My classmate <span class="word">Allen</span><span class="ref"> /ˈælən/ n. 艾伦</span> is <span class="word">allergic</span><span class="ref"> /əˈlɜːdʒɪk/ adj. 过敏的</span> to <span class="word">peanuts</span><span class="ref"> /ˈpiːnʌt/ n. 花生</span>.</div>
+    <div class="en-sentence" data-spoken="Once he ate a biscuit with peanut oil in it, and his face turned red.">Once he ate a biscuit with peanut oil in it, and his face turned red.</div>
+    <div class="en-sentence" data-spoken="He waited nervously while the teacher called his mother.">He waited <span class="word">nervously</span><span class="ref"> /ˈnɜːvəsli/ adv. 紧张不安地</span> while the teacher called his mother.</div>
+    <div class="en-sentence" data-spoken="&quot;Do I have to take a pill?&quot;">"Do I have to take a <span class="word">pill</span><span class="ref"> /pɪl/ n. 药丸；药片</span>?"</div>
+    <div class="en-sentence" data-spoken="he asked.">he asked.</div>
+    <div class="en-sentence" data-spoken="Now he reads every food label before he eats.">Now he reads every food label before he eats.</div>
+    <div class="cn">如果你的袖子着了火，别跑。停下来，趴下，在地上打滚。跑只会让烧伤更严重。如果烫伤了手，放在冷水下冲十分钟。如果伤口开始流血，用干净的布压住。如果同学被球打中喘不上气，立刻呼救。我的同学艾伦对花生过敏。有一次他吃了一块含花生油的饼干，脸都红了。老师给他妈妈打电话时，他紧张地等着。“我必须吃药吗？”他问。现在他吃东西前都要看标签。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⑤ 安全测验与好习惯</div>
+    <div class="en-sentence" data-spoken="Last week our teacher Kelly gave us a short test about safety.">Last week our teacher <span class="word">Kelly</span><span class="ref"> /ˈkeli/ n. 凯莉</span> gave us a short <span class="word">test</span><span class="ref"> /test/ n. &amp; v. 检查；测验</span> about safety.</div>
+    <div class="en-sentence" data-spoken="James, the tallest boy in our class, got every answer right."><span class="word">James</span><span class="ref"> /dʒeɪmz/ n. 詹姆斯</span>, the tallest boy in our class, got every answer right.</div>
+    <div class="en-sentence" data-spoken="He said the questions were easy because he had read the notice on the wall.">He said the questions were easy because he had read the notice on the wall.</div>
+    <div class="en-sentence" data-spoken="What&#x27;s more, he showed the notice to his little sister that evening."><span class="word">What's more</span><span class="ref"> /ˌwɒts ˈmɔː(r)/ phr. 更为重要的是</span>, he showed the notice to his little sister that evening.</div>
+    <div class="en-sentence" data-spoken="A clean environment keeps us well, and good habits do too.">A clean <span class="word">environment</span><span class="ref"> /ɪnˈvaɪrənmənt/ n. 环境</span> keeps us well, and good habits do too.</div>
+    <div class="en-sentence" data-spoken="Do not look at your phone in the dark: the brightness of the screen hurts your eyes.">Do not look at your phone in the dark: the <span class="word">brightness</span><span class="ref"> /ˈbraɪtnəs/ n. 亮度</span> of the screen hurts your eyes.</div>
+    <div class="en-sentence" data-spoken="Too much sugar does harm to your teeth, and smoking is harmful to everyone around you.">Too much sugar does <span class="word">harm</span><span class="ref"> /hɑːm/ n. &amp; v. 伤害；损害</span> to your teeth, and smoking is <span class="word">harmful</span><span class="ref"> /ˈhɑːmfl/ adj. 有害的</span> to everyone around you.</div>
+    <div class="en-sentence" data-spoken="Keep the stairs clear, and cross the road only at the lights.">Keep the stairs <span class="word">clear</span><span class="ref"> /klɪə(r)/ adj. &amp; v. 清晰的；清楚的；清理</span>, and <span class="word">cross</span><span class="ref"> /krɒs/ v. 穿越；横过；交叉</span> the road only at the lights.</div>
+    <div class="en-sentence" data-spoken="An electric shock can stop your heart, so never touch a broken wire.">An electric <span class="word">shock</span><span class="ref"> /ʃɒk/ n. &amp; v. 震惊；令人震惊的事；使震惊；使惊愕</span> can stop your heart, so never touch a broken wire.</div>
+    <div class="en-sentence" data-spoken="Keep medicine under a tight cap and out of small hands.">Keep medicine under a <span class="word">tight</span><span class="ref"> /taɪt/ adj. 憋气的；紧的；牢固的</span> cap and out of small hands.</div>
+    <div class="en-sentence" data-spoken="Check the smoke alarm every month, and take a quick shower after sports."><span class="word">Check</span><span class="ref"> /tʃek/ v. &amp; n. 检查；查明；检查；调查</span> the smoke alarm every month, and take a <span class="word">quick</span><span class="ref"> /kwɪk/ adj. &amp; adv. 快的；迅速的；迅速地；快速地</span> shower after sports.</div>
+    <div class="cn">上周凯利老师给我们做了一次安全小测。班上最高的男生詹姆斯全对。他说题目不难，因为他读过墙上的通知。更重要的是，那天晚上他还把通知讲给了妹妹听。好习惯让我们保持健康。别在暗处看手机：屏幕的亮度会伤眼睛。糖吃太多对牙齿有害，吸烟对身边的人都有害。楼梯要保持通畅，过马路只在有灯的地方。触电可能让心脏停跳，所以千万别碰断了的电线。药瓶要拧紧盖子，放在小孩拿不到的地方。每月检查一次烟雾报警器，运动后冲个快澡。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">两个男孩的教训</div>
+    <div class="en-sentence" data-spoken="Two boys in Grade Eight hurt themselves last month while playing near a fire.">Two boys in Grade Eight hurt <span class="word">themselves</span><span class="ref"> /ðəmˈselvz/ pron. 他（或她、它）们自己</span> last month while playing near a fire.</div>
+    <div class="en-sentence" data-spoken="Sadly, they did not know how fast a small flame can grow."><span class="word">Sadly</span><span class="ref"> /ˈsædli/ adv. 伤心地；令人遗憾</span>, they did not know how fast a small flame can grow.</div>
+    <div class="en-sentence" data-spoken="From now on I will keep a first-aid box in my bag."><span class="word">From now on</span><span class="ref"> /frəm ˈnaʊ ɒn/ phr. 从现在起</span> I will keep a first-aid box in my bag.</div>
+    <div class="en-sentence" data-spoken="Tonight I will go to bed before ten, and tomorrow I will tell our class this story."><span class="word">Tonight</span><span class="ref"> /təˈnaɪt/ adv. &amp; n. 在今晚；今夜；今晚</span> I will go to bed before ten, and tomorrow I will tell our class this story.</div>
+    <div class="en-sentence" data-spoken="The two boys are much better now: they play happily in the playground again, and they never touch a match.">The two boys are much better now: they play <span class="word">happily</span><span class="ref"> /ˈhæpɪli/ adv. 快乐地；高兴地</span> in the playground again, and they never touch a match.</div>
+    <div class="cn">上个月八年级有两个男生在火堆边玩受了伤。可惜的是，他们不知道一小簇火苗能长得多快。今晚我十点前就睡，明天我要把这个故事讲给全班听。那两个孩子现在好多了：又在操场上开心地玩，只是再也不碰火柴了。</div>
+  </div>
+
+  <p class="hint">点句子或【播放】跟读单句，点【暂停】停在当前句；红色小字只作注释，不会被朗读。</p>
+
+  <div class="full-translation" id="fullTranslation">
+    <h2>整篇中文翻译</h2>
+    <p class="sub">《保持健康 · 会照顾自己，才会救人》</p>
+    <p>各位老师、同学们，早上好！今天我演讲的题目是《保持健康》。我们每天想着分数，却常常忘了照顾自己。健康不是小事，它是我们站立的地面。</p>
+    <p>上周一我过得糟透了。我头痛、喉咙痛、流鼻涕，还咳得厉害。妈妈带我去了诊所。“请坐。”护士温和地说，并帮我量了体温。38.5 度，我发烧了。</p>
+    <p>医生让我把嘴张大，然后轻轻按了按我的肚子，问：“这里疼吗？”“你得了流感，”他说，“病不重，但必须休息两天。”他把我的病情简单写了下来，给了我一些药。他还让我上课戴口罩，免得病毒传给同学。</p>
+    <p>两个月前我牙疼得整夜睡不着。牙医拍了 X 光片，发现一颗牙上有个小洞。“你得更小心才行。”她笑着说，“每天刷两次牙，睡前别吃甜食。”从那天起，我刷牙又慢又认真。</p>
+    <p>有些疼来了又走。大吃一顿后的胃疼，坐太久的背疼——每一种疼痛都是身体发来的消息。很多老人默默忍着。我爷爷背不好，却从不抱怨。“要有耐心，”他对我说，“身体恢复得慢。”</p>
+    <p>流鼻血看着吓人，其实很容易止住。坐直，捏住鼻子柔软的部分，等五分钟。别把头往后仰，也别跑向洗手间。</p>
+    <p>很多事故都从厨房开始。一把锋利的刀能割破手指，一处小伤一秒钟就能发生。要避免它，用完刀立刻洗净收好。安全第一，用热水、端热锅时千万别大意。</p>
+    <p>火是另一种危险。一天傍晚，我的邻居南希在煎鱼当晚饭。她打开炉子，往锅里倒油。这时电话响了，她走开了。不到一分钟，锅就着了火。别让热油着火：它比你想象的快得多。</p>
+    <p>烟充满了厨房，高高的火苗顺着墙往上爬。那种时刻，慌乱帮不了任何人。她的儿子杰夫正要冲进去，却在门口猛地停住。“别往上面泼水！”他喊道。盖上锅盖能阻止火势蔓延，而水只会让油火更糟。千万别试。</p>
+    <p>幸运的是，他爸爸库珀在家。他动作快又冷静。他关掉煤气，把锅盖扣在锅上，端到屋外。然后打开所有窗户把烟放出去。我们学校每学期都教急救，那节课救了这一家人。</p>
+    <p>如果你的袖子着了火，别跑。停下来，趴下，在地上打滚。跑只会让烧伤更严重。如果烫伤了手，放在冷水下冲十分钟。如果伤口开始流血，用干净的布压住。如果同学被球打中喘不上气，立刻呼救。</p>
+    <p>我的同学艾伦对花生过敏。有一次他吃了一块含花生油的饼干，脸都红了。老师给他妈妈打电话时，他紧张地等着。“我必须吃药吗？”他问。现在他吃东西前都要看标签。</p>
+    <p>上周凯利老师给我们做了一次安全小测。班上最高的男生詹姆斯全对。他说题目不难，因为他读过墙上的通知。更重要的是，那天晚上他还把通知讲给了妹妹听。</p>
+    <p>好习惯让我们保持健康。别在暗处看手机：屏幕的亮度会伤眼睛。糖吃太多对牙齿有害，吸烟对身边的人都有害。楼梯要保持通畅，过马路只在有灯的地方。</p>
+    <p>触电可能让心脏停跳，所以千万别碰断了的电线。药瓶要拧紧盖子，放在小孩拿不到的地方。每月检查一次烟雾报警器，运动后冲个快澡。</p>
+    <p>上个月八年级有两个男生在火堆边玩受了伤。可惜的是，他们不知道一小簇火苗能长得多快。今晚我十点前就睡，明天我要把这个故事讲给全班听。那两个孩子现在好多了：又在操场上开心地玩，只是再也不碰火柴了。</p>
+  </div>
+
 </div>
+
+<div class="global-bar">
+  <span class="loop-info" id="loopInfo">未播放</span>
+  <button class="gbtn gbtn-loop" id="btnLoop" type="button">▶ 全文循环播放</button>
+  <button class="gbtn gbtn-stop" id="btnStop" type="button">■ 停止全部朗读</button>
+</div>
+
+<nav class="page-footer" aria-label="页面导航">
+  <a href="index.html" class="home">🏠 返回主页</a>
+  <a href="8b-unit2-grammar.html" class="grammar">📖 语法解读</a>
+  <a href="8b-unit2-oral-test.html" class="oral">🎤 口语测评</a>
+  <a href="8b-unit2-spelling.html" class="spelling">✏️ 拼写练习</a>
+</nav>
+<div class="copyright">© 2026 两英豆豆教练 · 汕头 2027 中考口语演讲训练</div>
+
+<script>
+(function(){
+  "use strict";
+  var synth = window.speechSynthesis;
+  var MAX_LOOP = 10;
+  var sentences = Array.prototype.slice.call(document.querySelectorAll('.en-sentence'));
+  var loopInfo = document.getElementById('loopInfo');
+  var mode = 'idle', currentIdx = -1, paused = false, token = 0, loopCount = 0, voiceCache = null;
+
+  /* 每句末尾挂【播放】【暂停】 */
+  sentences.forEach(function(el, i){
+    var ctl = document.createElement('span');
+    ctl.className = 'ctl';
+    var bPlay = document.createElement('button');
+    bPlay.type = 'button'; bPlay.className = 'btn btn-play'; bPlay.textContent = '▶ 播放';
+    var bPause = document.createElement('button');
+    bPause.type = 'button'; bPause.className = 'btn btn-pause'; bPause.textContent = '⏸ 暂停'; bPause.disabled = true;
+    bPlay.setAttribute('aria-label', '播放第 ' + (i+1) + ' 句');
+    bPause.setAttribute('aria-label', '暂停第 ' + (i+1) + ' 句');
+    ctl.appendChild(bPlay); ctl.appendChild(bPause);
+    el.appendChild(ctl);
+    bPlay.addEventListener('click', function(e){ e.stopPropagation(); e.preventDefault(); playSingle(i); });
+    bPause.addEventListener('click', function(e){ e.stopPropagation(); e.preventDefault(); pauseAt(i); });
+    el.addEventListener('click', function(e){
+      if(e.target && e.target.closest && e.target.closest('.ctl')) return;
+      playSingle(i);
+    });
+  });
+
+  function pickVoice(){
+    if(!synth) return null;
+    if(voiceCache) return voiceCache;
+    var vs = synth.getVoices() || [];
+    if(!vs.length) return null;
+    var us = vs.filter(function(v){ return /^en[-_]us/i.test(v.lang || ''); });
+    var pool = us.length ? us : vs.filter(function(v){ return /^en/i.test(v.lang || ''); });
+    if(!pool.length) return null;
+    var female = /(female|samantha|zira|aria|jenny|michelle|ava|allison|susan|karen|tessa|victoria|google us english)/i;
+    var pick = null, k;
+    for(k = 0; k < pool.length; k++){
+      if(female.test(pool[k].name || '')){ pick = pool[k]; break; }
+    }
+    if(!pick) pick = pool[0];
+    voiceCache = pick;
+    return pick;
+  }
+
+  function clearHighlight(){
+    sentences.forEach(function(s){ s.classList.remove('speaking'); });
+    document.querySelectorAll('.cn').forEach(function(c){ c.classList.remove('cn-speaking'); });
+  }
+  function highlight(i){
+    clearHighlight();
+    var s = sentences[i];
+    if(!s) return;
+    s.classList.add('speaking');
+    var card = s.closest('.card');
+    if(card){
+      var cn = card.querySelector('.cn');
+      if(cn) cn.classList.add('cn-speaking');
+    }
+    if(s.scrollIntoView){
+      s.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+  }
+  function refresh(){
+    var btnLoopEl = document.getElementById('btnLoop');
+    if(btnLoopEl){
+      btnLoopEl.textContent = (mode === 'all')
+        ? (paused ? '▶ 继续循环' : '⏸ 暂停循环')
+        : '▶ 全文循环播放';
+    }
+    sentences.forEach(function(el, i){
+      var cur = (mode !== 'idle' && i === currentIdx);
+      var bp = el.querySelector('.btn-pause');
+      var bl = el.querySelector('.btn-play');
+      if(bp) bp.disabled = !(cur && !paused);
+      if(bl) bl.textContent = (cur && paused) ? '▶ 继续' : '▶ 播放';
+    });
+  }
+  function finish(){
+    mode = 'idle'; currentIdx = -1; paused = false;
+    clearHighlight(); refresh();
+  }
+  function speak(index, nextMode){
+    if(!synth){ alert('当前浏览器不支持语音朗读，请改用 Chrome / Edge / Safari 打开。'); return; }
+    synth.cancel();
+    var myToken = ++token;
+    currentIdx = index; mode = nextMode; paused = false;
+    var el = sentences[index];
+    var text = el.getAttribute('data-spoken') || el.textContent;
+    highlight(index); refresh();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = 0.9;
+    u.pitch = 1.02;
+    u.volume = 1;
+    var v = pickVoice();
+    if(v) u.voice = v;
+    u.onend = function(){
+      if(myToken !== token) return;
+      if(mode === 'all') advanceAll(); else finish();
+    };
+    u.onerror = function(){ if(myToken !== token) return; finish(); };
+    var wasActive = !!synth.speaking;
+    function fire(){
+      if(myToken !== token) return;
+      try { synth.speak(u); } catch(err){ finish(); }
+    }
+    /* 空闲时立即朗读（保留 iOS 的用户手势授权）；从上一句切过来才延迟，规避 Chrome 丢音 */
+    if(wasActive){ setTimeout(fire, 40); } else { fire(); }
+  }
+  function advanceAll(){
+    if(mode !== 'all') return;
+    var next = currentIdx + 1;
+    if(next < sentences.length){ speak(next, 'all'); return; }
+    loopCount++;
+    if(loopCount < MAX_LOOP){
+      loopInfo.textContent = '第 ' + (loopCount + 1) + ' / ' + MAX_LOOP + ' 轮';
+      speak(0, 'all');
+    } else {
+      loopInfo.textContent = '已完成 ' + MAX_LOOP + ' 轮';
+      finish();
+    }
+  }
+  function playSingle(i){
+    if(mode !== 'idle' && currentIdx === i && paused){
+      if(synth) synth.resume();
+      paused = false; refresh(); return;
+    }
+    loopCount = 0;
+    loopInfo.textContent = '单句跟读';
+    speak(i, 'single');
+  }
+  function pauseAt(i){
+    if(mode === 'idle' || currentIdx !== i || paused) return;
+    if(synth && synth.speaking && !synth.paused){
+      synth.pause(); paused = true;
+      if(mode === 'all') loopInfo.textContent = '已暂停';
+      refresh();
+    }
+  }
+  function stopAll(){
+    if(synth) synth.cancel();
+    token++; loopCount = 0;
+    loopInfo.textContent = '已停止';
+    finish();
+  }
+
+  var btnLoop = document.getElementById('btnLoop');
+  var btnStop = document.getElementById('btnStop');
+  btnLoop.addEventListener('click', function(){
+    if(mode === 'all' && !paused){
+      if(synth && synth.speaking && !synth.paused){ synth.pause(); paused = true; loopInfo.textContent = '已暂停'; refresh(); }
+      return;
+    }
+    if(mode === 'all' && paused){
+      if(synth) synth.resume();
+      paused = false; refresh();
+      loopInfo.textContent = '第 ' + (loopCount + 1) + ' / ' + MAX_LOOP + ' 轮';
+      return;
+    }
+    loopCount = 0;
+    loopInfo.textContent = '第 1 / ' + MAX_LOOP + ' 轮';
+    speak(0, 'all');
+  });
+  btnStop.addEventListener('click', stopAll);
+
+  var btnTogglePh = document.getElementById('btnTogglePh');
+  function syncLabel(){
+    btnTogglePh.textContent = document.body.classList.contains('hide-ph') ? '显示音标注释' : '隐藏音标注释';
+  }
+  btnTogglePh.addEventListener('click', function(){
+    document.body.classList.toggle('hide-ph');
+    syncLabel();
+  });
+  syncLabel();
+
+  if(synth && typeof synth.onvoiceschanged !== 'undefined'){
+    synth.onvoiceschanged = function(){ voiceCache = null; };
+  }
+})();
+</script>
 </body>
 </html>

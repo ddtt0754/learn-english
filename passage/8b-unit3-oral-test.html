@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>八年级下册 Unit 3 口语测评 · Growing Up</title>
+<style>
+:root{
+  --blue:#2e9e6b;
+  --blue2:#3bb98a;
+  --blue-d:#1f7d56;
+  --bg:#eef4f0;
+  --card:#ffffff;
+  --line:#e3ede9;
+  --ink:#22303a;
+  --sub:#6b7c86;
+  --radius:16px;
+  --shadow:0 6px 20px rgba(46,158,107,.10);
+  --brand:linear-gradient(135deg,#2e9e6b,#3bb98a);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+  background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.7;
+  -webkit-tap-highlight-color:transparent;
+}
+.container{max-width:780px;width:100%;margin:0 auto;padding:0 16px 70px}
+
+/* 页头 */
+.hero{position:relative;overflow:hidden;background:var(--brand);color:#fff;
+  border-radius:0 0 22px 22px;padding:26px 20px 20px;box-shadow:0 8px 22px rgba(46,158,107,.25)}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.16)}
+.hero::before{width:120px;height:120px;top:-46px;right:-26px}
+.hero::after{width:64px;height:64px;bottom:-24px;left:-16px;background:rgba(255,255,255,.1)}
+.hero h1{font-size:1.3rem;font-weight:800;letter-spacing:.02em;position:relative}
+.hero .sub{font-size:.78rem;opacity:.95;margin-top:3px;position:relative}
+
+/* 三大板块切换 */
+.tabs{display:flex;gap:8px;margin:16px 0 18px}
+.tab{flex:1;background:#fff;border:1.5px solid var(--line);color:var(--sub);
+  font-weight:700;font-size:.82rem;padding:12px 6px;border-radius:12px;cursor:pointer;
+  text-align:center;line-height:1.35;transition:all .15s}
+.tab small{display:block;font-weight:500;font-size:.66rem;opacity:.85;margin-top:2px}
+.tab.active{background:var(--brand);border-color:transparent;color:#fff;
+  box-shadow:0 6px 16px rgba(46,158,107,.3)}
+.tab:active{transform:scale(.97)}
+
+/* 题型卡片 */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px 16px 18px;margin-bottom:16px;box-shadow:var(--shadow);overflow:hidden}
+.card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;
+  padding-bottom:10px;border-bottom:1px dashed var(--line)}
+.card-name{font-size:1rem;font-weight:800;color:var(--ink)}
+.card-name .pn{color:var(--blue);margin-right:6px}
+.score{background:#e6f4ec;color:var(--blue-d);font-weight:800;font-size:.74rem;
+  padding:4px 11px;border-radius:999px;white-space:nowrap}
+.label{font-size:.72rem;font-weight:800;color:var(--blue);margin:12px 0 6px;letter-spacing:.04em;
+  display:flex;align-items:center;gap:5px}
+.rules{background:#eef6f1;border-radius:10px;padding:11px 13px;font-size:.8rem;color:#2e4a3c;line-height:1.7}
+.rules b{color:var(--blue-d)}
+.rules .iw{white-space:nowrap}
+.example{background:#fbfdfc;border:1px solid #eef3f1;border-radius:10px;padding:13px 15px;
+  font-size:.88rem;color:var(--ink);line-height:1.85}
+.example .spk{font-weight:800;color:var(--blue)}
+.example .note{font-size:.74rem;color:var(--blue-d);font-weight:700;display:block;margin-bottom:6px}
+.mind{list-style:none;margin-top:6px}
+.mind li{position:relative;padding:6px 0 6px 20px;font-size:.84rem;border-bottom:1px dashed #eef3fb}
+.mind li:last-child{border-bottom:none}
+.mind li::before{content:"";position:absolute;left:2px;top:13px;width:8px;height:8px;border-radius:50%;background:var(--blue2)}
+.mind b{color:var(--blue-d)}
+.scene{background:#fff8e8;border:1px solid #f3e2a8;border-radius:9px;padding:10px 13px;font-size:.83rem;color:#6b5a17;line-height:1.7}
+.scene b{color:#9a7b12}
+
+/* 操作按钮 */
+.actions{display:flex;gap:10px;margin-top:14px}
+.btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  font-family:inherit;font-weight:700;font-size:.8rem;padding:11px 8px;border-radius:11px;
+  cursor:pointer;transition:transform .12s;border:1.5px solid transparent}
+.btn:active{transform:scale(.96)}
+.btn-prompt{background:var(--brand);color:#fff;box-shadow:0 5px 14px rgba(46,158,107,.28)}
+.btn-passage{background:#fff;color:var(--blue-d);border-color:var(--blue);box-shadow:0 5px 14px rgba(46,158,107,.18)}
+
+/* 中间 AI 对话训练区 */
+.ai-area{margin:8px 0 22px;border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);background:#fff}
+.ai-bar{background:var(--brand);color:#fff;font-weight:800;font-size:.86rem;
+  padding:12px 16px;display:flex;align-items:center;gap:7px}
+.ai-bar .dot{width:8px;height:8px;border-radius:50%;background:#7dffce;box-shadow:0 0 0 3px rgba(125,255,206,.35)}
+.ai-area iframe{width:100%;height:600px;border:0;display:block;background:#eef6f1}
+.ai-fallback{font-size:.72rem;color:var(--sub);text-align:center;padding:8px;border-top:1px solid var(--line)}
+.ai-fallback a{color:var(--blue);font-weight:700}
+
+/* 页尾 */
+.foot{text-align:center;color:var(--sub);font-size:.74rem;line-height:1.7;padding-top:8px}
+.foot .strong{color:var(--blue-d);font-weight:800;font-size:.82rem}
+.btn-home{display:inline-block;margin-top:14px;background:var(--brand);color:#fff;font-weight:800;font-size:.84rem;
+  padding:11px 28px;border-radius:12px;text-decoration:none;box-shadow:0 5px 14px rgba(46,158,107,.28);transition:transform .12s}
+.btn-home:active{transform:scale(.96)}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:42px;transform:translateX(-50%) translateY(20px);
+  background:rgba(31,45,61,.94);color:#fff;font-weight:700;font-size:.82rem;
+  padding:11px 22px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.22);
+  opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;z-index:99;display:flex;align-items:center;gap:7px}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast .ck{color:#5dffb0;font-weight:900}
+
+@media (max-width:560px){
+  .hero h1{font-size:1.12rem}
+  .tab{font-size:.76rem;padding:11px 4px}
+  .tab small{font-size:.62rem}
+  .card-name{font-size:.94rem}
+  .actions{flex-direction:column;gap:8px}
+  .btn{width:100%}
+  .ai-area iframe{height:420px}
+  .container{padding:0 12px 70px}
+}
+  
+  
+  
+  
+  
+  /* 底部导航：返回主页 / 语法解读 / 口语测评 / 拼写练习 */
+  .page-footer{
+    max-width:760px;
+    margin:18px auto calc(28px + env(safe-area-inset-bottom));
+    padding:14px 12px 18px;
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+  }
+  .page-footer a{
+    flex:1 1 130px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:42px;padding:10px 14px;border-radius:14px;font-size:14px;font-weight:700;
+    text-decoration:none;color:#fff;background:linear-gradient(135deg,#2e9e6b,#3bb98a);
+    box-shadow:0 4px 12px rgba(46,158,107,.18);transition:transform .15s,box-shadow .15s;
+    -webkit-tap-highlight-color:transparent;white-space:nowrap;
+  }
+  .page-footer a:active{transform:scale(.97);}
+  .page-footer a.home,
+  .page-footer a.grammar,
+  .page-footer a.oral,
+  .page-footer a.follow,
+  .page-footer a.speech,
+  .page-footer a.words,
+  .page-footer a.spelling{
+    background:#fff;color:#2e9e6b;border:1.5px solid #2e9e6b;
+    box-shadow:0 2px 6px rgba(46,158,107,.10);
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- 页头 -->
+  <div class="hero">
+    <h1>广东（汕头）中考英语听说 · 口语测评</h1>
+    <div class="sub">八年级下册 Unit 3 Growing Up · 五大题型 · AI 陪练</div>
+  </div>
+
+  <!-- 三大板块切换 -->
+  <div class="tabs">
+    <div class="tab active" onclick="showPart('1',this)">Part1 模仿朗读<small>短文朗读 6 分</small></div>
+    <div class="tab" onclick="showPart('2',this)">Part2 信息获取<small>对话 9 + 独白 6 分</small></div>
+    <div class="tab" onclick="showPart('3',this)">Part3 转述及询问<small>转述 6 + 询问 3 分</small></div>
+  </div>
+
+  <!-- ===== 题型卡片区（按板块切换显示）===== -->
+
+  <!-- 训练文本（演讲稿全文 · 仅 Part1 显示）-->
+  <div class="card" data-part="1">
+    <div class="card-top">
+      <div class="card-name">📄 训练文本</div>
+      <div class="score">733 词</div>
+    </div>
+    <div class="label">📜 演讲稿全文（8B Unit 3 · Growing Up）</div>
+    <div class="example training-text" style="white-space:pre-wrap">Good morning, everyone! Today my topic is Growing Up. Growing up is not only about getting taller. It is about learning to deal with our emotions, and that is the hardest lesson of all.
+
+Last term my best friend moved to another city. For weeks I felt lonely and upset. When my classmates laughed behind my back, I thought their words were hurtful, and my anger was hard to control.
+
+Our head teacher, Mr Thompson, noticed it. He advised me to speak out. &quot;If you shut your feelings inside, nobody can help you,&quot; he said. &quot;Never shut yourself away.&quot; So I learned to say what I felt clearly and to get my feelings across in a calm voice, so that others could understand me.
+
+At first I thought it was all my fault, and I apologized to people who had done nothing wrong. Later I learned to take back my words when they were too sharp. One afternoon a boy knocked my books off the desk on purpose. I wanted to shout at him, but I took a breath instead. We talked after class, and talking really helps us clear the air. It is not easy to forgive, but it is the first step.
+
+Mr Thompson also taught us to put ourselves in other people&#x27;s shoes. &quot;People who seem mean are often just tired,&quot; he said. &quot;Do not be hard on them.&quot; Even though I was mad at first, I slowly began to behave differently.
+
+There was a bully in our class. He said negative things about the boys who were quiet, and nobody wanted to sit near him. &quot;Everybody feels sad sometimes,&quot; Mr Thompson said. &quot;Anybody can be angry, but not everybody can be joyful.&quot; He asked us to be thankful for what we have, and to remain kind even when others are not.
+
+Growing up also brings pressure. Our school keeps a high standard, and every term we must present a project in front of the class. Last year I won an award for my physics project. My purpose was simple: I wanted to show how a rainbow is made.
+
+Feelings change like weather. Some days I feel blue for no reason; on other days I am on top of the world. My mother says, &quot;Look on the bright side when you are in low spirits.&quot; After a good sleep I am usually all smiles again. Plenty of fresh air helps too, and there are plenty of trees around our school.
+
+Last month our class played in the school final. Our best player hurt his ankle, and the referee stopped the game. The score was 20 to 22, and our coach looked worried. He made a quick decision: I would play in his place. I did not dare to enter the court at first. &quot;Just repeat what we practised,&quot; he said. We pulled together and found a solution: pass more, shoot less. When the bell began to ring, we were one point ahead. My father said he was proud of me, and I was proud too.
+
+My little brother came to watch as well. He was a bit nervous, sitting alone on the bench. &quot;Don&#x27;t let down the team,&quot; he said. I told him that things can go wrong, but we try again. That night I could not sleep. I was still awake at midnight, and I had to lie quietly in the dark. In the morning I did not want to wake up, and I was a bit tired in class. After a hot shower I felt relaxed again.
+
+Now I know that feeling tired is normal. From time to time I take a deep breath and count to ten. Last winter my grandmother was very ill, and we were afraid she would pass away. The night was deep and quiet, and not a sound came from the street. I learned that love can remain long after a person leaves. It was hard, though I never gave up.
+
+Lastly, let me tell you about a small test. Our physics teacher cut an apple in half to show us the seeds inside. I was surprised to see how neat it was, and shocked to learn that one tiny seed can grow into a whole tree. In future I want to be a teacher like Mr Thompson, because growing up is not only about good marks but also about a kind heart.</div>
+    <div class="actions">
+      <button class="btn btn-passage" onclick="copyText(TRAINING_TEXT,this)">📋 复制文本</button>
+    </div>
+  </div>
+
+  <!-- Part1 模仿朗读 -->
+  <div class="card" data-part="1">
+    <div class="card-top">
+      <div class="card-name"><span class="pn">Part1</span>模仿朗读</div>
+      <div class="score">6 分</div>
+    </div>
+    <div class="label">📐 中考考试规则</div>
+    <div class="rules">
+      先听一遍完整音频（短文约 <b>110–130 词</b>）→ <b>30 秒</b>预览文本 → <b>70 秒</b>内朗读全文并录音。（本篇共 <b>733 词</b>，本次只读任意两段）<br>
+      评分四维：<b>①发音准确</b>　<b>②流畅不停顿</b>　<b>③完整不漏词</b>　<b>④语调自然</b>。<br>
+      本单元易错音：<span class="iw"><b>lonely</b> /ˈləʊnli/</span>、<span class="iw"><b>apologized</b> /əˈpɒlədʒaɪzd/</span>、<span class="iw"><b>negative</b> /ˈneɡətɪv/</span>、<span class="iw"><b>pressure</b> /ˈpreʃə(r)/</span>、<span class="iw"><b>ankle</b> /ˈæŋkl/</span>
+    </div>
+    <div class="actions">
+      <button class="btn btn-prompt" onclick="copyText(DATA.p1.prompt,this)">📋 复制提示词</button>
+    </div>
+  </div>
+
+  <!-- Part2 问答5道 -->
+  <div class="card" data-part="2">
+    <div class="card-top">
+      <div class="card-name"><span class="pn">Part2</span>问答5道</div>
+      <div class="score">15 分</div>
+    </div>
+    <div class="label">📐 中考考试规则</div>
+    <div class="rules">
+      短对话问答：共 <b>3 段</b>短对话，每段 <b>2 小题</b>，<b>每题 1.5 分</b>。每段对话播放两遍，之后依次抛出 2 个问题，每题听完后 <b>8 秒内口头回答</b>。<br>
+      一段独白播放 <b>两遍</b>，之后连续 <b>4 道问题</b>，每题 1.5 分，<b>8 秒</b>口头作答。<br>
+      ⚠️ <b>尽量用完整句子作答，只答单词会大量扣分。</b>信息出现顺序基本与出题顺序一致，草稿纸上<b>只记关键词</b>即可。
+    </div>
+    <div class="actions">
+      <button class="btn btn-prompt" onclick="copyText(DATA.p2.prompt,this)">📋 复制提示词</button>
+    </div>
+  </div>
+
+  <!-- Part3-1 信息转述 -->
+  <div class="card" data-part="3">
+    <div class="card-top">
+      <div class="card-name"><span class="pn">Part3-1</span>信息转述</div>
+      <div class="score">6 分</div>
+    </div>
+    <div class="label">📐 中考考试规则</div>
+    <div class="rules">
+      听一段独白音频 <b>两遍</b>，屏幕同时给出<b>思维导图要点</b>，<b>40–50 秒</b>准备时间，之后 <b>60 秒</b>内连贯口述一段话，串联全部要点。<br>
+      ⚠️ <b>不能零散逐个念要点，要用连接词串成完整语段。</b>
+    </div>
+    <div class="actions">
+      <button class="btn btn-prompt" onclick="copyText(DATA.p31.prompt,this)">📋 复制提示词</button>
+    </div>
+  </div>
+
+  <!-- Part3-2 口头询问 -->
+  <div class="card" data-part="3">
+    <div class="card-top">
+      <div class="card-name"><span class="pn">Part3-2</span>口头询问</div>
+      <div class="score">3 分</div>
+    </div>
+    <div class="label">📐 中考考试规则</div>
+    <div class="rules">
+      给出场景文字提示，<b>10 秒</b>准备，<b>8 秒</b>内自己造出一句<b>特殊疑问句</b>（what / when / where / how / why 等）提问。<br>
+      ⚠️ <b>不能是一般疑问句。</b>
+    </div>
+    <div class="actions">
+      <button class="btn btn-prompt" onclick="copyText(DATA.p32.prompt,this)">📋 复制提示词</button>
+    </div>
+  </div>
+
+  <!-- 中间 AI 对话训练区 -->
+  <div class="ai-area">
+    <div class="ai-bar"><span class="dot"></span>AI 对话训练区 · 豆豆教练</div>
+    <iframe src="https://www.doubao.com/chat/" title="豆包对话训练" loading="lazy" referrerpolicy="no-referrer" allow="microphone *; camera *; autoplay *"></iframe>
+    <div class="ai-fallback">若上方对话区无法加载，可点 <a href="https://www.doubao.com/chat/" target="_blank" rel="noopener">在新窗口打开豆包</a>，把复制的提示词粘贴进去。</div>
+  </div>
+
+  <!-- 页尾 -->
+  <div class="foot">
+    <div class="strong">广东中考 · 英语听说训练</div>
+    <div>切换上方板块查看对应题型；卡片内【复制提示词】可一键发送给 AI 教练，训练文本卡片内【复制文本】可复制演讲稿全文练习朗读。<br>© 2026 两英豆豆教练</div>
+    <nav class="page-footer" aria-label="页面导航">
+      <a href="index.html" class="home">🏠 返回主页</a>
+      <a href="8b-unit3.html" class="follow">🎧 跟读练习</a>
+      <a href="8b-unit3-grammar.html" class="grammar">📖 语法解读</a>
+      <a href="8b-unit3-spelling.html" class="spelling">✏️ 拼写练习</a>
+    </nav>
+  </div>
+
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"><span class="ck">✓</span><span id="toast-msg">已复制</span></div>
+
+<script>
+/* ===== 7B Unit1 演讲稿全文（训练文本，供复制）===== */
+const TRAINING_TEXT = `Good morning, everyone! Today my topic is Growing Up. Growing up is not only about getting taller. It is about learning to deal with our emotions, and that is the hardest lesson of all.
+
+Last term my best friend moved to another city. For weeks I felt lonely and upset. When my classmates laughed behind my back, I thought their words were hurtful, and my anger was hard to control.
+
+Our head teacher, Mr Thompson, noticed it. He advised me to speak out. "If you shut your feelings inside, nobody can help you," he said. "Never shut yourself away." So I learned to say what I felt clearly and to get my feelings across in a calm voice, so that others could understand me.
+
+At first I thought it was all my fault, and I apologized to people who had done nothing wrong. Later I learned to take back my words when they were too sharp. One afternoon a boy knocked my books off the desk on purpose. I wanted to shout at him, but I took a breath instead. We talked after class, and talking really helps us clear the air. It is not easy to forgive, but it is the first step.
+
+Mr Thompson also taught us to put ourselves in other people's shoes. "People who seem mean are often just tired," he said. "Do not be hard on them." Even though I was mad at first, I slowly began to behave differently.
+
+There was a bully in our class. He said negative things about the boys who were quiet, and nobody wanted to sit near him. "Everybody feels sad sometimes," Mr Thompson said. "Anybody can be angry, but not everybody can be joyful." He asked us to be thankful for what we have, and to remain kind even when others are not.
+
+Growing up also brings pressure. Our school keeps a high standard, and every term we must present a project in front of the class. Last year I won an award for my physics project. My purpose was simple: I wanted to show how a rainbow is made.
+
+Feelings change like weather. Some days I feel blue for no reason; on other days I am on top of the world. My mother says, "Look on the bright side when you are in low spirits." After a good sleep I am usually all smiles again. Plenty of fresh air helps too, and there are plenty of trees around our school.
+
+Last month our class played in the school final. Our best player hurt his ankle, and the referee stopped the game. The score was 20 to 22, and our coach looked worried. He made a quick decision: I would play in his place. I did not dare to enter the court at first. "Just repeat what we practised," he said. We pulled together and found a solution: pass more, shoot less. When the bell began to ring, we were one point ahead. My father said he was proud of me, and I was proud too.
+
+My little brother came to watch as well. He was a bit nervous, sitting alone on the bench. "Don't let down the team," he said. I told him that things can go wrong, but we try again. That night I could not sleep. I was still awake at midnight, and I had to lie quietly in the dark. In the morning I did not want to wake up, and I was a bit tired in class. After a hot shower I felt relaxed again.
+
+Now I know that feeling tired is normal. From time to time I take a deep breath and count to ten. Last winter my grandmother was very ill, and we were afraid she would pass away. The night was deep and quiet, and not a sound came from the street. I learned that love can remain long after a person leaves. It was hard, though I never gave up.
+
+Lastly, let me tell you about a small test. Our physics teacher cut an apple in half to show us the seeds inside. I was surprised to see how neat it was, and shocked to learn that one tiny seed can grow into a whole tree. In future I want to be a teacher like Mr Thompson, because growing up is not only about good marks but also about a kind heart.`;
+
+/* ===== 五题型 AI 教练提示词（严格按中考听说评分维度）===== */
+const DATA = {
+  p1:{
+    prompt:`你是广东中考英语听说（机考）资深考官与陪练。请按以下四个评分维度为我生成并批改「模仿朗读」训练：\\n①发音准确（单词读音、重音、爆破到位）2分；\\n②流畅不停顿（语速自然、少卡顿）2分；\\n③完整不漏词（不跳读、不漏读）1分；\\n④语调自然（句调与停顿符合英文习惯）1分。\\n训练文本请取上面这篇 8 下 Unit 3《Growing Up》演讲稿中的任意两段（约 110–130 词）。请先列出本段的 3 个朗读易错点（如 lonely / apologized 的读音、negative 的重音、并列句的停顿），再给示范朗读节奏。我朗读后，请逐维度给出改进建议。`
+  },
+  p2:{
+    prompt:`你是广东中考英语听说教练。请根据上面这篇《Growing Up》演讲稿生成「问答」训练：出 5 道问题（覆盖好友搬走后的孤独、班主任的建议、自责与道歉、换位思考、班里的霸凌、学业压力、情绪像天气、决赛受伤、弟弟观赛、疲惫是正常的、苹果实验），要求我用完整句子口头作答，每题限时 8 秒。\\n评分维度：①信息准确 1 分；②回答完整（完整句子）1 分；③语言正确 0.5 分；④发音清晰 0.5 分。\\n请先只给问题、不给答案，等我回答后逐题按维度点评，并给出标准完整句参考。`
+  },
+  p31:{
+    prompt:`你是广东中考英语听说教练。请根据上面这篇《Growing Up》演讲稿生成「信息转述」训练：先给出思维导图要点（开场 → 好友搬走 → 老师建议 → 道歉与自责 → 换位思考 → 霸凌 → 压力 → 情绪如天气 → 决赛 → 弟弟观赛 → 深呼吸 → 苹果实验），准备 40–50 秒，要求我在 60 秒内用连接词把全部要点串成完整语段，不可零散逐个念要点。\\n评分维度：①要点覆盖完整 2 分；②内容准确 2 分；③语言连贯（衔接词运用）1 分；④语法与发音正确 1 分。\\n请先给要点，等我口述后按维度评分并给参考范文。`
+  },
+  p32:{
+    prompt:`你是广东中考英语听说教练。请生成「口头询问」训练：围绕上面短文的成长与情绪主题给出一个场景文字提示（例如想询问心理老师什么时候有空），要求我在 10 秒准备后，用一句特殊疑问句（what / when / where / how / why 等）提问，限时 8 秒；一般疑问句不得分。\\n评分维度：①句式正确（特殊疑问句）1 分；②疑问词恰当 1 分；③信息合理 1 分。\\n请先给场景，等我提问后点评，并给两句参考问句。`
+  }
+};
+
+/* ===== 复制 + Toast ===== */
+let toastTimer;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  document.getElementById('toast-msg').textContent=msg||'已复制';
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),1500);
+}
+function copyText(text){
+  if(navigator.clipboard && window.isSecureContext){
+    navigator.clipboard.writeText(text).then(()=>showToast('已复制')).catch(()=>fallbackCopy(text));
+  }else{
+    fallbackCopy(text);
+  }
+}
+function fallbackCopy(text){
+  const ta=document.createElement('textarea');
+  ta.value=text; ta.style.position='fixed'; ta.style.top='-999px'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  try{ document.execCommand('copy'); showToast('已复制'); }
+  catch(e){ showToast('复制失败，请手动复制'); }
+  document.body.removeChild(ta);
+}
+
+/* ===== 板块切换 ===== */
+function showPart(p, el){
+  document.querySelectorAll('.card[data-part]').forEach(c=>{
+    c.style.display = (c.dataset.part===p) ? 'block' : 'none';
+  });
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  if(el) el.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+/* 默认显示 Part1 */
+showPart('1', document.querySelector('.tab'));
+</script>
+</body>
+</html>

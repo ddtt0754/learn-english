@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2ebd85">
+<title>七年级下册 Unit 5 课标单词表 · Here and Now</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{
+    font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+    background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);
+    min-height:100vh;
+    padding:24px 14px 60px;
+    color:#33434b;
+  }
+  .wrap{max-width:760px;margin:0 auto;}
+  header{
+    text-align:center;
+    background:linear-gradient(135deg,#35d29a,#2f9df0);
+    color:#fff;border-radius:18px;
+    padding:30px 22px 26px;
+    box-shadow:0 10px 30px rgba(47,157,240,.18);
+  }
+  header .badge{
+    display:inline-block;background:rgba(255,255,255,.22);
+    border-radius:999px;padding:4px 14px;font-size:13px;letter-spacing:1px;
+    margin-bottom:12px;
+  }
+  header h1{font-size:24px;margin-bottom:8px;}
+  header p{font-size:14px;opacity:.92;}
+  .toggle-row{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px;
+  }
+  .tip{
+    background:#fff;border-radius:14px;padding:14px 18px;
+    margin:18px 0 8px;font-size:14px;line-height:1.9;
+    box-shadow:0 4px 14px rgba(47,157,240,.08);
+  }
+  .tip b{color:#1fa873;}
+  .section-title{
+    font-size:18px;margin:26px 0 12px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .section-title::before{
+    content:"";width:5px;height:20px;border-radius:3px;
+    background:linear-gradient(180deg,#35d29a,#2f9df0);
+  }
+  .legend{
+    font-size:12.5px;color:#8aa09a;margin:-4px 0 10px 13px;line-height:1.7;
+  }
+  .legend .star{vertical-align:0;}
+  .card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(47,157,240,.08);}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;}
+  thead th{
+    background:#f0faf6;color:#1fa873;font-size:13.5px;
+    padding:11px 10px;text-align:left;white-space:nowrap;
+    border-bottom:2px solid #d9f2e8;
+  }
+  tbody td{
+    padding:11px 10px;border-bottom:1px solid #eef4f2;vertical-align:top;
+  }
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:nth-child(even){background:#fafdfb;}
+  .num{color:#8aa09a;font-size:12.5px;width:40px;}
+  .word{font-weight:700;font-size:16px;color:#2f6ba3;}
+  .ipa{color:#b05a2e;font-family:"Segoe UI",Georgia,serif;white-space:nowrap;}
+  .pos{color:#1fa873;font-weight:600;}
+  .cn{color:#4a5a63;}
+  .star{color:#2f9df0;font-size:11px;margin-right:3px;vertical-align:2px;}
+  .dim{color:#b9c7c2;}
+  .note{
+    background:#fff8ef;border-left:4px solid #f5a623;
+    border-radius:0 10px 10px 0;padding:12px 16px;margin:16px 0 4px;
+    font-size:13.5px;line-height:1.9;color:#7a5b23;
+  }
+  footer{text-align:center;font-size:12px;color:#8aa09a;margin-top:30px;letter-spacing:1px;}
+  @media print{
+    body{background:#fff;padding:0;}
+    header{box-shadow:none;}
+    .card{box-shadow:none;border:1px solid #ddd;}
+    .toggle-row{display:none;}
+  }
+
+  /* 隐藏/显示列 切换按钮 */
+  .top-toggle{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    min-height:38px;
+    padding:0 16px;
+    border:1.5px solid rgba(255,255,255,.85);
+    background:rgba(255,255,255,.16);
+    color:#fff;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    transition:background .2s,transform .08s;
+    touch-action:manipulation;
+    user-select:none;
+    -webkit-user-select:none;
+  }
+  .top-toggle:active{transform:scale(.97);}
+  @media (hover:hover){
+    .top-toggle:hover{background:rgba(255,255,255,.30);}
+  }
+  /* 一键隐藏/恢复 单词列（主词表第 2 列） */
+  body.hide-word .word-table th:nth-child(2),
+  body.hide-word .word-table td:nth-child(2){display:none;}
+  /* 一键隐藏/恢复 释义列（主词表第 5 列） */
+  body.hide-cn .word-table th:nth-child(5),
+  body.hide-cn .word-table td:nth-child(5){display:none;}
+  /* 底部返回主页按钮（链接至 passage/index.html） */
+  .back-home{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    width:max-content;margin:18px auto 0;padding:12px 34px;
+    background:#fff;color:#1fa873;border:1.5px solid #2e9e6b;border-radius:14px;
+    font-size:14.5px;font-weight:700;text-decoration:none;
+    box-shadow:0 4px 12px rgba(46,158,107,.12);
+    transition:transform .15s;touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  }
+  .back-home:active{transform:scale(.97);}
+  /* 打印时隐藏返回主页按钮（纸面不留交互元素） */
+  @media print{.back-home{display:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">2026秋 · 人教新目标版（2024新版）· 新课标</span>
+    <h1>七年级下册 Unit 5 Here and Now</h1>
+    <p>此刻正在发生的事 · 课标单词表（含音标 / 词性 / 释义）</p>
+    <div class="toggle-row">
+      <button class="top-toggle" id="btnToggleWord" type="button">隐藏单词列</button>
+      <button class="top-toggle" id="btnToggleCn" type="button">隐藏释义列</button>
+    </div>
+  </header>
+
+  <div class="tip">
+    本单元话题为 <b>此刻正在发生的事（Here and Now）</b>，围绕「此刻正在发生什么」展开：用现在进行时谈论正在进行的活动，学习打电话与接电话的常用表达，了解世界各地不同的生活方式。教材词汇表共 <b>64 个词条</b>，其中按《义务教育英语课程标准（2022年版）》加粗标注的重点词汇 <b>33 个</b>。
+  </div>
+
+  <div class="section-title">📖 一、课标单词表（教材词汇表 64 词条）</div>
+  <div class="legend"><span class="star">★</span>标记为教材加粗的课标重点词汇（共 33 个）</div>
+  <div class="card">
+    <table class="word-table">
+      <thead>
+        <tr><th>#</th><th>单词</th><th>音标（英式）</th><th>词性</th><th>释义</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="word">right now</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">现在；立刻</td></tr>
+        <tr><td class="num">2</td><td class="word"><span class="star">★</span>ride</td><td class="ipa">/raɪd/</td><td class="pos">v. &amp; n.</td><td class="cn">骑；旅程</td></tr>
+        <tr><td class="num">3</td><td class="word"><span class="star">★</span>moment</td><td class="ipa">/ˈməʊmənt/</td><td class="pos">n.</td><td class="cn">某个时刻；片刻；瞬间</td></tr>
+        <tr><td class="num">4</td><td class="word">at the moment</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">现在；此刻</td></tr>
+        <tr><td class="num">5</td><td class="word">work on</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">做；从事</td></tr>
+        <tr><td class="num">6</td><td class="word"><span class="star">★</span>dragon</td><td class="ipa">/ˈdræɡən/</td><td class="pos">n.</td><td class="cn">龙</td></tr>
+        <tr><td class="num">7</td><td class="word"><span class="star">★</span>festival</td><td class="ipa">/ˈfestɪvl/</td><td class="pos">n.</td><td class="cn">节日</td></tr>
+        <tr><td class="num">8</td><td class="word"><span class="star">★</span>hold</td><td class="ipa">/həʊld/</td><td class="pos">v.</td><td class="cn">拿着；抓住</td></tr>
+        <tr><td class="num">9</td><td class="word">hold on</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">别挂断电话；等一等</td></tr>
+        <tr><td class="num">10</td><td class="word"><span class="star">★</span>voice</td><td class="ipa">/vɔɪs/</td><td class="pos">n.</td><td class="cn">嗓音；声音</td></tr>
+        <tr><td class="num">11</td><td class="word"><span class="star">★</span>race</td><td class="ipa">/reɪs/</td><td class="pos">n.</td><td class="cn">比赛；竞赛</td></tr>
+        <tr><td class="num">12</td><td class="word">darling</td><td class="ipa">/ˈdɑːlɪŋ/</td><td class="pos">n.</td><td class="cn">亲爱的；宝贝</td></tr>
+        <tr><td class="num">13</td><td class="word"><span class="star">★</span>somebody</td><td class="ipa">/ˈsʌmbədi/</td><td class="pos">pron.</td><td class="cn">某人；有人</td></tr>
+        <tr><td class="num">14</td><td class="word"><span class="star">★</span>could</td><td class="ipa">/kʊd; kəd/</td><td class="pos">modal v.</td><td class="cn">能；可以</td></tr>
+        <tr><td class="num">15</td><td class="word"><span class="star">★</span>message</td><td class="ipa">/ˈmesɪdʒ/</td><td class="pos">n.</td><td class="cn">消息；信息</td></tr>
+        <tr><td class="num">16</td><td class="word">take a message</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">捎个口信</td></tr>
+        <tr><td class="num">17</td><td class="word">leave a message</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">留个口信</td></tr>
+        <tr><td class="num">18</td><td class="word">call back</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">回电话</td></tr>
+        <tr><td class="num">19</td><td class="word"><span class="star">★</span>kick</td><td class="ipa">/kɪk/</td><td class="pos">v.</td><td class="cn">踢；踹</td></tr>
+        <tr><td class="num">20</td><td class="word">wow</td><td class="ipa">/waʊ/</td><td class="pos">interj.</td><td class="cn">哇；呀</td></tr>
+        <tr><td class="num">21</td><td class="word"><span class="star">★</span>online</td><td class="ipa">/ˌɒnˈlaɪn/</td><td class="pos">adj.</td><td class="cn">在线的</td></tr>
+        <tr><td class="num">22</td><td class="word">shuttlecock</td><td class="ipa">/ˈʃʌtlkɒk/</td><td class="pos">n.</td><td class="cn">羽毛球</td></tr>
+        <tr><td class="num">23</td><td class="word">sight</td><td class="ipa">/saɪt/</td><td class="pos">n.</td><td class="cn">名胜；风景；视力</td></tr>
+        <tr><td class="num">24</td><td class="word"><span class="star">★</span>exam</td><td class="ipa">/ɪɡˈzæm/</td><td class="pos">n.</td><td class="cn">考试（= examination）</td></tr>
+        <tr><td class="num">25</td><td class="word"><span class="star">★</span>hope</td><td class="ipa">/həʊp/</td><td class="pos">v. &amp; n.</td><td class="cn">希望</td></tr>
+        <tr><td class="num">26</td><td class="word"><span class="star">★</span>forward</td><td class="ipa">/ˈfɔːwəd/</td><td class="pos">adv.</td><td class="cn">向前</td></tr>
+        <tr><td class="num">27</td><td class="word">look forward to</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">盼望</td></tr>
+        <tr><td class="num">28</td><td class="word"><span class="star">★</span>skate</td><td class="ipa">/skeɪt/</td><td class="pos">v.</td><td class="cn">滑冰</td></tr>
+        <tr><td class="num">29</td><td class="word"><span class="star">★</span>happen</td><td class="ipa">/ˈhæpən/</td><td class="pos">v.</td><td class="cn">发生</td></tr>
+        <tr><td class="num">30</td><td class="word">zone</td><td class="ipa">/zəʊn/</td><td class="pos">n.</td><td class="cn">地区；地带；区域</td></tr>
+        <tr><td class="num">31</td><td class="word">time zone</td><td class="ipa dim">—</td><td class="pos">n.</td><td class="cn">时区</td></tr>
+        <tr><td class="num">32</td><td class="word">around the world</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">世界各地</td></tr>
+        <tr><td class="num">33</td><td class="word"><span class="star">★</span>rush</td><td class="ipa">/rʌʃ/</td><td class="pos">v. &amp; n.</td><td class="cn">冲；奔</td></tr>
+        <tr><td class="num">34</td><td class="word">in a hurry</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">匆忙</td></tr>
+        <tr><td class="num">35</td><td class="word"><span class="star">★</span>shine</td><td class="ipa">/ʃaɪn/</td><td class="pos">v. &amp; n.</td><td class="cn">发光；照耀；光亮</td></tr>
+        <tr><td class="num">36</td><td class="word"><span class="star">★</span>brightly</td><td class="ipa">/ˈbraɪtli/</td><td class="pos">adv.</td><td class="cn">明亮地</td></tr>
+        <tr><td class="num">37</td><td class="word"><span class="star">★</span>colourful</td><td class="ipa">/ˈkʌləfl/</td><td class="pos">adj.</td><td class="cn">色彩鲜艳的</td></tr>
+        <tr><td class="num">38</td><td class="word"><span class="star">★</span>slowly</td><td class="ipa">/ˈsləʊli/</td><td class="pos">adv.</td><td class="cn">缓慢地</td></tr>
+        <tr><td class="num">39</td><td class="word"><span class="star">★</span>such</td><td class="ipa">/sʌtʃ/</td><td class="pos">adj. &amp; pron.</td><td class="cn">这样的；那样的；这样（那样）的人或事物</td></tr>
+        <tr><td class="num">40</td><td class="word">such as</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">例如</td></tr>
+        <tr><td class="num">41</td><td class="word"><span class="star">★</span>painting</td><td class="ipa">/ˈpeɪntɪŋ/</td><td class="pos">n.</td><td class="cn">绘画作品；绘画；油画</td></tr>
+        <tr><td class="num">42</td><td class="word"><span class="star">★</span>market</td><td class="ipa">/ˈmɑːkɪt/</td><td class="pos">n.</td><td class="cn">市场</td></tr>
+        <tr><td class="num">43</td><td class="word"><span class="star">★</span>side</td><td class="ipa">/saɪd/</td><td class="pos">n.</td><td class="cn">边；侧</td></tr>
+        <tr><td class="num">44</td><td class="word">side by side</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">并排；并肩地</td></tr>
+        <tr><td class="num">45</td><td class="word">rush hour</td><td class="ipa dim">—</td><td class="pos">n.</td><td class="cn">（上下班时的）交通高峰期</td></tr>
+        <tr><td class="num">46</td><td class="word">subway</td><td class="ipa">/ˈsʌbweɪ/</td><td class="pos">n.</td><td class="cn">地铁</td></tr>
+        <tr><td class="num">47</td><td class="word"><span class="star">★</span>bright</td><td class="ipa">/braɪt/</td><td class="pos">adj.</td><td class="cn">鲜艳的；明亮的；聪明的</td></tr>
+        <tr><td class="num">48</td><td class="word"><span class="star">★</span>drop</td><td class="ipa">/drɒp/</td><td class="pos">v. &amp; n.</td><td class="cn">运送；落下；滴；下降</td></tr>
+        <tr><td class="num">49</td><td class="word">drop off</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">（开车）把某人送到某处</td></tr>
+        <tr><td class="num">50</td><td class="word"><span class="star">★</span>passenger</td><td class="ipa">/ˈpæsɪndʒə(r)/</td><td class="pos">n.</td><td class="cn">乘客</td></tr>
+        <tr><td class="num">51</td><td class="word"><span class="star">★</span>central</td><td class="ipa">/ˈsentrəl/</td><td class="pos">adj.</td><td class="cn">中心的；中央的</td></tr>
+        <tr><td class="num">52</td><td class="word"><span class="star">★</span>explain</td><td class="ipa">/ɪkˈspleɪn/</td><td class="pos">v.</td><td class="cn">解释；说明</td></tr>
+        <tr><td class="num">53</td><td class="word">take part in</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">参加</td></tr>
+        <tr><td class="num">54</td><td class="word"><span class="star">★</span>tour</td><td class="ipa">/tʊə(r)/</td><td class="pos">n. &amp; v.</td><td class="cn">旅行；旅游</td></tr>
+        <tr><td class="num">55</td><td class="word">sunshine</td><td class="ipa">/ˈsʌnʃaɪn/</td><td class="pos">n.</td><td class="cn">阳光</td></tr>
+        <tr><td class="num">56</td><td class="word"><span class="star">★</span>drive</td><td class="ipa">/draɪv/</td><td class="pos">v.</td><td class="cn">开车；驾驶</td></tr>
+        <tr><td class="num">57</td><td class="word">Adam</td><td class="ipa">/ˈædəm/</td><td class="pos">n.</td><td class="cn">亚当</td></tr>
+        <tr><td class="num">58</td><td class="word">Dragon Boat Festival</td><td class="ipa dim">—</td><td class="pos">n.</td><td class="cn">端午节</td></tr>
+        <tr><td class="num">59</td><td class="word">Beth</td><td class="ipa">/beθ/</td><td class="pos">n.</td><td class="cn">贝丝</td></tr>
+        <tr><td class="num">60</td><td class="word">Nairobi</td><td class="ipa">/naɪˈrəʊbi/</td><td class="pos">n.</td><td class="cn">内罗毕（肯尼亚首都）</td></tr>
+        <tr><td class="num">61</td><td class="word">New York</td><td class="ipa">/ˌnjuːˈjɔːk/</td><td class="pos">n.</td><td class="cn">纽约</td></tr>
+        <tr><td class="num">62</td><td class="word">Kenya</td><td class="ipa">/ˈkenjə/</td><td class="pos">n.</td><td class="cn">肯尼亚</td></tr>
+        <tr><td class="num">63</td><td class="word">USA</td><td class="ipa">/ˌjuːesˈeɪ/</td><td class="pos">n.</td><td class="cn">美国</td></tr>
+        <tr><td class="num">64</td><td class="word">Central Park</td><td class="ipa dim">—</td><td class="pos">n.</td><td class="cn">中央公园</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-title">🔁 二、小学已学基础词（教材 Vocabulary from Primary School · Unit 5）</div>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>类别</th><th>单词（音标 / 词性 / 释义）</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="pos" style="white-space:normal;">名词</td><td class="cn">holiday /ˈhɒlədeɪ; ˈhɒlədi/ n. 假期；boat /bəʊt/ n. 小船；小艇；supermarket /ˈsuːpəˌmɑːkɪt/ n. 超市；boy /bɔɪ/ n. 男孩；city /ˈsɪti/ n. 城市；street /striːt/ n. 街道；light /laɪt/ n. &amp; adj. 灯；光；轻的；river /ˈrɪvə(r)/ n. 河；bag /bæɡ/ n. 袋子；taxi /ˈtæksi/ n. 出租车；sun /sʌn/ n. 太阳</td></tr>
+        <tr><td class="pos" style="white-space:normal;">动词</td><td class="cn">wash /wɒʃ/ v. 洗；洗澡；move /muːv/ v. 移动；搬动</td></tr>
+        <tr><td class="pos" style="white-space:normal;">形容词</td><td class="cn">free /friː/ adj. 空闲的；免费的；wonderful /ˈwʌndəfl/ adj. 精彩的；绝妙的</td></tr>
+        <tr><td class="pos" style="white-space:normal;">其他（副词 · 介词 · 连词等）</td><td class="cn">by /baɪ/ prep. 靠近；在……旁边</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-title">🗣️ 三、重点句型（教材 Section A / Section B 原句）</div>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>#</th><th>句型</th><th>释义</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="word">What are you doing right now?</td><td class="cn">你现在在做什么？</td></tr>
+        <tr><td class="num">2</td><td class="word">What is Teng Fei doing?</td><td class="cn">腾飞在做什么？</td></tr>
+        <tr><td class="num">3</td><td class="word">He is shopping.</td><td class="cn">他在购物。</td></tr>
+        <tr><td class="num">4</td><td class="word">What are you doing?</td><td class="cn">你在做什么？</td></tr>
+        <tr><td class="num">5</td><td class="word">I'm walking my dog.</td><td class="cn">我在遛狗。</td></tr>
+        <tr><td class="num">6</td><td class="word">Would you like to play football with me at the sports park?</td><td class="cn">你愿意和我在体育公园踢足球吗？</td></tr>
+        <tr><td class="num">7</td><td class="word">Yes, I'd love to. When shall we meet?</td><td class="cn">愿意。我们什么时候见面？</td></tr>
+        <tr><td class="num">8</td><td class="word">Let's meet at three o'clock.</td><td class="cn">我们三点钟见吧。</td></tr>
+        <tr><td class="num">9</td><td class="word">Could I speak to ...?</td><td class="cn">我可以和……通话吗？</td></tr>
+        <tr><td class="num">10</td><td class="word">Yes, hold on, please.</td><td class="cn">可以，请稍等。</td></tr>
+        <tr><td class="num">11</td><td class="word">Can I take a message?</td><td class="cn">要我捎个口信吗？</td></tr>
+        <tr><td class="num">12</td><td class="word">Could you tell him to call me back? — No problem.</td><td class="cn">你能让他给我回个电话吗？——没问题。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    💡 说明：本表依据 2026 秋人教版（2024 新版，人教新目标版）义务教育教科书《英语》七年级下册 Unit 5《Here and Now》书末「Vocabulary in Each Unit / Vocabulary from Primary School」整理，音标采用教材标注的英式（DJ）音标。<span class="star" style="vertical-align:0;">★</span>为教材按《义务教育英语课程标准（2022年版）》加粗显示的重点词汇；专有名词（人名、地名、节日名等）教材未标注词性，本表按 n. 标注；短语无独立音标，用「—」表示。
+  </div>
+
+  <footer>© 2026 豆豆助理 · 人教版七年级下册 Unit 5 课标单词表</footer>
+<a class="back-home" href="../index.html">🏠 返回主页</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  function makeToggle(btnId, cls, showText, hideText, tipOnHide){
+    var btn = document.getElementById(btnId);
+    if(!btn) return;
+    function sync(){
+      var on = document.body.classList.contains(cls);
+      btn.textContent = on ? showText : hideText;
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.title = on ? tipOnHide : '';
+    }
+    btn.addEventListener('click', function(){
+      document.body.classList.toggle(cls);
+      sync();
+    });
+    sync();
+  }
+  makeToggle('btnToggleWord', 'hide-word', '显示单词列', '隐藏单词列', '当前已隐藏单词列，点击恢复');
+  makeToggle('btnToggleCn', 'hide-cn', '显示释义列', '隐藏释义列', '当前已隐藏释义列，点击恢复');
+})();
+</script>
+</body>
+</html>

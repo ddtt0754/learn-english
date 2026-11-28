@@ -2,49 +2,493 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#2ebd85">
-<title>八年级下册 Unit 3 - 短文听读说写训练</title>
+<title>八年级下册 Unit 3 · Growing Up · 跟读 H5</title>
 <style>
+  :root{
+    --bg:#eef4f0;--card:#ffffff;--ink:#22303a;--muted:#6b7c86;
+    --red:#d4372a;--accent:#1fa873;--accent2:#2ebd85;--blue:#2f9df0;
+    --cn-bg:#f1f6fb;--cn-line:#4a90d9;--hi-en:#e9faf2;--hi-cn:#e3f2fd;--hi-cn-line:#1e88e5;
+  }
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
   body{
-    font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
-    background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);
-    min-height:100vh;
-    display:flex;justify-content:center;align-items:center;
-    padding:20px;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",Roboto,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.8;
+    padding-bottom:96px;-webkit-font-smoothing:antialiased;
   }
+  header{
+    background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;
+    padding:20px 16px 16px;text-align:center;
+    box-shadow:0 6px 20px rgba(47,157,240,.22);
+  }
+  header .badge{
+    display:inline-block;background:rgba(255,255,255,.22);border-radius:999px;
+    padding:3px 12px;font-size:11.5px;letter-spacing:.6px;margin-bottom:8px;
+  }
+  header h1{margin:0;font-size:19px;font-weight:700;letter-spacing:.4px;}
+  header p{margin:5px 0 0;font-size:12px;opacity:.94;}
+  .top-toggle{
+    margin-top:11px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:38px;padding:0 18px;border:1.5px solid rgba(255,255,255,.85);
+    background:rgba(255,255,255,.16);color:#fff;border-radius:20px;
+    font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;
+    transition:background .2s,transform .08s;touch-action:manipulation;user-select:none;
+  }
+  .top-toggle:active{transform:scale(.97);}
+  @media (hover:hover){.top-toggle:hover{background:rgba(255,255,255,.3);}}
+
+  .wrap{max-width:760px;margin:0 auto;padding:14px 12px 0;}
+  .legend{
+    display:flex;flex-wrap:wrap;gap:5px 8px;justify-content:center;
+    font-size:11.5px;color:var(--muted);margin:0 0 12px;
+  }
+  .legend span{display:inline-flex;align-items:center;gap:4px;}
+  .dot{width:9px;height:9px;border-radius:3px;display:inline-block;}
+  .dot.red{background:var(--red);}
+  .dot.blue{background:var(--cn-line);}
+
   .card{
-    width:100%;max-width:420px;
-    background:#fff;border-radius:20px;
-    box-shadow:0 10px 30px rgba(47,157,240,.12);
-    padding:52px 30px 44px;text-align:center;
+    background:var(--card);border-radius:16px;padding:15px 13px 13px;margin:0 0 14px;
+    box-shadow:0 4px 16px rgba(47,157,240,.08);border:1px solid #e8f1ee;
   }
-  .badge{
-    display:inline-block;
-    background:linear-gradient(135deg,#35d29a,#2f9df0);
-    color:#fff;border-radius:999px;
-    padding:6px 16px;font-size:13px;letter-spacing:1px;
+  .card-title{
+    font-size:13px;font-weight:700;color:var(--accent);margin:0 0 6px;
+    padding-left:10px;border-left:4px solid var(--accent2);line-height:1.5;
   }
-  h1{font-size:22px;color:#33434b;margin:20px 0 12px;}
-  .tip{font-size:16px;color:#8aa09a;letter-spacing:2px;}
-  .back{
-    display:inline-block;margin-top:32px;
-    padding:11px 28px;border-radius:12px;
-    background:#e8f7f0;color:#1fa873;
-    text-decoration:none;font-size:14px;font-weight:600;
-    transition:transform .15s ease;
-    touch-action:manipulation;
+  .en-sentence{
+    position:relative;padding:11px 12px 10px;margin:8px 0;border-radius:11px;
+    background:#fbfdfc;border:1px solid #eef3f1;font-size:16px;line-height:1.8;
+    transition:background .25s,box-shadow .25s;cursor:pointer;
   }
-  .back:active{transform:scale(.95);}
+  .en-sentence em{font-style:italic;}
+  .en-sentence.speaking{background:var(--hi-en);box-shadow:inset 0 0 0 2px var(--accent2);}
+  .word{font-weight:700;color:#16242c;}
+  .ref{color:var(--red);font-size:12.5px;font-weight:600;white-space:normal;margin:0 2px;transition:opacity .2s;}
+  body.hide-ph .ref{display:none;}
+
+  .ctl{display:inline-flex;gap:6px;margin-left:8px;vertical-align:middle;white-space:nowrap;}
+  .btn{
+    min-height:34px;padding:0 12px;border-radius:999px;border:none;
+    font-family:inherit;font-size:12.5px;font-weight:700;
+    display:inline-flex;align-items:center;justify-content:center;gap:4px;
+    cursor:pointer;transition:transform .08s,filter .2s,opacity .2s;
+    touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  }
+  .btn:active{transform:scale(.95);}
+  .btn-play{background:var(--accent2);color:#fff;}
+  .btn-pause{background:#fff;color:var(--accent);border:1.5px solid var(--accent2);}
+  .btn-pause:disabled{opacity:.38;cursor:default;}
+
+  .cn{
+    background:var(--cn-bg);border-left:4px solid var(--cn-line);border-radius:0 10px 10px 0;
+    padding:10px 12px;margin:10px 0 2px;color:#4a5a66;font-size:14.5px;
+    transition:background .25s,border-color .25s;
+  }
+  .cn.cn-speaking{background:var(--hi-cn);border-left-color:var(--hi-cn-line);color:#1b3a52;}
+
+  .hint{text-align:center;font-size:12px;color:var(--muted);margin:4px 2px 14px;line-height:1.7;}
+
+  .full-translation{
+    background:var(--card);border-radius:16px;padding:16px 15px;margin:0 0 14px;
+    box-shadow:0 4px 16px rgba(47,157,240,.08);border:1px solid #e8f1ee;
+  }
+  .full-translation h2{
+    font-size:14px;color:var(--cn-line);margin:0 0 4px;padding-left:10px;
+    border-left:4px solid var(--cn-line);font-weight:700;
+  }
+  .full-translation .sub{text-align:center;font-size:12.5px;color:#8aa09a;margin:0 0 8px;}
+  .full-translation p{margin:10px 0;color:#4a5a66;font-size:14.5px;line-height:1.85;}
+
+  .global-bar{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;
+    background:rgba(255,255,255,.97);backdrop-filter:blur(8px);
+    border-top:1px solid #e3eae6;box-shadow:0 -3px 16px rgba(30,50,40,.10);
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+    display:flex;gap:10px;align-items:center;max-width:760px;margin:0 auto;
+  }
+  .global-bar .gbtn{
+    flex:1;min-height:46px;border:none;border-radius:12px;font-family:inherit;
+    font-size:15px;font-weight:700;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    transition:transform .08s,filter .2s;touch-action:manipulation;
+  }
+  .global-bar .gbtn:active{transform:scale(.97);}
+  .gbtn-loop{background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;box-shadow:0 4px 12px rgba(47,157,240,.22);}
+  .gbtn-stop{background:#fdecec;color:var(--red);border:1.5px solid #f4b9b9;}
+  .loop-info{
+    position:absolute;top:-23px;left:50%;transform:translateX(-50%);
+    font-size:11px;color:var(--muted);background:#fff;padding:2px 10px;
+    border-radius:10px;border:1px solid #e3eae6;white-space:nowrap;
+  }
+
+  .page-footer{
+    max-width:760px;margin:16px auto 0;padding:0 12px 18px;
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+  }
+  .page-footer a{
+    flex:1 1 130px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:42px;padding:10px 14px;border-radius:14px;font-size:13.5px;font-weight:700;
+    text-decoration:none;color:var(--accent);background:#fff;border:1.5px solid var(--accent2);
+    box-shadow:0 2px 8px rgba(46,158,107,.10);transition:transform .15s;white-space:nowrap;
+  }
+  .page-footer a:active{transform:scale(.97);}
+  .copyright{text-align:center;font-size:11.5px;color:#9aaba4;padding:0 12px 4px;letter-spacing:.5px;}
+
+  @media (max-width:600px){
+    body{line-height:1.75;}
+    .en-sentence{font-size:15px;padding:10px 11px 9px;}
+    .ref{font-size:11.5px;}
+    .cn{font-size:13.5px;}
+    .full-translation p{font-size:13.5px;}
+    .btn{min-height:32px;padding:0 10px;font-size:12px;}
+    header h1{font-size:17.5px;}
+  }
+  @media (min-width:760px){
+    .en-sentence{font-size:17px;}
+    .card{padding:20px 22px;}
+    .cn{font-size:15px;}
+  }
 </style>
 </head>
 <body>
-<div class="card">
-  <span class="badge">八年级下册</span>
-  <h1>📖 Unit 3</h1>
-  <p class="tip">🔨 网页开发中...</p>
-  <a class="back" href="index.html">← 返回导航</a>
+
+<header>
+  <span class="badge">人教新目标 · 八年级下册 Unit 3</span>
+  <h1>Growing Up · 跟读 H5</h1>
+  <p>汕头 2027 中考口语 · 美式女声单句跟读 · 81 个课标单词</p>
+  <button class="top-toggle" id="btnTogglePh" type="button">隐藏音标注释</button>
+</header>
+
+<div class="wrap" id="content">
+
+  <div class="legend">
+    <span><i class="dot" style="background:#16242c"></i>加粗＝重点词</span>
+    <span><i class="dot red"></i>红字＝音标·词性·释义</span>
+    <span><i class="dot blue"></i>蓝框＝中文翻译</span>
+  </div>
+
+  <div class="card">
+    <div class="card-title">开场 · 点题</div>
+    <div class="en-sentence" data-spoken="Good morning, everyone!">Good morning, everyone!</div>
+    <div class="en-sentence" data-spoken="Today my topic is Growing Up.">Today my topic is <em>Growing Up</em>.</div>
+    <div class="en-sentence" data-spoken="Growing up is not only about getting taller.">Growing up is not only about getting taller.</div>
+    <div class="en-sentence" data-spoken="It is about learning to deal with our emotions, and that is the hardest lesson of all.">It is about learning to <span class="word">deal with</span><span class="ref"> /ˈdiːl wɪð/ phr. 处理；对付</span> our <span class="word">emotions</span><span class="ref"> /ɪˈməʊʃn/ n. 情绪；情感</span>, and that is the hardest lesson of all.</div>
+    <div class="cn">各位老师、同学们，早上好！今天我演讲的题目是《成长》。成长不只是长高，而是学会和情绪相处——这是最难的一课。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">① 朋友搬走之后</div>
+    <div class="en-sentence" data-spoken="Last term my best friend moved to another city.">Last term my best friend moved to another city.</div>
+    <div class="en-sentence" data-spoken="For weeks I felt lonely and upset.">For weeks I felt <span class="word">lonely</span><span class="ref"> /ˈləʊnli/ adj. 孤独的；寂寞的</span> and <span class="word">upset</span><span class="ref"> /ʌpˈset/ adj. 难过的；沮丧的</span>.</div>
+    <div class="en-sentence" data-spoken="When my classmates laughed behind my back, I thought their words were hurtful, and my anger was hard to control.">When my classmates laughed behind my back, I thought their words were <span class="word">hurtful</span><span class="ref"> /ˈhɜːtfl/ adj. 伤感情的</span>, and my <span class="word">anger</span><span class="ref"> /ˈæŋɡə(r)/ n. 怒火</span> was hard to <span class="word">control</span><span class="ref"> /kənˈtrəʊl/ v. &amp; n. 控制</span>.</div>
+    <div class="en-sentence" data-spoken="Our head teacher, Mr Thompson, noticed it.">Our head teacher, Mr <span class="word">Thompson</span><span class="ref"> /ˈtɒmpsn/ n. 汤普森</span>, noticed it.</div>
+    <div class="en-sentence" data-spoken="He advised me to speak out.">He <span class="word">advised</span><span class="ref"> /ədˈvaɪz/ v. 建议；劝告</span> me to speak out.</div>
+    <div class="en-sentence" data-spoken="&quot;If you shut your feelings inside, nobody can help you,&quot; he said.">"If you <span class="word">shut</span><span class="ref"> /ʃʌt/ v. 关闭；合上（过去式与过去分词 shut）</span> your feelings inside, nobody can help you," he said.</div>
+    <div class="en-sentence" data-spoken="&quot;Never shut yourself away.&quot;">"Never <span class="word">shut yourself away</span><span class="ref"> /ˌʃʌt əˈweɪ/ phr. 把……关（藏）起来；隔离</span>."</div>
+    <div class="en-sentence" data-spoken="So I learned to say what I felt clearly and to get my feelings across in a calm voice, so that others could understand me.">So I learned to say what I felt <span class="word">clearly</span><span class="ref"> /ˈklɪəli/ adv. 清楚地</span> and to <span class="word">get my feelings across</span><span class="ref"> /ˌɡet əˈkrɒs/ phr. 解释清楚；传达</span> in a calm voice, <span class="word">so that</span><span class="ref"> /ˈsəʊ ðət/ phr. 为了；因此</span> others could understand me.</div>
+    <div class="cn">上个学期，我最好的朋友搬去了另一个城市。好几个星期，我又孤独又难过。同学在背后笑的时候，我觉得那些话很伤人，我的怒火也很难控制。班主任汤普森老师注意到了。他建议我说出来。“如果你把心事都闷在心里，谁也帮不了你，”他说，“千万别把自己关起来。”于是我学会清楚地讲出感受，用平静的声音把心里的话说明白，让别人能听懂我。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">② 不是你的错</div>
+    <div class="en-sentence" data-spoken="At first I thought it was all my fault, and I apologized to people who had done nothing wrong.">At first I thought it was all my <span class="word">fault</span><span class="ref"> /fɔːlt/ n. 过错；责任</span>, and I <span class="word">apologized</span><span class="ref"> /əˈpɒlədʒaɪz/ v. 道歉（= apologise）</span> to people who had done nothing wrong.</div>
+    <div class="en-sentence" data-spoken="Later I learned to take back my words when they were too sharp.">Later I learned to <span class="word">take back</span><span class="ref"> /ˌteɪk ˈbæk/ phr. 撤回；收回</span> my words when they were too sharp.</div>
+    <div class="en-sentence" data-spoken="One afternoon a boy knocked my books off the desk on purpose.">One afternoon a boy knocked my books off the desk <span class="word">on purpose</span><span class="ref"> /ˌɒn ˈpɜːpəs/ phr. 故意；有意地</span>.</div>
+    <div class="en-sentence" data-spoken="I wanted to shout at him, but I took a breath instead.">I wanted to <span class="word">shout at</span><span class="ref"> /ˈʃaʊt ət/ phr. 冲……喊叫</span> him, but I took a breath instead.</div>
+    <div class="en-sentence" data-spoken="We talked after class, and talking really helps us clear the air.">We talked after class, and talking really helps us <span class="word">clear the air</span><span class="ref"> /ˌklɪə(r) ði ˈeə(r)/ phr. 尽释前嫌</span>.</div>
+    <div class="en-sentence" data-spoken="It is not easy to forgive, but it is the first step.">It is not easy to <span class="word">forgive</span><span class="ref"> /fəˈɡɪv/ v. 原谅；宽恕（过去式 forgave /fəˈɡeɪv/，过去分词 forgiven /fəˈɡɪvn/）</span>, but it is the first step.</div>
+    <div class="cn">起初我以为全都是我的错，还向那些并没有做错什么的人道歉。后来我学会在话太冲的时候把它收回来。一天下午，一个男生故意把我的书撞到地上。我本想冲他喊，但我先吸了口气。放学后我们谈了谈，谈一谈真的能尽释前嫌。原谅别人不容易，但那是第一步。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">③ 换一双别人的鞋</div>
+    <div class="en-sentence" data-spoken="Mr Thompson also taught us to put ourselves in other people&#x27;s shoes.">Mr Thompson also taught us to <span class="word">put ourselves in other people's shoes</span><span class="ref"> /ˌpʊt wʌnˈself ɪn sʌmbədiz ˈʃuːz/ phr. 设身处地；处于某人的境地</span>.</div>
+    <div class="en-sentence" data-spoken="&quot;People who seem mean are often just tired,&quot; he said.">"People who seem <span class="word">mean</span><span class="ref"> /miːn/ adj. 刻薄的；吝啬的</span> are often just tired," he said.</div>
+    <div class="en-sentence" data-spoken="&quot;Do not be hard on them.&quot;">"Do not <span class="word">be hard on</span><span class="ref"> /bi ˈhɑːd ɒn/ phr. 对……苛刻或过分严厉</span> them."</div>
+    <div class="en-sentence" data-spoken="Even though I was mad at first, I slowly began to behave differently."><span class="word">Even though</span><span class="ref"> /ˌiːvn ˈðəʊ/ phr. 即使；虽然</span> I was <span class="word">mad</span><span class="ref"> /mæd/ adj. 很生气；疯狂的</span> at first, I slowly began to <span class="word">behave</span><span class="ref"> /bɪˈheɪv/ v. 表现；举止得体</span> <span class="word">differently</span><span class="ref"> /ˈdɪfrəntli/ adv. 不同地</span>.</div>
+    <div class="cn">汤普森老师还教我们设身处地为别人想。“看起来刻薄的人，往往只是累了，”他说，“别对他们太苛刻。”虽然一开始我很生气，但我慢慢学会了用不一样的方式待人。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">④ 班里的小霸王</div>
+    <div class="en-sentence" data-spoken="There was a bully in our class.">There was a <span class="word">bully</span><span class="ref"> /ˈbʊli/ v. &amp; n. 霸凌；恐吓；恶霸</span> in our class.</div>
+    <div class="en-sentence" data-spoken="He said negative things about the boys who were quiet, and nobody wanted to sit near him.">He said <span class="word">negative</span><span class="ref"> /ˈneɡətɪv/ adj. 否定的；消极的</span> things about the boys who were quiet, and nobody wanted to sit near him.</div>
+    <div class="en-sentence" data-spoken="&quot;Everybody feels sad sometimes,&quot; Mr Thompson said.">"<span class="word">Everybody</span><span class="ref"> /ˈevribɒdi/ pron. 每人；所有人</span> feels sad sometimes," Mr Thompson said.</div>
+    <div class="en-sentence" data-spoken="&quot;Anybody can be angry, but not everybody can be joyful.&quot;">"<span class="word">Anybody</span><span class="ref"> /ˈenibɒdi/ pron. 任何人</span> can be angry, but not everybody can be <span class="word">joyful</span><span class="ref"> /ˈdʒɔɪfl/ adj. 高兴的；令人愉快的</span>."</div>
+    <div class="en-sentence" data-spoken="He asked us to be thankful for what we have, and to remain kind even when others are not.">He asked us to be <span class="word">thankful</span><span class="ref"> /ˈθæŋkfl/ adj. 感谢的；感激的</span> for what we have, and to remain kind even when others are not.</div>
+    <div class="cn">班上有个爱欺负人的男生。他对安静的同学说消极的话，没人愿意靠近他。“每个人都会有难过的时候，”汤普森老师说，“谁都会生气，但不是人人都能快乐。”他让我们为自己拥有的感恩，并在别人不友善时依然保持善良。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⑤ 成长的压力</div>
+    <div class="en-sentence" data-spoken="Growing up also brings pressure.">Growing up also brings <span class="word">pressure</span><span class="ref"> /ˈpreʃə(r)/ n. 压力</span>.</div>
+    <div class="en-sentence" data-spoken="Our school keeps a high standard, and every term we must present a project in front of the class.">Our school keeps a high <span class="word">standard</span><span class="ref"> /ˈstændəd/ n. &amp; adj. 标准；水平；标准的</span>, and every term we must <span class="word">present</span><span class="ref"> /ˈpreznt/ n. &amp; v. 礼物；展现；陈述</span> a project in front of the class.</div>
+    <div class="en-sentence" data-spoken="Last year I won an award for my physics project.">Last year I won an <span class="word">award</span><span class="ref"> /əˈwɔːd/ n. 奖；奖品</span> for my <span class="word">physics</span><span class="ref"> /ˈfɪzɪks/ n. 物理；物理学</span> project.</div>
+    <div class="en-sentence" data-spoken="My purpose was simple: I wanted to show how a rainbow is made.">My <span class="word">purpose</span><span class="ref"> /ˈpɜːpəs/ n. 目的；意图</span> was simple: I wanted to show how a rainbow is made.</div>
+    <div class="en-sentence" data-spoken="Feelings change like weather.">Feelings change like weather.</div>
+    <div class="en-sentence" data-spoken="Some days I feel blue for no reason; on other days I am on top of the world.">Some days I <span class="word">feel blue</span><span class="ref"> /ˌfiːl ˈbluː/ phr. 感到忧郁</span> for no reason; on other days I am <span class="word">on top of the world</span><span class="ref"> /ˌɒn ˈtɒp əv ðə ˈwɜːld/ phr. 欢天喜地</span>.</div>
+    <div class="en-sentence" data-spoken="My mother says, &quot;Look on the bright side when you are in low spirits.&quot;">My mother says, "<span class="word">Look on the bright side</span><span class="ref"> /ˌlʊk ɒn ðə ˈbraɪt saɪd/ phr. 从好的方面想；抱乐观态度</span> when you are <span class="word">in low spirits</span><span class="ref"> /ˌɪn ˈləʊ ˈspɪrɪts/ phr. 情绪低落；精神不振</span>."</div>
+    <div class="en-sentence" data-spoken="After a good sleep I am usually all smiles again.">After a good sleep I am usually <span class="word">all smiles</span><span class="ref"> /ˌɔːl ˈsmaɪlz/ phr. 笑容满面</span> again.</div>
+    <div class="en-sentence" data-spoken="Plenty of fresh air helps too, and there are plenty of trees around our school."><span class="word">Plenty of</span><span class="ref"> /ˈplenti əv/ phr. 充足；大量</span> fresh air helps too, and there are <span class="word">plenty</span><span class="ref"> /ˈplenti/ pron. 充足；丰富；大量</span> of trees around our school.</div>
+    <div class="cn">成长也带来压力。学校标准很高，每学期我们都要在全班面前陈述一个课题。去年我凭物理课题拿了一个奖。我的目的很简单：我想演示彩虹是怎么来的。情绪像天气一样变。有些天我无缘无故感到忧郁；另一些天我欢天喜地。妈妈说：“情绪低落的时候，要从好的方面想。”睡一觉之后我通常又笑容满面了。大量新鲜空气也有帮助，我们学校周围有很多树。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⑥ 决赛那天</div>
+    <div class="en-sentence" data-spoken="Last month our class played in the school final.">Last month our class played in the school final.</div>
+    <div class="en-sentence" data-spoken="Our best player hurt his ankle, and the referee stopped the game.">Our best <span class="word">player</span><span class="ref"> /ˈpleɪə(r)/ n. 运动员；选手</span> hurt his ankle, and the <span class="word">referee</span><span class="ref"> /ˌrefəˈriː/ n. 裁判</span> stopped the game.</div>
+    <div class="en-sentence" data-spoken="The score was 20 to 22, and our coach looked worried.">The <span class="word">score</span><span class="ref"> /skɔː(r)/ n. &amp; v. 得分；比分；得分</span> was 20 to 22, and our <span class="word">coach</span><span class="ref"> /kəʊtʃ/ n. 教练</span> looked worried.</div>
+    <div class="en-sentence" data-spoken="He made a quick decision: I would play in his place.">He made a quick <span class="word">decision</span><span class="ref"> /dɪˈsɪʒn/ n. 决定</span>: I would play in his place.</div>
+    <div class="en-sentence" data-spoken="I did not dare to enter the court at first.">I did not <span class="word">dare</span><span class="ref"> /deə(r)/ v. &amp; modal v. 敢于</span> to <span class="word">enter</span><span class="ref"> /ˈentə(r)/ v. 进入</span> the court at first.</div>
+    <div class="en-sentence" data-spoken="&quot;Just repeat what we practised,&quot; he said.">"Just <span class="word">repeat</span><span class="ref"> /rɪˈpiːt/ v. 重复</span> what we practised," he said.</div>
+    <div class="en-sentence" data-spoken="We pulled together and found a solution: pass more, shoot less.">We <span class="word">pulled together</span><span class="ref"> /ˌpʊl təˈɡeðə(r)/ phr. 齐心协力；通力合作</span> and found a <span class="word">solution</span><span class="ref"> /səˈluːʃn/ n. 解决办法；解决</span>: pass more, shoot less.</div>
+    <div class="en-sentence" data-spoken="When the bell began to ring, we were one point ahead.">When the bell began to <span class="word">ring</span><span class="ref"> /rɪŋ/ v. 响起铃声；给……打电话（过去式 rang /ræŋ/，过去分词 rung /rʌŋ/）</span>, we were one point ahead.</div>
+    <div class="en-sentence" data-spoken="My father said he was proud of me, and I was proud too.">My father said he was <span class="word">proud of</span><span class="ref"> /ˈpraʊd əv/ phr. 为……感到骄傲</span> me, and I was <span class="word">proud</span><span class="ref"> /praʊd/ adj. 骄傲的；自豪的</span> too.</div>
+    <div class="en-sentence" data-spoken="My little brother came to watch as well.">My little brother came to watch <span class="word">as well</span><span class="ref"> /əz ˈwel/ phr. 也；又</span>.</div>
+    <div class="en-sentence" data-spoken="He was a bit nervous, sitting alone on the bench.">He was <span class="word">a bit</span><span class="ref"> /ə ˈbɪt/ phr. 有点儿；稍微</span> nervous, sitting alone on the bench.</div>
+    <div class="en-sentence" data-spoken="&quot;Don&#x27;t let down the team,&quot; he said.">"Don't <span class="word">let down</span><span class="ref"> /ˌlet ˈdaʊn/ phr. 使失望</span> the team," he said.</div>
+    <div class="en-sentence" data-spoken="I told him that things can go wrong, but we try again.">I told him that things can <span class="word">go wrong</span><span class="ref"> /ˌɡəʊ ˈrɒŋ/ phr. 出现问题；发生故障；搞错</span>, but we try again.</div>
+    <div class="en-sentence" data-spoken="That night I could not sleep.">That night I could not sleep.</div>
+    <div class="en-sentence" data-spoken="I was still awake at midnight, and I had to lie quietly in the dark.">I was still <span class="word">awake</span><span class="ref"> /əˈweɪk/ adj. 醒着的</span> at midnight, and I had to <span class="word">lie</span><span class="ref"> /laɪ/ v. 平躺；平放（过去式 lay /leɪ/，过去分词 lain /leɪn/）</span> quietly in the dark.</div>
+    <div class="en-sentence" data-spoken="In the morning I did not want to wake up, and I was a bit tired in class.">In the morning I did not want to <span class="word">wake up</span><span class="ref"> /ˌweɪk ˈʌp/ phr. 醒来</span>, and I was a <span class="word">bit</span><span class="ref"> /bɪt/ n. 有点儿；稍微</span> tired in class.</div>
+    <div class="en-sentence" data-spoken="After a hot shower I felt relaxed again.">After a hot shower I felt <span class="word">relaxed</span><span class="ref"> /rɪˈlækst/ adj. 放松的；镇定的</span> again.</div>
+    <div class="cn">上个月我们班打进了校决赛。我们最好的球员伤了脚踝，裁判中止了比赛。比分是 20 比 22，教练看起来很着急。他很快做了决定：由我替他上场。一开始我不敢进场。“把练过的重复出来就好，”他说。我们齐心协力，想出了办法：多传球，少投篮。终场铃响时，我们领先一分。爸爸说他为我骄傲，我也很自豪。我弟弟也来观赛。他有点紧张，一个人坐在长椅上。“别让球队失望，”他说。我告诉他，事情可能出错，但我们可以再试。那天晚上我睡不着，午夜还醒着，只能静静地躺着。早上我不想醒来，上课时有点累。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">累是正常的</div>
+    <div class="en-sentence" data-spoken="Now I know that feeling tired is normal.">Now I know that feeling tired is <span class="word">normal</span><span class="ref"> /ˈnɔːml/ adj. 正常的；普通的</span>.</div>
+    <div class="en-sentence" data-spoken="From time to time I take a deep breath and count to ten."><span class="word">From time to time</span><span class="ref"> /frəm ˈtaɪm tə ˈtaɪm/ phr. 不时；偶尔</span> I <span class="word">take a deep breath</span><span class="ref"> /ˌteɪk ə ˌdiːp ˈbreθ/ phr. 深呼吸</span> and count to ten.</div>
+    <div class="en-sentence" data-spoken="Last winter my grandmother was very ill, and we were afraid she would pass away.">Last winter my grandmother was very ill, and we were afraid she would <span class="word">pass away</span><span class="ref"> /ˌpɑːs əˈweɪ/ phr. 去世（委婉说法）</span>.</div>
+    <div class="en-sentence" data-spoken="The night was deep and quiet, and not a sound came from the street.">The night was <span class="word">deep</span><span class="ref"> /diːp/ adj. 深的；有……深的</span> and quiet, and not a sound came from the street.</div>
+    <div class="en-sentence" data-spoken="I learned that love can remain long after a person leaves.">I learned that love can <span class="word">remain</span><span class="ref"> /rɪˈmeɪn/ v. 继续存在；保持不变</span> long after a person leaves.</div>
+    <div class="en-sentence" data-spoken="It was hard, though I never gave up.">It was hard, <span class="word">though</span><span class="ref"> /ðəʊ/ conj. 虽然；尽管</span> I never gave up.</div>
+    <div class="en-sentence" data-spoken="Lastly, let me tell you about a small test."><span class="word">Lastly</span><span class="ref"> /ˈlɑːstli/ adv. 最后</span>, let me tell you about a small test.</div>
+    <div class="en-sentence" data-spoken="Our physics teacher cut an apple in half to show us the seeds inside.">Our physics teacher <span class="word">cut an apple in half</span><span class="ref"> /ˌkʌt ɪn ˈhɑːf/ phr. 切成两半</span> to show us the seeds inside.</div>
+    <div class="en-sentence" data-spoken="I was surprised to see how neat it was, and shocked to learn that one tiny seed can grow into a whole tree.">I was surprised to see how neat it was, and <span class="word">shocked</span><span class="ref"> /ʃɒkt/ adj. 震惊的</span> to learn that one tiny seed can grow into a whole tree.</div>
+    <div class="en-sentence" data-spoken="In future I want to be a teacher like Mr Thompson, because growing up is not only about good marks but also about a kind heart."><span class="word">In future</span><span class="ref"> /ˌɪn ˈfjuːtʃə(r)/ phr. 今后；从今以后</span> I want to be a teacher like Mr Thompson, because growing up is <span class="word">not only about good marks but also about a kind heart</span><span class="ref"> /nɒt ˈəʊnli bʌt ˈɔːlsəʊ/ phr. 不但……而且……</span>.</div>
+    <div class="cn">现在我知道，觉得累是正常的。我时不时深呼吸，数到十。去年冬天奶奶病得很重，我们怕她会离开。那一夜又深又静，街上一点声音都没有。我明白，一个人走了之后，爱还可以留下。那段日子很难，但我从没放弃。最后，讲一次小测验。物理老师把一个苹果切成两半，让我们看里面的种子。看到切口那么整齐，我很惊讶；更让我吃惊的是，一颗小小的种子竟能长成一棵大树。今后我想成为汤普森老师那样的老师，因为成长不只是好成绩，还要有一颗善良的心。</div>
+  </div>
+
+  <p class="hint">点句子或【播放】跟读单句，点【暂停】停在当前句；红色小字只作注释，不会被朗读。</p>
+
+  <div class="full-translation" id="fullTranslation">
+    <h2>整篇中文翻译</h2>
+    <p class="sub">《成长 · 学会和情绪好好相处》</p>
+    <p>各位老师、同学们，早上好！今天我演讲的题目是《成长》。成长不只是长高，而是学会和情绪相处——这是最难的一课。</p>
+    <p>上个学期，我最好的朋友搬去了另一个城市。好几个星期，我又孤独又难过。同学在背后笑的时候，我觉得那些话很伤人，我的怒火也很难控制。</p>
+    <p>班主任汤普森老师注意到了。他建议我说出来。“如果你把心事都闷在心里，谁也帮不了你，”他说，“千万别把自己关起来。”于是我学会清楚地讲出感受，用平静的声音把心里的话说明白，让别人能听懂我。</p>
+    <p>起初我以为全都是我的错，还向那些并没有做错什么的人道歉。后来我学会在话太冲的时候把它收回来。一天下午，一个男生故意把我的书撞到地上。我本想冲他喊，但我先吸了口气。放学后我们谈了谈，谈一谈真的能尽释前嫌。原谅别人不容易，但那是第一步。</p>
+    <p>汤普森老师还教我们设身处地为别人想。“看起来刻薄的人，往往只是累了，”他说，“别对他们太苛刻。”虽然一开始我很生气，但我慢慢学会了用不一样的方式待人。</p>
+    <p>班上有个爱欺负人的男生。他对安静的同学说消极的话，没人愿意靠近他。“每个人都会有难过的时候，”汤普森老师说，“谁都会生气，但不是人人都能快乐。”他让我们为自己拥有的感恩，并在别人不友善时依然保持善良。</p>
+    <p>成长也带来压力。学校标准很高，每学期我们都要在全班面前陈述一个课题。去年我凭物理课题拿了一个奖。我的目的很简单：我想演示彩虹是怎么来的。</p>
+    <p>情绪像天气一样变。有些天我无缘无故感到忧郁；另一些天我欢天喜地。妈妈说：“情绪低落的时候，要从好的方面想。”睡一觉之后我通常又笑容满面了。大量新鲜空气也有帮助，我们学校周围有很多树。</p>
+    <p>上个月我们班打进了校决赛。我们最好的球员伤了脚踝，裁判中止了比赛。比分是 20 比 22，教练看起来很着急。他很快做了决定：由我替他上场。一开始我不敢进场。“把练过的重复出来就好，”他说。我们齐心协力，想出了办法：多传球，少投篮。终场铃响时，我们领先一分。爸爸说他为我骄傲，我也很自豪。</p>
+    <p>我弟弟也来观赛。他有点紧张，一个人坐在长椅上。“别让球队失望，”他说。我告诉他，事情可能出错，但我们可以再试。那天晚上我睡不着，午夜还醒着，只能静静地躺着。早上我不想醒来，上课时有点累。</p>
+    <p>现在我知道，觉得累是正常的。我时不时深呼吸，数到十。去年冬天奶奶病得很重，我们怕她会离开。那一夜又深又静，街上一点声音都没有。我明白，一个人走了之后，爱还可以留下。那段日子很难，但我从没放弃。</p>
+    <p>最后，讲一次小测验。物理老师把一个苹果切成两半，让我们看里面的种子。看到切口那么整齐，我很惊讶；更让我吃惊的是，一颗小小的种子竟能长成一棵大树。今后我想成为汤普森老师那样的老师，因为成长不只是好成绩，还要有一颗善良的心。</p>
+  </div>
+
 </div>
+
+<div class="global-bar">
+  <span class="loop-info" id="loopInfo">未播放</span>
+  <button class="gbtn gbtn-loop" id="btnLoop" type="button">▶ 全文循环播放</button>
+  <button class="gbtn gbtn-stop" id="btnStop" type="button">■ 停止全部朗读</button>
+</div>
+
+<nav class="page-footer" aria-label="页面导航">
+  <a href="index.html" class="home">🏠 返回主页</a>
+  <a href="8b-unit3-grammar.html" class="grammar">📖 语法解读</a>
+  <a href="8b-unit3-oral-test.html" class="oral">🎤 口语测评</a>
+  <a href="8b-unit3-spelling.html" class="spelling">✏️ 拼写练习</a>
+</nav>
+<div class="copyright">© 2026 两英豆豆教练 · 汕头 2027 中考口语演讲训练</div>
+
+<script>
+(function(){
+  "use strict";
+  var synth = window.speechSynthesis;
+  var MAX_LOOP = 10;
+  var sentences = Array.prototype.slice.call(document.querySelectorAll('.en-sentence'));
+  var loopInfo = document.getElementById('loopInfo');
+  var mode = 'idle', currentIdx = -1, paused = false, token = 0, loopCount = 0, voiceCache = null;
+
+  /* 每句末尾挂【播放】【暂停】 */
+  sentences.forEach(function(el, i){
+    var ctl = document.createElement('span');
+    ctl.className = 'ctl';
+    var bPlay = document.createElement('button');
+    bPlay.type = 'button'; bPlay.className = 'btn btn-play'; bPlay.textContent = '▶ 播放';
+    var bPause = document.createElement('button');
+    bPause.type = 'button'; bPause.className = 'btn btn-pause'; bPause.textContent = '⏸ 暂停'; bPause.disabled = true;
+    bPlay.setAttribute('aria-label', '播放第 ' + (i+1) + ' 句');
+    bPause.setAttribute('aria-label', '暂停第 ' + (i+1) + ' 句');
+    ctl.appendChild(bPlay); ctl.appendChild(bPause);
+    el.appendChild(ctl);
+    bPlay.addEventListener('click', function(e){ e.stopPropagation(); e.preventDefault(); playSingle(i); });
+    bPause.addEventListener('click', function(e){ e.stopPropagation(); e.preventDefault(); pauseAt(i); });
+    el.addEventListener('click', function(e){
+      if(e.target && e.target.closest && e.target.closest('.ctl')) return;
+      playSingle(i);
+    });
+  });
+
+  function pickVoice(){
+    if(!synth) return null;
+    if(voiceCache) return voiceCache;
+    var vs = synth.getVoices() || [];
+    if(!vs.length) return null;
+    var us = vs.filter(function(v){ return /^en[-_]us/i.test(v.lang || ''); });
+    var pool = us.length ? us : vs.filter(function(v){ return /^en/i.test(v.lang || ''); });
+    if(!pool.length) return null;
+    var female = /(female|samantha|zira|aria|jenny|michelle|ava|allison|susan|karen|tessa|victoria|google us english)/i;
+    var pick = null, k;
+    for(k = 0; k < pool.length; k++){
+      if(female.test(pool[k].name || '')){ pick = pool[k]; break; }
+    }
+    if(!pick) pick = pool[0];
+    voiceCache = pick;
+    return pick;
+  }
+
+  function clearHighlight(){
+    sentences.forEach(function(s){ s.classList.remove('speaking'); });
+    document.querySelectorAll('.cn').forEach(function(c){ c.classList.remove('cn-speaking'); });
+  }
+  function highlight(i){
+    clearHighlight();
+    var s = sentences[i];
+    if(!s) return;
+    s.classList.add('speaking');
+    var card = s.closest('.card');
+    if(card){
+      var cn = card.querySelector('.cn');
+      if(cn) cn.classList.add('cn-speaking');
+    }
+    if(s.scrollIntoView){
+      s.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+  }
+  function refresh(){
+    var btnLoopEl = document.getElementById('btnLoop');
+    if(btnLoopEl){
+      btnLoopEl.textContent = (mode === 'all')
+        ? (paused ? '▶ 继续循环' : '⏸ 暂停循环')
+        : '▶ 全文循环播放';
+    }
+    sentences.forEach(function(el, i){
+      var cur = (mode !== 'idle' && i === currentIdx);
+      var bp = el.querySelector('.btn-pause');
+      var bl = el.querySelector('.btn-play');
+      if(bp) bp.disabled = !(cur && !paused);
+      if(bl) bl.textContent = (cur && paused) ? '▶ 继续' : '▶ 播放';
+    });
+  }
+  function finish(){
+    mode = 'idle'; currentIdx = -1; paused = false;
+    clearHighlight(); refresh();
+  }
+  function speak(index, nextMode){
+    if(!synth){ alert('当前浏览器不支持语音朗读，请改用 Chrome / Edge / Safari 打开。'); return; }
+    synth.cancel();
+    var myToken = ++token;
+    currentIdx = index; mode = nextMode; paused = false;
+    var el = sentences[index];
+    var text = el.getAttribute('data-spoken') || el.textContent;
+    highlight(index); refresh();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = 0.9;
+    u.pitch = 1.02;
+    u.volume = 1;
+    var v = pickVoice();
+    if(v) u.voice = v;
+    u.onend = function(){
+      if(myToken !== token) return;
+      if(mode === 'all') advanceAll(); else finish();
+    };
+    u.onerror = function(){ if(myToken !== token) return; finish(); };
+    var wasActive = !!synth.speaking;
+    function fire(){
+      if(myToken !== token) return;
+      try { synth.speak(u); } catch(err){ finish(); }
+    }
+    /* 空闲时立即朗读（保留 iOS 的用户手势授权）；从上一句切过来才延迟，规避 Chrome 丢音 */
+    if(wasActive){ setTimeout(fire, 40); } else { fire(); }
+  }
+  function advanceAll(){
+    if(mode !== 'all') return;
+    var next = currentIdx + 1;
+    if(next < sentences.length){ speak(next, 'all'); return; }
+    loopCount++;
+    if(loopCount < MAX_LOOP){
+      loopInfo.textContent = '第 ' + (loopCount + 1) + ' / ' + MAX_LOOP + ' 轮';
+      speak(0, 'all');
+    } else {
+      loopInfo.textContent = '已完成 ' + MAX_LOOP + ' 轮';
+      finish();
+    }
+  }
+  function playSingle(i){
+    if(mode !== 'idle' && currentIdx === i && paused){
+      if(synth) synth.resume();
+      paused = false; refresh(); return;
+    }
+    loopCount = 0;
+    loopInfo.textContent = '单句跟读';
+    speak(i, 'single');
+  }
+  function pauseAt(i){
+    if(mode === 'idle' || currentIdx !== i || paused) return;
+    if(synth && synth.speaking && !synth.paused){
+      synth.pause(); paused = true;
+      if(mode === 'all') loopInfo.textContent = '已暂停';
+      refresh();
+    }
+  }
+  function stopAll(){
+    if(synth) synth.cancel();
+    token++; loopCount = 0;
+    loopInfo.textContent = '已停止';
+    finish();
+  }
+
+  var btnLoop = document.getElementById('btnLoop');
+  var btnStop = document.getElementById('btnStop');
+  btnLoop.addEventListener('click', function(){
+    if(mode === 'all' && !paused){
+      if(synth && synth.speaking && !synth.paused){ synth.pause(); paused = true; loopInfo.textContent = '已暂停'; refresh(); }
+      return;
+    }
+    if(mode === 'all' && paused){
+      if(synth) synth.resume();
+      paused = false; refresh();
+      loopInfo.textContent = '第 ' + (loopCount + 1) + ' / ' + MAX_LOOP + ' 轮';
+      return;
+    }
+    loopCount = 0;
+    loopInfo.textContent = '第 1 / ' + MAX_LOOP + ' 轮';
+    speak(0, 'all');
+  });
+  btnStop.addEventListener('click', stopAll);
+
+  var btnTogglePh = document.getElementById('btnTogglePh');
+  function syncLabel(){
+    btnTogglePh.textContent = document.body.classList.contains('hide-ph') ? '显示音标注释' : '隐藏音标注释';
+  }
+  btnTogglePh.addEventListener('click', function(){
+    document.body.classList.toggle('hide-ph');
+    syncLabel();
+  });
+  syncLabel();
+
+  if(synth && typeof synth.onvoiceschanged !== 'undefined'){
+    synth.onvoiceschanged = function(){ voiceCache = null; };
+  }
+})();
+</script>
 </body>
 </html>

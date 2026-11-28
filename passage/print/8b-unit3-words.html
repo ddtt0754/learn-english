@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2ebd85">
+<title>八年级下册 Unit 3 课标单词表 · Growing Up</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{
+    font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+    background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);
+    min-height:100vh;
+    padding:24px 14px 60px;
+    color:#33434b;
+  }
+  .wrap{max-width:760px;margin:0 auto;}
+  header{
+    text-align:center;
+    background:linear-gradient(135deg,#35d29a,#2f9df0);
+    color:#fff;border-radius:18px;
+    padding:30px 22px 26px;
+    box-shadow:0 10px 30px rgba(47,157,240,.18);
+  }
+  header .badge{
+    display:inline-block;background:rgba(255,255,255,.22);
+    border-radius:999px;padding:4px 14px;font-size:13px;letter-spacing:1px;
+    margin-bottom:12px;
+  }
+  header h1{font-size:24px;margin-bottom:8px;}
+  header p{font-size:14px;opacity:.92;}
+  .toggle-row{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px;
+  }
+  .tip{
+    background:#fff;border-radius:14px;padding:14px 18px;
+    margin:18px 0 8px;font-size:14px;line-height:1.9;
+    box-shadow:0 4px 14px rgba(47,157,240,.08);
+  }
+  .tip b{color:#1fa873;}
+  .section-title{
+    font-size:18px;margin:26px 0 12px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .section-title::before{
+    content:"";width:5px;height:20px;border-radius:3px;
+    background:linear-gradient(180deg,#35d29a,#2f9df0);
+  }
+  .legend{
+    font-size:12.5px;color:#8aa09a;margin:-4px 0 10px 13px;line-height:1.7;
+  }
+  .legend .star{vertical-align:0;}
+  .card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(47,157,240,.08);}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;}
+  thead th{
+    background:#f0faf6;color:#1fa873;font-size:13.5px;
+    padding:11px 10px;text-align:left;white-space:nowrap;
+    border-bottom:2px solid #d9f2e8;
+  }
+  tbody td{
+    padding:11px 10px;border-bottom:1px solid #eef4f2;vertical-align:top;
+  }
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:nth-child(even){background:#fafdfb;}
+  .num{color:#8aa09a;font-size:12.5px;width:40px;}
+  .word{font-weight:700;font-size:16px;color:#2f6ba3;}
+  .ipa{color:#b05a2e;font-family:"Segoe UI",Georgia,serif;white-space:nowrap;}
+  .pos{color:#1fa873;font-weight:600;white-space:nowrap;}
+  .cn{color:#4a5a63;}
+  .star{color:#2f9df0;font-size:11px;margin-right:3px;vertical-align:2px;}
+  .dim{color:#b9c7c2;}
+  .note{
+    background:#fff8ef;border-left:4px solid #f5a623;
+    border-radius:0 10px 10px 0;padding:12px 16px;margin:16px 0 4px;
+    font-size:13.5px;line-height:1.9;color:#7a5b23;
+  }
+  footer{text-align:center;font-size:12px;color:#8aa09a;margin-top:30px;letter-spacing:1px;}
+  /* 窄屏自适应：允许音标/词性换行、词头断词，卡片横向滚动兜底 */
+  @media (max-width:600px){
+    table{font-size:12px;}
+    thead th{padding:8px 5px;font-size:11px;white-space:normal;}
+    tbody td{padding:8px 5px;}
+    .num{width:20px;font-size:10.5px;}
+    .word{font-size:13px;}
+    .word-table{table-layout:fixed;}
+    .word-table th:nth-child(1),.word-table td:nth-child(1){width:20px;}
+    .word-table th:nth-child(2),.word-table td:nth-child(2){width:30%;}
+    .word-table th:nth-child(3),.word-table td:nth-child(3){width:25%;}
+    .word-table th:nth-child(4),.word-table td:nth-child(4){width:13%;}
+    .ipa{font-size:11px;white-space:nowrap;}
+    .pos{font-size:11px;white-space:normal;}
+    .cn{font-size:12px;}
+    .card{overflow-x:auto;}
+  }
+  @media print{
+    body{background:#fff;padding:0;}
+    header{box-shadow:none;}
+    .card{box-shadow:none;border:1px solid #ddd;}
+    .toggle-row{display:none;}
+  }
+
+  /* 隐藏/显示列 切换按钮 */
+  .top-toggle{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    min-height:38px;
+    padding:0 16px;
+    border:1.5px solid rgba(255,255,255,.85);
+    background:rgba(255,255,255,.16);
+    color:#fff;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    transition:background .2s,transform .08s;
+    touch-action:manipulation;
+    user-select:none;
+    -webkit-user-select:none;
+  }
+  .top-toggle:active{transform:scale(.97);}
+  @media (hover:hover){
+    .top-toggle:hover{background:rgba(255,255,255,.30);}
+  }
+  /* 一键隐藏/恢复 单词列（主词表第 2 列） */
+  body.hide-word .word-table th:nth-child(2),
+  body.hide-word .word-table td:nth-child(2){display:none;}
+  /* 一键隐藏/恢复 释义列（主词表第 5 列） */
+  body.hide-cn .word-table th:nth-child(5),
+  body.hide-cn .word-table td:nth-child(5){display:none;}
+  /* 底部返回主页按钮（链接至 passage/index.html） */
+  .back-home{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    width:max-content;margin:18px auto 0;padding:12px 34px;
+    background:#fff;color:#1fa873;border:1.5px solid #2e9e6b;border-radius:14px;
+    font-size:14.5px;font-weight:700;text-decoration:none;
+    box-shadow:0 4px 12px rgba(46,158,107,.12);
+    transition:transform .15s;touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  }
+  .back-home:active{transform:scale(.97);}
+  /* 打印时隐藏返回主页按钮（纸面不留交互元素） */
+  @media print{.back-home{display:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">2026秋 · 人教新目标版（2024新版）· 新课标</span>
+    <h1>八年级下册 Unit 3 Growing Up</h1>
+    <p>成长 · 课标单词表（含音标 / 词性 / 释义）</p>
+    <div class="toggle-row">
+      <button class="top-toggle" id="btnToggleWord" type="button">隐藏单词列</button>
+      <button class="top-toggle" id="btnToggleCn" type="button">隐藏释义列</button>
+    </div>
+  </header>
+
+  <div class="tip">
+    本单元话题为 <b>情绪与成长烦恼（Growing Up）</b>，围绕谈论难过、孤独、愤怒等情绪，用 although / until / so that / if 等连词表达让步与条件，学习如何化解矛盾、修复友谊，以及探讨「我们该如何处理自己的情绪」展开。教材词汇表共 <b>81 个词条</b>，其中按《义务教育英语课程标准（2022年版）》加粗标注的重点词汇 <b>42 个</b>。
+  </div>
+
+  <div class="section-title">📖 一、课标单词表（教材词汇表 81 词条）</div>
+  <div class="legend"><span class="star">★</span>标记为教材加粗的课标重点词汇（共 42 个）；音标为教材标注的英式（DJ）音标，短语教材未给音标，用「—」表示</div>
+  <div class="card">
+    <table class="word-table">
+      <thead>
+        <tr><th>#</th><th>单词</th><th>音标（英式）</th><th>词性</th><th>释义</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="word">deal with</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">处理；对付</td></tr>
+        <tr><td class="num">2</td><td class="word">emotion</td><td class="ipa">/ɪˈməʊʃn/</td><td class="pos">n.</td><td class="cn">情绪；情感</td></tr>
+        <tr><td class="num">3</td><td class="word">upset</td><td class="ipa">/ʌpˈset/</td><td class="pos">adj.</td><td class="cn">难过的；沮丧的</td></tr>
+        <tr><td class="num">4</td><td class="word"><span class="star">★</span>lonely</td><td class="ipa">/ˈləʊnli/</td><td class="pos">adj.</td><td class="cn">孤独的；寂寞的</td></tr>
+        <tr><td class="num">5</td><td class="word"><span class="star">★</span>shocked</td><td class="ipa">/ʃɒkt/</td><td class="pos">adj.</td><td class="cn">震惊的</td></tr>
+        <tr><td class="num">6</td><td class="word"><span class="star">★</span>advise</td><td class="ipa">/ədˈvaɪz/</td><td class="pos">v.</td><td class="cn">建议；劝告</td></tr>
+        <tr><td class="num">7</td><td class="word"><span class="star">★</span>hurtful</td><td class="ipa">/ˈhɜːtfl/</td><td class="pos">adj.</td><td class="cn">伤感情的</td></tr>
+        <tr><td class="num">8</td><td class="word"><span class="star">★</span>control</td><td class="ipa">/kənˈtrəʊl/</td><td class="pos">v. & n.</td><td class="cn">控制</td></tr>
+        <tr><td class="num">9</td><td class="word"><span class="star">★</span>anger</td><td class="ipa">/ˈæŋɡə(r)/</td><td class="pos">n.</td><td class="cn">怒火</td></tr>
+        <tr><td class="num">10</td><td class="word">in future</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">今后；从今以后</td></tr>
+        <tr><td class="num">11</td><td class="word">forgive</td><td class="ipa">/fəˈɡɪv/</td><td class="pos">v.</td><td class="cn">原谅；宽恕（过去式 forgave /fəˈɡeɪv/，过去分词 forgiven /fəˈɡɪvn/）</td></tr>
+        <tr><td class="num">12</td><td class="word">fault</td><td class="ipa">/fɔːlt/</td><td class="pos">n.</td><td class="cn">过错；责任</td></tr>
+        <tr><td class="num">13</td><td class="word">so that</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">为了；因此</td></tr>
+        <tr><td class="num">14</td><td class="word">clear the air</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">尽释前嫌</td></tr>
+        <tr><td class="num">15</td><td class="word"><span class="star">★</span>present</td><td class="ipa">/ˈpreznt/</td><td class="pos">n. & v.</td><td class="cn">礼物；展现；陈述</td></tr>
+        <tr><td class="num">16</td><td class="word"><span class="star">★</span>standard</td><td class="ipa">/ˈstændəd/</td><td class="pos">n. & adj.</td><td class="cn">标准；水平；标准的</td></tr>
+        <tr><td class="num">17</td><td class="word"><span class="star">★</span>award</td><td class="ipa">/əˈwɔːd/</td><td class="pos">n.</td><td class="cn">奖；奖品</td></tr>
+        <tr><td class="num">18</td><td class="word">look on the bright side</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">从好的方面想；抱乐观态度</td></tr>
+        <tr><td class="num">19</td><td class="word">get across</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">解释清楚；传达</td></tr>
+        <tr><td class="num">20</td><td class="word"><span class="star">★</span>clearly</td><td class="ipa">/ˈklɪəli/</td><td class="pos">adv.</td><td class="cn">清楚地</td></tr>
+        <tr><td class="num">21</td><td class="word"><span class="star">★</span>pressure</td><td class="ipa">/ˈpreʃə(r)/</td><td class="pos">n.</td><td class="cn">压力</td></tr>
+        <tr><td class="num">22</td><td class="word"><span class="star">★</span>purpose</td><td class="ipa">/ˈpɜːpəs/</td><td class="pos">n.</td><td class="cn">目的；意图</td></tr>
+        <tr><td class="num">23</td><td class="word">on purpose</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">故意；有意地</td></tr>
+        <tr><td class="num">24</td><td class="word">cut ... in half</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">切成两半</td></tr>
+        <tr><td class="num">25</td><td class="word">put oneself in sb's shoes</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">设身处地；处于某人的境地</td></tr>
+        <tr><td class="num">26</td><td class="word"><span class="star">★</span>shut</td><td class="ipa">/ʃʌt/</td><td class="pos">v.</td><td class="cn">关闭；合上（过去式与过去分词 shut）</td></tr>
+        <tr><td class="num">27</td><td class="word">shut … away</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">把……关（藏）起来；隔离</td></tr>
+        <tr><td class="num">28</td><td class="word"><span class="star">★</span>lastly</td><td class="ipa">/ˈlɑːstli/</td><td class="pos">adv.</td><td class="cn">最后</td></tr>
+        <tr><td class="num">29</td><td class="word"><span class="star">★</span>plenty</td><td class="ipa">/ˈplenti/</td><td class="pos">pron.</td><td class="cn">充足；丰富；大量</td></tr>
+        <tr><td class="num">30</td><td class="word">plenty of</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">充足；大量</td></tr>
+        <tr><td class="num">31</td><td class="word">feel blue</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">感到忧郁</td></tr>
+        <tr><td class="num">32</td><td class="word">on top of the world</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">欢天喜地</td></tr>
+        <tr><td class="num">33</td><td class="word">all smiles</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">笑容满面</td></tr>
+        <tr><td class="num">34</td><td class="word">in low spirits</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">情绪低落；精神不振</td></tr>
+        <tr><td class="num">35</td><td class="word"><span class="star">★</span>ring</td><td class="ipa">/rɪŋ/</td><td class="pos">v.</td><td class="cn">响起铃声；给……打电话（过去式 rang /ræŋ/，过去分词 rung /rʌŋ/）</td></tr>
+        <tr><td class="num">36</td><td class="word"><span class="star">★</span>enter</td><td class="ipa">/ˈentə(r)/</td><td class="pos">v.</td><td class="cn">进入</td></tr>
+        <tr><td class="num">37</td><td class="word">dare</td><td class="ipa">/deə(r)/</td><td class="pos">v. & modal v.</td><td class="cn">敢于</td></tr>
+        <tr><td class="num">38</td><td class="word">let down</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">使失望</td></tr>
+        <tr><td class="num">39</td><td class="word"><span class="star">★</span>everybody</td><td class="ipa">/ˈevribɒdi/</td><td class="pos">pron.</td><td class="cn">每人；所有人</td></tr>
+        <tr><td class="num">40</td><td class="word">be hard on</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">对……苛刻或过分严厉</td></tr>
+        <tr><td class="num">41</td><td class="word"><span class="star">★</span>player</td><td class="ipa">/ˈpleɪə(r)/</td><td class="pos">n.</td><td class="cn">运动员；选手</td></tr>
+        <tr><td class="num">42</td><td class="word">referee</td><td class="ipa">/ˌrefəˈriː/</td><td class="pos">n.</td><td class="cn">裁判</td></tr>
+        <tr><td class="num">43</td><td class="word">take back</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">撤回；收回</td></tr>
+        <tr><td class="num">44</td><td class="word"><span class="star">★</span>decision</td><td class="ipa">/dɪˈsɪʒn/</td><td class="pos">n.</td><td class="cn">决定</td></tr>
+        <tr><td class="num">45</td><td class="word"><span class="star">★</span>score</td><td class="ipa">/skɔː(r)/</td><td class="pos">n. & v.</td><td class="cn">得分；比分；得分</td></tr>
+        <tr><td class="num">46</td><td class="word"><span class="star">★</span>proud</td><td class="ipa">/praʊd/</td><td class="pos">adj.</td><td class="cn">骄傲的；自豪的</td></tr>
+        <tr><td class="num">47</td><td class="word">proud of</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">为……感到骄傲</td></tr>
+        <tr><td class="num">48</td><td class="word"><span class="star">★</span>coach</td><td class="ipa">/kəʊtʃ/</td><td class="pos">n.</td><td class="cn">教练</td></tr>
+        <tr><td class="num">49</td><td class="word">as well</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">也；又</td></tr>
+        <tr><td class="num">50</td><td class="word"><span class="star">★</span>bit</td><td class="ipa">/bɪt/</td><td class="pos">n.</td><td class="cn">有点儿；稍微</td></tr>
+        <tr><td class="num">51</td><td class="word">a bit</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">有点儿；稍微</td></tr>
+        <tr><td class="num">52</td><td class="word"><span class="star">★</span>repeat</td><td class="ipa">/rɪˈpiːt/</td><td class="pos">v.</td><td class="cn">重复</td></tr>
+        <tr><td class="num">53</td><td class="word">pull together</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">齐心协力；通力合作</td></tr>
+        <tr><td class="num">54</td><td class="word"><span class="star">★</span>solution</td><td class="ipa">/səˈluːʃn/</td><td class="pos">n.</td><td class="cn">解决办法；解决</td></tr>
+        <tr><td class="num">55</td><td class="word"><span class="star">★</span>though</td><td class="ipa">/ðəʊ/</td><td class="pos">conj.</td><td class="cn">虽然；尽管</td></tr>
+        <tr><td class="num">56</td><td class="word">even though</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">即使；虽然</td></tr>
+        <tr><td class="num">57</td><td class="word">apologize</td><td class="ipa">/əˈpɒlədʒaɪz/</td><td class="pos">v.</td><td class="cn">道歉（= apologise）</td></tr>
+        <tr><td class="num">58</td><td class="word">go wrong</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">出现问题；发生故障；搞错</td></tr>
+        <tr><td class="num">59</td><td class="word"><span class="star">★</span>joyful</td><td class="ipa">/ˈdʒɔɪfl/</td><td class="pos">adj.</td><td class="cn">高兴的；令人愉快的</td></tr>
+        <tr><td class="num">60</td><td class="word"><span class="star">★</span>thankful</td><td class="ipa">/ˈθæŋkfl/</td><td class="pos">adj.</td><td class="cn">感谢的；感激的</td></tr>
+        <tr><td class="num">61</td><td class="word"><span class="star">★</span>negative</td><td class="ipa">/ˈneɡətɪv/</td><td class="pos">adj.</td><td class="cn">否定的；消极的</td></tr>
+        <tr><td class="num">62</td><td class="word"><span class="star">★</span>bully</td><td class="ipa">/ˈbʊli/</td><td class="pos">v. & n.</td><td class="cn">霸凌；恐吓；恶霸</td></tr>
+        <tr><td class="num">63</td><td class="word">shout at</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">冲……喊叫</td></tr>
+        <tr><td class="num">64</td><td class="word"><span class="star">★</span>behave</td><td class="ipa">/bɪˈheɪv/</td><td class="pos">v.</td><td class="cn">表现；举止得体</td></tr>
+        <tr><td class="num">65</td><td class="word"><span class="star">★</span>differently</td><td class="ipa">/ˈdɪfrəntli/</td><td class="pos">adv.</td><td class="cn">不同地</td></tr>
+        <tr><td class="num">66</td><td class="word"><span class="star">★</span>physics</td><td class="ipa">/ˈfɪzɪks/</td><td class="pos">n.</td><td class="cn">物理；物理学</td></tr>
+        <tr><td class="num">67</td><td class="word"><span class="star">★</span>lie</td><td class="ipa">/laɪ/</td><td class="pos">v.</td><td class="cn">平躺；平放（过去式 lay /leɪ/，过去分词 lain /leɪn/）</td></tr>
+        <tr><td class="num">68</td><td class="word"><span class="star">★</span>awake</td><td class="ipa">/əˈweɪk/</td><td class="pos">adj.</td><td class="cn">醒着的</td></tr>
+        <tr><td class="num">69</td><td class="word">wake up</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">醒来</td></tr>
+        <tr><td class="num">70</td><td class="word"><span class="star">★</span>relaxed</td><td class="ipa">/rɪˈlækst/</td><td class="pos">adj.</td><td class="cn">放松的；镇定的</td></tr>
+        <tr><td class="num">71</td><td class="word"><span class="star">★</span>normal</td><td class="ipa">/ˈnɔːml/</td><td class="pos">adj.</td><td class="cn">正常的；普通的</td></tr>
+        <tr><td class="num">72</td><td class="word">from time to time</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">不时；偶尔</td></tr>
+        <tr><td class="num">73</td><td class="word"><span class="star">★</span>mad</td><td class="ipa">/mæd/</td><td class="pos">adj.</td><td class="cn">很生气；疯狂的</td></tr>
+        <tr><td class="num">74</td><td class="word">mean</td><td class="ipa">/miːn/</td><td class="pos">adj.</td><td class="cn">刻薄的；吝啬的</td></tr>
+        <tr><td class="num">75</td><td class="word"><span class="star">★</span>deep</td><td class="ipa">/diːp/</td><td class="pos">adj.</td><td class="cn">深的；有……深的</td></tr>
+        <tr><td class="num">76</td><td class="word">take a deep breath</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">深呼吸</td></tr>
+        <tr><td class="num">77</td><td class="word">pass away</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">去世（委婉说法）</td></tr>
+        <tr><td class="num">78</td><td class="word"><span class="star">★</span>anybody</td><td class="ipa">/ˈenibɒdi/</td><td class="pos">pron.</td><td class="cn">任何人</td></tr>
+        <tr><td class="num">79</td><td class="word"><span class="star">★</span>remain</td><td class="ipa">/rɪˈmeɪn/</td><td class="pos">v.</td><td class="cn">继续存在；保持不变</td></tr>
+        <tr><td class="num">80</td><td class="word">not only … but also …</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">不但……而且……</td></tr>
+        <tr><td class="num">81</td><td class="word">Thompson</td><td class="ipa">/ˈtɒmpsn/</td><td class="pos">n.</td><td class="cn">汤普森</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-title">🔁 二、小学已学基础词（教材 Vocabulary from Primary School · Unit 3）</div>
+  <div class="legend">教材本单元仅回溯 <b>2</b> 个小学已学词，其余均为本单元新学词</div>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>#</th><th>单词</th><th>音标（英式）</th><th>词性</th><th>释义</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="word">letter</td><td class="ipa">/ˈletə(r)/</td><td class="pos">n.</td><td class="cn">信；字母</td></tr>
+        <tr><td class="num">2</td><td class="word">wake</td><td class="ipa">/weɪk/</td><td class="pos">v.</td><td class="cn">睡醒（过去式 woke /wəʊk/，过去分词 woken /ˈwəʊkən/）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-title">🗣️ 三、重点句型（教材 Grammar Focus 原句）</div>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>#</th><th>句型</th><th>释义</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="word">Although you argued, you are still very close friends.</td><td class="cn">虽然你们吵过架，但仍然是很亲密的朋友。</td></tr>
+        <tr><td class="num">2</td><td class="word">You won't know how he feels until you talk to him.</td><td class="cn">直到你和他谈谈，你才会知道他的感受。</td></tr>
+        <tr><td class="num">3</td><td class="word">You can write to your parents so that they'll know how you feel.</td><td class="cn">你可以给父母写信，这样他们就能知道你的感受。</td></tr>
+        <tr><td class="num">4</td><td class="word">If you did or said something wrong, you should say sorry.</td><td class="cn">如果你做错或说错了什么，就应该道歉。</td></tr>
+        <tr><td class="num">5</td><td class="word">Clear the air and put yourself in others' shoes.</td><td class="cn">把话说开，设身处地为别人想一想。</td></tr>
+        <tr><td class="num">6</td><td class="word">Don't let your anger control you.</td><td class="cn">别让怒火控制你。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    💡 说明：本表依据 2026 秋人教版（2024 新版，人教新目标版）义务教育教科书《英语》八年级下册 Unit 3《Growing Up》书末「Vocabulary in Each Unit / Vocabulary from Primary School」整理，词条顺序与教材完全一致，音标采用教材标注的英式（DJ）音标。<span class="star" style="vertical-align:0;">★</span>为教材按《义务教育英语课程标准（2022年版）》加粗显示的重点词汇（共 42 个）。人名（Thompson）教材未标注词性，本表按 n. 标注；短语教材未给音标，用「—」表示；forgive / shut / ring / lie 等不规则动词的变化形式已并入释义。
+  </div>
+
+  <footer>© 2026 两英豆豆教练 · 人教版八年级下册 Unit 3 课标单词表</footer>
+<a class="back-home" href="../index.html">🏠 返回主页</a>
+</div>
+<script>
+(function(){
+  "use strict";
+  function makeToggle(btnId, cls, showText, hideText, tipOnHide){
+    var btn = document.getElementById(btnId);
+    if(!btn) return;
+    function sync(){
+      var on = document.body.classList.contains(cls);
+      btn.textContent = on ? showText : hideText;
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.title = on ? tipOnHide : '';
+    }
+    btn.addEventListener('click', function(){
+      document.body.classList.toggle(cls);
+      sync();
+    });
+    sync();
+  }
+  makeToggle('btnToggleWord', 'hide-word', '显示单词列', '隐藏单词列', '当前已隐藏单词列，点击恢复');
+  makeToggle('btnToggleCn', 'hide-cn', '显示释义列', '隐藏释义列', '当前已隐藏释义列，点击恢复');
+})();
+</script>
+</body>
+</html>

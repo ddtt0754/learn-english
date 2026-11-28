@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2ebd85">
+<title>Keep Fit · 语法精读</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--green:#2ebd85;--blue:#2f9df0;--text:#33434b;--card:#ffffff;--shadow:0 8px 22px rgba(47,157,240,.10);--radius:16px}
+body{font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);color:var(--text);line-height:1.9;min-height:100vh;display:flex;justify-content:center;padding:28px 16px 60px}
+.container{width:100%;max-width:800px}
+.title-card{position:relative;width:100%;background:linear-gradient(135deg,#35d29a 0%,#2f9df0 100%);border-radius:22px;padding:32px 20px 28px;text-align:center;color:#fff;overflow:hidden;box-shadow:0 14px 30px rgba(47,157,240,.25)}
+.title-card::before,.title-card::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
+.title-card::before{width:120px;height:120px;top:-40px;right:-30px}
+.title-card::after{width:70px;height:70px;bottom:-24px;left:-16px}
+.title-card h1{position:relative;font-size:22px;letter-spacing:2px;font-weight:700}
+.title-card .sub{position:relative;margin-top:10px;font-size:13px;letter-spacing:3px;opacity:.94}
+.title-card .meta{position:relative;margin-top:14px;font-size:12px;opacity:.88}
+.sec{background:#fff;border-radius:var(--radius);padding:24px 24px 20px;margin-top:18px;box-shadow:var(--shadow)}
+.sec h2{font-size:17px;color:#2f6ba3;display:flex;align-items:center;gap:8px;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid #e8f2ec}
+.sec h2 .no{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;font-size:14px;flex-shrink:0}
+.sec h3{font-size:15px;color:#1fa873;margin:18px 0 8px}
+.sec p{font-size:14.5px;color:#4a5a63;margin:8px 0}
+.sec ul{margin:8px 0 8px 4px;padding-left:4px;list-style:none}
+.sec ul li{font-size:14px;color:#4a5a63;padding:6px 0 6px 26px;position:relative}
+.sec ul li::before{content:"";position:absolute;left:6px;top:13px;width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#35d29a,#2f9df0)}
+.sec ul li b{color:#2f6ba3}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+thead th{background:#f0faf6;color:#1fa873;padding:10px 12px;text-align:left;border-bottom:2px solid #d9f2e8;font-weight:600}
+tbody td{padding:9px 12px;border-bottom:1px solid #eef4f2;color:#4a5a63;vertical-align:top}
+tbody td.sen{font-size:13.5px;line-height:1.7;color:#33434b}
+tbody td.gram{font-size:13px;color:#5a6c76;min-width:160px}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:#fafdfc}
+.tag{display:inline-block;background:#eef4fb;border:1px solid #d3e5f6;border-radius:6px;padding:1px 8px;font-size:12px;color:#2f6ba3;font-weight:600;margin:1px 2px}
+.tag.g{background:#eefaf4;border-color:#cdeee0;color:#1fa873}
+.tag.r{background:#fff8ef;border-color:#fbd9a8;color:#c07a1a}
+.sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+@media(max-width:560px){.sum-grid{grid-template-columns:1fr}}
+.sum-item{background:linear-gradient(180deg,#f7fcf9,#eef6f2);border:1.5px solid #d9efe4;border-radius:12px;padding:14px 16px}
+.sum-item .label{font-size:12px;color:#6b7c86;margin-bottom:4px}
+.sum-item .value{font-size:15px;font-weight:700;color:#2f6ba3}
+footer{text-align:center;font-size:12px;color:#a8bcb4;margin-top:28px}
+@media print{body{background:#fff}.sec{box-shadow:none;border:1px solid #ddd}}
+@media(max-width:560px){
+  body{padding:20px 12px 48px}
+  .title-card{padding:26px 16px 24px}
+  .title-card h1{font-size:20px}
+  .title-card .sub{font-size:12px;letter-spacing:2px}
+  .sec{padding:20px 14px 16px}
+  .sec h2{font-size:16px}
+  thead th{padding:9px}
+  tbody td{padding:8px 9px}
+  tbody td.sen{font-size:13px}
+  tbody td.gram{font-size:12.5px;min-width:0}
+}
+
+  /* 底部导航：返回主页 / 跟读练习 / 演讲稿 / 单词表 */
+  .page-footer{
+    max-width:760px;
+    margin:18px auto calc(28px + env(safe-area-inset-bottom));
+    padding:14px 12px 18px;
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+  }
+  .page-footer a{
+    flex:1 1 130px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:42px;padding:10px 14px;border-radius:14px;font-size:14px;font-weight:700;
+    text-decoration:none;color:#fff;background:linear-gradient(135deg,#2e9e6b,#3bb98a);
+    box-shadow:0 4px 12px rgba(46,158,107,.18);transition:transform .15s,box-shadow .15s;
+    -webkit-tap-highlight-color:transparent;white-space:nowrap;
+  }
+  .page-footer a:active{transform:scale(.97);}
+  .page-footer a.home,
+  .page-footer a.follow,
+  .page-footer a.oral,
+  .page-footer a.speech,
+  .page-footer a.words,
+  .page-footer a.spelling{
+    background:#fff;color:#2e9e6b;border:1.5px solid #2e9e6b;
+    box-shadow:0 2px 6px rgba(46,158,107,.10);
+  }
+  @media print{.page-footer{display:none}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header class="title-card"><h1>🏃 Keep Fit</h1><p class="sub">七年级下册 · 语法精读与搭配分类</p><p class="meta">2024新版 · 人教 PEP · 55 个课标单词 · 40 句逐句精读</p></header>
+<section class="sec"><h2><span class="no">一</span>语法要点逐段解读</h2>
+<p style="font-size:13.5px;color:#6b7c86">按跟读页的卡片顺序逐句排列，共 40 句；右侧为该句最值得注意的语法点。</p>
+<h3>开场 · 点题</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Good morning, my dear teachers and friends!</td><td class="gram">问候语 + 呼语：称呼语前后用逗号；teachers / friends 并列复数</td></tr><tr><td class="sen">Today I want to talk about one small question: how do we keep fit?</td><td class="gram"><b>want to do sth</b> · 冒号后是直接引出的疑问句（不是从句），所以仍用倒装 do we · <b>keep fit</b>＝保持健康</td></tr><tr><td class="sen">My answer is simple, move every day, and enjoy it.</td><td class="gram">主系表 + 冒号后的说明；<b>move / enjoy 两个祈使动词并列</b>（省略主语 you）</td></tr></tbody></table>
+<h3>体育器材室</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Our sports room is full of balls and bats.</td><td class="gram"><b>be full of</b>＝充满 · 主语 our sports room 为单数</td></tr><tr><td class="sen">There is a mat for stretching, a long rope for the tug of war, and a jump rope in the corner.</td><td class="gram"><b>there be 结构</b>：谓语与最近的主语 a mat 一致（就近原则）· <b>for + 动名词/名词</b> 表用途（for stretching）</td></tr><tr><td class="sen">On the shelf you can find a baseball and a glove, a tennis racket, a volleyball near the door, and two badminton rackets.</td><td class="gram">地点状语 on the shelf 前置 · <b>can + 动词原形</b> · 多项并列，最后一项前加 and（逗号列举法）</td></tr><tr><td class="sen">Excuse me, is that your T-shirt over there?</td><td class="gram">Excuse me 礼貌套语 · 一般疑问句主系表 · over there 后置修饰 T-shirt</td></tr><tr><td class="sen">Maybe it is.</td><td class="gram"><b>省略句</b>：Maybe it is (your T-shirt) —— 口语中重复部分直接省掉 · maybe 是副词（＝perhaps）</td></tr><tr><td class="sen">It looks like Steve’s.</td><td class="gram"><b>look like</b>＝看起来像 · <b>Steve's</b> 名词所有格，后面省略了 T-shirt</td></tr><tr><td class="sen">“Is this ball yours?”</td><td class="gram">一般疑问句 · <b>yours</b> 名词性物主代词作表语（＝your ball）</td></tr><tr><td class="sen">I asked.</td><td class="gram">一般过去时 I asked，用来交代说话人（引语后常用这种插入式）</td></tr><tr><td class="sen">“It is not mine,” said Lily.</td><td class="gram"><b>mine</b> 名词性物主代词 · <b>said Lily</b> 引语后主谓倒装（比 Lily said 更有现场感）</td></tr><tr><td class="sen">“It is hers.”</td><td class="gram"><b>hers</b> 名词性物主代词（＝her ball），后面不再接名词</td></tr><tr><td class="sen">Those old shoes are theirs, and this new ball is ours.</td><td class="gram"><b>theirs / ours</b> 名词性物主代词 · those / this 与名词单复数必须一致</td></tr><tr><td class="sen">All the balls in this room belong to our class, so we should take good care of it.</td><td class="gram"><b>all the + 复数名词</b> · <b>belong to</b>＝属于 · should + 原形 · <b>take good care of</b> · it 指 our class 这个整体</td></tr><tr><td class="sen">Your shoes, by the way, belong under the bed, not on the sofa.</td><td class="gram"><b>by the way</b> 插入语（顺便说）· belong 是不及物动词，后接地点状语（属于床底下）</td></tr></tbody></table>
+<h3>你多久运动一次</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">How often do you play?</td><td class="gram"><b>how often</b> 询问频率 · 特殊疑问句用助动词 do</td></tr><tr><td class="sen">I go once a week, and twice in a good week.</td><td class="gram"><b>once / twice a week</b> 表频率 · in a good week 作状语（状态好的那一周）</td></tr><tr><td class="sen">I seldom play tennis, and I hardly ever go swimming.</td><td class="gram"><b>seldom / hardly ever</b> 都是否定性频度副词 · <b>go swimming</b> 固定搭配（go + doing）</td></tr><tr><td class="sen">Hardly anyone in my family swims.</td><td class="gram"><b>hardly anyone</b> 是否定意义的主语，谓语仍用单数 swims</td></tr><tr><td class="sen">I have a few friends who jog, but few of them run every day.</td><td class="gram"><b>who 引导定语从句</b>修饰 friends · <b>a few</b>（有一些）与 <b>few</b>（几乎没有）只差一个 a，意思相反</td></tr><tr><td class="sen">With more practice, my serve will be perfect one day.</td><td class="gram"><b>with + 名词</b> 表条件（随着更多练习）· 一般将来时 will be · one day 表将来某天</td></tr><tr><td class="sen">Come and play with us sometime.</td><td class="gram">祈使句 Come and play（＝come to play）· <b>sometime</b> 是副词（某个时候），区别于 some time（一段时间）</td></tr></tbody></table>
+<h3>滑板与表哥</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Have you ever tried skateboarding?</td><td class="gram"><b>现在完成时 Have you ever done</b>：ever 用于疑问句，问“到现在为止有没有过” · <b>try doing</b> 尝试做某事</td></tr><tr><td class="sen">Last year my cousin, a lively teenager, got a skateboard.</td><td class="gram">my cousin 与 a lively teenager 是<b>同位语</b> · 一般过去时 got</td></tr><tr><td class="sen">It looked easy, and his first trick failed.</td><td class="gram"><b>look 作系动词</b> + 形容词 easy · fail 不及物（失败）</td></tr><tr><td class="sen">Still, a small group of friends encourage him every weekend.</td><td class="gram">Still 作转折副词（尽管如此）· <b>a group of + 复数</b> 作主语，英式英语可用复数谓语 encourage · encourage sb</td></tr><tr><td class="sen">His goal was simple: stand on the board for ten seconds.</td><td class="gram">冒号后 stand on the board 说明 goal 的具体内容 · for + 时间段表持续</td></tr><tr><td class="sen">He practised every day, and at last he began to succeed.</td><td class="gram"><b>at last</b>＝终于 · <b>begin to do sth</b></td></tr><tr><td class="sen">Now he can work out for an hour: one more sit-up every week, some running, and a lot of jumping.</td><td class="gram"><b>work out</b> 锻炼 · for an hour 表持续 · <b>one more</b> 再来一个 · a lot of + 不可数（jumping）</td></tr><tr><td class="sen">He says sport gives him energy, and every small step is progress.</td><td class="gram"><b>give sb sth</b> 双宾语（gives him energy）· 宾语从句省略 that · every + 单数 → 谓语 is</td></tr></tbody></table>
+<h3>那场班级比赛</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Last month our school team played a match against Class 3.</td><td class="gram"><b>play a match against sb</b> 与…比赛 · 一般过去时</td></tr><tr><td class="sen">Nobody wanted to lose.</td><td class="gram"><b>nobody</b> 作主语视为单数 · want to do</td></tr><tr><td class="sen">Just before the game, our coach said, “A working team beats a tired one.”</td><td class="gram">before + 名词作时间状语 · <b>a working team / a tired one</b>：现在分词与过去分词作定语（主动 vs 被动）· <b>one</b> 替代 team 避免重复</td></tr><tr><td class="sen">We played a double match in the afternoon, and my well-used shoes did their job.</td><td class="gram">复合形容词 <b>well-used</b>（用得很旧的）作定语 · <b>do their job</b> 拟人说法（鞋子尽了本分）</td></tr></tbody></table>
+<h3>我的一小时运动计划</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">On a working day I have only one hour for sport, so I use an app to plan it: run for ten minutes, skip for five, and finish with a short stretch.</td><td class="gram"><b>on a working day</b> 在工作日 · have … for sport · <b>不定式 to plan 作目的状语</b> · 冒号后 run / skip / finish 三个祈使动词并列 · <b>finish with</b> 以…收尾</td></tr></tbody></table>
+<h3>结束语</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Please excuse the noise from the playground; that is the sound of a healthy class.</td><td class="gram">please + 祈使句表礼貌请求 · <b>分号</b>连接两个分句 · that 指前面提到的噪音</td></tr><tr><td class="sen">Sport is not about winning medals.</td><td class="gram"><b>be about + 动名词</b>（涉及、关乎）· not about 否定表语</td></tr><tr><td class="sen">It is about a body that can run, a mind that can rest, and friends who cheer for you.</td><td class="gram">三个并列名词各带<b>定语从句</b>（that can run / that can rest / who cheer）· <b>cheer for sb</b> 为…加油 · 排比收尾</td></tr><tr><td class="sen">Thank you!</td><td class="gram">结束套语</td></tr></tbody></table>
+</section>
+<section class="sec"><h2><span class="no">二</span>固定搭配分类整理</h2>
+<h3>① 动词短语（运动与物品）</h3>
+<table><thead><tr><th style="width:34%">短语</th><th style="width:28%">释义</th><th style="width:38%">文中语境</th></tr></thead><tbody><tr><td><b>be full of</b></td><td>充满</td><td class="sen">full of balls and bats</td></tr><tr><td><b>belong to</b></td><td>属于</td><td class="sen">belong to our class</td></tr><tr><td><b>take (good) care of</b></td><td>好好照料</td><td class="sen">take good care of it</td></tr><tr><td><b>go swimming / jogging</b></td><td>去游泳／去慢跑</td><td class="sen">go swimming</td></tr><tr><td><b>try doing sth</b></td><td>尝试做（看效果）</td><td class="sen">Have you ever tried skateboarding?</td></tr><tr><td><b>work out</b></td><td>锻炼</td><td class="sen">he can work out for an hour</td></tr><tr><td><b>play a match against</b></td><td>与…比赛</td><td class="sen">played a match against Class 3</td></tr><tr><td><b>cheer for sb</b></td><td>为某人加油</td><td class="sen">friends who cheer for you</td></tr><tr><td><b>finish with</b></td><td>以…收尾</td><td class="sen">finish with a short stretch</td></tr><tr><td><b>excuse the noise</b></td><td>请原谅噪音</td><td class="sen">Please excuse the noise from the playground</td></tr><tr><td><b>come and play</b></td><td>来一起玩</td><td class="sen">Come and play with us sometime</td></tr><tr><td><b>begin to do</b></td><td>开始做</td><td class="sen">began to succeed</td></tr><tr><td><b>encourage sb</b></td><td>鼓励某人</td><td class="sen">encourage him every weekend</td></tr><tr><td><b>keep fit</b></td><td>保持健康</td><td class="sen">how do we keep fit?</td></tr></tbody></table>
+<h3>② 介词短语与表语结构</h3>
+<table><thead><tr><th style="width:52%">搭配</th><th style="width:48%">释义</th></tr></thead><tbody><tr><td><b>on the shelf</b></td><td>在架子上</td></tr><tr><td><b>in the corner</b></td><td>在角落里</td></tr><tr><td><b>over there</b></td><td>在那边</td></tr><tr><td><b>by the way</b></td><td>顺便说（插入语）</td></tr><tr><td><b>once a week / twice a week</b></td><td>每周一次／两次</td></tr><tr><td><b>at last</b></td><td>终于</td></tr><tr><td><b>for an hour / for ten seconds</b></td><td>持续一小时／十秒</td></tr><tr><td><b>with more practice</b></td><td>随着更多练习（with + 名词表条件）</td></tr><tr><td><b>on a working day</b></td><td>在工作日</td></tr></tbody></table>
+<h3>③ 数量、程度与否定</h3>
+<table><thead><tr><th style="width:52%">结构</th><th style="width:48%">用法</th></tr></thead><tbody><tr><td><b>a few / few</b></td><td>有一些 / 几乎没有（只差一个 a）</td></tr><tr><td><b>a lot of</b></td><td>许多（可接可数或不可数）</td></tr><tr><td><b>one more</b></td><td>再来一个</td></tr><tr><td><b>seldom</b></td><td>很少（否定性频度副词）</td></tr><tr><td><b>hardly ever / hardly anyone</b></td><td>几乎从不／几乎没有人（本身即否定）</td></tr><tr><td><b>all the + 复数名词</b></td><td>所有的…</td></tr><tr><td><b>only one hour</b></td><td>只有一小时（only 限定数量）</td></tr></tbody></table>
+<h3>④ 连接词与句式骨架</h3>
+<table><thead><tr><th style="width:52%">结构</th><th style="width:48%">功能</th></tr></thead><tbody><tr><td><b>there be</b></td><td>某处有某物，谓语就近一致</td></tr><tr><td><b>who / that 定语从句</b></td><td>先行词是人用 who/that，是物用 that/which</td></tr><tr><td><b>mine / yours / hers / theirs / ours</b></td><td>名词性物主代词，后面不再接名词</td></tr><tr><td><b>How often …?</b></td><td>询问频率的特殊疑问句</td></tr><tr><td><b>Have you ever done …?</b></td><td>现在完成时问经历</td></tr><tr><td><b>现在分词 / 过去分词作定语</b></td><td>a working team / a tired one（主动 vs 被动）</td></tr><tr><td><b>冒号</b></td><td>引出说明或列举</td></tr><tr><td><b>分号</b></td><td>连接两个关系紧密的分句</td></tr></tbody></table>
+</section>
+<section class="sec"><h2><span class="no">三</span>语法核心总结</h2><h3>时态与情态</h3>
+<table><thead><tr><th style="width:22%">项目</th><th style="width:32%">分布</th><th style="width:46%">典型例句</th></tr></thead><tbody><tr><td><span class="tag g">一般现在时</span></td><td>主体：介绍器材、运动习惯与看法</td><td class="sen">is full of / play / go / can work out</td></tr><tr><td><span class="tag g">一般过去时</span></td><td>回忆表哥学滑板、上月那场比赛</td><td class="sen">got / looked / failed / practised / played</td></tr><tr><td><span class="tag g">现在完成时</span></td><td>1 处：问经历</td><td class="sen">Have you ever tried skateboarding?</td></tr><tr><td><span class="tag g">一般将来时</span></td><td>1 处：对未来的预期</td><td class="sen">my serve will be perfect one day</td></tr><tr><td><span class="tag g">情态动词</span></td><td>can / should</td><td class="sen">you can find / we should take good care of it</td></tr></tbody></table>
+<p style="font-size:14px;color:#4a5a63">这一篇是“介绍＋说理”的结构：介绍器材与习惯用<b>一般现在时</b>，讲故事（表哥学滑板、上月的比赛）切<b>一般过去时</b>，问经历用<b>现在完成时</b>，谈预期用<b>一般将来时</b>——四种时态各管一段，边界很清楚。</p>
+<h3>从句与非谓语</h3>
+<table><thead><tr><th style="width:32%">结构</th><th style="width:12%">数量</th><th style="width:56%">文例</th></tr></thead><tbody><tr><td>there be 结构</td><td>1</td><td class="sen">There is a mat for stretching …</td></tr><tr><td>who 定语从句</td><td>2</td><td class="sen">friends who jog / friends who cheer for you</td></tr><tr><td>that 定语从句</td><td>2</td><td class="sen">a body that can run / a mind that can rest</td></tr><tr><td>现在完成时</td><td>1</td><td class="sen">Have you ever tried skateboarding?</td></tr><tr><td>一般将来时</td><td>1</td><td class="sen">my serve will be perfect one day</td></tr><tr><td>动名词作介词宾语</td><td>2</td><td class="sen">for stretching / about winning medals</td></tr><tr><td>不定式作目的状语</td><td>1</td><td class="sen">I use an app to plan it</td></tr><tr><td>名词性物主代词</td><td>5</td><td class="sen">yours / mine / hers / theirs / ours</td></tr><tr><td>分词作定语</td><td>2</td><td class="sen">a working team / a tired one</td></tr><tr><td>三项以上并列</td><td>2</td><td class="sen">a mat …, a long rope …, and a jump rope</td></tr><tr><td>祈使句</td><td>3</td><td class="sen">Come and play with us / Please excuse the noise</td></tr></tbody></table>
+<h3>统计</h3><div class="sum-grid">
+<div class="sum-item"><div class="label">时态</div><div class="value">4 种（一般现在 / 一般过去 / 现在完成 / 一般将来）</div></div>
+<div class="sum-item"><div class="label">物主代词</div><div class="value">5 个名词性：mine / yours / hers / theirs / ours</div></div>
+<div class="sum-item"><div class="label">从句</div><div class="value">2 类 4 处（who 2 / that 2）</div></div>
+<div class="sum-item"><div class="label">非谓语</div><div class="value">3 类 5 处（动名词 2 / 不定式 1 / 分词定语 2）</div></div>
+</div>
+<h3>备考要点</h3><ul>
+<li><b>名词性物主代词</b>：my book → mine；它本身相当于“物主代词 + 名词”，后面绝不再接名词（不说 mine book）。</li>
+<li><b>a few 与 few / a little 与 little</b>：带 a 表示“还有一些”，不带 a 表示“几乎没有”，感情色彩完全相反。</li>
+<li><b>go + doing</b>：go swimming / jogging / skating / shopping，表示户外活动或运动。</li>
+<li><b>there be 就近原则</b>：There is a mat … and two rackets（谓语跟着最近的主语走）。</li>
+<li><b>who / that / which</b>：先行词是人用 who 或 that，是物用 that 或 which；本单元两处先行词都是人，故用 who。</li>
+<li><b>hardly / seldom 本身是否定词</b>：句子里不再加 not，反意疑问句要用肯定形式。</li>
+<li><b>try doing 与 try to do</b>：try doing 试做看效果，try to do 努力去做。</li>
+</ul></section>
+<footer>© 2026 两英豆豆教练 · 七年级下册 · 语法精读分析</footer>
+  <nav class="page-footer" aria-label="页面导航">
+  <a href="index.html" class="home">🏠 返回主页</a>
+  <a href="7b-unit3.html" class="follow">🎧 跟读练习</a>
+  <a href="7b-unit3-oral-test.html" class="oral">🎤 口语测评</a>
+  <a href="7b-unit3-spelling.html" class="spelling">✏️ 拼写练习</a>
+</nav>
+</div>
+</body></html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2ebd85">
+<title>八年级下册 Unit 6 课标单词表 · Crossing Cultures</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{
+    font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+    background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);
+    min-height:100vh;
+    padding:24px 14px 60px;
+    color:#33434b;
+  }
+  .wrap{max-width:760px;margin:0 auto;}
+  header{
+    text-align:center;
+    background:linear-gradient(135deg,#35d29a,#2f9df0);
+    color:#fff;border-radius:18px;
+    padding:30px 22px 26px;
+    box-shadow:0 10px 30px rgba(47,157,240,.18);
+  }
+  header .badge{
+    display:inline-block;background:rgba(255,255,255,.22);
+    border-radius:999px;padding:4px 14px;font-size:13px;letter-spacing:1px;
+    margin-bottom:12px;
+  }
+  header h1{font-size:24px;margin-bottom:8px;}
+  header p{font-size:14px;opacity:.92;}
+  .toggle-row{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px;
+  }
+  .tip{
+    background:#fff;border-radius:14px;padding:14px 18px;
+    margin:18px 0 8px;font-size:14px;line-height:1.9;
+    box-shadow:0 4px 14px rgba(47,157,240,.08);
+  }
+  .tip b{color:#1fa873;}
+  .section-title{
+    font-size:18px;margin:26px 0 12px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .section-title::before{
+    content:"";width:5px;height:20px;border-radius:3px;
+    background:linear-gradient(180deg,#35d29a,#2f9df0);
+  }
+  .legend{
+    font-size:12.5px;color:#8aa09a;margin:-4px 0 10px 13px;line-height:1.7;
+  }
+  .legend .star{vertical-align:0;}
+  .card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(47,157,240,.08);}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;}
+  thead th{
+    background:#f0faf6;color:#1fa873;font-size:13.5px;
+    padding:11px 10px;text-align:left;white-space:nowrap;
+    border-bottom:2px solid #d9f2e8;
+  }
+  tbody td{
+    padding:11px 10px;border-bottom:1px solid #eef4f2;vertical-align:top;
+  }
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:nth-child(even){background:#fafdfb;}
+  .num{color:#8aa09a;font-size:12.5px;width:40px;}
+  .word{font-weight:700;font-size:16px;color:#2f6ba3;}
+  .ipa{color:#b05a2e;font-family:"Segoe UI",Georgia,serif;white-space:nowrap;}
+  .pos{color:#1fa873;font-weight:600;white-space:nowrap;}
+  .cn{color:#4a5a63;}
+  .star{color:#2f9df0;font-size:11px;margin-right:3px;vertical-align:2px;}
+  .dim{color:#b9c7c2;}
+  .note{
+    background:#fff8ef;border-left:4px solid #f5a623;
+    border-radius:0 10px 10px 0;padding:12px 16px;margin:16px 0 4px;
+    font-size:13.5px;line-height:1.9;color:#7a5b23;
+  }
+  footer{text-align:center;font-size:12px;color:#8aa09a;margin-top:30px;letter-spacing:1px;}
+  /* 窄屏自适应：允许音标/词性换行、词头断词，卡片横向滚动兜底 */
+  @media (max-width:600px){
+    table{font-size:12px;}
+    thead th{padding:8px 5px;font-size:11px;white-space:normal;}
+    tbody td{padding:8px 5px;}
+    .num{width:20px;font-size:10.5px;}
+    .word{font-size:13px;}
+    .word-table{table-layout:fixed;}
+    .word-table th:nth-child(1),.word-table td:nth-child(1){width:20px;}
+    .word-table th:nth-child(2),.word-table td:nth-child(2){width:30%;}
+    .word-table th:nth-child(3),.word-table td:nth-child(3){width:25%;}
+    .word-table th:nth-child(4),.word-table td:nth-child(4){width:13%;}
+    .ipa{font-size:11px;white-space:nowrap;}
+    .pos{font-size:11px;white-space:normal;}
+    .cn{font-size:12px;}
+    .card{overflow-x:auto;}
+  }
+  @media print{
+    body{background:#fff;padding:0;}
+    header{box-shadow:none;}
+    .card{box-shadow:none;border:1px solid #ddd;}
+    .toggle-row{display:none;}
+  }
+
+  /* 隐藏/显示列 切换按钮 */
+  .top-toggle{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    min-height:38px;
+    padding:0 16px;
+    border:1.5px solid rgba(255,255,255,.85);
+    background:rgba(255,255,255,.16);
+    color:#fff;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    transition:background .2s,transform .08s;
+    touch-action:manipulation;
+    user-select:none;
+    -webkit-user-select:none;
+  }
+  .top-toggle:active{transform:scale(.97);}
+  @media (hover:hover){
+    .top-toggle:hover{background:rgba(255,255,255,.30);}
+  }
+  /* 一键隐藏/恢复 单词列（主词表第 2 列） */
+  body.hide-word .word-table th:nth-child(2),
+  body.hide-word .word-table td:nth-child(2){display:none;}
+  /* 一键隐藏/恢复 释义列（主词表第 5 列） */
+  body.hide-cn .word-table th:nth-child(5),
+  body.hide-cn .word-table td:nth-child(5){display:none;}
+  /* 底部返回主页按钮（链接至 passage/index.html） */
+  .back-home{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    width:max-content;margin:18px auto 0;padding:12px 34px;
+    background:#fff;color:#1fa873;border:1.5px solid #2e9e6b;border-radius:14px;
+    font-size:14.5px;font-weight:700;text-decoration:none;
+    box-shadow:0 4px 12px rgba(46,158,107,.12);
+    transition:transform .15s;touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  }
+  .back-home:active{transform:scale(.97);}
+  /* 打印时隐藏返回主页按钮（纸面不留交互元素） */
+  @media print{.back-home{display:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">2026秋 · 人教新目标版（2024新版）· 新课标</span>
+    <h1>八年级下册 Unit 6 Crossing Cultures</h1>
+    <p>跨文化沟通 · 课标单词表（含音标 / 词性 / 释义）</p>
+    <div class="toggle-row">
+      <button class="top-toggle" id="btnToggleWord" type="button">隐藏单词列</button>
+      <button class="top-toggle" id="btnToggleCn" type="button">隐藏释义列</button>
+    </div>
+  </header>
+
+  <div class="tip">
+    本单元话题为 <b>跨文化礼仪（Crossing Cultures）</b>，围绕问候、握手、鞠躬、合十礼等不同文化的礼节，用 so … that、unless 以及 -ing / -ed 分词形容词表达程度与感受，学习如何在跨文化场合得体应对，以及探讨「我们的文化差异有多大」展开。教材词汇表共 <b>72 个词条</b>，其中按《义务教育英语课程标准（2022年版）》加粗标注的重点词汇 <b>32 个</b>。
+  </div>
+
+  <div class="section-title">📖 一、课标单词表（教材词汇表 72 词条）</div>
+  <div class="legend"><span class="star">★</span>标记为教材加粗的课标重点词汇（共 32 个）；音标为教材标注的英式（DJ）音标，短语教材未给音标，用「—」表示</div>
+  <div class="card">
+    <table class="word-table">
+      <thead>
+        <tr><th>#</th><th>单词</th><th>音标（英式）</th><th>词性</th><th>释义</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="word"><span class="star">★</span>shake</td><td class="ipa">/ʃeɪk/</td><td class="pos">v. & n.</td><td class="cn">与（某人）握手；摇动；奶昔（过去式 shook /ʃʊk/，过去分词 shaken /ˈʃeɪkən/）</td></tr>
+        <tr><td class="num">2</td><td class="word">bow</td><td class="ipa">/baʊ/</td><td class="pos">v. & n.</td><td class="cn">鞠躬</td></tr>
+        <tr><td class="num">3</td><td class="word">bump</td><td class="ipa">/bʌmp/</td><td class="pos">v. & n.</td><td class="cn">碰；撞；碰撞；（撞击造成的）肿块</td></tr>
+        <tr><td class="num">4</td><td class="word">fist</td><td class="ipa">/fɪst/</td><td class="pos">n.</td><td class="cn">拳头</td></tr>
+        <tr><td class="num">5</td><td class="word">rub</td><td class="ipa">/rʌb/</td><td class="pos">v.</td><td class="cn">摩擦；揉</td></tr>
+        <tr><td class="num">6</td><td class="word"><span class="star">★</span>kiss</td><td class="ipa">/kɪs/</td><td class="pos">v. & n.</td><td class="cn">亲吻；吻</td></tr>
+        <tr><td class="num">7</td><td class="word">cheek</td><td class="ipa">/tʃiːk/</td><td class="pos">n.</td><td class="cn">脸颊</td></tr>
+        <tr><td class="num">8</td><td class="word"><span class="star">★</span>hug</td><td class="ipa">/hʌɡ/</td><td class="pos">v. & n.</td><td class="cn">拥抱</td></tr>
+        <tr><td class="num">9</td><td class="word">embarrassed</td><td class="ipa">/ɪmˈbærəst/</td><td class="pos">adj.</td><td class="cn">尴尬的</td></tr>
+        <tr><td class="num">10</td><td class="word">confused</td><td class="ipa">/kənˈfjuːzd/</td><td class="pos">adj.</td><td class="cn">困惑的</td></tr>
+        <tr><td class="num">11</td><td class="word">formal</td><td class="ipa">/ˈfɔːml/</td><td class="pos">adj.</td><td class="cn">正式的</td></tr>
+        <tr><td class="num">12</td><td class="word">curry</td><td class="ipa">/ˈkʌri/</td><td class="pos">n.</td><td class="cn">咖喱菜</td></tr>
+        <tr><td class="num">13</td><td class="word">rude</td><td class="ipa">/ruːd/</td><td class="pos">adj.</td><td class="cn">粗鲁的</td></tr>
+        <tr><td class="num">14</td><td class="word"><span class="star">★</span>uncommon</td><td class="ipa">/ʌnˈkɒmən/</td><td class="pos">adj.</td><td class="cn">罕见的；不寻常的</td></tr>
+        <tr><td class="num">15</td><td class="word">palm</td><td class="ipa">/pɑːm/</td><td class="pos">n.</td><td class="cn">手掌</td></tr>
+        <tr><td class="num">16</td><td class="word">namaste</td><td class="ipa">/nɑːˈmɑːste/</td><td class="pos">interj.</td><td class="cn">有礼了（印度人行合十礼时口中所念之词）</td></tr>
+        <tr><td class="num">17</td><td class="word"><span class="star">★</span>fork</td><td class="ipa">/fɔːk/</td><td class="pos">n.</td><td class="cn">叉子</td></tr>
+        <tr><td class="num">18</td><td class="word">Indian</td><td class="ipa">/ˈɪndiən/</td><td class="pos">adj. & n.</td><td class="cn">印度的；印度人的；印度人</td></tr>
+        <tr><td class="num">19</td><td class="word"><span class="star">★</span>manner</td><td class="ipa">/ˈmænə(r)/</td><td class="pos">n.</td><td class="cn">方式；礼仪（复数 manners）</td></tr>
+        <tr><td class="num">20</td><td class="word">table manners</td><td class="ipa dim">—</td><td class="pos">n.</td><td class="cn">餐桌礼仪</td></tr>
+        <tr><td class="num">21</td><td class="word">confusing</td><td class="ipa">/kənˈfjuːzɪŋ/</td><td class="pos">adj.</td><td class="cn">令人困惑的；难以理解的</td></tr>
+        <tr><td class="num">22</td><td class="word"><span class="star">★</span>unless</td><td class="ipa">/ənˈles/</td><td class="pos">conj.</td><td class="cn">除非；如果不</td></tr>
+        <tr><td class="num">23</td><td class="word"><span class="star">★</span>proper</td><td class="ipa">/ˈprɒpə(r)/</td><td class="pos">adj.</td><td class="cn">恰当的；正确的</td></tr>
+        <tr><td class="num">24</td><td class="word">sit up</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">坐直</td></tr>
+        <tr><td class="num">25</td><td class="word">keep … off</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">使不碰到；使避开</td></tr>
+        <tr><td class="num">26</td><td class="word">elbow</td><td class="ipa">/ˈelbəʊ/</td><td class="pos">n.</td><td class="cn">肘；肘部</td></tr>
+        <tr><td class="num">27</td><td class="word"><span class="star">★</span>serving</td><td class="ipa">/ˈsɜːvɪŋ/</td><td class="pos">adj. & n.</td><td class="cn">分菜用的；一份食物</td></tr>
+        <tr><td class="num">28</td><td class="word"><span class="star">★</span>chopstick</td><td class="ipa">/ˈtʃɒpstɪk/</td><td class="pos">n.</td><td class="cn">筷子（通常用复数）</td></tr>
+        <tr><td class="num">29</td><td class="word">serving chopsticks</td><td class="ipa dim">—</td><td class="pos">n.</td><td class="cn">公筷</td></tr>
+        <tr><td class="num">30</td><td class="word"><span class="star">★</span>surprising</td><td class="ipa">/səˈpraɪzɪŋ/</td><td class="pos">adj.</td><td class="cn">出人意料的；令人吃惊的</td></tr>
+        <tr><td class="num">31</td><td class="word">embarrassing</td><td class="ipa">/ɪmˈbærəsɪŋ/</td><td class="pos">adj.</td><td class="cn">使人难堪的</td></tr>
+        <tr><td class="num">32</td><td class="word">be used to</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">习惯于</td></tr>
+        <tr><td class="num">33</td><td class="word"><span class="star">★</span>cultural</td><td class="ipa">/ˈkʌltʃərəl/</td><td class="pos">adj.</td><td class="cn">与文化有关的；文化的</td></tr>
+        <tr><td class="num">34</td><td class="word">hear from</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">得到……消息</td></tr>
+        <tr><td class="num">35</td><td class="word">custom</td><td class="ipa">/ˈkʌstəm/</td><td class="pos">n.</td><td class="cn">习俗</td></tr>
+        <tr><td class="num">36</td><td class="word">occasion</td><td class="ipa">/əˈkeɪʒn/</td><td class="pos">n.</td><td class="cn">场合；重大活动</td></tr>
+        <tr><td class="num">37</td><td class="word"><span class="star">★</span>nicely</td><td class="ipa">/ˈnaɪsli/</td><td class="pos">adv.</td><td class="cn">漂亮地；令人愉快地</td></tr>
+        <tr><td class="num">38</td><td class="word"><span class="star">★</span>blouse</td><td class="ipa">/blaʊz/</td><td class="pos">n.</td><td class="cn">（女式）衬衫或短上衣</td></tr>
+        <tr><td class="num">39</td><td class="word"><span class="star">★</span>private</td><td class="ipa">/ˈpraɪvət/</td><td class="pos">adj.</td><td class="cn">不喜欢谈论私事的；私人的</td></tr>
+        <tr><td class="num">40</td><td class="word"><span class="star">★</span>whether</td><td class="ipa">/ˈweðə(r)/</td><td class="pos">conj.</td><td class="cn">是否</td></tr>
+        <tr><td class="num">41</td><td class="word"><span class="star">★</span>married</td><td class="ipa">/ˈmærid/</td><td class="pos">adj.</td><td class="cn">已婚的；婚姻的</td></tr>
+        <tr><td class="num">42</td><td class="word">merci</td><td class="ipa dim">—</td><td class="pos">interj.</td><td class="cn">谢谢（法语）</td></tr>
+        <tr><td class="num">43</td><td class="word">go a long way</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">帮助很大</td></tr>
+        <tr><td class="num">44</td><td class="word">au revoir</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">再见（法语）</td></tr>
+        <tr><td class="num">45</td><td class="word">get along</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">相处融洽；进展</td></tr>
+        <tr><td class="num">46</td><td class="word"><span class="star">★</span>correct</td><td class="ipa">/kəˈrekt/</td><td class="pos">adj.</td><td class="cn">正确的；恰当的</td></tr>
+        <tr><td class="num">47</td><td class="word"><span class="star">★</span>unsafe</td><td class="ipa">/ʌnˈseɪf/</td><td class="pos">adj.</td><td class="cn">不安全的；危险的</td></tr>
+        <tr><td class="num">48</td><td class="word">informal</td><td class="ipa">/ɪnˈfɔːml/</td><td class="pos">adj.</td><td class="cn">非正式的</td></tr>
+        <tr><td class="num">49</td><td class="word"><span class="star">★</span>improper</td><td class="ipa">/ɪmˈprɒpə(r)/</td><td class="pos">adj.</td><td class="cn">不合适的</td></tr>
+        <tr><td class="num">50</td><td class="word"><span class="star">★</span>jeans</td><td class="ipa">/dʒiːnz/</td><td class="pos">n.</td><td class="cn">牛仔裤（通常用复数）</td></tr>
+        <tr><td class="num">51</td><td class="word"><span class="star">★</span>marry</td><td class="ipa">/ˈmæri/</td><td class="pos">v.</td><td class="cn">结婚；娶；嫁</td></tr>
+        <tr><td class="num">52</td><td class="word"><span class="star">★</span>congratulate</td><td class="ipa">/kənˈɡrætʃəleɪt/</td><td class="pos">v.</td><td class="cn">祝贺</td></tr>
+        <tr><td class="num">53</td><td class="word">Asian</td><td class="ipa">/ˈeɪʒn; ˈeɪʃn/</td><td class="pos">adj. & n.</td><td class="cn">亚洲的；亚洲人</td></tr>
+        <tr><td class="num">54</td><td class="word"><span class="star">★</span>tradition</td><td class="ipa">/trəˈdɪʃn/</td><td class="pos">n.</td><td class="cn">传统</td></tr>
+        <tr><td class="num">55</td><td class="word"><span class="star">★</span>firstly</td><td class="ipa">/ˈfɜːstli/</td><td class="pos">adv.</td><td class="cn">第一；首先</td></tr>
+        <tr><td class="num">56</td><td class="word"><span class="star">★</span>secondly</td><td class="ipa">/ˈsekəndli/</td><td class="pos">adv.</td><td class="cn">第二；其次</td></tr>
+        <tr><td class="num">57</td><td class="word"><span class="star">★</span>thirdly</td><td class="ipa">/ˈθɜːdli/</td><td class="pos">adv.</td><td class="cn">第三</td></tr>
+        <tr><td class="num">58</td><td class="word"><span class="star">★</span>correctly</td><td class="ipa">/kəˈrektli/</td><td class="pos">adv.</td><td class="cn">正确地；恰当地</td></tr>
+        <tr><td class="num">59</td><td class="word"><span class="star">★</span>receive</td><td class="ipa">/rɪˈsiːv/</td><td class="pos">v.</td><td class="cn">收到</td></tr>
+        <tr><td class="num">60</td><td class="word">sign-off</td><td class="ipa">/ˈsaɪnɒf/</td><td class="pos">n.</td><td class="cn">（信件或广播的）结束语；收尾</td></tr>
+        <tr><td class="num">61</td><td class="word"><span class="star">★</span>main</td><td class="ipa">/meɪn/</td><td class="pos">adj.</td><td class="cn">主要的</td></tr>
+        <tr><td class="num">62</td><td class="word"><span class="star">★</span>false</td><td class="ipa">/fɔːls/</td><td class="pos">adj.</td><td class="cn">错误的；不真实的</td></tr>
+        <tr><td class="num">63</td><td class="word">impression</td><td class="ipa">/ɪmˈpreʃn/</td><td class="pos">n.</td><td class="cn">印象</td></tr>
+        <tr><td class="num">64</td><td class="word"><span class="star">★</span>cheers</td><td class="ipa">/tʃɪəz/</td><td class="pos">interj.</td><td class="cn">再见；干杯</td></tr>
+        <tr><td class="num">65</td><td class="word">Ji-Hoon</td><td class="ipa">/ˈdʒiːˌhuːn/</td><td class="pos">n.</td><td class="cn">智勋（朝鲜或韩国人名）</td></tr>
+        <tr><td class="num">66</td><td class="word">Kaito</td><td class="ipa">/ˈkaɪtəʊ/</td><td class="pos">n.</td><td class="cn">海斗（日本人名）</td></tr>
+        <tr><td class="num">67</td><td class="word">Marie</td><td class="ipa">/məˈriː/</td><td class="pos">n.</td><td class="cn">玛丽</td></tr>
+        <tr><td class="num">68</td><td class="word">Türkiye</td><td class="ipa">/ˈtʊəkijə/</td><td class="pos">n.</td><td class="cn">土耳其</td></tr>
+        <tr><td class="num">69</td><td class="word">Mexico</td><td class="ipa">/ˈmeksɪkəʊ/</td><td class="pos">n.</td><td class="cn">墨西哥</td></tr>
+        <tr><td class="num">70</td><td class="word">Peru</td><td class="ipa">/pəˈruː/</td><td class="pos">n.</td><td class="cn">秘鲁</td></tr>
+        <tr><td class="num">71</td><td class="word">Germany</td><td class="ipa">/ˈdʒɜːməni/</td><td class="pos">n.</td><td class="cn">德国</td></tr>
+        <tr><td class="num">72</td><td class="word">Paris</td><td class="ipa">/ˈpærɪs/</td><td class="pos">n.</td><td class="cn">巴黎（法国首都）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-title">🔁 二、小学已学基础词（教材 Vocabulary from Primary School · Unit 6）</div>
+  <div class="legend">教材本单元仅回溯 <b>3</b> 个小学已学词，其余均为本单元新学词</div>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>#</th><th>单词</th><th>音标（英式）</th><th>词性</th><th>释义</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="word">plane</td><td class="ipa">/pleɪn/</td><td class="pos">n.</td><td class="cn">飞机</td></tr>
+        <tr><td class="num">2</td><td class="word">shorts</td><td class="ipa">/ʃɔːts/</td><td class="pos">n.</td><td class="cn">短裤（通常用复数）</td></tr>
+        <tr><td class="num">3</td><td class="word">skirt</td><td class="ipa">/skɜːt/</td><td class="pos">n.</td><td class="cn">短裙</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-title">🗣️ 三、重点句型（教材 Grammar Focus 原句）</div>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>#</th><th>句型</th><th>释义</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="word">Do you ever bow? — No, that's so formal that we don't do it these days.</td><td class="cn">你们会鞠躬吗？——不会，那太正式了，如今我们都不这么做。</td></tr>
+        <tr><td class="num">2</td><td class="word">Should I bring something? — Sure. Bring a small gift, but don't bring food unless the host asks you to.</td><td class="cn">我需要带点什么吗？——当然。带一份小礼物，但除非主人要求，不要带食物。</td></tr>
+        <tr><td class="num">3</td><td class="word">I was surprised by your bow. We usually just say “hello” or shake hands in the US.</td><td class="cn">你的鞠躬让我很意外。在美国我们通常只是说「你好」或握手。</td></tr>
+        <tr><td class="num">4</td><td class="word">That's surprising! In Japan, we bow as soon as we meet a teacher.</td><td class="cn">真让人意外！在日本，一见到老师我们就鞠躬。</td></tr>
+        <tr><td class="num">5</td><td class="word">Don't look so embarrassed! But it is embarrassing!</td><td class="cn">别显得那么尴尬！可这确实让人尴尬！</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    💡 说明：本表依据 2026 秋人教版（2024 新版，人教新目标版）义务教育教科书《英语》八年级下册 Unit 6《Crossing Cultures》书末「Vocabulary in Each Unit / Vocabulary from Primary School」整理，词条顺序与教材完全一致，音标采用教材标注的英式（DJ）音标。<span class="star" style="vertical-align:0;">★</span>为教材按《义务教育英语课程标准（2022年版）》加粗显示的重点词汇（共 32 个）。人名与国名（Ji-Hoon / Kaito / Marie / Türkiye / Mexico / Peru / Germany / Paris）教材未标注词性，本表按 n. 标注；merci / au revoir 为教材引入的法语借词；短语教材未给音标，用「—」表示。
+  </div>
+
+  <footer>© 2026 两英豆豆教练 · 人教版八年级下册 Unit 6 课标单词表</footer>
+<a class="back-home" href="../index.html">🏠 返回主页</a>
+</div>
+<script>
+(function(){
+  "use strict";
+  function makeToggle(btnId, cls, showText, hideText, tipOnHide){
+    var btn = document.getElementById(btnId);
+    if(!btn) return;
+    function sync(){
+      var on = document.body.classList.contains(cls);
+      btn.textContent = on ? showText : hideText;
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.title = on ? tipOnHide : '';
+    }
+    btn.addEventListener('click', function(){
+      document.body.classList.toggle(cls);
+      sync();
+    });
+    sync();
+  }
+  makeToggle('btnToggleWord', 'hide-word', '显示单词列', '隐藏单词列', '当前已隐藏单词列，点击恢复');
+  makeToggle('btnToggleCn', 'hide-cn', '显示释义列', '隐藏释义列', '当前已隐藏释义列，点击恢复');
+})();
+</script>
+</body>
+</html>

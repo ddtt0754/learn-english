@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2ebd85">
+<title>Rain or Shine · 语法精读</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--green:#2ebd85;--blue:#2f9df0;--text:#33434b;--card:#ffffff;--shadow:0 8px 22px rgba(47,157,240,.10);--radius:16px}
+body{font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);color:var(--text);line-height:1.9;min-height:100vh;display:flex;justify-content:center;padding:28px 16px 60px}
+.container{width:100%;max-width:800px}
+.title-card{position:relative;width:100%;background:linear-gradient(135deg,#35d29a 0%,#2f9df0 100%);border-radius:22px;padding:32px 20px 28px;text-align:center;color:#fff;overflow:hidden;box-shadow:0 14px 30px rgba(47,157,240,.25)}
+.title-card::before,.title-card::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
+.title-card::before{width:120px;height:120px;top:-40px;right:-30px}
+.title-card::after{width:70px;height:70px;bottom:-24px;left:-16px}
+.title-card h1{position:relative;font-size:22px;letter-spacing:2px;font-weight:700}
+.title-card .sub{position:relative;margin-top:10px;font-size:13px;letter-spacing:3px;opacity:.94}
+.title-card .meta{position:relative;margin-top:14px;font-size:12px;opacity:.88}
+.sec{background:#fff;border-radius:var(--radius);padding:24px 24px 20px;margin-top:18px;box-shadow:var(--shadow)}
+.sec h2{font-size:17px;color:#2f6ba3;display:flex;align-items:center;gap:8px;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid #e8f2ec}
+.sec h2 .no{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;font-size:14px;flex-shrink:0}
+.sec h3{font-size:15px;color:#1fa873;margin:18px 0 8px}
+.sec p{font-size:14.5px;color:#4a5a63;margin:8px 0}
+.sec ul{margin:8px 0 8px 4px;padding-left:4px;list-style:none}
+.sec ul li{font-size:14px;color:#4a5a63;padding:6px 0 6px 26px;position:relative}
+.sec ul li::before{content:"";position:absolute;left:6px;top:13px;width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#35d29a,#2f9df0)}
+.sec ul li b{color:#2f6ba3}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+thead th{background:#f0faf6;color:#1fa873;padding:10px 12px;text-align:left;border-bottom:2px solid #d9f2e8;font-weight:600}
+tbody td{padding:9px 12px;border-bottom:1px solid #eef4f2;color:#4a5a63;vertical-align:top}
+tbody td.sen{font-size:13.5px;line-height:1.7;color:#33434b}
+tbody td.gram{font-size:13px;color:#5a6c76;min-width:160px}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:#fafdfc}
+.tag{display:inline-block;background:#eef4fb;border:1px solid #d3e5f6;border-radius:6px;padding:1px 8px;font-size:12px;color:#2f6ba3;font-weight:600;margin:1px 2px}
+.tag.g{background:#eefaf4;border-color:#cdeee0;color:#1fa873}
+.tag.r{background:#fff8ef;border-color:#fbd9a8;color:#c07a1a}
+.sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+@media(max-width:560px){.sum-grid{grid-template-columns:1fr}}
+.sum-item{background:linear-gradient(180deg,#f7fcf9,#eef6f2);border:1.5px solid #d9efe4;border-radius:12px;padding:14px 16px}
+.sum-item .label{font-size:12px;color:#6b7c86;margin-bottom:4px}
+.sum-item .value{font-size:15px;font-weight:700;color:#2f6ba3}
+footer{text-align:center;font-size:12px;color:#a8bcb4;margin-top:28px}
+@media print{body{background:#fff}.sec{box-shadow:none;border:1px solid #ddd}}
+@media(max-width:560px){
+  body{padding:20px 12px 48px}
+  .title-card{padding:26px 16px 24px}
+  .title-card h1{font-size:20px}
+  .title-card .sub{font-size:12px;letter-spacing:2px}
+  .sec{padding:20px 14px 16px}
+  .sec h2{font-size:16px}
+  thead th{padding:9px}
+  tbody td{padding:8px 9px}
+  tbody td.sen{font-size:13px}
+  tbody td.gram{font-size:12.5px;min-width:0}
+}
+
+  /* 底部导航：返回主页 / 跟读练习 / 演讲稿 / 单词表 */
+  .page-footer{
+    max-width:760px;
+    margin:18px auto calc(28px + env(safe-area-inset-bottom));
+    padding:14px 12px 18px;
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+  }
+  .page-footer a{
+    flex:1 1 130px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:42px;padding:10px 14px;border-radius:14px;font-size:14px;font-weight:700;
+    text-decoration:none;color:#fff;background:linear-gradient(135deg,#2e9e6b,#3bb98a);
+    box-shadow:0 4px 12px rgba(46,158,107,.18);transition:transform .15s,box-shadow .15s;
+    -webkit-tap-highlight-color:transparent;white-space:nowrap;
+  }
+  .page-footer a:active{transform:scale(.97);}
+  .page-footer a.home,
+  .page-footer a.follow,
+  .page-footer a.oral,
+  .page-footer a.speech,
+  .page-footer a.words,
+  .page-footer a.spelling{
+    background:#fff;color:#2e9e6b;border:1.5px solid #2e9e6b;
+    box-shadow:0 2px 6px rgba(46,158,107,.10);
+  }
+  @media print{.page-footer{display:none}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header class="title-card"><h1>🌦️ Rain or Shine</h1><p class="sub">七年级下册 · 语法精读与搭配分类</p><p class="meta">2024新版 · 人教 PEP · 62 个课标单词 · 42 句逐句精读</p></header>
+<section class="sec"><h2><span class="no">一</span>语法要点逐段解读</h2>
+<p style="font-size:13.5px;color:#6b7c86">按跟读页的卡片顺序逐句排列，共 42 句；右侧为该句最值得注意的语法点。</p>
+<h3>开场 · 点题</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Good morning, my dear teachers and friends!</td><td class="gram">问候语 + 呼语：称呼语前后用逗号；teachers / friends 并列复数</td></tr><tr><td class="sen">Rain or shine, the weather is always a good topic.</td><td class="gram"><b>Rain or shine</b> 固定短语（无论晴雨，＝whatever the weather）作状语 · 主系表 the weather is a topic</td></tr><tr><td class="sen">It can affect our plans, and sometimes our mood.</td><td class="gram">it 指天气（形式主语式用法）· <b>can + 动词原形</b> 表可能 · affect 是及物动词，直接接宾语</td></tr></tbody></table>
+<h3>南北两重天</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Today the weather is very different across our country.</td><td class="gram">主系表；<b>across our country</b> 表范围</td></tr><tr><td class="sen">In the north it is freezing and snowy; children make a snowman in the garden.</td><td class="gram"><b>in the north</b> 方位状语 · freezing 是形容词（极冷的）· 分号连接两个分句，后句是具体画面</td></tr><tr><td class="sen">In the west the air is dry, and the temperature is not very high.</td><td class="gram">dry 作表语 · <b>not very high</b> 否定式比较（＝rather low）</td></tr><tr><td class="sen">In the south people are on the beach playing beach volleyball, and some sunbathe all afternoon.</td><td class="gram"><b>are on the beach playing</b>：现在进行时 + 地点状语（正在海滩上打球）· <b>some</b> 作主语，谓语用复数 sunbathe</td></tr><tr><td class="sen">In the east the sky is stormy.</td><td class="gram">stormy 作表语（形容词表天气特征）</td></tr><tr><td class="sen">There was lightning last night, and the wind was strong.</td><td class="gram"><b>There was lightning</b>：there be 的过去式（不可数名词用 was）· and 并列两个分句</td></tr><tr><td class="sen">A storm is coming.</td><td class="gram"><b>现在进行时表将来</b>：is coming（暴雨要来了），位移动词的典型用法</td></tr><tr><td class="sen">It will rain heavily tonight, and around six it will really pour.</td><td class="gram"><b>will + 动词原形</b> 表预测 · heavily 修饰 rain（雨下得大）· around six 约六点</td></tr><tr><td class="sen">A dark cloud is moving in, and thick fog will close the road.</td><td class="gram">is moving in（云层移入）· <b>thick fog will close the road</b>：拟人说法，雾“封”了路</td></tr><tr><td class="sen">The ground will be wet, so on days like this we stay in and read.</td><td class="gram">will be wet · so 引出结果 · <b>on days like this</b> 时间状语 · stay in and read 两个动词并列</td></tr><tr><td class="sen">After the rain, sunlight comes through the clouds, and the air smells fresh.</td><td class="gram">After the rain 时间状语 · <b>come through</b> 穿过（云层）· <b>smell 作系动词</b> + 形容词 fresh</td></tr></tbody></table>
+<h3>四季与三亚</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">I am lucky to live in a place with four seasons.</td><td class="gram"><b>be lucky to do sth</b> · <b>with four seasons</b> 介词短语作后置定语</td></tr><tr><td class="sen">“You are going to Sanya?</td><td class="gram"><b>现在进行时表将来</b>：You are going to Sanya?（你这就去三亚？）· 用升调表疑问</td></tr><tr><td class="sen">Lucky you!”</td><td class="gram"><b>Lucky you!</b> 省略式感叹（＝How lucky you are!）</td></tr><tr><td class="sen">my friend said.</td><td class="gram">my friend said：交代说话人，一般过去时</td></tr><tr><td class="sen">“Some day I will go there too.”</td><td class="gram">Some day＝将来某一天 · will + 原形</td></tr><tr><td class="sen">A grey day can feel like a slow song, but sunshine makes me sing.</td><td class="gram"><b>can feel like</b>（感觉像）· <b>make me sing</b>：make + 宾语 + 动词原形 · but 前后对比两种心情</td></tr></tbody></table>
+<h3>黄山之行</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Last summer Anna, John and I went to Mount Huangshan.</td><td class="gram">Last summer 时间状语 · went to + 地点</td></tr><tr><td class="sen">At the start of the trip, the sky was blue.</td><td class="gram"><b>At the start of</b>＝在…开始时</td></tr><tr><td class="sen">The mountain was green, and every peak had its own weather.</td><td class="gram"><b>every peak had its own weather</b>：every + 单数 → had · own 强调“各自的”</td></tr><tr><td class="sen">We walked up to Bright Peak in the afternoon.</td><td class="gram"><b>walk up to</b> 走上、登上 · in the afternoon</td></tr><tr><td class="sen">The word mount appears in many place names, and Mount Huangshan is the most famous of them in China.</td><td class="gram">the word mount appears · <b>the most famous of them</b>：最高级 + of 表范围</td></tr></tbody></table>
+<h3>云开雾散</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Although the climb was tiring, nobody wanted to stop.</td><td class="gram"><b>although 引导让步状语从句</b>（尽管…），主句不再加 but · nobody wanted to stop</td></tr><tr><td class="sen">We could only make progress step by step.</td><td class="gram">could only（only 限定“只能”）· <b>step by step</b> 一步步地</td></tr><tr><td class="sen">We sat on a rock for a short rest, and the rest area was full of people.</td><td class="gram">for a short rest（目的）· <b>the rest area</b>：rest 一词两义（休息／其余）· be full of</td></tr><tr><td class="sen">Because of the fog, we could not see far, and everything looked grey.</td><td class="gram"><b>because of + 名词</b>（the fog，不是从句）· could not see far</td></tr><tr><td class="sen">The area near the top is cold, and the wind is strong.</td><td class="gram">the area near the top（near 短语作定语）· is cold 表语</td></tr><tr><td class="sen">The climb did not seem to end.</td><td class="gram"><b>did not seem to end</b>：seem to do 的否定式，主语是 the climb</td></tr><tr><td class="sen">Then the clouds opened.</td><td class="gram">Then 时间副词 · the clouds opened 拟人（云散开了）</td></tr><tr><td class="sen">At the top we were above the sea of clouds, and the view was magical.</td><td class="gram">At the top · <b>above the sea of clouds</b>（云海之上）· magical 作表语</td></tr><tr><td class="sen">A tourist took a photo of us.</td><td class="gram"><b>take a photo of sb</b> 给某人拍照</td></tr><tr><td class="sen">Someone began to shout with joy, and we watched the children run after a bird.</td><td class="gram"><b>began to shout with joy</b> · <b>watch sb do sth</b>：看着孩子们追鸟（不带 to）</td></tr><tr><td class="sen">We were still smiling, and everyone was in high spirits.</td><td class="gram"><b>were still smiling</b> 过去进行时 · <b>in high spirits</b>＝情绪高涨</td></tr><tr><td class="sen">I was glad we did not give up.</td><td class="gram"><b>was glad (that) …</b> 宾语从句省略 that · give up 放弃</td></tr><tr><td class="sen">At the end of the day, we were tired but happy, and the trip came to an end too soon.</td><td class="gram"><b>At the end of the day</b> · tired but happy 两个形容词并列作表语 · <b>come to an end</b> 结束</td></tr><tr><td class="sen">The same tourist had climbed the mountain before, and he gave us a perfect description of the sunrise.</td><td class="gram"><b>had climbed</b> 过去完成时（比“给我们讲”更早）· <b>a perfect description of</b></td></tr><tr><td class="sen">The whole trip was an experience I will never forget.</td><td class="gram"><b>省略关系代词</b>的定语从句：an experience (that) I will never forget</td></tr></tbody></table>
+<h3>斯德哥尔摩的雪</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">My cousin in Stockholm sent me a photo of snow this morning.</td><td class="gram"><b>send sb sth</b> 双宾语（sent me a photo）· this morning</td></tr><tr><td class="sen">Different places, different weather, but the same beautiful world.</td><td class="gram">省略式对比（Different places, different weather）· but 转折收尾</td></tr></tbody></table>
+</section>
+<section class="sec"><h2><span class="no">二</span>固定搭配分类整理</h2>
+<h3>① 动词短语（天气与出行）</h3>
+<table><thead><tr><th style="width:34%">短语</th><th style="width:28%">释义</th><th style="width:38%">文中语境</th></tr></thead><tbody><tr><td><b>rain or shine</b></td><td>无论晴雨</td><td class="sen">Rain or shine, the weather is a good topic.</td></tr><tr><td><b>affect one's plans</b></td><td>影响计划</td><td class="sen">It can affect our plans.</td></tr><tr><td><b>make a snowman</b></td><td>堆雪人</td><td class="sen">children make a snowman</td></tr><tr><td><b>move in</b></td><td>（云层）移入；搬进</td><td class="sen">A dark cloud is moving in.</td></tr><tr><td><b>come through</b></td><td>穿过；透出</td><td class="sen">sunlight comes through the clouds</td></tr><tr><td><b>walk up to</b></td><td>走上；登上</td><td class="sen">We walked up to Bright Peak.</td></tr><tr><td><b>give up</b></td><td>放弃</td><td class="sen">we did not give up</td></tr><tr><td><b>take a photo of</b></td><td>给…拍照</td><td class="sen">A tourist took a photo of us.</td></tr><tr><td><b>run after</b></td><td>追赶</td><td class="sen">the children run after a bird</td></tr><tr><td><b>shout with joy</b></td><td>高兴地喊叫</td><td class="sen">Someone began to shout with joy.</td></tr><tr><td><b>come to an end</b></td><td>结束</td><td class="sen">the trip came to an end too soon</td></tr><tr><td><b>be full of</b></td><td>充满</td><td class="sen">the rest area was full of people</td></tr><tr><td><b>seem to do</b></td><td>似乎…</td><td class="sen">The climb did not seem to end.</td></tr><tr><td><b>be lucky to do</b></td><td>有幸做…</td><td class="sen">I am lucky to live here.</td></tr></tbody></table>
+<h3>② 介词短语与表语结构</h3>
+<table><thead><tr><th style="width:52%">搭配</th><th style="width:48%">释义</th></tr></thead><tbody><tr><td><b>in the north / south / east / west</b></td><td>在北方／南方／东方／西方</td></tr><tr><td><b>on the beach</b></td><td>在海滩上</td></tr><tr><td><b>at the start of / at the end of</b></td><td>在…开始／结束时</td></tr><tr><td><b>at the top</b></td><td>在顶部</td></tr><tr><td><b>above the sea of clouds</b></td><td>在云海之上</td></tr><tr><td><b>because of + 名词</b></td><td>因为…（后接名词，不接从句）</td></tr><tr><td><b>with four seasons</b></td><td>有四季的（with 作后置定语）</td></tr><tr><td><b>in high spirits</b></td><td>情绪高涨</td></tr><tr><td><b>step by step</b></td><td>一步一步地</td></tr><tr><td><b>on days like this</b></td><td>在这样日子里</td></tr></tbody></table>
+<h3>③ 数量、程度与否定</h3>
+<table><thead><tr><th style="width:52%">结构</th><th style="width:48%">用法</th></tr></thead><tbody><tr><td><b>every + 单数</b></td><td>每一个（谓语单数：every peak had）</td></tr><tr><td><b>the most famous of them</b></td><td>最高级 + of 表范围</td></tr><tr><td><b>not very high</b></td><td>否定式比较（＝rather low）</td></tr><tr><td><b>all afternoon</b></td><td>整个下午</td></tr><tr><td><b>only make progress</b></td><td>只能…（only 限定）</td></tr><tr><td><b>too soon</b></td><td>太早（too + 副词）</td></tr><tr><td><b>some</b></td><td>一些（作主语，谓语用复数）</td></tr></tbody></table>
+<h3>④ 连接词与句式骨架</h3>
+<table><thead><tr><th style="width:52%">结构</th><th style="width:48%">功能</th></tr></thead><tbody><tr><td><b>although + 从句</b></td><td>让步状语从句（主句不再加 but）</td></tr><tr><td><b>because of + 名词</b></td><td>原因（后接名词，不是从句）</td></tr><tr><td><b>so + 分句</b></td><td>引出结果</td></tr><tr><td><b>will + 动词原形</b></td><td>一般将来时表预测</td></tr><tr><td><b>现在进行时表将来</b></td><td>is coming / are you going to Sanya</td></tr><tr><td><b>smell 作系动词</b></td><td>the air smells fresh</td></tr><tr><td><b>watch sb do sth</b></td><td>看着某人做（不带 to）</td></tr><tr><td><b>省略关系代词的定语从句</b></td><td>an experience I will never forget</td></tr><tr><td><b>分号</b></td><td>连接同一画面的两个分句</td></tr></tbody></table>
+</section>
+<section class="sec"><h2><span class="no">三</span>语法核心总结</h2><h3>时态与情态</h3>
+<table><thead><tr><th style="width:22%">项目</th><th style="width:32%">分布</th><th style="width:46%">典型例句</th></tr></thead><tbody><tr><td><span class="tag g">一般现在时</span></td><td>主体：描述各地天气与四季</td><td class="sen">is / are / smells / appears</td></tr><tr><td><span class="tag g">一般将来时</span></td><td>天气预报式的预告</td><td class="sen">will rain / will pour / will close the road</td></tr><tr><td><span class="tag g">一般过去时</span></td><td>去年夏天的黄山之行</td><td class="sen">went / was / walked / sat / took</td></tr><tr><td><span class="tag g">过去进行时</span></td><td>2 处：当时正在</td><td class="sen">were still smiling</td></tr><tr><td><span class="tag g">过去完成时</span></td><td>1 处：比过去更早</td><td class="sen">had climbed the mountain before</td></tr></tbody></table>
+<p style="font-size:14px;color:#4a5a63">前半篇是“播报天气”，用<b>一般现在时</b>打底、<b>一般将来时</b>预报；后半篇回忆黄山之行，切到<b>一般过去时</b>，并用 <b>had climbed</b> 点出“比那次更早”的经历。全篇就是一次“现在—将来—过去”的时态切换练习。</p>
+<h3>从句与非谓语</h3>
+<table><thead><tr><th style="width:32%">结构</th><th style="width:12%">数量</th><th style="width:56%">文例</th></tr></thead><tbody><tr><td>although 让步状语从句</td><td>1</td><td class="sen">Although the climb was tiring, nobody wanted to stop</td></tr><tr><td>because of + 名词</td><td>1</td><td class="sen">Because of the fog, we could not see far</td></tr><tr><td>省略 that 的宾语从句</td><td>1</td><td class="sen">I was glad (that) we did not give up</td></tr><tr><td>省略关系代词的定语从句</td><td>1</td><td class="sen">an experience (that) I will never forget</td></tr><tr><td>watch sb do sth</td><td>1</td><td class="sen">we watched the children run after a bird</td></tr><tr><td>最高级</td><td>1</td><td class="sen">Mount Huangshan is the most famous of them</td></tr><tr><td>smell 作系动词</td><td>1</td><td class="sen">the air smells fresh</td></tr><tr><td>一般将来时</td><td>3</td><td class="sen">will rain / will really pour / will close the road</td></tr><tr><td>进行时表将来</td><td>2</td><td class="sen">A storm is coming. / You are going to Sanya?</td></tr><tr><td>过去完成时</td><td>1</td><td class="sen">The same tourist had climbed the mountain before</td></tr><tr><td>with 作后置定语</td><td>1</td><td class="sen">a place with four seasons</td></tr></tbody></table>
+<h3>统计</h3><div class="sum-grid">
+<div class="sum-item"><div class="label">时态</div><div class="value">5 种（现在 / 将来 / 过去 / 过去进行 / 过去完成）</div></div>
+<div class="sum-item"><div class="label">天气词</div><div class="value">freezing / stormy / fog / lightning / pour</div></div>
+<div class="sum-item"><div class="label">从句</div><div class="value">2 类 2 处（although / 省略 that 宾语从句）</div></div>
+<div class="sum-item"><div class="label">句式</div><div class="value">watch sb do、最高级、because of + 名词</div></div>
+</div>
+<h3>备考要点</h3><ul>
+<li><b>天气形容词构成</b>：sun→sunny，rain→rainy，storm→stormy，fog→foggy，snow→snowy（注意双写）。</li>
+<li><b>will 与 be going to</b>：will 偏临时决定与预测；be going to 偏计划或“有迹象要发生”（Look at the clouds — it's going to rain）。</li>
+<li><b>现在进行时表将来</b>：go / come / leave / arrive 等位移动词，用进行时表按计划即将发生（A storm is coming）。</li>
+<li><b>although 不与 but 连用</b>：Although it was tiring, nobody wanted to stop.（不能说 Although …, but …）</li>
+<li><b>because of 与 because</b>：前者接名词或动名词，后者接完整从句。</li>
+<li><b>感官动词 + 形容词</b>：smell / taste / look / sound / feel 后接形容词作表语（the air smells fresh）。</li>
+<li><b>最高级的 of 与 in</b>：of + 同类群体（the most famous of them），in + 地点或范围（the most famous in China）。</li>
+</ul></section>
+<footer>© 2026 两英豆豆教练 · 七年级下册 · 语法精读分析</footer>
+  <nav class="page-footer" aria-label="页面导航">
+  <a href="index.html" class="home">🏠 返回主页</a>
+  <a href="7b-unit6.html" class="follow">🎧 跟读练习</a>
+  <a href="7b-unit6-oral-test.html" class="oral">🎤 口语测评</a>
+  <a href="7b-unit6-spelling.html" class="spelling">✏️ 拼写练习</a>
+</nav>
+</div>
+</body></html>

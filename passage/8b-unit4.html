@@ -2,49 +2,498 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#2ebd85">
-<title>八年级下册 Unit 4 - 短文听读说写训练</title>
+<title>八年级下册 Unit 4 · The Wonders of Nature · 跟读 H5</title>
 <style>
+  :root{
+    --bg:#eef4f0;--card:#ffffff;--ink:#22303a;--muted:#6b7c86;
+    --red:#d4372a;--accent:#1fa873;--accent2:#2ebd85;--blue:#2f9df0;
+    --cn-bg:#f1f6fb;--cn-line:#4a90d9;--hi-en:#e9faf2;--hi-cn:#e3f2fd;--hi-cn-line:#1e88e5;
+  }
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
   body{
-    font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
-    background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);
-    min-height:100vh;
-    display:flex;justify-content:center;align-items:center;
-    padding:20px;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",Roboto,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.8;
+    padding-bottom:96px;-webkit-font-smoothing:antialiased;
   }
+  header{
+    background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;
+    padding:20px 16px 16px;text-align:center;
+    box-shadow:0 6px 20px rgba(47,157,240,.22);
+  }
+  header .badge{
+    display:inline-block;background:rgba(255,255,255,.22);border-radius:999px;
+    padding:3px 12px;font-size:11.5px;letter-spacing:.6px;margin-bottom:8px;
+  }
+  header h1{margin:0;font-size:19px;font-weight:700;letter-spacing:.4px;}
+  header p{margin:5px 0 0;font-size:12px;opacity:.94;}
+  .top-toggle{
+    margin-top:11px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:38px;padding:0 18px;border:1.5px solid rgba(255,255,255,.85);
+    background:rgba(255,255,255,.16);color:#fff;border-radius:20px;
+    font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;
+    transition:background .2s,transform .08s;touch-action:manipulation;user-select:none;
+  }
+  .top-toggle:active{transform:scale(.97);}
+  @media (hover:hover){.top-toggle:hover{background:rgba(255,255,255,.3);}}
+
+  .wrap{max-width:760px;margin:0 auto;padding:14px 12px 0;}
+  .legend{
+    display:flex;flex-wrap:wrap;gap:5px 8px;justify-content:center;
+    font-size:11.5px;color:var(--muted);margin:0 0 12px;
+  }
+  .legend span{display:inline-flex;align-items:center;gap:4px;}
+  .dot{width:9px;height:9px;border-radius:3px;display:inline-block;}
+  .dot.red{background:var(--red);}
+  .dot.blue{background:var(--cn-line);}
+
   .card{
-    width:100%;max-width:420px;
-    background:#fff;border-radius:20px;
-    box-shadow:0 10px 30px rgba(47,157,240,.12);
-    padding:52px 30px 44px;text-align:center;
+    background:var(--card);border-radius:16px;padding:15px 13px 13px;margin:0 0 14px;
+    box-shadow:0 4px 16px rgba(47,157,240,.08);border:1px solid #e8f1ee;
   }
-  .badge{
-    display:inline-block;
-    background:linear-gradient(135deg,#35d29a,#2f9df0);
-    color:#fff;border-radius:999px;
-    padding:6px 16px;font-size:13px;letter-spacing:1px;
+  .card-title{
+    font-size:13px;font-weight:700;color:var(--accent);margin:0 0 6px;
+    padding-left:10px;border-left:4px solid var(--accent2);line-height:1.5;
   }
-  h1{font-size:22px;color:#33434b;margin:20px 0 12px;}
-  .tip{font-size:16px;color:#8aa09a;letter-spacing:2px;}
-  .back{
-    display:inline-block;margin-top:32px;
-    padding:11px 28px;border-radius:12px;
-    background:#e8f7f0;color:#1fa873;
-    text-decoration:none;font-size:14px;font-weight:600;
-    transition:transform .15s ease;
-    touch-action:manipulation;
+  .en-sentence{
+    position:relative;padding:11px 12px 10px;margin:8px 0;border-radius:11px;
+    background:#fbfdfc;border:1px solid #eef3f1;font-size:16px;line-height:1.8;
+    transition:background .25s,box-shadow .25s;cursor:pointer;
   }
-  .back:active{transform:scale(.95);}
+  .en-sentence em{font-style:italic;}
+  .en-sentence.speaking{background:var(--hi-en);box-shadow:inset 0 0 0 2px var(--accent2);}
+  .word{font-weight:700;color:#16242c;}
+  .ref{color:var(--red);font-size:12.5px;font-weight:600;white-space:normal;margin:0 2px;transition:opacity .2s;}
+  body.hide-ph .ref{display:none;}
+
+  .ctl{display:inline-flex;gap:6px;margin-left:8px;vertical-align:middle;white-space:nowrap;}
+  .btn{
+    min-height:34px;padding:0 12px;border-radius:999px;border:none;
+    font-family:inherit;font-size:12.5px;font-weight:700;
+    display:inline-flex;align-items:center;justify-content:center;gap:4px;
+    cursor:pointer;transition:transform .08s,filter .2s,opacity .2s;
+    touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  }
+  .btn:active{transform:scale(.95);}
+  .btn-play{background:var(--accent2);color:#fff;}
+  .btn-pause{background:#fff;color:var(--accent);border:1.5px solid var(--accent2);}
+  .btn-pause:disabled{opacity:.38;cursor:default;}
+
+  .cn{
+    background:var(--cn-bg);border-left:4px solid var(--cn-line);border-radius:0 10px 10px 0;
+    padding:10px 12px;margin:10px 0 2px;color:#4a5a66;font-size:14.5px;
+    transition:background .25s,border-color .25s;
+  }
+  .cn.cn-speaking{background:var(--hi-cn);border-left-color:var(--hi-cn-line);color:#1b3a52;}
+
+  .hint{text-align:center;font-size:12px;color:var(--muted);margin:4px 2px 14px;line-height:1.7;}
+
+  .full-translation{
+    background:var(--card);border-radius:16px;padding:16px 15px;margin:0 0 14px;
+    box-shadow:0 4px 16px rgba(47,157,240,.08);border:1px solid #e8f1ee;
+  }
+  .full-translation h2{
+    font-size:14px;color:var(--cn-line);margin:0 0 4px;padding-left:10px;
+    border-left:4px solid var(--cn-line);font-weight:700;
+  }
+  .full-translation .sub{text-align:center;font-size:12.5px;color:#8aa09a;margin:0 0 8px;}
+  .full-translation p{margin:10px 0;color:#4a5a66;font-size:14.5px;line-height:1.85;}
+
+  .global-bar{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;
+    background:rgba(255,255,255,.97);backdrop-filter:blur(8px);
+    border-top:1px solid #e3eae6;box-shadow:0 -3px 16px rgba(30,50,40,.10);
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+    display:flex;gap:10px;align-items:center;max-width:760px;margin:0 auto;
+  }
+  .global-bar .gbtn{
+    flex:1;min-height:46px;border:none;border-radius:12px;font-family:inherit;
+    font-size:15px;font-weight:700;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    transition:transform .08s,filter .2s;touch-action:manipulation;
+  }
+  .global-bar .gbtn:active{transform:scale(.97);}
+  .gbtn-loop{background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;box-shadow:0 4px 12px rgba(47,157,240,.22);}
+  .gbtn-stop{background:#fdecec;color:var(--red);border:1.5px solid #f4b9b9;}
+  .loop-info{
+    position:absolute;top:-23px;left:50%;transform:translateX(-50%);
+    font-size:11px;color:var(--muted);background:#fff;padding:2px 10px;
+    border-radius:10px;border:1px solid #e3eae6;white-space:nowrap;
+  }
+
+  .page-footer{
+    max-width:760px;margin:16px auto 0;padding:0 12px 18px;
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+  }
+  .page-footer a{
+    flex:1 1 130px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:42px;padding:10px 14px;border-radius:14px;font-size:13.5px;font-weight:700;
+    text-decoration:none;color:var(--accent);background:#fff;border:1.5px solid var(--accent2);
+    box-shadow:0 2px 8px rgba(46,158,107,.10);transition:transform .15s;white-space:nowrap;
+  }
+  .page-footer a:active{transform:scale(.97);}
+  .copyright{text-align:center;font-size:11.5px;color:#9aaba4;padding:0 12px 4px;letter-spacing:.5px;}
+
+  @media (max-width:600px){
+    body{line-height:1.75;}
+    .en-sentence{font-size:15px;padding:10px 11px 9px;}
+    .ref{font-size:11.5px;}
+    .cn{font-size:13.5px;}
+    .full-translation p{font-size:13.5px;}
+    .btn{min-height:32px;padding:0 10px;font-size:12px;}
+    header h1{font-size:17.5px;}
+  }
+  @media (min-width:760px){
+    .en-sentence{font-size:17px;}
+    .card{padding:20px 22px;}
+    .cn{font-size:15px;}
+  }
 </style>
 </head>
 <body>
-<div class="card">
-  <span class="badge">八年级下册</span>
-  <h1>📖 Unit 4</h1>
-  <p class="tip">🔨 网页开发中...</p>
-  <a class="back" href="index.html">← 返回导航</a>
+
+<header>
+  <span class="badge">人教新目标 · 八年级下册 Unit 4</span>
+  <h1>The Wonders of Nature · 跟读 H5</h1>
+  <p>汕头 2027 中考口语 · 美式女声单句跟读 · 82 个课标单词</p>
+  <button class="top-toggle" id="btnTogglePh" type="button">隐藏音标注释</button>
+</header>
+
+<div class="wrap" id="content">
+
+  <div class="legend">
+    <span><i class="dot" style="background:#16242c"></i>加粗＝重点词</span>
+    <span><i class="dot red"></i>红字＝音标·词性·释义</span>
+    <span><i class="dot blue"></i>蓝框＝中文翻译</span>
+  </div>
+
+  <div class="card">
+    <div class="card-title">开场 · 点题</div>
+    <div class="en-sentence" data-spoken="Good morning, everyone!">Good morning, everyone!</div>
+    <div class="en-sentence" data-spoken="Today my topic is The Wonders of Nature.">Today my topic is <em>The Wonders of Nature</em>.</div>
+    <div class="en-sentence" data-spoken="Our geography club spent a whole term building a big map of the natural wonders of the world.">Our geography club spent a whole term building a big map of the natural <span class="word">wonders</span><span class="ref"> /ˈwʌndə(r)/ n. &amp; v. 奇观；惊叹；琢磨；想知道；感到诧异</span> of the world.</div>
+    <div class="en-sentence" data-spoken="Let me walk you across it.">Let me walk you across it.</div>
+    <div class="cn">各位老师、同学们，早上好！今天我演讲的题目是《自然奇观》。我们地理社团花了整整一个学期，做了一张世界自然奇观大地图。让我带大家走一遍。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">① 从沙漠到死海</div>
+    <div class="en-sentence" data-spoken="The largest hot desert on earth is the Sahara Desert in Africa.">The largest hot <span class="word">desert</span><span class="ref"> /ˈdezət/ n. 沙漠；荒原</span> on earth is the <span class="word">Sahara Desert</span><span class="ref"> /səˈhɑːrə/ n. 撒哈拉沙漠</span> in Africa.</div>
+    <div class="en-sentence" data-spoken="Even our rough measurements surprise everyone: about nine million square kilometres.">Even our rough <span class="word">measurements</span><span class="ref"> /ˈmeʒəmənt/ n. 数量；测量</span> surprise everyone: about nine million <span class="word">square kilometres</span><span class="ref"> /ˌskweə(r) ˈkɪləmiːtə(r)/ n. 平方千米</span>.</div>
+    <div class="en-sentence" data-spoken="In China, the Taklimakan Desert fills the northern part of Xinjiang.">In China, the <span class="word">Taklimakan Desert</span><span class="ref"> /ˌtækləˈmɑːkæn/ n. 塔克拉玛干沙漠</span> fills the <span class="word">northern</span><span class="ref"> /ˈnɔːðən/ adj. 北部的；向北的</span> part of Xinjiang.</div>
+    <div class="en-sentence" data-spoken="Far to the west, the Nile River runs through Egypt to the sea.">Far to the west, the <span class="word">Nile River</span><span class="ref"> /naɪl/ n. 尼罗河</span> runs through <span class="word">Egypt</span><span class="ref"> /ˈiːdʒɪpt/ n. 埃及</span> to the sea.</div>
+    <div class="en-sentence" data-spoken="Without that water, a great civilization could never have grown there.">Without that water, a great <span class="word">civilization</span><span class="ref"> /ˌsɪvəlaɪˈzeɪʃn/ n. 文明（= civilisation）</span> could never have grown there.</div>
+    <div class="en-sentence" data-spoken="The Dead Sea is the lowest place on land.">The <span class="word">Dead Sea</span><span class="ref"> /ˌded ˈsiː/ n. 死海</span> is the lowest place on land.</div>
+    <div class="en-sentence" data-spoken="Its surface lies more than 400 metres below sea level, and the level of the water drops every year.">Its <span class="word">surface</span><span class="ref"> /ˈsɜːfɪs/ n. 表面；表层</span> lies more than 400 metres <span class="word">below</span><span class="ref"> /bɪˈləʊ/ prep. &amp; adv. 在（……）下面；低于</span> <span class="word">sea level</span><span class="ref"> /ˈsiː ˌlevl/ n. 海平面</span>, and the <span class="word">level</span><span class="ref"> /ˈlevl/ n. 高度；水平；程度</span> of the water drops every year.</div>
+    <div class="en-sentence" data-spoken="Nothing can live in it because it is too salty.">Nothing can live in it because it is too salty.</div>
+    <div class="en-sentence" data-spoken="Once I saw a photo of a man reading a newspaper while floating on his back.">Once I saw a photo of a man reading a newspaper while floating on his back.</div>
+    <div class="en-sentence" data-spoken="That is how heavy the water is.">That is how heavy the water is.</div>
+    <div class="cn">世界上最大的热带沙漠是非洲的撒哈拉沙漠。它的测量数据让所有人吃惊：约九百万平方千米。在中国，塔克拉玛干沙漠占据新疆北部。再往西，尼罗河流经埃及入海。没有这条河，那里不可能成长出伟大的文明。死海是陆地上最低的地方。它的水面低于海平面四百多米，而且水位每年还在下降。水里什么也活不了，因为太咸了。我曾见过一张照片：一个人仰面漂在水上读报纸。水就有这么沉。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">② 最深与最高</div>
+    <div class="en-sentence" data-spoken="If you want the deepest place, go to the Mariana Trench in the western Pacific.">If you want the deepest place, go to the <span class="word">Mariana Trench</span><span class="ref"> /ˌmæriˈænə trentʃ/ n. 马里亚纳海沟</span> in the western Pacific.</div>
+    <div class="en-sentence" data-spoken="Its depth is about 11,000 metres.">Its <span class="word">depth</span><span class="ref"> /depθ/ n. 深（度）；纵深</span> is about 11,000 metres.</div>
+    <div class="en-sentence" data-spoken="Only a strong submersible can dive that far.">Only a strong <span class="word">submersible</span><span class="ref"> /səbˈmɜːsəbl/ n. 潜水艇</span> can <span class="word">dive</span><span class="ref"> /daɪv/ v. &amp; n. 潜水；跳水；俯冲</span> that far.</div>
+    <div class="en-sentence" data-spoken="In 1960 two men reached the bottom and stayed for twenty minutes.">In 1960 two men reached the <span class="word">bottom</span><span class="ref"> /ˈbɒtəm/ n. 底部；最下部</span> and stayed for twenty minutes.</div>
+    <div class="en-sentence" data-spoken="On our map we then climbed Mount Qomolangma, above 8,800 metres.">On our map we then climbed <span class="word">Mount Qomolangma</span><span class="ref"> /ˈtʃəʊməʊˌlɑːŋmə/ n. 珠穆朗玛峰</span>, <span class="word">above</span><span class="ref"> /əˈbʌv/ prep. &amp; adv. 在（……）上方；高于</span> 8,800 metres.</div>
+    <div class="en-sentence" data-spoken="Every climber knows the conditions up there: thin air, changeable weather and a real risk of death.">Every <span class="word">climber</span><span class="ref"> /ˈklaɪmə(r)/ n. 攀登者；登山者</span> knows the <span class="word">conditions</span><span class="ref"> /kənˈdɪʃn/ n. 环境；条件；状态</span> up there: thin air, <span class="word">changeable</span><span class="ref"> /ˈtʃeɪndʒəbl/ adj. 可能变化的；易变的；常变的</span> weather and a real <span class="word">risk</span><span class="ref"> /rɪsk/ v. &amp; n. 使……冒风险（或面临危险）；危险；风险</span> of <span class="word">death</span><span class="ref"> /deθ/ n. 死亡；毁灭；破灭</span>.</div>
+    <div class="en-sentence" data-spoken="George Mallory tried three times in the 1920s."><span class="word">George Mallory</span><span class="ref"> /dʒɔːdʒ ˈmæləri/ n. 乔治·马洛里</span> tried three times in the 1920s.</div>
+    <div class="en-sentence" data-spoken="When a reporter asked him why, he said, &quot;Because it is there.&quot;">When a reporter asked him why, he said, "Because it is there."</div>
+    <div class="en-sentence" data-spoken="His ambition and his curiosity still attract young explorers today.">His <span class="word">ambition</span><span class="ref"> /æmˈbɪʃn/ n. 追求的目标；野心；雄心</span> and his <span class="word">curiosity</span><span class="ref"> /ˌkjʊəriˈɒsəti/ n. 好奇心；求知欲</span> still <span class="word">attract</span><span class="ref"> /əˈtrækt/ v. 吸引；招引</span> young <span class="word">explorers</span><span class="ref"> /ɪkˈsplɔːrə(r)/ n. 探险者；勘探者</span> today.</div>
+    <div class="cn">要找最深的地方，就去西太平洋的马里亚纳海沟。它的深度约一万一千米。只有坚固的潜水器才能潜到那么深。1960 年，两个人到达了底部，停留了二十分钟。接着，我们在地图上“爬”上了珠穆朗玛峰，海拔八千八百米以上。每个登山者都知道那里的条件：空气稀薄、天气多变、真有死亡的风险。乔治·马洛里在 1920 年代试过三次。记者问他为什么，他说：“因为山在那里。”他的雄心和好奇心，至今还在吸引着年轻的探险者。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">③ 裂谷与瀑布</div>
+    <div class="en-sentence" data-spoken="In Africa we drew the East African Rift Valley, a huge crack in the earth.">In Africa we drew the <span class="word">East African Rift Valley</span><span class="ref"> /rɪft ˈvæli/ n. 东非大裂谷</span>, a huge crack in the earth.</div>
+    <div class="en-sentence" data-spoken="Mount Kilimanjaro rises near it, and its top is often white with snow."><span class="word">Mount Kilimanjaro</span><span class="ref"> /ˌkɪlɪmənˈdʒɑːrəʊ/ n. 乞力马扎罗山</span> rises near it, and its top is often white with snow.</div>
+    <div class="en-sentence" data-spoken="On the southern side of the continent lie Victoria Falls and the Inga Falls.">On the <span class="word">southern</span><span class="ref"> /ˈsʌðən/ adj. 南部的；向南的</span> side of the continent lie <span class="word">Victoria Falls</span><span class="ref"> /vɪkˈtɔːriə/ n. 维多利亚瀑布</span> and the <span class="word">Inga Falls</span><span class="ref"> /ˈɪŋɡə/ n. 英加瀑布</span>.</div>
+    <div class="en-sentence" data-spoken="A waterfall is simply water that falls a long distance.">A <span class="word">waterfall</span><span class="ref"> /ˈwɔːtəfɔːl/ n. 瀑布</span> is simply water that falls a long <span class="word">distance</span><span class="ref"> /ˈdɪstəns/ n. 距离；遥远</span>.</div>
+    <div class="en-sentence" data-spoken="Angel Falls in South America is the highest one. It lies hundreds of miles from the coast, hidden in the mountains of Venezuela."><span class="word">Angel Falls</span><span class="ref"> /ˈeɪndʒl/ n. 安赫尔瀑布</span> in South America is the highest one — it lies hundreds of <span class="word">miles</span><span class="ref"> /maɪl/ n. 英里</span> from the coast, hidden in the mountains of Venezuela.</div>
+    <div class="en-sentence" data-spoken="The water turns into mist long before it reaches the pool below.">The water turns into mist long before it reaches the <span class="word">pool</span><span class="ref"> /puːl/ n. 池塘；水坑</span> below.</div>
+    <div class="cn">在非洲，我们画了东非大裂谷——地上一条巨大的裂缝。乞力马扎罗山就耸立在附近，山顶常覆着白雪。大陆的南边，是维多利亚瀑布和英加瀑布。瀑布就是落下一段长距离的水。南美洲的安赫尔瀑布是最高的——它藏在委内瑞拉的群山之中，距海岸数百英里。水还没落到下面的水潭，就已经变成了雾。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">④ 西伯利亚与大堡礁</div>
+    <div class="en-sentence" data-spoken="Siberia is one of the coldest places where people live."><span class="word">Siberia</span><span class="ref"> /saɪˈbɪəriə/ n. 西伯利亚</span> is one of the coldest places where people live.</div>
+    <div class="en-sentence" data-spoken="In winter the temperature can fall to -40 degrees.">In winter the temperature can fall to -40 <span class="word">degrees</span><span class="ref"> /dɪˈɡriː/ n. 度；度数；程度</span>.</div>
+    <div class="en-sentence" data-spoken="To the south of it lies Lake Baikal, the deepest freshwater lake in the world.">To the south of it lies <span class="word">Lake Baikal</span><span class="ref"> /ˈbaɪkæl/ n. 贝加尔湖</span>, the deepest <span class="word">freshwater</span><span class="ref"> /ˈfreʃwɔːtə(r)/ adj. 淡水的；淡水中生长的</span> lake in the world.</div>
+    <div class="en-sentence" data-spoken="Its water is so clear that you can see forty metres down.">Its water is so clear that you can see forty metres down.</div>
+    <div class="en-sentence" data-spoken="Now put on a mask and go underwater to the Great Barrier Reef, located off the northeastern coast of Australia.">Now put on a mask and go <span class="word">underwater</span><span class="ref"> /ˌʌndəˈwɔːtə(r)/ adj. &amp; adv. 水下的；用于水下的；在水下</span> to the <span class="word">Great Barrier Reef</span><span class="ref"> /ˈbæriə(r)/ n. 大堡礁</span>, <span class="word">located</span><span class="ref"> /ləʊˈkeɪtɪd/ adj. 位于；坐落在</span> off the <span class="word">northeastern</span><span class="ref"> /ˌnɔːθˈiːstən/ adj. 东北的；东北方向的</span> <span class="word">coast</span><span class="ref"> /kəʊst/ n. 海岸；海滨</span> of Australia.</div>
+    <div class="en-sentence" data-spoken="It is the largest coral reef on earth, a structure built by tiny animals.">It is the largest <span class="word">coral</span><span class="ref"> /ˈkɒrəl/ n. 珊瑚；珊瑚虫</span> <span class="word">reef</span><span class="ref"> /riːf/ n. 礁；礁脉</span> on earth, a <span class="word">structure</span><span class="ref"> /ˈstrʌktʃə(r)/ n. 结构（体）；构造；体系</span> built by tiny animals.</div>
+    <div class="en-sentence" data-spoken="Between the coral and the sand live hundreds of kinds of fish, and a turtle may spend a whole lifetime there.">Between the coral and the <span class="word">sand</span><span class="ref"> /sænd/ n. 沙子</span> live hundreds of kinds of fish, and a <span class="word">turtle</span><span class="ref"> /ˈtɜːtl/ n. 海龟；龟</span> may spend a whole <span class="word">lifetime</span><span class="ref"> /ˈlaɪftaɪm/ n. 一生；终身</span> there.</div>
+    <div class="en-sentence" data-spoken="Include it on your list, because it is in danger."><span class="word">Include</span><span class="ref"> /ɪnˈkluːd/ v. 包含；包括</span> it on your list, because it is in danger.</div>
+    <div class="cn">西伯利亚是有人居住的地方里最冷的地区之一。冬天气温能降到零下四十度。它的南部有贝加尔湖，世界上最深的淡水湖。湖水清澈，能看下去四十米。现在戴上潜镜，潜到大堡礁水下。它位于澳大利亚东北海岸外，是地球上最大的珊瑚礁，由微小的动物建造而成。珊瑚和沙之间住着上百种鱼，一只海龟可能在这里度过一生。把它写进你的清单，因为它正处在危险中。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⑤ 沉船与长江</div>
+    <div class="en-sentence" data-spoken="Ships have their wonders too.">Ships have their wonders too.</div>
+    <div class="en-sentence" data-spoken="The Titanic sank in 1912 and was found in 1985, lying 3,800 metres down in the cold North Atlantic.">The <span class="word">Titanic</span><span class="ref"> /taɪˈtænɪk/ n. 泰坦尼克号</span> sank in 1912 and was found in 1985, lying 3,800 metres down in the cold North Atlantic.</div>
+    <div class="en-sentence" data-spoken="For seventy years nobody knew exactly where it was.">For seventy years nobody knew exactly where it was.</div>
+    <div class="en-sentence" data-spoken="Back home, the Yangtze River is 6,300 kilometres long.">Back home, the <span class="word">Yangtze River</span><span class="ref"> /ˈjæŋtsi/ n. 长江</span> is 6,300 kilometres long.</div>
+    <div class="en-sentence" data-spoken="It begins on the high plateau and runs east to the sea.">It begins on the high plateau and runs east to the sea.</div>
+    <div class="en-sentence" data-spoken="Along its banks, development has been fast, and we must protect the water at all costs.">Along its banks, <span class="word">development</span><span class="ref"> /dɪˈveləpmənt/ n. 发展；壮大</span> has been fast, and we must protect the water <span class="word">at all costs</span><span class="ref"> /ət ˈɔːl kɒsts/ phr. 不惜任何代价</span>.</div>
+    <div class="cn">船也有它的奇观。泰坦尼克号 1912 年沉没，1985 年才被找到，静静躺在北大西洋三千八百米深处。七十年里，没有人确切知道它在哪儿。回到国内，长江长六千三百公里。它发源于高原，一路向东入海。沿岸发展很快，我们必须不惜任何代价保护这条水。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⑥ 比利时的那张照片</div>
+    <div class="en-sentence" data-spoken="Why is Belgium on our map?">Why is <span class="word">Belgium</span><span class="ref"> /ˈbeldʒəm/ n. 比利时</span> on our map?</div>
+    <div class="en-sentence" data-spoken="Because a traveller from that country sent our club a photo of a white cliff by the sea.">Because a <span class="word">traveller</span><span class="ref"> /ˈtrævələ(r)/ n. 旅行者；游客（= traveler）</span> from that country sent our club a photo of a white <span class="word">cliff</span><span class="ref"> /klɪf/ n. 悬崖；峭壁</span> by the sea.</div>
+    <div class="en-sentence" data-spoken="He wrote that the natural light there changes every minute of the day.">He wrote that the <span class="word">natural</span><span class="ref"> /ˈnætʃrəl/ adj. 自然的；天然的；天生的</span> light there changes every minute of the day.</div>
+    <div class="cn">比利时为什么在我们的地图上？因为那个国家的一位旅行者给我们社团寄来一张照片：海边的白色悬崖。他写道，那里自然的光线每一分钟都在变。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⑦ 做地图教会我们的事</div>
+    <div class="en-sentence" data-spoken="Making the map taught us how to measure.">Making the map taught us how to <span class="word">measure</span><span class="ref"> /ˈmeʒə(r)/ v. &amp; n. 测量；量度为；措施；度量单位</span>.</div>
+    <div class="en-sentence" data-spoken="We used a ladder to reach the top of the wall.">We used a <span class="word">ladder</span><span class="ref"> /ˈlædə(r)/ n. 梯子；阶梯；途径</span> to reach the top of the wall.</div>
+    <div class="en-sentence" data-spoken="To find the size of a box you need its length, width and height, and the answer is in cubic metres.">To find the size of a box you need its length, width and height, and the answer is in <span class="word">cubic</span><span class="ref"> /ˈkjuːbɪk/ adj. 立方的</span> <span class="word">metres</span><span class="ref"> /ˌkjuːbɪk ˈmiːtə(r)/ n. 立方米</span>.</div>
+    <div class="en-sentence" data-spoken="Bit by bit the map grew, and we successfully finished it on the last day of term."><span class="word">Bit by bit</span><span class="ref"> /ˌbɪt baɪ ˈbɪt/ phr. 一点一点地；逐渐地</span> the map grew, and we <span class="word">successfully</span><span class="ref"> /səkˈsesfəli/ adv. 成功地；顺利地</span> finished it on the last day of term.</div>
+    <div class="en-sentence" data-spoken="Some places on our map are unusual, and some are risky.">Some places on our map are <span class="word">unusual</span><span class="ref"> /ʌnˈjuːʒuəl/ adj. 特别的；不寻常的</span>, and some are <span class="word">risky</span><span class="ref"> /ˈrɪski/ adj. 有危险（或风险）的</span>.</div>
+    <div class="en-sentence" data-spoken="An explorer must be determined, and he should never go alone.">An explorer must be <span class="word">determined</span><span class="ref"> /dɪˈtɜːmɪnd/ adj. 有决心的；坚决的</span>, and he should never go alone.</div>
+    <div class="en-sentence" data-spoken="A good teammate watches your back and carries your bag when your shoulder hurts.">A good <span class="word">teammate</span><span class="ref"> /ˈtiːmmeɪt/ n. 同队队员；队友</span> watches your back and carries your bag when your <span class="word">shoulder</span><span class="ref"> /ˈʃəʊldə(r)/ n. 肩膀；肩部</span> hurts.</div>
+    <div class="en-sentence" data-spoken="To survive in the wild you need water, shelter and a cool head.">To <span class="word">survive</span><span class="ref"> /səˈvaɪv/ v. 生存；存活；艰难度过</span> in the wild you need water, shelter and a cool head.</div>
+    <div class="en-sentence" data-spoken="That is simply the truth.">That is <span class="word">simply</span><span class="ref"> /ˈsɪmpli/ adv. 仅仅；只；简单地</span> the truth.</div>
+    <div class="en-sentence" data-spoken="Every type of landscape is alive, and we are only guests here.">Every <span class="word">type</span><span class="ref"> /taɪp/ n. 类型；种类</span> of landscape is <span class="word">alive</span><span class="ref"> /əˈlaɪv/ adj. 活着；在世；有活力</span>, and we are only guests here.</div>
+    <div class="cn">做地图教会我们怎么测量。我们用梯子够到墙的高处。要算一个盒子的大小，需要长、宽、高，答案用立方米表示。地图一点一点长大，学期最后一天我们顺利完成了它。地图上有些地方很特别，有些很危险。探险者必须有决心，而且不该独自前往。好队友会在你肩膀酸痛时替你背包、替你看住身后。要在野外活下来，你需要水、庇护所和冷静的头脑。这是最简单的道理。每一种山水草木都是活的，我们只是这里的客人。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">最大的奇观</div>
+    <div class="en-sentence" data-spoken="So the greatest wonder is not a place at all.">So the greatest wonder is not a place at all.</div>
+    <div class="en-sentence" data-spoken="It is a curious mind.">It is a <span class="word">curious</span><span class="ref"> /ˈkjʊəriəs/ adj. 好奇的；求知欲强的</span> mind.</div>
+    <div class="en-sentence" data-spoken="It makes a small girl ask why the sea is salty, and it made a boy from a village walk to the top of the world.">It makes a small girl ask why the sea is salty, and it made a boy from a village walk to the top of the world.</div>
+    <div class="en-sentence" data-spoken="Keep asking, and keep looking: the earth still has far more to show us than we have seen.">Keep asking, and keep looking: the earth still has far more to show us than we have seen.</div>
+    <div class="cn">所以最大的奇观根本不是某个地方，而是一颗好奇的心。它让一个小女孩问海水为什么是咸的，也让一个乡村男孩走上了世界之巅。继续问，继续看：地球要给我们看的，远比我们已经看到的多。</div>
+  </div>
+
+  <p class="hint">点句子或【播放】跟读单句，点【暂停】停在当前句；红色小字只作注释，不会被朗读。</p>
+
+  <div class="full-translation" id="fullTranslation">
+    <h2>整篇中文翻译</h2>
+    <p class="sub">《自然奇观 · 世界很大，好奇心更大》</p>
+    <p>各位老师、同学们，早上好！今天我演讲的题目是《自然奇观》。我们地理社团花了整整一个学期，做了一张世界自然奇观大地图。让我带大家走一遍。</p>
+    <p>世界上最大的热带沙漠是非洲的撒哈拉沙漠。它的测量数据让所有人吃惊：约九百万平方千米。在中国，塔克拉玛干沙漠占据新疆北部。再往西，尼罗河流经埃及入海。没有这条河，那里不可能成长出伟大的文明。</p>
+    <p>死海是陆地上最低的地方。它的水面低于海平面四百多米，而且水位每年还在下降。水里什么也活不了，因为太咸了。我曾见过一张照片：一个人仰面漂在水上读报纸。水就有这么沉。</p>
+    <p>要找最深的地方，就去西太平洋的马里亚纳海沟。它的深度约一万一千米。只有坚固的潜水器才能潜到那么深。1960 年，两个人到达了底部，停留了二十分钟。</p>
+    <p>接着，我们在地图上“爬”上了珠穆朗玛峰，海拔八千八百米以上。每个登山者都知道那里的条件：空气稀薄、天气多变、真有死亡的风险。乔治·马洛里在 1920 年代试过三次。记者问他为什么，他说：“因为山在那里。”他的雄心和好奇心，至今还在吸引着年轻的探险者。</p>
+    <p>在非洲，我们画了东非大裂谷——地上一条巨大的裂缝。乞力马扎罗山就耸立在附近，山顶常覆着白雪。大陆的南边，是维多利亚瀑布和英加瀑布。</p>
+    <p>瀑布就是落下一段长距离的水。南美洲的安赫尔瀑布是最高的——它藏在委内瑞拉的群山之中，距海岸数百英里。水还没落到下面的水潭，就已经变成了雾。</p>
+    <p>西伯利亚是有人居住的地方里最冷的地区之一。冬天气温能降到零下四十度。它的南部有贝加尔湖，世界上最深的淡水湖。湖水清澈，能看下去四十米。</p>
+    <p>现在戴上潜镜，潜到大堡礁水下。它位于澳大利亚东北海岸外，是地球上最大的珊瑚礁，由微小的动物建造而成。珊瑚和沙之间住着上百种鱼，一只海龟可能在这里度过一生。把它写进你的清单，因为它正处在危险中。</p>
+    <p>船也有它的奇观。泰坦尼克号 1912 年沉没，1985 年才被找到，静静躺在北大西洋三千八百米深处。七十年里，没有人确切知道它在哪儿。</p>
+    <p>回到国内，长江长六千三百公里。它发源于高原，一路向东入海。沿岸发展很快，我们必须不惜任何代价保护这条水。</p>
+    <p>比利时为什么在我们的地图上？因为那个国家的一位旅行者给我们社团寄来一张照片：海边的白色悬崖。他写道，那里自然的光线每一分钟都在变。</p>
+    <p>做地图教会我们怎么测量。我们用梯子够到墙的高处。要算一个盒子的大小，需要长、宽、高，答案用立方米表示。地图一点一点长大，学期最后一天我们顺利完成了它。</p>
+    <p>地图上有些地方很特别，有些很危险。探险者必须有决心，而且不该独自前往。好队友会在你肩膀酸痛时替你背包、替你看住身后。要在野外活下来，你需要水、庇护所和冷静的头脑。这是最简单的道理。每一种山水草木都是活的，我们只是这里的客人。</p>
+    <p>所以最大的奇观根本不是某个地方，而是一颗好奇的心。它让一个小女孩问海水为什么是咸的，也让一个乡村男孩走上了世界之巅。继续问，继续看：地球要给我们看的，远比我们已经看到的多。</p>
+  </div>
+
 </div>
+
+<div class="global-bar">
+  <span class="loop-info" id="loopInfo">未播放</span>
+  <button class="gbtn gbtn-loop" id="btnLoop" type="button">▶ 全文循环播放</button>
+  <button class="gbtn gbtn-stop" id="btnStop" type="button">■ 停止全部朗读</button>
+</div>
+
+<nav class="page-footer" aria-label="页面导航">
+  <a href="index.html" class="home">🏠 返回主页</a>
+  <a href="8b-unit4-grammar.html" class="grammar">📖 语法解读</a>
+  <a href="8b-unit4-oral-test.html" class="oral">🎤 口语测评</a>
+  <a href="8b-unit4-spelling.html" class="spelling">✏️ 拼写练习</a>
+</nav>
+<div class="copyright">© 2026 两英豆豆教练 · 汕头 2027 中考口语演讲训练</div>
+
+<script>
+(function(){
+  "use strict";
+  var synth = window.speechSynthesis;
+  var MAX_LOOP = 10;
+  var sentences = Array.prototype.slice.call(document.querySelectorAll('.en-sentence'));
+  var loopInfo = document.getElementById('loopInfo');
+  var mode = 'idle', currentIdx = -1, paused = false, token = 0, loopCount = 0, voiceCache = null;
+
+  /* 每句末尾挂【播放】【暂停】 */
+  sentences.forEach(function(el, i){
+    var ctl = document.createElement('span');
+    ctl.className = 'ctl';
+    var bPlay = document.createElement('button');
+    bPlay.type = 'button'; bPlay.className = 'btn btn-play'; bPlay.textContent = '▶ 播放';
+    var bPause = document.createElement('button');
+    bPause.type = 'button'; bPause.className = 'btn btn-pause'; bPause.textContent = '⏸ 暂停'; bPause.disabled = true;
+    bPlay.setAttribute('aria-label', '播放第 ' + (i+1) + ' 句');
+    bPause.setAttribute('aria-label', '暂停第 ' + (i+1) + ' 句');
+    ctl.appendChild(bPlay); ctl.appendChild(bPause);
+    el.appendChild(ctl);
+    bPlay.addEventListener('click', function(e){ e.stopPropagation(); e.preventDefault(); playSingle(i); });
+    bPause.addEventListener('click', function(e){ e.stopPropagation(); e.preventDefault(); pauseAt(i); });
+    el.addEventListener('click', function(e){
+      if(e.target && e.target.closest && e.target.closest('.ctl')) return;
+      playSingle(i);
+    });
+  });
+
+  function pickVoice(){
+    if(!synth) return null;
+    if(voiceCache) return voiceCache;
+    var vs = synth.getVoices() || [];
+    if(!vs.length) return null;
+    var us = vs.filter(function(v){ return /^en[-_]us/i.test(v.lang || ''); });
+    var pool = us.length ? us : vs.filter(function(v){ return /^en/i.test(v.lang || ''); });
+    if(!pool.length) return null;
+    var female = /(female|samantha|zira|aria|jenny|michelle|ava|allison|susan|karen|tessa|victoria|google us english)/i;
+    var pick = null, k;
+    for(k = 0; k < pool.length; k++){
+      if(female.test(pool[k].name || '')){ pick = pool[k]; break; }
+    }
+    if(!pick) pick = pool[0];
+    voiceCache = pick;
+    return pick;
+  }
+
+  function clearHighlight(){
+    sentences.forEach(function(s){ s.classList.remove('speaking'); });
+    document.querySelectorAll('.cn').forEach(function(c){ c.classList.remove('cn-speaking'); });
+  }
+  function highlight(i){
+    clearHighlight();
+    var s = sentences[i];
+    if(!s) return;
+    s.classList.add('speaking');
+    var card = s.closest('.card');
+    if(card){
+      var cn = card.querySelector('.cn');
+      if(cn) cn.classList.add('cn-speaking');
+    }
+    if(s.scrollIntoView){
+      s.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+  }
+  function refresh(){
+    var btnLoopEl = document.getElementById('btnLoop');
+    if(btnLoopEl){
+      btnLoopEl.textContent = (mode === 'all')
+        ? (paused ? '▶ 继续循环' : '⏸ 暂停循环')
+        : '▶ 全文循环播放';
+    }
+    sentences.forEach(function(el, i){
+      var cur = (mode !== 'idle' && i === currentIdx);
+      var bp = el.querySelector('.btn-pause');
+      var bl = el.querySelector('.btn-play');
+      if(bp) bp.disabled = !(cur && !paused);
+      if(bl) bl.textContent = (cur && paused) ? '▶ 继续' : '▶ 播放';
+    });
+  }
+  function finish(){
+    mode = 'idle'; currentIdx = -1; paused = false;
+    clearHighlight(); refresh();
+  }
+  function speak(index, nextMode){
+    if(!synth){ alert('当前浏览器不支持语音朗读，请改用 Chrome / Edge / Safari 打开。'); return; }
+    synth.cancel();
+    var myToken = ++token;
+    currentIdx = index; mode = nextMode; paused = false;
+    var el = sentences[index];
+    var text = el.getAttribute('data-spoken') || el.textContent;
+    highlight(index); refresh();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = 0.9;
+    u.pitch = 1.02;
+    u.volume = 1;
+    var v = pickVoice();
+    if(v) u.voice = v;
+    u.onend = function(){
+      if(myToken !== token) return;
+      if(mode === 'all') advanceAll(); else finish();
+    };
+    u.onerror = function(){ if(myToken !== token) return; finish(); };
+    var wasActive = !!synth.speaking;
+    function fire(){
+      if(myToken !== token) return;
+      try { synth.speak(u); } catch(err){ finish(); }
+    }
+    /* 空闲时立即朗读（保留 iOS 的用户手势授权）；从上一句切过来才延迟，规避 Chrome 丢音 */
+    if(wasActive){ setTimeout(fire, 40); } else { fire(); }
+  }
+  function advanceAll(){
+    if(mode !== 'all') return;
+    var next = currentIdx + 1;
+    if(next < sentences.length){ speak(next, 'all'); return; }
+    loopCount++;
+    if(loopCount < MAX_LOOP){
+      loopInfo.textContent = '第 ' + (loopCount + 1) + ' / ' + MAX_LOOP + ' 轮';
+      speak(0, 'all');
+    } else {
+      loopInfo.textContent = '已完成 ' + MAX_LOOP + ' 轮';
+      finish();
+    }
+  }
+  function playSingle(i){
+    if(mode !== 'idle' && currentIdx === i && paused){
+      if(synth) synth.resume();
+      paused = false; refresh(); return;
+    }
+    loopCount = 0;
+    loopInfo.textContent = '单句跟读';
+    speak(i, 'single');
+  }
+  function pauseAt(i){
+    if(mode === 'idle' || currentIdx !== i || paused) return;
+    if(synth && synth.speaking && !synth.paused){
+      synth.pause(); paused = true;
+      if(mode === 'all') loopInfo.textContent = '已暂停';
+      refresh();
+    }
+  }
+  function stopAll(){
+    if(synth) synth.cancel();
+    token++; loopCount = 0;
+    loopInfo.textContent = '已停止';
+    finish();
+  }
+
+  var btnLoop = document.getElementById('btnLoop');
+  var btnStop = document.getElementById('btnStop');
+  btnLoop.addEventListener('click', function(){
+    if(mode === 'all' && !paused){
+      if(synth && synth.speaking && !synth.paused){ synth.pause(); paused = true; loopInfo.textContent = '已暂停'; refresh(); }
+      return;
+    }
+    if(mode === 'all' && paused){
+      if(synth) synth.resume();
+      paused = false; refresh();
+      loopInfo.textContent = '第 ' + (loopCount + 1) + ' / ' + MAX_LOOP + ' 轮';
+      return;
+    }
+    loopCount = 0;
+    loopInfo.textContent = '第 1 / ' + MAX_LOOP + ' 轮';
+    speak(0, 'all');
+  });
+  btnStop.addEventListener('click', stopAll);
+
+  var btnTogglePh = document.getElementById('btnTogglePh');
+  function syncLabel(){
+    btnTogglePh.textContent = document.body.classList.contains('hide-ph') ? '显示音标注释' : '隐藏音标注释';
+  }
+  btnTogglePh.addEventListener('click', function(){
+    document.body.classList.toggle('hide-ph');
+    syncLabel();
+  });
+  syncLabel();
+
+  if(synth && typeof synth.onvoiceschanged !== 'undefined'){
+    synth.onvoiceschanged = function(){ voiceCache = null; };
+  }
+})();
+</script>
 </body>
 </html>

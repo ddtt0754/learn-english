@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2ebd85">
+<title>Animal Friends · 语法精读</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--green:#2ebd85;--blue:#2f9df0;--text:#33434b;--card:#ffffff;--shadow:0 8px 22px rgba(47,157,240,.10);--radius:16px}
+body{font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);color:var(--text);line-height:1.9;min-height:100vh;display:flex;justify-content:center;padding:28px 16px 60px}
+.container{width:100%;max-width:800px}
+.title-card{position:relative;width:100%;background:linear-gradient(135deg,#35d29a 0%,#2f9df0 100%);border-radius:22px;padding:32px 20px 28px;text-align:center;color:#fff;overflow:hidden;box-shadow:0 14px 30px rgba(47,157,240,.25)}
+.title-card::before,.title-card::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
+.title-card::before{width:120px;height:120px;top:-40px;right:-30px}
+.title-card::after{width:70px;height:70px;bottom:-24px;left:-16px}
+.title-card h1{position:relative;font-size:22px;letter-spacing:2px;font-weight:700}
+.title-card .sub{position:relative;margin-top:10px;font-size:13px;letter-spacing:3px;opacity:.94}
+.title-card .meta{position:relative;margin-top:14px;font-size:12px;opacity:.88}
+.sec{background:#fff;border-radius:var(--radius);padding:24px 24px 20px;margin-top:18px;box-shadow:var(--shadow)}
+.sec h2{font-size:17px;color:#2f6ba3;display:flex;align-items:center;gap:8px;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid #e8f2ec}
+.sec h2 .no{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;font-size:14px;flex-shrink:0}
+.sec h3{font-size:15px;color:#1fa873;margin:18px 0 8px}
+.sec p{font-size:14.5px;color:#4a5a63;margin:8px 0}
+.sec ul{margin:8px 0 8px 4px;padding-left:4px;list-style:none}
+.sec ul li{font-size:14px;color:#4a5a63;padding:6px 0 6px 26px;position:relative}
+.sec ul li::before{content:"";position:absolute;left:6px;top:13px;width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#35d29a,#2f9df0)}
+.sec ul li b{color:#2f6ba3}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+thead th{background:#f0faf6;color:#1fa873;padding:10px 12px;text-align:left;border-bottom:2px solid #d9f2e8;font-weight:600}
+tbody td{padding:9px 12px;border-bottom:1px solid #eef4f2;color:#4a5a63;vertical-align:top}
+tbody td.sen{font-size:13.5px;line-height:1.7;color:#33434b}
+tbody td.gram{font-size:13px;color:#5a6c76;min-width:160px}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:#fafdfc}
+.tag{display:inline-block;background:#eef4fb;border:1px solid #d3e5f6;border-radius:6px;padding:1px 8px;font-size:12px;color:#2f6ba3;font-weight:600;margin:1px 2px}
+.tag.g{background:#eefaf4;border-color:#cdeee0;color:#1fa873}
+.tag.r{background:#fff8ef;border-color:#fbd9a8;color:#c07a1a}
+.sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+@media(max-width:560px){.sum-grid{grid-template-columns:1fr}}
+.sum-item{background:linear-gradient(180deg,#f7fcf9,#eef6f2);border:1.5px solid #d9efe4;border-radius:12px;padding:14px 16px}
+.sum-item .label{font-size:12px;color:#6b7c86;margin-bottom:4px}
+.sum-item .value{font-size:15px;font-weight:700;color:#2f6ba3}
+footer{text-align:center;font-size:12px;color:#a8bcb4;margin-top:28px}
+@media print{body{background:#fff}.sec{box-shadow:none;border:1px solid #ddd}}
+@media(max-width:560px){
+  body{padding:20px 12px 48px}
+  .title-card{padding:26px 16px 24px}
+  .title-card h1{font-size:20px}
+  .title-card .sub{font-size:12px;letter-spacing:2px}
+  .sec{padding:20px 14px 16px}
+  .sec h2{font-size:16px}
+  thead th{padding:9px}
+  tbody td{padding:8px 9px}
+  tbody td.sen{font-size:13px}
+  tbody td.gram{font-size:12.5px;min-width:0}
+}
+
+  /* 底部导航：返回主页 / 跟读练习 / 演讲稿 / 单词表 */
+  .page-footer{
+    max-width:760px;
+    margin:18px auto calc(28px + env(safe-area-inset-bottom));
+    padding:14px 12px 18px;
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+  }
+  .page-footer a{
+    flex:1 1 130px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:42px;padding:10px 14px;border-radius:14px;font-size:14px;font-weight:700;
+    text-decoration:none;color:#fff;background:linear-gradient(135deg,#2e9e6b,#3bb98a);
+    box-shadow:0 4px 12px rgba(46,158,107,.18);transition:transform .15s,box-shadow .15s;
+    -webkit-tap-highlight-color:transparent;white-space:nowrap;
+  }
+  .page-footer a:active{transform:scale(.97);}
+  .page-footer a.home,
+  .page-footer a.follow,
+  .page-footer a.oral,
+  .page-footer a.speech,
+  .page-footer a.words,
+  .page-footer a.spelling{
+    background:#fff;color:#2e9e6b;border:1.5px solid #2e9e6b;
+    box-shadow:0 2px 6px rgba(46,158,107,.10);
+  }
+  @media print{.page-footer{display:none}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header class="title-card"><h1>🐾 Animal Friends</h1><p class="sub">七年级下册 Unit 1 · 语法精读与搭配分类</p><p class="meta">2024新版 · 人教 PEP · 48 个课标单词 · 42 句逐句精读</p></header>
+<section class="sec"><h2><span class="no">一</span>语法要点逐段解读</h2>
+<p style="font-size:13.5px;color:#6b7c86">按跟读页的卡片顺序逐句排列，共 42 句；右侧为该句最值得注意的语法点。</p>
+<h3>¶ 开场 · 点题</h3><table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody>
+<tr><td class="sen">Good morning, my dear teachers and friends!</td><td class="gram">问候语 + 呼语：称呼语前后用逗号隔开 · teachers / friends 并列复数 · my dear 作定语</td></tr>
+<tr><td class="sen">Today my topic is Animal Friends — the animals around us, and the lessons they teach us.</td><td class="gram">主系表（my topic <b>is</b> …）；破折号后是同位语，补充说明 topic · <b>the lessons (that) they teach us</b> ＝省略关系代词 that 的定语从句，先行词 lessons 在从句中作 teach 的宾语</td></tr>
+</tbody></table>
+<h3>① 城市动物园</h3><table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody>
+<tr><td class="sen">Last Sunday, our class visited the city zoo.</td><td class="gram">一般过去时 <b>visited</b> · 句首时间状语后用逗号 · our class 集体名词作主语，视为一个整体</td></tr>
+<tr><td class="sen">We had good luck: the sun was bright, and the animals were awake.</td><td class="gram">have 的过去式 <b>had</b>（拥有）· 冒号引出解释说明 · was / were 与主语的单复数一致 · <b>awake</b> 是表语形容词，不作前置定语</td></tr>
+<tr><td class="sen">First we met a fox.</td><td class="gram">meet 的不规则过去式 <b>met</b> · First 作顺序副词，不加 -ly</td></tr>
+<tr><td class="sen">It ran quickly, and its tail was like a warm scarf.</td><td class="gram">run 的过去式 <b>ran</b> · 副词 quickly 修饰实义动词 · its 指代 a fox · <b>be like</b>＝像（like 此处是介词，不是动词）</td></tr>
+<tr><td class="sen">Beside it stood a giraffe.</td><td class="gram"><b>完全倒装</b>：地点状语 + 谓语 + 主语（＝ A giraffe stood beside it）——把长颈鹿“推”到句末，画面感更强；谓语 stood 与真正的主语 a giraffe 一致</td></tr>
+<tr><td class="sen">With its long neck, it could reach the soft leaves at the top of the tree.</td><td class="gram"><b>with + 名词短语</b> 表“凭借、靠着” · <b>could</b> 是 can 的过去式，表过去的能力 · at the top of 方位短语作 leaves 的后置定语</td></tr>
+<tr><td class="sen">High above us, an eagle was flying in a slow, wide circle.</td><td class="gram"><b>过去进行时</b> was flying（was/were + doing），表过去某一刻正在进行的动作 · in a … circle 方式状语 · slow, wide 两个形容词并列修饰 circle</td></tr>
+<tr><td class="sen">Then a wolf walked out.</td><td class="gram"><b>walked out</b> 是“动词 + 副词小品词”的不及物短语动词，out 不是介词，后面不接宾语 · Then 时间副词</td></tr>
+<tr><td class="sen">It looked at us quietly, as if it wanted to say hello.</td><td class="gram"><b>look at</b> 短语动词 + 副词 quietly · <b>as if</b> 引导方式状语从句（“仿佛”），从句用陈述语气，表可能属实的推测</td></tr>
+<tr><td class="sen">Guess what came next — a penguin!</td><td class="gram"><b>祈使句</b> Guess + what 引导的宾语从句 · 宾语从句用<b>陈述语序</b>（what came next，不用 what did come）· 破折号后 a penguin 是对 what 的回答</td></tr>
+<tr><td class="sen">It came from Antarctica, and it stood there like a small gentleman in a black coat.</td><td class="gram"><b>come from</b>＝来自 · stood there 主谓 + 地点副词 · like 介词短语作方式状语（比喻）· in a black coat 介词短语作定语修饰 gentleman</td></tr>
+</tbody></table>
+<h3>② 蛇馆里的一条蛇</h3><table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody>
+<tr><td class="sen">The snake house was dark and a little scary.</td><td class="gram">主系表；dark / scary 两个形容词并列作表语 · <b>a little + 形容词</b> 表程度“有点”</td></tr>
+<tr><td class="sen">But the snake was not moving at all.</td><td class="gram"><b>过去进行时的否定式</b> was not moving · <b>not … at all</b> 完全否定（“一点也不”），语气比 not 更彻底</td></tr>
+<tr><td class="sen">It was only having a rest.</td><td class="gram">过去进行时表当时正在持续的状态 · <b>have a rest</b> 固定搭配（have + 名词＝做某事）· only 限定“只是在”</td></tr>
+<tr><td class="sen">After the visit, I sat on the grass and ate a sandwich, and I thought: how good it is to share this world with them.</td><td class="gram"><b>After + 名词</b> 构成介词短语作时间状语 · sat / ate 两个并列谓语共用主语 I · <b>how 感叹句</b>：How + adj. + it is + to do，it 是形式主语、to share 是真正主语 · <b>share … with sb</b></td></tr>
+</tbody></table>
+<h3>③ 海洋馆</h3><table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody>
+<tr><td class="sen">In the Ocean Hall, a shark swam past the glass, and a whale moved slowly behind it.</td><td class="gram"><b>swim past</b>＝游过（动词 + 介词 past，past 后接宾语 the glass）· and 并列两个分句 · behind it 方位介词短语</td></tr>
+<tr><td class="sen">The whale was huge — quite a giant, in fact.</td><td class="gram">破折号引出同位语，a giant 说明 the whale · <b>quite a + 单数可数名词</b>，语序固定（不说 a quite giant）· in fact 插入语</td></tr>
+<tr><td class="sen">It was quite slow, but it was a strong swimmer.</td><td class="gram"><b>quite + 形容词</b>（“相当慢”）· but 连接两个并列分句表转折 · a strong swimmer 用名词化表达代替“游得很有力”</td></tr>
+<tr><td class="sen">A young seal was playful.</td><td class="gram">主系表；形容词 playful 作表语 · young 前置定语</td></tr>
+<tr><td class="sen">It turned over and over in the water, and everyone laughed.</td><td class="gram"><b>turn over and over</b>＝一遍又一遍地翻滚（重复结构表动作反复）· everyone 作主语按第三人称单数处理</td></tr>
+<tr><td class="sen">A shark may look dangerous, but most sharks never attack people.</td><td class="gram"><b>may + 动词原形</b> 表推测（“也许”）· <b>look 作系动词</b> + 形容词 dangerous · <b>most + 复数名词</b> 表“大多数” · never 是频度副词，置于实义动词前</td></tr>
+</tbody></table>
+<h3>④ 大象与它们的困境</h3><table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody>
+<tr><td class="sen">After lunch, we watched a short film about Africa and Thailand.</td><td class="gram">After lunch 介词短语作时间状语 · <b>watch a film about sth</b> · about 短语作 film 的后置定语</td></tr>
+<tr><td class="sen">In the film, a Thai girl named Malee talked about her friend, the elephant.</td><td class="gram"><b>named Malee</b>＝过去分词短语作后置定语（＝ who was named Malee）· <b>talk about</b> 搭配 · the elephant 是 her friend 的同位语</td></tr>
+<tr><td class="sen">An elephant uses its trunk to pick leaves from a tree, and it can pick up a heavy log, too.</td><td class="gram"><b>use sth to do sth</b>，不定式表目的 · can + 动词原形表能力 · <b>pick … from</b> 与 <b>pick up</b> 有别（up 是副词，宾语为代词须置中：pick it up）· too 用于肯定句末表“也”</td></tr>
+<tr><td class="sen">It can also carry people on its back.</td><td class="gram">can + 动词原形 · <b>also</b> 位于情态动词之后、实义动词之前 · <b>carry sb on its back</b></td></tr>
+<tr><td class="sen">Elephants are an important part of Thai life and culture.</td><td class="gram"><b>part of</b> 结构（of 后接整体）· 主谓一致：Elephants 复数用 are，表语 an important part 表单数概念 · of 后并列两个名词</td></tr>
+<tr><td class="sen">However, they are in great danger today.</td><td class="gram"><b>however</b> 是副词，后面须加逗号，不能像连词 but 那样直接连接两个分句 · <b>in danger</b> 介词短语作表语，great 表程度</td></tr>
+<tr><td class="sen">Some people kill them for their ivory, and others buy beautiful things made of it.</td><td class="gram"><b>some … others …</b> 对照并列 · <b>for + 名词</b> 表目的（“为了象牙”）· <b>made of it</b> 过去分词短语作后置定语（be made of＝由…制成，看得出原材料）· it 指 ivory</td></tr>
+<tr><td class="sen">People also cut down the forest, so the elephants lose their home.</td><td class="gram"><b>cut down</b> 短语动词 · <b>so</b> 引出结果 · lose one's home 搭配 · 主句用一般现在时，陈述普遍现象而非某一次动作</td></tr>
+<tr><td class="sen">Too many animals are in danger, and we must do something to save them.</td><td class="gram"><b>too many + 可数名词复数</b>（“太多”）· <b>must + 动词原形</b> 表必要 · do something to do sth，不定式作目的状语 · them 指 animals</td></tr>
+</tbody></table>
+<h3>⑤ 动物也在帮我们</h3><table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody>
+<tr><td class="sen">Animals help us, too.</td><td class="gram"><b>help sb (to) do</b>，此处直接跟宾语 · too 置句末，只用于肯定句</td></tr>
+<tr><td class="sen">A guide dog has soft fur and warm eyes.</td><td class="gram">第三人称单数 <b>has</b> · 并列宾语 soft fur / warm eyes</td></tr>
+<tr><td class="sen">It can lead a blind person safely across a busy road.</td><td class="gram"><b>lead sb + 副词 + across</b>：领着某人安全穿过（宾语后接方式副词再接方位介词）· blind 形容词作定语（the blind 可表群体）· across 是介词</td></tr>
+<tr><td class="sen">Its hearing is far better than ours, and it stays calm in all the traffic.</td><td class="gram"><b>比较级前用 far 加强</b>（far better than）· <b>ours</b> ＝ our hearing，名词性物主代词避免重复 · <b>stay 作系动词</b> + 形容词 calm · in all the traffic 介词短语</td></tr>
+<tr><td class="sen">Such a dog is friendly and calm.</td><td class="gram"><b>such a + 单数可数名词</b>（“这样的狗”）· friendly / calm 两个形容词并列作表语</td></tr>
+<tr><td class="sen">When we care for animals and take care of them well, we also learn to look after one another.</td><td class="gram"><b>when 引导时间状语从句</b> · care for / take care of / look after 三组同义短语（照顾）· <b>learn to do sth</b> 不定式作宾语 · one another 相互代词（三者及以上）</td></tr>
+</tbody></table>
+<h3>¶ 结束语</h3><table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody>
+<tr><td class="sen">Animal friends are not toys.</td><td class="gram">否定主系表；复数主语用 are</td></tr>
+<tr><td class="sen">They feel, they remember, and they need our kindness.</td><td class="gram">三个并列简单句构成排比，短促有力 · 一般现在时陈述普遍事实</td></tr>
+<tr><td class="sen">So let us start today: feed a bird, walk a dog, and speak for the animals that cannot speak for themselves.</td><td class="gram"><b>let us do sth</b> 祈使句 · 冒号后三个并列祈使动词 feed / walk / speak for · <b>that cannot speak for themselves</b> 是 that 引导的定语从句（that 作主语）· speak for sb＝为…发声 · for themselves 反身代词</td></tr>
+<tr><td class="sen">Every animal counts.</td><td class="gram"><b>every + 单数可数名词</b>，谓语用单数 counts · count 此处意为“重要”（熟词僻义）</td></tr>
+<tr><td class="sen">Thank you!</td><td class="gram">结束套语</td></tr>
+</tbody></table>
+</section>
+<section class="sec"><h2><span class="no">二</span>固定搭配分类整理</h2>
+<h3>① 动词短语（动作与行为）</h3><table><thead><tr><th style="width:32%">短语</th><th style="width:30%">释义</th><th style="width:38%">文中语境</th></tr></thead><tbody>
+<tr><td><b>come from</b></td><td>来自</td><td class="sen">It came from Antarctica.</td></tr>
+<tr><td><b>walk out</b></td><td>走出来</td><td class="sen">Then a wolf walked out.</td></tr>
+<tr><td><b>look at</b></td><td>看着</td><td class="sen">It looked at us quietly.</td></tr>
+<tr><td><b>swim past</b></td><td>游过</td><td class="sen">A shark swam past the glass.</td></tr>
+<tr><td><b>turn over and over</b></td><td>一遍又一遍地翻滚</td><td class="sen">It turned over and over in the water.</td></tr>
+<tr><td><b>pick … from</b></td><td>从…摘下</td><td class="sen">pick leaves from a tree</td></tr>
+<tr><td><b>pick up</b></td><td>拿起；举起</td><td class="sen">pick up a heavy log</td></tr>
+<tr><td><b>carry sb on one's back</b></td><td>用背驮着某人</td><td class="sen">carry people on its back</td></tr>
+<tr><td><b>cut down</b></td><td>砍伐</td><td class="sen">cut down the forest</td></tr>
+<tr><td><b>kill … for</b></td><td>为了…而杀死</td><td class="sen">kill them for their ivory</td></tr>
+<tr><td><b>be made of</b></td><td>由…制成（看得出原料）</td><td class="sen">things made of it</td></tr>
+<tr><td><b>do something to do sth</b></td><td>做点事来…（不定式表目的）</td><td class="sen">do something to save them</td></tr>
+<tr><td><b>lead sb across</b></td><td>领着某人穿过</td><td class="sen">lead a blind person across a busy road</td></tr>
+<tr><td><b>care for / take care of / look after</b></td><td>照顾；关心</td><td class="sen">care for animals / take care of them / look after one another</td></tr>
+<tr><td><b>speak for sb</b></td><td>为…发声</td><td class="sen">speak for the animals</td></tr>
+<tr><td><b>learn to do</b></td><td>学会做</td><td class="sen">learn to look after one another</td></tr>
+<tr><td><b>have a rest</b></td><td>休息一下</td><td class="sen">having a rest</td></tr>
+<tr><td><b>share … with sb</b></td><td>与…分享</td><td class="sen">share this world with them</td></tr>
+</tbody></table>
+<h3>② 介词短语与表语结构</h3><table><thead><tr><th style="width:52%">搭配</th><th style="width:48%">释义</th></tr></thead><tbody>
+<tr><td><b>in (great) danger</b></td><td>处于（极大）危险之中</td></tr>
+<tr><td><b>at the top of</b></td><td>在…的顶端</td></tr>
+<tr><td><b>in a … circle</b></td><td>以…的圆圈（方式）</td></tr>
+<tr><td><b>with its long neck</b></td><td>凭借／带着…（with + 名词表凭借）</td></tr>
+<tr><td><b>on its back</b></td><td>在它的背上</td></tr>
+<tr><td><b>in all the traffic</b></td><td>在车流之中</td></tr>
+<tr><td><b>in fact</b></td><td>事实上（插入语）</td></tr>
+<tr><td><b>part of</b></td><td>…的一部分</td></tr>
+<tr><td><b>after the visit / after lunch</b></td><td>参观之后／午饭之后（after + 名词）</td></tr>
+</tbody></table>
+<h3>③ 数量、程度与否定</h3><table><thead><tr><th style="width:52%">结构</th><th style="width:48%">释义</th></tr></thead><tbody>
+<tr><td><b>a little + 形容词</b></td><td>有点…（程度）</td></tr>
+<tr><td><b>quite a + 单数可数名词</b></td><td>相当…的一个</td></tr>
+<tr><td><b>quite + 形容词 / 副词</b></td><td>相当…</td></tr>
+<tr><td><b>such a + 单数可数名词</b></td><td>这样的一个…</td></tr>
+<tr><td><b>too many + 可数名词复数</b></td><td>太多…</td></tr>
+<tr><td><b>most + 复数名词</b></td><td>大多数…</td></tr>
+<tr><td><b>far + 比较级</b></td><td>…得多（加强比较）</td></tr>
+<tr><td><b>not … at all</b></td><td>一点也不；完全不</td></tr>
+<tr><td><b>every + 单数可数名词</b></td><td>每一个…（谓语用单数）</td></tr>
+</tbody></table>
+<h3>④ 连接词与句式骨架</h3><table><thead><tr><th style="width:52%">结构</th><th style="width:48%">功能</th></tr></thead><tbody>
+<tr><td><b>and / but / so</b></td><td>并列／转折／结果</td></tr>
+<tr><td><b>However, …</b></td><td>转折副词，须用逗号与主句隔开</td></tr>
+<tr><td><b>as if + 从句</b></td><td>仿佛…（方式状语从句）</td></tr>
+<tr><td><b>when + 从句</b></td><td>当…时（时间状语从句）</td></tr>
+<tr><td><b>the animals that cannot speak …</b></td><td>that 引导定语从句，that 作主语</td></tr>
+<tr><td><b>the lessons they teach us</b></td><td>省略关系代词的定语从句</td></tr>
+<tr><td><b>Guess what came next</b></td><td>what 引导宾语从句，用陈述语序</td></tr>
+<tr><td><b>how good it is to do …</b></td><td>how 感叹句，it 为形式主语</td></tr>
+<tr><td><b>let us do sth</b></td><td>祈使句，提出倡议</td></tr>
+</tbody></table>
+</section>
+<section class="sec"><h2><span class="no">三</span>语法核心总结</h2><h3>时态与情态</h3>
+<table><thead><tr><th style="width:22%">项目</th><th style="width:32%">分布</th><th style="width:46%">典型例句</th></tr></thead><tbody>
+<tr><td><span class="tag g">一般过去时</span></td><td>主体：①②③段叙述参观过程</td><td class="sen">visited / met / ran / stood / swam / sat / ate / watched / talked</td></tr>
+<tr><td><span class="tag g">一般现在时</span></td><td>④段后半起，⑤⑥⑦段议论与普遍事实</td><td class="sen">uses / can pick up / is / stays / learn / feel / counts</td></tr>
+<tr><td><span class="tag g">过去进行时</span></td><td>3 处，描写当时正在进行</td><td class="sen">was flying / was not moving / was only having</td></tr>
+<tr><td><span class="tag g">情态动词</span></td><td>7 处，表能力·推测·必要</td><td class="sen">could reach / may look / can pick up / must do / cannot speak</td></tr>
+</tbody></table>
+<p style="font-size:14px;color:#4a5a63">全篇以<b>一般过去时</b>叙述参观过程，用<b>过去进行时</b>给画面“定格”，第四段起转入<b>一般现在时</b>说明事实与道理——叙事与议论两种时态的分工，是演讲稿最实用的时态布局。</p>
+<h3>从句与非谓语</h3>
+<table><thead><tr><th style="width:32%">结构</th><th style="width:12%">数量</th><th style="width:56%">文例</th></tr></thead><tbody>
+<tr><td><b>as if 方式状语从句</b></td><td>1</td><td class="sen">as if it wanted to say hello</td></tr>
+<tr><td><b>what 宾语从句</b></td><td>1</td><td class="sen">Guess what came next</td></tr>
+<tr><td><b>that 定语从句</b></td><td>1</td><td class="sen">the animals that cannot speak for themselves</td></tr>
+<tr><td><b>省略关系代词</b></td><td>1</td><td class="sen">the lessons (that) they teach us</td></tr>
+<tr><td><b>when 时间状语从句</b></td><td>1</td><td class="sen">When we care for animals …</td></tr>
+<tr><td><b>so 结果</b></td><td>1</td><td class="sen">so the elephants lose their home</td></tr>
+<tr><td><b>how 感叹句</b></td><td>1</td><td class="sen">how good it is to share this world with them</td></tr>
+<tr><td><b>不定式 to do</b></td><td>5</td><td class="sen">to say hello / to share / to pick / to save / to look after</td></tr>
+<tr><td><b>过去分词作定语</b></td><td>2</td><td class="sen">a Thai girl named Malee / things made of it</td></tr>
+<tr><td><b>动名词</b></td><td>1</td><td class="sen">Its hearing is far better than ours</td></tr>
+<tr><td><b>完全倒装</b></td><td>1</td><td class="sen">Beside it stood a giraffe</td></tr>
+</tbody></table>
+<h3>统计</h3><div class="sum-grid">
+<div class="sum-item"><div class="label">时态</div><div class="value">3 种（一般过去 / 一般现在 / 过去进行）</div></div>
+<div class="sum-item"><div class="label">情态动词</div><div class="value">4 个：can / could / may / must</div></div>
+<div class="sum-item"><div class="label">从句</div><div class="value">5 类 6 处（as if / what / that / when / so）</div></div>
+<div class="sum-item"><div class="label">非谓语</div><div class="value">3 类 8 处（不定式 5 / 过去分词 2 / 动名词 1）</div></div>
+</div>
+<h3>备考要点</h3><ul>
+<li><b>一般过去时 vs 过去进行时</b>：叙述动作用 visited / met / ran，背景动作用 was flying / was not moving / was having —— 语篇填空高频。</li>
+<li><b>could 只表过去的能力</b>：it could reach the leaves（当时能做到）；表“请求”时才等于 can 的委婉式。</li>
+<li><b>否定强度</b>：not … at all（一点也不）比 not 更彻底；never 表“从不”，与 not 不等价。</li>
+<li><b>however 与 but</b>：however 是副词，后面须有逗号、且不能连接两个分句；but 是连词，可直接连接 —— 短文改错常考。</li>
+<li><b>主谓一致</b>：every + 单数（Every animal counts）· most + 复数（most sharks never attack）· everyone 视为单数。</li>
+<li><b>介词固定搭配</b>：in danger / be made of / at the top of / on its back —— 完形填空常考。</li>
+<li><b>完全倒装</b>：地点状语置句首 + 谓语 + 名词主语（Beside it stood a giraffe），多用于写景开头。</li>
+<li><b>比较级 + 名词性物主代词</b>：far better than ours（ours = our hearing），避免重复前面的名词。</li>
+</ul></section>
+<footer>© 2026 两英豆豆教练 · 七年级下册 Unit 1 · 语法精读分析</footer>
+  <nav class="page-footer" aria-label="页面导航">
+  <a href="index.html" class="home">🏠 返回主页</a>
+  <a href="7b-unit1.html" class="follow">🎧 跟读练习</a>
+  <a href="7b-unit1-oral-test.html" class="oral">🎤 口语测评</a>
+  <a href="7b-unit1-spelling.html" class="spelling">✏️ 拼写练习</a>
+</nav>
+</div>
+</body></html>

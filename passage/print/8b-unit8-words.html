@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2ebd85">
+<title>八年级下册 Unit 8 课标单词表 · Making a Difference</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{
+    font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+    background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);
+    min-height:100vh;
+    padding:24px 14px 60px;
+    color:#33434b;
+  }
+  .wrap{max-width:760px;margin:0 auto;}
+  header{
+    text-align:center;
+    background:linear-gradient(135deg,#35d29a,#2f9df0);
+    color:#fff;border-radius:18px;
+    padding:30px 22px 26px;
+    box-shadow:0 10px 30px rgba(47,157,240,.18);
+  }
+  header .badge{
+    display:inline-block;background:rgba(255,255,255,.22);
+    border-radius:999px;padding:4px 14px;font-size:13px;letter-spacing:1px;
+    margin-bottom:12px;
+  }
+  header h1{font-size:24px;margin-bottom:8px;}
+  header p{font-size:14px;opacity:.92;}
+  .toggle-row{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px;
+  }
+  .tip{
+    background:#fff;border-radius:14px;padding:14px 18px;
+    margin:18px 0 8px;font-size:14px;line-height:1.9;
+    box-shadow:0 4px 14px rgba(47,157,240,.08);
+  }
+  .tip b{color:#1fa873;}
+  .section-title{
+    font-size:18px;margin:26px 0 12px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .section-title::before{
+    content:"";width:5px;height:20px;border-radius:3px;
+    background:linear-gradient(180deg,#35d29a,#2f9df0);
+  }
+  .legend{
+    font-size:12.5px;color:#8aa09a;margin:-4px 0 10px 13px;line-height:1.7;
+  }
+  .legend .star{vertical-align:0;}
+  .card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(47,157,240,.08);}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;}
+  thead th{
+    background:#f0faf6;color:#1fa873;font-size:13.5px;
+    padding:11px 10px;text-align:left;white-space:nowrap;
+    border-bottom:2px solid #d9f2e8;
+  }
+  tbody td{
+    padding:11px 10px;border-bottom:1px solid #eef4f2;vertical-align:top;
+  }
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:nth-child(even){background:#fafdfb;}
+  .num{color:#8aa09a;font-size:12.5px;width:40px;}
+  .word{font-weight:700;font-size:16px;color:#2f6ba3;}
+  .ipa{color:#b05a2e;font-family:"Segoe UI",Georgia,serif;white-space:nowrap;}
+  .pos{color:#1fa873;font-weight:600;white-space:nowrap;}
+  .cn{color:#4a5a63;}
+  .star{color:#2f9df0;font-size:11px;margin-right:3px;vertical-align:2px;}
+  .dim{color:#b9c7c2;}
+  .note{
+    background:#fff8ef;border-left:4px solid #f5a623;
+    border-radius:0 10px 10px 0;padding:12px 16px;margin:16px 0 4px;
+    font-size:13.5px;line-height:1.9;color:#7a5b23;
+  }
+  footer{text-align:center;font-size:12px;color:#8aa09a;margin-top:30px;letter-spacing:1px;}
+  /* 窄屏自适应：允许音标/词性换行、词头断词，卡片横向滚动兜底 */
+  @media (max-width:600px){
+    table{font-size:12px;}
+    thead th{padding:8px 5px;font-size:11px;white-space:normal;}
+    tbody td{padding:8px 5px;}
+    .num{width:20px;font-size:10.5px;}
+    .word{font-size:13px;}
+    .word-table{table-layout:fixed;}
+    .word-table th:nth-child(1),.word-table td:nth-child(1){width:20px;}
+    .word-table th:nth-child(2),.word-table td:nth-child(2){width:30%;}
+    .word-table th:nth-child(3),.word-table td:nth-child(3){width:25%;}
+    .word-table th:nth-child(4),.word-table td:nth-child(4){width:13%;}
+    .ipa{font-size:11px;white-space:nowrap;}
+    .pos{font-size:11px;white-space:normal;}
+    .cn{font-size:12px;}
+    .card{overflow-x:auto;}
+  }
+  @media print{
+    body{background:#fff;padding:0;}
+    header{box-shadow:none;}
+    .card{box-shadow:none;border:1px solid #ddd;}
+    .toggle-row{display:none;}
+  }
+
+  /* 隐藏/显示列 切换按钮 */
+  .top-toggle{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    min-height:38px;
+    padding:0 16px;
+    border:1.5px solid rgba(255,255,255,.85);
+    background:rgba(255,255,255,.16);
+    color:#fff;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    transition:background .2s,transform .08s;
+    touch-action:manipulation;
+    user-select:none;
+    -webkit-user-select:none;
+  }
+  .top-toggle:active{transform:scale(.97);}
+  @media (hover:hover){
+    .top-toggle:hover{background:rgba(255,255,255,.30);}
+  }
+  /* 一键隐藏/恢复 单词列（主词表第 2 列） */
+  body.hide-word .word-table th:nth-child(2),
+  body.hide-word .word-table td:nth-child(2){display:none;}
+  /* 一键隐藏/恢复 释义列（主词表第 5 列） */
+  body.hide-cn .word-table th:nth-child(5),
+  body.hide-cn .word-table td:nth-child(5){display:none;}
+  /* 底部返回主页按钮（链接至 passage/index.html） */
+  .back-home{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    width:max-content;margin:18px auto 0;padding:12px 34px;
+    background:#fff;color:#1fa873;border:1.5px solid #2e9e6b;border-radius:14px;
+    font-size:14.5px;font-weight:700;text-decoration:none;
+    box-shadow:0 4px 12px rgba(46,158,107,.12);
+    transition:transform .15s;touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  }
+  .back-home:active{transform:scale(.97);}
+  /* 打印时隐藏返回主页按钮（纸面不留交互元素） */
+  @media print{.back-home{display:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">2026秋 · 人教新目标版（2024新版）· 新课标</span>
+    <h1>八年级下册 Unit 8 Making a Difference</h1>
+    <p>有所作为 · 课标单词表（含音标 / 词性 / 释义）</p>
+    <div class="toggle-row">
+      <button class="top-toggle" id="btnToggleWord" type="button">隐藏单词列</button>
+      <button class="top-toggle" id="btnToggleCn" type="button">隐藏释义列</button>
+    </div>
+  </header>
+
+  <div class="tip">
+    本单元话题为 <b>志愿服务与公益行动（Making a Difference）</b>，围绕敬老院、动物收容所、慈善募捐等志愿活动，用现在完成时搭配 for / since 谈论持续时间，学习撰写招募广告与感谢信，以及探讨「我们能做些什么来帮助他人」展开。教材词汇表共 <b>60 个词条</b>，其中按《义务教育英语课程标准（2022年版）》加粗标注的重点词汇 <b>34 个</b>。
+  </div>
+
+  <div class="section-title">📖 一、课标单词表（教材词汇表 60 词条）</div>
+  <div class="legend"><span class="star">★</span>标记为教材加粗的课标重点词汇（共 34 个）；音标为教材标注的英式（DJ）音标，短语教材未给音标，用「—」表示</div>
+  <div class="card">
+    <table class="word-table">
+      <thead>
+        <tr><th>#</th><th>单词</th><th>音标（英式）</th><th>词性</th><th>释义</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="word">make a difference</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">有作用；有影响</td></tr>
+        <tr><td class="num">2</td><td class="word"><span class="star">★</span>visitor</td><td class="ipa">/ˈvɪzɪtə(r)/</td><td class="pos">n.</td><td class="cn">参观者；来访者</td></tr>
+        <tr><td class="num">3</td><td class="word"><span class="star">★</span>elderly</td><td class="ipa">/ˈeldəli/</td><td class="pos">adj.</td><td class="cn">年纪较大的；上了年纪的</td></tr>
+        <tr><td class="num">4</td><td class="word">the elderly</td><td class="ipa dim">—</td><td class="pos">n.</td><td class="cn">老人；上了年纪的人</td></tr>
+        <tr><td class="num">5</td><td class="word"><span class="star">★</span>organization</td><td class="ipa">/ˌɔːɡənaɪˈzeɪʃn/</td><td class="pos">n.</td><td class="cn">组织；团体；机构（= organisation）</td></tr>
+        <tr><td class="num">6</td><td class="word">stadium</td><td class="ipa">/ˈsteɪdiəm/</td><td class="pos">n.</td><td class="cn">体育馆；运动场</td></tr>
+        <tr><td class="num">7</td><td class="word"><span class="star">★</span>provide</td><td class="ipa">/prəˈvaɪd/</td><td class="pos">v.</td><td class="cn">提供；给予</td></tr>
+        <tr><td class="num">8</td><td class="word">can</td><td class="ipa">/kæn/</td><td class="pos">n.</td><td class="cn">（装食品或饮料的）金属罐；一罐（的量）</td></tr>
+        <tr><td class="num">9</td><td class="word"><span class="star">★</span>owner</td><td class="ipa">/ˈəʊnə(r)/</td><td class="pos">n.</td><td class="cn">主人；物主</td></tr>
+        <tr><td class="num">10</td><td class="word">cage</td><td class="ipa">/keɪdʒ/</td><td class="pos">n.</td><td class="cn">笼子</td></tr>
+        <tr><td class="num">11</td><td class="word"><span class="star">★</span>donation</td><td class="ipa">/dəʊˈneɪʃn/</td><td class="pos">n.</td><td class="cn">捐赠物；捐赠</td></tr>
+        <tr><td class="num">12</td><td class="word">shelter</td><td class="ipa">/ˈʃeltə(r)/</td><td class="pos">n.</td><td class="cn">庇护所；居所</td></tr>
+        <tr><td class="num">13</td><td class="word"><span class="star">★</span>interviewer</td><td class="ipa">/ˈɪntəvjuːə(r)/</td><td class="pos">n.</td><td class="cn">面试官；采访者</td></tr>
+        <tr><td class="num">14</td><td class="word"><span class="star">★</span>youth</td><td class="ipa">/juːθ/</td><td class="pos">n.</td><td class="cn">青年；青年时期</td></tr>
+        <tr><td class="num">15</td><td class="word">nursing home</td><td class="ipa dim">—</td><td class="pos">n.</td><td class="cn">养老院</td></tr>
+        <tr><td class="num">16</td><td class="word"><span class="star">★</span>active</td><td class="ipa">/ˈæktɪv/</td><td class="pos">adj.</td><td class="cn">活跃的；积极的</td></tr>
+        <tr><td class="num">17</td><td class="word">come along</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">赶快；跟着来</td></tr>
+        <tr><td class="num">18</td><td class="word"><span class="star">★</span>army</td><td class="ipa">/ˈɑːmi/</td><td class="pos">n.</td><td class="cn">军队</td></tr>
+        <tr><td class="num">19</td><td class="word"><span class="star">★</span>soldier</td><td class="ipa">/ˈsəʊldʒə(r)/</td><td class="pos">n.</td><td class="cn">军人；士兵</td></tr>
+        <tr><td class="num">20</td><td class="word"><span class="star">★</span>primary</td><td class="ipa">/ˈpraɪməri/</td><td class="pos">adj.</td><td class="cn">小学教育的；首要的</td></tr>
+        <tr><td class="num">21</td><td class="word">help out</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">分担工作；帮忙做</td></tr>
+        <tr><td class="num">22</td><td class="word"><span class="star">★</span>charity</td><td class="ipa">/ˈtʃærəti/</td><td class="pos">n.</td><td class="cn">慈善机构（或组织）；慈善事业</td></tr>
+        <tr><td class="num">23</td><td class="word"><span class="star">★</span>warmly</td><td class="ipa">/ˈwɔːmli/</td><td class="pos">adv.</td><td class="cn">热情地；温暖地</td></tr>
+        <tr><td class="num">24</td><td class="word"><span class="star">★</span>lady</td><td class="ipa">/ˈleɪdi/</td><td class="pos">n.</td><td class="cn">女士；淑女</td></tr>
+        <tr><td class="num">25</td><td class="word"><span class="star">★</span>gentleman</td><td class="ipa">/ˈdʒentlmən/</td><td class="pos">n.</td><td class="cn">先生；君子（复数 gentlemen /ˈdʒentlmən/）</td></tr>
+        <tr><td class="num">26</td><td class="word">bark</td><td class="ipa">/bɑːk/</td><td class="pos">v. & n.</td><td class="cn">（狗）吠叫；狗叫声</td></tr>
+        <tr><td class="num">27</td><td class="word">sign up</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">报名</td></tr>
+        <tr><td class="num">28</td><td class="word">ever since</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">自从；自……以后</td></tr>
+        <tr><td class="num">29</td><td class="word"><span class="star">★</span>adult</td><td class="ipa">/ˈædʌlt; əˈdʌlt/</td><td class="pos">n. & adj.</td><td class="cn">成年人；成年的；成熟的</td></tr>
+        <tr><td class="num">30</td><td class="word"><span class="star">★</span>missing</td><td class="ipa">/ˈmɪsɪŋ/</td><td class="pos">adj.</td><td class="cn">失踪的；丢失的</td></tr>
+        <tr><td class="num">31</td><td class="word"><span class="star">★</span>practical</td><td class="ipa">/ˈpræktɪkl/</td><td class="pos">adj.</td><td class="cn">实用的；实际的</td></tr>
+        <tr><td class="num">32</td><td class="word">life-saving</td><td class="ipa">/ˈlaɪfˌseɪvɪŋ/</td><td class="pos">adj.</td><td class="cn">救命的；救生的</td></tr>
+        <tr><td class="num">33</td><td class="word"><span class="star">★</span>teamwork</td><td class="ipa">/ˈtiːmwɜːk/</td><td class="pos">n.</td><td class="cn">团队合作</td></tr>
+        <tr><td class="num">34</td><td class="word"><span class="star">★</span>successful</td><td class="ipa">/səkˈsesfl/</td><td class="pos">adj.</td><td class="cn">成功的；有成就的</td></tr>
+        <tr><td class="num">35</td><td class="word">most of all</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">最主要的是</td></tr>
+        <tr><td class="num">36</td><td class="word"><span class="star">★</span>value</td><td class="ipa">/ˈvæljuː/</td><td class="pos">n.</td><td class="cn">重要作用；价值</td></tr>
+        <tr><td class="num">37</td><td class="word"><span class="star">★</span>voluntary</td><td class="ipa">/ˈvɒləntri/</td><td class="pos">adj.</td><td class="cn">自愿的；无偿的</td></tr>
+        <tr><td class="num">38</td><td class="word">ordinary</td><td class="ipa">/ˈɔːdnri/</td><td class="pos">adj.</td><td class="cn">平凡的；普通的</td></tr>
+        <tr><td class="num">39</td><td class="word"><span class="star">★</span>worth</td><td class="ipa">/wɜːθ/</td><td class="pos">adj.</td><td class="cn">值得；有价值</td></tr>
+        <tr><td class="num">40</td><td class="word">audience</td><td class="ipa">/ˈɔːdiəns/</td><td class="pos">n.</td><td class="cn">听众；观众</td></tr>
+        <tr><td class="num">41</td><td class="word"><span class="star">★</span>willing</td><td class="ipa">/ˈwɪlɪŋ/</td><td class="pos">adj.</td><td class="cn">乐意的；愿意的</td></tr>
+        <tr><td class="num">42</td><td class="word">on the go</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">在忙碌中</td></tr>
+        <tr><td class="num">43</td><td class="word">in need</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">需要帮助的；生活困难的</td></tr>
+        <tr><td class="num">44</td><td class="word"><span class="star">★</span>completely</td><td class="ipa">/kəmˈpliːtli/</td><td class="pos">adv.</td><td class="cn">完全地；彻底地</td></tr>
+        <tr><td class="num">45</td><td class="word"><span class="star">★</span>success</td><td class="ipa">/səkˈses/</td><td class="pos">n.</td><td class="cn">成功</td></tr>
+        <tr><td class="num">46</td><td class="word"><span class="star">★</span>elder</td><td class="ipa">/ˈeldə(r)/</td><td class="pos">adj.</td><td class="cn">（两人中）年纪较长的（尤指哥哥姐姐）</td></tr>
+        <tr><td class="num">47</td><td class="word"><span class="star">★</span>donate</td><td class="ipa">/dəʊˈneɪt/</td><td class="pos">v.</td><td class="cn">捐赠；赠送</td></tr>
+        <tr><td class="num">48</td><td class="word"><span class="star">★</span>pocket</td><td class="ipa">/ˈpɒkɪt/</td><td class="pos">n.</td><td class="cn">口袋</td></tr>
+        <tr><td class="num">49</td><td class="word">pocket money</td><td class="ipa dim">—</td><td class="pos">n.</td><td class="cn">零花钱</td></tr>
+        <tr><td class="num">50</td><td class="word"><span class="star">★</span>effort</td><td class="ipa">/ˈefət/</td><td class="pos">n.</td><td class="cn">努力；艰难的尝试</td></tr>
+        <tr><td class="num">51</td><td class="word">hand out</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">分发</td></tr>
+        <tr><td class="num">52</td><td class="word">familiar with</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">通晓；熟悉</td></tr>
+        <tr><td class="num">53</td><td class="word">etc.</td><td class="ipa">/etˈsetərə/</td><td class="pos">adv.</td><td class="cn">等等；以及诸如此类</td></tr>
+        <tr><td class="num">54</td><td class="word"><span class="star">★</span>talent</td><td class="ipa">/ˈtælənt/</td><td class="pos">n.</td><td class="cn">才能；天赋；天才</td></tr>
+        <tr><td class="num">55</td><td class="word"><span class="star">★</span>madam</td><td class="ipa">/ˈmædəm/</td><td class="pos">n.</td><td class="cn">（正式、礼貌的称呼）女士；夫人</td></tr>
+        <tr><td class="num">56</td><td class="word"><span class="star">★</span>advertisement</td><td class="ipa" style="white-space:normal;word-break:break-word">/ədˈvɜːtɪsmənt; ˌædvərˈtaɪzmənt/</td><td class="pos">n.</td><td class="cn">广告；启事（= ad）</td></tr>
+        <tr><td class="num">57</td><td class="word">Robert</td><td class="ipa">/ˈrɒbət/</td><td class="pos">n.</td><td class="cn">罗伯特</td></tr>
+        <tr><td class="num">58</td><td class="word">Argentina</td><td class="ipa">/ˌɑːdʒənˈtiːnə/</td><td class="pos">n.</td><td class="cn">阿根廷</td></tr>
+        <tr><td class="num">59</td><td class="word">Blue Sky Rescue</td><td class="ipa dim">—</td><td class="pos">n.</td><td class="cn">蓝天救援队</td></tr>
+        <tr><td class="num">60</td><td class="word">Philippines</td><td class="ipa">/ˈfɪlɪpiːnz/</td><td class="pos">n.</td><td class="cn">菲律宾</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-title">🔁 二、小学已学基础词（教材 Vocabulary from Primary School · Unit 8）</div>
+  <div class="legend">教材本单元仅回溯 <b>2</b> 个小学已学词，其余均为本单元新学词</div>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>#</th><th>单词</th><th>音标（英式）</th><th>词性</th><th>释义</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="word">toy</td><td class="ipa">/tɔɪ/</td><td class="pos">n.</td><td class="cn">玩具</td></tr>
+        <tr><td class="num">2</td><td class="word">kid</td><td class="ipa">/kɪd/</td><td class="pos">n. &amp; v.</td><td class="cn">小孩；儿童；开玩笑；戏弄</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-title">🗣️ 三、重点句型（教材 Grammar Focus 原句）</div>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>#</th><th>句型</th><th>释义</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="word">Have you been to our animal shelter before? — No, I haven't. But one of my friends has volunteered here for a long time.</td><td class="cn">你以前来过我们的动物收容所吗？——没有。不过我有个朋友在这里做志愿者很久了。</td></tr>
+        <tr><td class="num">2</td><td class="word">Has she ever done volunteer work? — Yes, she has. She has been a volunteer at a nursing home since last August.</td><td class="cn">她做过志愿服务吗？——做过。从去年八月起她就一直在养老院做志愿者。</td></tr>
+        <tr><td class="num">3</td><td class="word">How long have you been a volunteer? — I have been a volunteer here for a few months.</td><td class="cn">你做志愿者多久了？——我在这里做志愿者已经几个月了。</td></tr>
+        <tr><td class="num">4</td><td class="word">How long has he worked as a volunteer at the museum? — He has volunteered here since his summer holidays started.</td><td class="cn">他在博物馆做志愿者多久了？——从暑假开始他就在这里做志愿服务了。</td></tr>
+        <tr><td class="num">5</td><td class="word">Everyone can make a difference, no matter how small the effort is.</td><td class="cn">无论力量多小，每个人都能带来改变。</td></tr>
+        <tr><td class="num">6</td><td class="word">Small acts of kindness can go a long way.</td><td class="cn">小小的善举也能帮上大忙。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    💡 说明：本表依据 2026 秋人教版（2024 新版，人教新目标版）义务教育教科书《英语》八年级下册 Unit 8《Making a Difference》书末「Vocabulary in Each Unit / Vocabulary from Primary School」整理，词条顺序与教材完全一致，音标采用教材标注的英式（DJ）音标。<span class="star" style="vertical-align:0;">★</span>为教材按《义务教育英语课程标准（2022年版）》加粗显示的重点词汇（共 34 个）。人名、国名与机构名（Robert / Argentina / Philippines / Blue Sky Rescue）教材未标注词性，本表按 n. 标注；短语教材未给音标，用「—」表示；gentleman 的复数形式与 advertisement 的缩略形式已并入释义。
+  </div>
+
+  <footer>© 2026 两英豆豆教练 · 人教版八年级下册 Unit 8 课标单词表</footer>
+<a class="back-home" href="../index.html">🏠 返回主页</a>
+</div>
+<script>
+(function(){
+  "use strict";
+  function makeToggle(btnId, cls, showText, hideText, tipOnHide){
+    var btn = document.getElementById(btnId);
+    if(!btn) return;
+    function sync(){
+      var on = document.body.classList.contains(cls);
+      btn.textContent = on ? showText : hideText;
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.title = on ? tipOnHide : '';
+    }
+    btn.addEventListener('click', function(){
+      document.body.classList.toggle(cls);
+      sync();
+    });
+    sync();
+  }
+  makeToggle('btnToggleWord', 'hide-word', '显示单词列', '隐藏单词列', '当前已隐藏单词列，点击恢复');
+  makeToggle('btnToggleCn', 'hide-cn', '显示释义列', '隐藏释义列', '当前已隐藏释义列，点击恢复');
+})();
+</script>
+</body>
+</html>

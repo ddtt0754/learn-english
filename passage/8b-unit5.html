@@ -2,49 +2,502 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#2ebd85">
-<title>八年级下册 Unit 5 - 短文听读说写训练</title>
+<title>八年级下册 Unit 5 · Nature's Temper · 跟读 H5</title>
 <style>
+  :root{
+    --bg:#eef4f0;--card:#ffffff;--ink:#22303a;--muted:#6b7c86;
+    --red:#d4372a;--accent:#1fa873;--accent2:#2ebd85;--blue:#2f9df0;
+    --cn-bg:#f1f6fb;--cn-line:#4a90d9;--hi-en:#e9faf2;--hi-cn:#e3f2fd;--hi-cn-line:#1e88e5;
+  }
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
   body{
-    font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
-    background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);
-    min-height:100vh;
-    display:flex;justify-content:center;align-items:center;
-    padding:20px;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",Roboto,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.8;
+    padding-bottom:96px;-webkit-font-smoothing:antialiased;
   }
+  header{
+    background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;
+    padding:20px 16px 16px;text-align:center;
+    box-shadow:0 6px 20px rgba(47,157,240,.22);
+  }
+  header .badge{
+    display:inline-block;background:rgba(255,255,255,.22);border-radius:999px;
+    padding:3px 12px;font-size:11.5px;letter-spacing:.6px;margin-bottom:8px;
+  }
+  header h1{margin:0;font-size:19px;font-weight:700;letter-spacing:.4px;}
+  header p{margin:5px 0 0;font-size:12px;opacity:.94;}
+  .top-toggle{
+    margin-top:11px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:38px;padding:0 18px;border:1.5px solid rgba(255,255,255,.85);
+    background:rgba(255,255,255,.16);color:#fff;border-radius:20px;
+    font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;
+    transition:background .2s,transform .08s;touch-action:manipulation;user-select:none;
+  }
+  .top-toggle:active{transform:scale(.97);}
+  @media (hover:hover){.top-toggle:hover{background:rgba(255,255,255,.3);}}
+
+  .wrap{max-width:760px;margin:0 auto;padding:14px 12px 0;}
+  .legend{
+    display:flex;flex-wrap:wrap;gap:5px 8px;justify-content:center;
+    font-size:11.5px;color:var(--muted);margin:0 0 12px;
+  }
+  .legend span{display:inline-flex;align-items:center;gap:4px;}
+  .dot{width:9px;height:9px;border-radius:3px;display:inline-block;}
+  .dot.red{background:var(--red);}
+  .dot.blue{background:var(--cn-line);}
+
   .card{
-    width:100%;max-width:420px;
-    background:#fff;border-radius:20px;
-    box-shadow:0 10px 30px rgba(47,157,240,.12);
-    padding:52px 30px 44px;text-align:center;
+    background:var(--card);border-radius:16px;padding:15px 13px 13px;margin:0 0 14px;
+    box-shadow:0 4px 16px rgba(47,157,240,.08);border:1px solid #e8f1ee;
   }
-  .badge{
-    display:inline-block;
-    background:linear-gradient(135deg,#35d29a,#2f9df0);
-    color:#fff;border-radius:999px;
-    padding:6px 16px;font-size:13px;letter-spacing:1px;
+  .card-title{
+    font-size:13px;font-weight:700;color:var(--accent);margin:0 0 6px;
+    padding-left:10px;border-left:4px solid var(--accent2);line-height:1.5;
   }
-  h1{font-size:22px;color:#33434b;margin:20px 0 12px;}
-  .tip{font-size:16px;color:#8aa09a;letter-spacing:2px;}
-  .back{
-    display:inline-block;margin-top:32px;
-    padding:11px 28px;border-radius:12px;
-    background:#e8f7f0;color:#1fa873;
-    text-decoration:none;font-size:14px;font-weight:600;
-    transition:transform .15s ease;
-    touch-action:manipulation;
+  .en-sentence{
+    position:relative;padding:11px 12px 10px;margin:8px 0;border-radius:11px;
+    background:#fbfdfc;border:1px solid #eef3f1;font-size:16px;line-height:1.8;
+    transition:background .25s,box-shadow .25s;cursor:pointer;
   }
-  .back:active{transform:scale(.95);}
+  .en-sentence em{font-style:italic;}
+  .en-sentence.speaking{background:var(--hi-en);box-shadow:inset 0 0 0 2px var(--accent2);}
+  .word{font-weight:700;color:#16242c;}
+  .ref{color:var(--red);font-size:12.5px;font-weight:600;white-space:normal;margin:0 2px;transition:opacity .2s;}
+  body.hide-ph .ref{display:none;}
+
+  .ctl{display:inline-flex;gap:6px;margin-left:8px;vertical-align:middle;white-space:nowrap;}
+  .btn{
+    min-height:34px;padding:0 12px;border-radius:999px;border:none;
+    font-family:inherit;font-size:12.5px;font-weight:700;
+    display:inline-flex;align-items:center;justify-content:center;gap:4px;
+    cursor:pointer;transition:transform .08s,filter .2s,opacity .2s;
+    touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  }
+  .btn:active{transform:scale(.95);}
+  .btn-play{background:var(--accent2);color:#fff;}
+  .btn-pause{background:#fff;color:var(--accent);border:1.5px solid var(--accent2);}
+  .btn-pause:disabled{opacity:.38;cursor:default;}
+
+  .cn{
+    background:var(--cn-bg);border-left:4px solid var(--cn-line);border-radius:0 10px 10px 0;
+    padding:10px 12px;margin:10px 0 2px;color:#4a5a66;font-size:14.5px;
+    transition:background .25s,border-color .25s;
+  }
+  .cn.cn-speaking{background:var(--hi-cn);border-left-color:var(--hi-cn-line);color:#1b3a52;}
+
+  .hint{text-align:center;font-size:12px;color:var(--muted);margin:4px 2px 14px;line-height:1.7;}
+
+  .full-translation{
+    background:var(--card);border-radius:16px;padding:16px 15px;margin:0 0 14px;
+    box-shadow:0 4px 16px rgba(47,157,240,.08);border:1px solid #e8f1ee;
+  }
+  .full-translation h2{
+    font-size:14px;color:var(--cn-line);margin:0 0 4px;padding-left:10px;
+    border-left:4px solid var(--cn-line);font-weight:700;
+  }
+  .full-translation .sub{text-align:center;font-size:12.5px;color:#8aa09a;margin:0 0 8px;}
+  .full-translation p{margin:10px 0;color:#4a5a66;font-size:14.5px;line-height:1.85;}
+
+  .global-bar{
+    position:fixed;left:0;right:0;bottom:0;z-index:20;
+    background:rgba(255,255,255,.97);backdrop-filter:blur(8px);
+    border-top:1px solid #e3eae6;box-shadow:0 -3px 16px rgba(30,50,40,.10);
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+    display:flex;gap:10px;align-items:center;max-width:760px;margin:0 auto;
+  }
+  .global-bar .gbtn{
+    flex:1;min-height:46px;border:none;border-radius:12px;font-family:inherit;
+    font-size:15px;font-weight:700;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    transition:transform .08s,filter .2s;touch-action:manipulation;
+  }
+  .global-bar .gbtn:active{transform:scale(.97);}
+  .gbtn-loop{background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;box-shadow:0 4px 12px rgba(47,157,240,.22);}
+  .gbtn-stop{background:#fdecec;color:var(--red);border:1.5px solid #f4b9b9;}
+  .loop-info{
+    position:absolute;top:-23px;left:50%;transform:translateX(-50%);
+    font-size:11px;color:var(--muted);background:#fff;padding:2px 10px;
+    border-radius:10px;border:1px solid #e3eae6;white-space:nowrap;
+  }
+
+  .page-footer{
+    max-width:760px;margin:16px auto 0;padding:0 12px 18px;
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+  }
+  .page-footer a{
+    flex:1 1 130px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:42px;padding:10px 14px;border-radius:14px;font-size:13.5px;font-weight:700;
+    text-decoration:none;color:var(--accent);background:#fff;border:1.5px solid var(--accent2);
+    box-shadow:0 2px 8px rgba(46,158,107,.10);transition:transform .15s;white-space:nowrap;
+  }
+  .page-footer a:active{transform:scale(.97);}
+  .copyright{text-align:center;font-size:11.5px;color:#9aaba4;padding:0 12px 4px;letter-spacing:.5px;}
+
+  @media (max-width:600px){
+    body{line-height:1.75;}
+    .en-sentence{font-size:15px;padding:10px 11px 9px;}
+    .ref{font-size:11.5px;}
+    .cn{font-size:13.5px;}
+    .full-translation p{font-size:13.5px;}
+    .btn{min-height:32px;padding:0 10px;font-size:12px;}
+    header h1{font-size:17.5px;}
+  }
+  @media (min-width:760px){
+    .en-sentence{font-size:17px;}
+    .card{padding:20px 22px;}
+    .cn{font-size:15px;}
+  }
 </style>
 </head>
 <body>
-<div class="card">
-  <span class="badge">八年级下册</span>
-  <h1>📖 Unit 5</h1>
-  <p class="tip">🔨 网页开发中...</p>
-  <a class="back" href="index.html">← 返回导航</a>
+
+<header>
+  <span class="badge">人教新目标 · 八年级下册 Unit 5</span>
+  <h1>Nature's Temper · 跟读 H5</h1>
+  <p>汕头 2027 中考口语 · 美式女声单句跟读 · 73 个课标单词</p>
+  <button class="top-toggle" id="btnTogglePh" type="button">隐藏音标注释</button>
+</header>
+
+<div class="wrap" id="content">
+
+  <div class="legend">
+    <span><i class="dot" style="background:#16242c"></i>加粗＝重点词</span>
+    <span><i class="dot red"></i>红字＝音标·词性·释义</span>
+    <span><i class="dot blue"></i>蓝框＝中文翻译</span>
+  </div>
+
+  <div class="card">
+    <div class="card-title">开场 · 点题</div>
+    <div class="en-sentence" data-spoken="Good morning, everyone!">Good morning, everyone!</div>
+    <div class="en-sentence" data-spoken="Today my topic is Nature&#x27;s Temper.">Today my topic is <em>Nature's Temper</em>.</div>
+    <div class="en-sentence" data-spoken="Nature is kind, but it also has a temper.">Nature is kind, but it also has a <span class="word">temper</span><span class="ref"> /ˈtempə(r)/ n. 脾气；怒气</span>.</div>
+    <div class="en-sentence" data-spoken="An earthquake can break a city in a minute.">An <span class="word">earthquake</span><span class="ref"> /ˈɜːθkweɪk/ n. 地震</span> can break a city in a minute.</div>
+    <div class="en-sentence" data-spoken="A typhoon can hit the coast and stay for two days.">A <span class="word">typhoon</span><span class="ref"> /taɪˈfuːn/ n. 台风</span> can hit the coast and stay for two days.</div>
+    <div class="en-sentence" data-spoken="A long drought dries the fields, and a flood carries the harvest away.">A long <span class="word">drought</span><span class="ref"> /draʊt/ n. 旱灾；干旱</span> dries the fields, and a <span class="word">flood</span><span class="ref"> /flʌd/ n. &amp; v. 水灾；洪水；泛滥；淹没</span> carries the harvest away.</div>
+    <div class="cn">各位老师、同学们，早上好！今天我演讲的题目是《大自然的脾气》。大自然很温柔，但它也有脾气。一场地震一分钟就能毁掉一座城市，一场台风能在海岸上刮两天，长久的干旱晒裂田地，洪水则把收成冲走。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">① 那场热浪</div>
+    <div class="en-sentence" data-spoken="Last summer a heatwave hit the southwestern part of our province.">Last summer a <span class="word">heatwave</span><span class="ref"> /ˈhiːtweɪv/ n. 热浪</span> hit the <span class="word">southwestern</span><span class="ref"> /ˌsaʊθˈwestən/ adj. 西南的；西南方向的</span> part of our province.</div>
+    <div class="en-sentence" data-spoken="The power went off twice a day, so we could not use the air conditioner.">The <span class="word">power</span><span class="ref"> /ˈpaʊə(r)/ n. 电力供应；能量；力量</span> went off twice a day, so we could not use the air conditioner.</div>
+    <div class="en-sentence" data-spoken="One afternoon thunder rolled over the town, and a rainstorm began.">One afternoon <span class="word">thunder</span><span class="ref"> /ˈθʌndə(r)/ n. &amp; v. 雷；雷声；打雷；发出雷鸣般响声</span> rolled over the town, and a <span class="word">rainstorm</span><span class="ref"> /ˈreɪnstɔːm/ n. 暴风雨</span> began.</div>
+    <div class="en-sentence" data-spoken="The water in our street rose fast.">The water in our street rose fast.</div>
+    <div class="en-sentence" data-spoken="In ten minutes it was nearly up to my knees.">In ten minutes it was <span class="word">nearly</span><span class="ref"> /ˈnɪəli/ adv. 几乎；差不多；将近</span> up to my knees.</div>
+    <div class="cn">去年夏天，一股热浪袭击了我省的西南部。电力每天停两次，我们开不了空调。一天下午，雷声滚过小镇，暴风雨来了。街上的水涨得很快，十分钟就到了我的膝盖。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">② 全家的准备</div>
+    <div class="en-sentence" data-spoken="My parents began to make preparations at once.">My parents began to <span class="word">make preparations</span><span class="ref"> /ˌmeɪk ˌprepəˈreɪʃnz/ phr. 作准备</span> at once.</div>
+    <div class="en-sentence" data-spoken="Good preparation is everything in a storm.">Good <span class="word">preparation</span><span class="ref"> /ˌprepəˈreɪʃn/ n. 准备（工作）；预备</span> is everything in a storm.</div>
+    <div class="en-sentence" data-spoken="We put a thick cloth at the door and moved the TV off the floor.">We put a <span class="word">thick</span><span class="ref"> /θɪk/ adj. 厚的；浓密的</span> cloth at the door and moved the TV off the floor.</div>
+    <div class="en-sentence" data-spoken="My father climbed a ladder to check the roof, because two tiles had come off in the wind.">My father climbed a ladder to check the <span class="word">roof</span><span class="ref"> /ruːf/ n. 屋顶；顶部</span>, because two tiles had <span class="word">come off</span><span class="ref"> /ˌkʌm ˈɒf/ phr. （从某物上）脱落；掉落</span> in the wind.</div>
+    <div class="en-sentence" data-spoken="Thankfully, the rain stopped before midnight."><span class="word">Thankfully</span><span class="ref"> /ˈθæŋkfəli/ adv. 幸亏；感激地</span>, the rain stopped before midnight.</div>
+    <div class="en-sentence" data-spoken="The next morning the whole neighbourhood was out in the street.">The next morning the whole <span class="word">neighbourhood</span><span class="ref"> /ˈneɪbəhʊd/ n. 街区；临近的地方（= neighborhood）</span> was out in the street.</div>
+    <div class="en-sentence" data-spoken="A truck from the city brought clean water, and the supply was free.">A <span class="word">truck</span><span class="ref"> /trʌk/ n. 卡车</span> from the city brought clean water, and the <span class="word">supply</span><span class="ref"> /səˈplaɪ/ n. &amp; v. 供应（量）；补给（品）；供应；供给（复数 supplies）</span> was free.</div>
+    <div class="en-sentence" data-spoken="A firefighter and a volunteer team came to rescue the families near the river.">A <span class="word">firefighter</span><span class="ref"> /ˈfaɪəfaɪtə(r)/ n. 消防队员</span> and a <span class="word">volunteer</span><span class="ref"> /ˌvɒlənˈtɪə(r)/ n. &amp; v. 志愿者；自告奋勇者；自愿做；义务做</span> team came to rescue the families near the river.</div>
+    <div class="en-sentence" data-spoken="A security guard from our school helped an old man down the stairs.">A <span class="word">security guard</span><span class="ref"> /sɪˈkjʊərəti ɡɑːd/ n. 保安人员</span> from our school helped an old man down the stairs.</div>
+    <div class="en-sentence" data-spoken="Nobody asked for money; the manpower came from ordinary people.">Nobody asked for money; the <span class="word">manpower</span><span class="ref"> /ˈmænpaʊə(r)/ n. 劳动力；人力</span> came from ordinary people.</div>
+    <div class="cn">我父母立刻开始做准备。暴风雨里，准备就是一切。我们在门口挡上厚布，把电视从地上搬起来。爸爸爬上梯子查看屋顶，因为有两块瓦被风掀掉了。幸亏，雨在午夜前停了。第二天早上，整个街区的人都到了街上。市里来的卡车送来了干净的水，全部免费。一名消防员和一支志愿者队伍赶来营救河边的住户。我们学校的保安扶一位老人下了楼。没有人要钱，人力都来自普通人。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">③ 山里的滑坡</div>
+    <div class="en-sentence" data-spoken="That week the news reported a landslide in the hills.">That week the news <span class="word">reported</span><span class="ref"> /rɪˈpɔːt/ n. &amp; v. 报道；汇报</span> a <span class="word">landslide</span><span class="ref"> /ˈlændslaɪd/ n. 滑坡；塌方</span> in the hills.</div>
+    <div class="en-sentence" data-spoken="Unfortunately, one village lost its only road."><span class="word">Unfortunately</span><span class="ref"> /ʌnˈfɔːtʃənətli/ adv. 不幸地；可惜地</span>, one village lost its only road.</div>
+    <div class="en-sentence" data-spoken="As a result, food had to be carried in by hand, and the floodwater stayed in the fields for days."><span class="word">As a result</span><span class="ref"> /əz ə rɪˈzʌlt/ phr. 因此</span>, food had to be carried in by hand, and the <span class="word">floodwater</span><span class="ref"> /ˈflʌdwɔːtə(r)/ n. 洪水</span> stayed in the fields for days.</div>
+    <div class="cn">那一周新闻里报道了山里的滑坡。不幸的是，一个村子唯一的道路断了。因此，粮食只能靠人背进去，洪水在田里留了好几天。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">④ 2004 年的海滩</div>
+    <div class="en-sentence" data-spoken="But the story I want to tell you happened on a beach in Phuket in 2004.">But the story I want to tell you happened on a beach in <span class="word">Phuket</span><span class="ref"> /ˌpuːˈket/ n. 普吉岛</span> in 2004.</div>
+    <div class="en-sentence" data-spoken="A ten-year-old schoolgirl named Tilly was on holiday with her family.">A ten-year-old <span class="word">schoolgirl</span><span class="ref"> /ˈskuːlɡɜːl/ n. （学校的）女生</span> named <span class="word">Tilly</span><span class="ref"> /ˈtɪli/ n. 蒂莉</span> was on holiday with her family.</div>
+    <div class="en-sentence" data-spoken="Suddenly the sea pulled back, and the waves were gone.">Suddenly the sea pulled back, and the waves were gone.</div>
+    <div class="en-sentence" data-spoken="All of a sudden, fish were jumping on the sand."><span class="word">All of a sudden</span><span class="ref"> /ˌɔːl əv ə ˈsʌdn/ phr. 突然；猛地</span>, fish were jumping on the sand.</div>
+    <div class="en-sentence" data-spoken="People walked out to look, and some picked up shells.">People walked out to look, and some picked up shells.</div>
+    <div class="en-sentence" data-spoken="Tilly began to scream: &quot;A tsunami is coming!&quot;">Tilly began to <span class="word">scream</span><span class="ref"> /skriːm/ v. 尖叫</span>: "A tsunami is coming!"</div>
+    <div class="en-sentence" data-spoken="She had learned about the tsunami in her geography lesson only two weeks before.">She had learned about the <span class="word">tsunami</span><span class="ref"> /tsuːˈnɑːmi/ n. 海啸</span> in her geography lesson only two weeks before.</div>
+    <div class="en-sentence" data-spoken="The white froth on the water, the sudden pull-back, her teacher had shown the class a video.">The white <span class="word">froth</span><span class="ref"> /frɒθ/ n. 泡；泡沫</span> on the water, the <span class="word">sudden</span><span class="ref"> /ˈsʌdn/ adj. 突然的；骤然的</span> pull-back — her teacher had shown the class a video.</div>
+    <div class="en-sentence" data-spoken="Her thinking was quick, and her voice was loud.">Her <span class="word">thinking</span><span class="ref"> /ˈθɪŋkɪŋ/ n. 思考；想法</span> was quick, and her voice was loud.</div>
+    <div class="cn">但我想讲的这个故事，发生在 2004 年普吉岛的海滩上。一个十岁的女学生蒂莉正和家人度假。忽然，海水退了下去。猛地一下，浪不见了，鱼在沙滩上跳。人们走出去看，有人还捡起了贝壳。蒂莉开始尖叫：“海啸要来了！”两个星期前的地理课上，她刚学过海啸。水上的白色泡沫、突然的退潮——老师给全班放过一段视频。她的反应很快，声音很大。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⑤ 她救了一百条命</div>
+    <div class="en-sentence" data-spoken="Her parents warned everyone nearby.">Her parents <span class="word">warned</span><span class="ref"> /wɔːn/ v. 警告；提醒注意</span> everyone <span class="word">nearby</span><span class="ref"> /ˌnɪəˈbaɪ/ adj. &amp; adv. 附近的；在附近</span>.</div>
+    <div class="en-sentence" data-spoken="Most people ran to the hill behind the hotel.">Most people ran to the hill behind the hotel.</div>
+    <div class="en-sentence" data-spoken="A few tourists did not want to leave the beach, but they did not refuse for long.">A few tourists did not want to leave the beach, but they did not <span class="word">refuse</span><span class="ref"> /reˈfjuːz/ v. 拒绝；退却</span> for long.</div>
+    <div class="en-sentence" data-spoken="By the time the first wave hit the sand, everyone was already on the hill."><span class="word">By the time</span><span class="ref"> /baɪ ðə ˈtaɪm/ phr. 到……的时候</span> the first <span class="word">wave</span><span class="ref"> /weɪv/ n. &amp; v. 波浪；波；挥手；挥舞</span> hit the sand, everyone was already on the hill.</div>
+    <div class="en-sentence" data-spoken="The water beat the walls of the hotel below.">The water <span class="word">beat</span><span class="ref"> /biːt/ v. &amp; n. 敲；打；敲击；跳动（过去式 beat，过去分词 beaten /ˈbiːtn/）</span> the walls of the hotel below.</div>
+    <div class="en-sentence" data-spoken="That day Indonesia and Japan also lost many lives.">That day <span class="word">Indonesia</span><span class="ref"> /ˌɪndəˈniːʒə/ n. 印度尼西亚</span> and <span class="word">Japan</span><span class="ref"> /dʒəˈpæn/ n. 日本</span> also lost many lives.</div>
+    <div class="en-sentence" data-spoken="Unlucky villages near the sea had no warning at all, and over 220,000 people died in fourteen countries."><span class="word">Unlucky</span><span class="ref"> /ʌnˈlʌki/ adj. 不幸的；不顺利的；不吉利的</span> villages near the sea had no warning at all, and over 220,000 people died in fourteen countries.</div>
+    <div class="en-sentence" data-spoken="A small girl with a little knowledge saved about a hundred lives that day.">A small girl with a little <span class="word">knowledge</span><span class="ref"> /ˈnɒlɪdʒ/ n. 知识；学问</span> saved about a hundred lives that day.</div>
+    <div class="en-sentence" data-spoken="Later she gave an interview on TV.">Later she gave an <span class="word">interview</span><span class="ref"> /ˈɪntəvjuː/ n. &amp; v. 采访；面试</span> on TV.</div>
+    <div class="en-sentence" data-spoken="&quot;I only reviewed what we had learned in class,&quot; she said.">"I only <span class="word">reviewed</span><span class="ref"> /rɪˈvjuː/ v. &amp; n. 复习；回顾；复查；回顾；审查</span> what we had learned in class," she said.</div>
+    <div class="en-sentence" data-spoken="People called her a hero, but she said the real heroes were the people who did the rescue work.">People called her a <span class="word">hero</span><span class="ref"> /ˈhɪərəʊ/ n. 英雄；男主角；偶像（复数 heroes /ˈhɪərəʊz/）</span>, but she said the real heroes were the people who did the <span class="word">rescue</span><span class="ref"> /ˈreskjuː/ n. &amp; v. 救援；营救</span> work.</div>
+    <div class="cn">她的父母警告了附近所有人。大多数人往酒店后面的山上跑。少数游客不愿离开沙滩，但也没坚持多久。等第一波浪拍到沙滩时，所有人已经在山上了。海水拍打着山下酒店的墙。那一天，印度尼西亚和日本也失去了很多生命。海边不幸的村庄一点预警都没有，十四个国家共有二十二万多人遇难。一个懂一点知识的小女孩，那天救了一百来条命。后来她接受了电视采访。“我只是复习了课上学的，”她说。人们称她为英雄，但她说，真正的英雄是那些做救援工作的人。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⑥ 演练与应急包</div>
+    <div class="en-sentence" data-spoken="Our school has a drill every term.">Our school has a drill every term.</div>
+    <div class="en-sentence" data-spoken="When the alarm goes off, we slow down and walk out in lines.">When the <span class="word">alarm</span><span class="ref"> /əˈlɑːm/ n. 警报（器）；惊恐</span> <span class="word">goes off</span><span class="ref"> /ˌɡəʊ ˈɒf/ phr. （警报器等）发出响声</span>, we <span class="word">slow down</span><span class="ref"> /ˌsləʊ ˈdaʊn/ phr. （使）慢下来；（使）减速</span> and walk out in lines.</div>
+    <div class="en-sentence" data-spoken="Nobody runs, because running causes trouble and hurts people.">Nobody runs, because running causes <span class="word">trouble</span><span class="ref"> /ˈtrʌbl/ n. &amp; v. 苦恼；困难；使忧虑、苦恼；劳驾；麻烦</span> and hurts people.</div>
+    <div class="en-sentence" data-spoken="As soon as we reach the playground, the teacher counts us."><span class="word">As soon as</span><span class="ref"> /əz ˈsuːn əz/ phr. 一……就……</span> we reach the playground, the teacher counts us.</div>
+    <div class="en-sentence" data-spoken="Some boys arrive out of breath, but nobody is missing.">Some boys arrive <span class="word">out of breath</span><span class="ref"> /ˌaʊt əv ˈbreθ/ phr. 上气不接下气</span>, but nobody is missing.</div>
+    <div class="en-sentence" data-spoken="At home we keep a bag with water, a torch and an alarm clock, because a phone may die.">At home we keep a bag with water, a torch and an <span class="word">alarm clock</span><span class="ref"> /əˈlɑːm klɒk/ n. 闹钟</span>, because a phone may die.</div>
+    <div class="en-sentence" data-spoken="My mother checks it on the first day of every month.">My mother checks it on the first day of every month.</div>
+    <div class="en-sentence" data-spoken="That is our usual habit, and it makes the whole family feel safe.">That is our <span class="word">usual</span><span class="ref"> /ˈjuːʒuəl/ adj. 通常的；寻常的</span> habit, and it makes the whole family feel safe.</div>
+    <div class="cn">我们学校每学期都有演练。警报一响，我们就放慢脚步，排队走出去。没人奔跑，因为奔跑会带来麻烦、伤到人。我们一到操场，老师就清点人数。有些男生跑得上气不接下气，但没有一个人缺席。家里我们备着一个包：水、手电筒和一个闹钟，因为手机可能会没电。妈妈每月第一天检查一次。这是我们的习惯，它让全家都觉得安心。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">⑦ 龙卷风、山火与地震</div>
+    <div class="en-sentence" data-spoken="Some storms are worse than others.">Some storms are worse than others.</div>
+    <div class="en-sentence" data-spoken="A tornado can lift a car into the air.">A <span class="word">tornado</span><span class="ref"> /tɔːˈneɪdəʊ/ n. 龙卷风；旋风</span> can lift a car into the air.</div>
+    <div class="en-sentence" data-spoken="A wildfire can cross a hill in an hour, and a snowstorm can hide a whole road under snow.">A <span class="word">wildfire</span><span class="ref"> /ˈwaɪldfaɪə(r)/ n. 野火</span> can cross a hill in an hour, and a <span class="word">snowstorm</span><span class="ref"> /ˈsnəʊstɔːm/ n. 雪暴；暴风雪</span> can <span class="word">hide</span><span class="ref"> /haɪd/ v. 躲藏；隐蔽（过去式 hid /hɪd/，过去分词 hidden /ˈhɪdn/）</span> a whole road under snow.</div>
+    <div class="en-sentence" data-spoken="Suddenly the world turns strange, and the worst thing you can do is go outside to look.">Suddenly the world turns strange, and the <span class="word">worst</span><span class="ref"> /wɜːst/ adj. &amp; adv. （bad 和 badly 的最高级）最坏（的）；最糟（的）</span> thing you can do is go outside to look.</div>
+    <div class="en-sentence" data-spoken="Once, in the north, my relatives slept soundly through a small earthquake and never felt a thing.">Once, in the north, my <span class="word">relatives</span><span class="ref"> /ˈrelətɪv/ n. 亲戚；亲属</span> slept <span class="word">soundly</span><span class="ref"> /ˈsaʊndli/ adv. （睡觉）酣畅地；可靠地；完全彻底地</span> through a small earthquake and never felt a thing.</div>
+    <div class="en-sentence" data-spoken="It was terribly silly of me, but I could not stop laughing when they told me.">It was <span class="word">terribly</span><span class="ref"> /ˈterəbli/ adv. 非常糟地；非常</span> silly of me, but I could not stop laughing when they told me.</div>
+    <div class="en-sentence" data-spoken="Their heartbeat never changed, they said.">Their <span class="word">heartbeat</span><span class="ref"> /ˈhɑːtbiːt/ n. 心跳（声）</span> never changed, they said.</div>
+    <div class="cn">有些风暴比别的更凶。龙卷风能把汽车卷到空中，野火一小时能翻过一座山，暴风雪能把整条路埋进白雪里。突然，世界变得陌生，而你能做的最糟的事，就是跑到外面去看。有一次在北方，我的亲戚在一场小地震里睡得很沉，什么也没感觉到。他们讲给我听时，我觉得这样做实在太傻了，可还是忍不住笑。他们说，心跳一点都没变。</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">先自救，再救人</div>
+    <div class="en-sentence" data-spoken="So what can we do?">So what can we do?</div>
+    <div class="en-sentence" data-spoken="Safeguard yourself first, then help others."><span class="word">Safeguard</span><span class="ref"> /ˈseɪfɡɑːd/ v. 保护；捍卫</span> yourself first, then help others.</div>
+    <div class="en-sentence" data-spoken="Do chores with your family and learn where the water tap and the power switch are."><span class="word">Do chores</span><span class="ref"> /ˌduː ˈtʃɔːz/ phr. 做家务</span> with your family and learn where the water tap and the power switch are.</div>
+    <div class="en-sentence" data-spoken="Ask questions in class and remember the answers.">Ask questions in class and remember the answers.</div>
+    <div class="en-sentence" data-spoken="Security is not a guard standing at the gate; it is what you already know when the ground begins to shake."><span class="word">Security</span><span class="ref"> /sɪˈkjʊərəti/ n. 安全；保安；保障</span> is not a <span class="word">guard</span><span class="ref"> /ɡɑːd/ n. &amp; v. 卫兵；保卫</span> standing at the gate; it is what you already know when the ground begins to shake.</div>
+    <div class="cn">那我们能做什么？先保护自己，再帮别人。跟家人一起做家务，弄清水阀和电闸在哪里。课上多问问题，把答案记住。安全不是站在门口的保安，而是地开始摇动时你脑子里已经有的东西。</div>
+  </div>
+
+  <p class="hint">点句子或【播放】跟读单句，点【暂停】停在当前句；红色小字只作注释，不会被朗读。</p>
+
+  <div class="full-translation" id="fullTranslation">
+    <h2>整篇中文翻译</h2>
+    <p class="sub">《大自然的脾气 · 知识就是救生圈》</p>
+    <p>各位老师、同学们，早上好！今天我演讲的题目是《大自然的脾气》。大自然很温柔，但它也有脾气。一场地震一分钟就能毁掉一座城市，一场台风能在海岸上刮两天，长久的干旱晒裂田地，洪水则把收成冲走。</p>
+    <p>去年夏天，一股热浪袭击了我省的西南部。电力每天停两次，我们开不了空调。一天下午，雷声滚过小镇，暴风雨来了。街上的水涨得很快，十分钟就到了我的膝盖。</p>
+    <p>我父母立刻开始做准备。暴风雨里，准备就是一切。我们在门口挡上厚布，把电视从地上搬起来。爸爸爬上梯子查看屋顶，因为有两块瓦被风掀掉了。幸亏，雨在午夜前停了。</p>
+    <p>第二天早上，整个街区的人都到了街上。市里来的卡车送来了干净的水，全部免费。一名消防员和一支志愿者队伍赶来营救河边的住户。我们学校的保安扶一位老人下了楼。没有人要钱，人力都来自普通人。</p>
+    <p>那一周新闻里报道了山里的滑坡。不幸的是，一个村子唯一的道路断了。因此，粮食只能靠人背进去，洪水在田里留了好几天。</p>
+    <p>但我想讲的这个故事，发生在 2004 年普吉岛的海滩上。一个十岁的女学生蒂莉正和家人度假。忽然，海水退了下去。猛地一下，浪不见了，鱼在沙滩上跳。人们走出去看，有人还捡起了贝壳。蒂莉开始尖叫：“海啸要来了！”</p>
+    <p>两个星期前的地理课上，她刚学过海啸。水上的白色泡沫、突然的退潮——老师给全班放过一段视频。她的反应很快，声音很大。</p>
+    <p>她的父母警告了附近所有人。大多数人往酒店后面的山上跑。少数游客不愿离开沙滩，但也没坚持多久。等第一波浪拍到沙滩时，所有人已经在山上了。海水拍打着山下酒店的墙。</p>
+    <p>那一天，印度尼西亚和日本也失去了很多生命。海边不幸的村庄一点预警都没有，十四个国家共有二十二万多人遇难。</p>
+    <p>一个懂一点知识的小女孩，那天救了一百来条命。后来她接受了电视采访。“我只是复习了课上学的，”她说。人们称她为英雄，但她说，真正的英雄是那些做救援工作的人。</p>
+    <p>我们学校每学期都有演练。警报一响，我们就放慢脚步，排队走出去。没人奔跑，因为奔跑会带来麻烦、伤到人。我们一到操场，老师就清点人数。有些男生跑得上气不接下气，但没有一个人缺席。</p>
+    <p>家里我们备着一个包：水、手电筒和一个闹钟，因为手机可能会没电。妈妈每月第一天检查一次。这是我们的习惯，它让全家都觉得安心。</p>
+    <p>有些风暴比别的更凶。龙卷风能把汽车卷到空中，野火一小时能翻过一座山，暴风雪能把整条路埋进白雪里。突然，世界变得陌生，而你能做的最糟的事，就是跑到外面去看。</p>
+    <p>有一次在北方，我的亲戚在一场小地震里睡得很沉，什么也没感觉到。他们讲给我听时，我觉得这样做实在太傻了，可还是忍不住笑。他们说，心跳一点都没变。</p>
+    <p>那我们能做什么？先保护自己，再帮别人。跟家人一起做家务，弄清水阀和电闸在哪里。课上多问问题，把答案记住。安全不是站在门口的保安，而是地开始摇动时你脑子里已经有的东西。</p>
+  </div>
+
 </div>
+
+<div class="global-bar">
+  <span class="loop-info" id="loopInfo">未播放</span>
+  <button class="gbtn gbtn-loop" id="btnLoop" type="button">▶ 全文循环播放</button>
+  <button class="gbtn gbtn-stop" id="btnStop" type="button">■ 停止全部朗读</button>
+</div>
+
+<nav class="page-footer" aria-label="页面导航">
+  <a href="index.html" class="home">🏠 返回主页</a>
+  <a href="8b-unit5-grammar.html" class="grammar">📖 语法解读</a>
+  <a href="8b-unit5-oral-test.html" class="oral">🎤 口语测评</a>
+  <a href="8b-unit5-spelling.html" class="spelling">✏️ 拼写练习</a>
+</nav>
+<div class="copyright">© 2026 两英豆豆教练 · 汕头 2027 中考口语演讲训练</div>
+
+<script>
+(function(){
+  "use strict";
+  var synth = window.speechSynthesis;
+  var MAX_LOOP = 10;
+  var sentences = Array.prototype.slice.call(document.querySelectorAll('.en-sentence'));
+  var loopInfo = document.getElementById('loopInfo');
+  var mode = 'idle', currentIdx = -1, paused = false, token = 0, loopCount = 0, voiceCache = null;
+
+  /* 每句末尾挂【播放】【暂停】 */
+  sentences.forEach(function(el, i){
+    var ctl = document.createElement('span');
+    ctl.className = 'ctl';
+    var bPlay = document.createElement('button');
+    bPlay.type = 'button'; bPlay.className = 'btn btn-play'; bPlay.textContent = '▶ 播放';
+    var bPause = document.createElement('button');
+    bPause.type = 'button'; bPause.className = 'btn btn-pause'; bPause.textContent = '⏸ 暂停'; bPause.disabled = true;
+    bPlay.setAttribute('aria-label', '播放第 ' + (i+1) + ' 句');
+    bPause.setAttribute('aria-label', '暂停第 ' + (i+1) + ' 句');
+    ctl.appendChild(bPlay); ctl.appendChild(bPause);
+    el.appendChild(ctl);
+    bPlay.addEventListener('click', function(e){ e.stopPropagation(); e.preventDefault(); playSingle(i); });
+    bPause.addEventListener('click', function(e){ e.stopPropagation(); e.preventDefault(); pauseAt(i); });
+    el.addEventListener('click', function(e){
+      if(e.target && e.target.closest && e.target.closest('.ctl')) return;
+      playSingle(i);
+    });
+  });
+
+  function pickVoice(){
+    if(!synth) return null;
+    if(voiceCache) return voiceCache;
+    var vs = synth.getVoices() || [];
+    if(!vs.length) return null;
+    var us = vs.filter(function(v){ return /^en[-_]us/i.test(v.lang || ''); });
+    var pool = us.length ? us : vs.filter(function(v){ return /^en/i.test(v.lang || ''); });
+    if(!pool.length) return null;
+    var female = /(female|samantha|zira|aria|jenny|michelle|ava|allison|susan|karen|tessa|victoria|google us english)/i;
+    var pick = null, k;
+    for(k = 0; k < pool.length; k++){
+      if(female.test(pool[k].name || '')){ pick = pool[k]; break; }
+    }
+    if(!pick) pick = pool[0];
+    voiceCache = pick;
+    return pick;
+  }
+
+  function clearHighlight(){
+    sentences.forEach(function(s){ s.classList.remove('speaking'); });
+    document.querySelectorAll('.cn').forEach(function(c){ c.classList.remove('cn-speaking'); });
+  }
+  function highlight(i){
+    clearHighlight();
+    var s = sentences[i];
+    if(!s) return;
+    s.classList.add('speaking');
+    var card = s.closest('.card');
+    if(card){
+      var cn = card.querySelector('.cn');
+      if(cn) cn.classList.add('cn-speaking');
+    }
+    if(s.scrollIntoView){
+      s.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+  }
+  function refresh(){
+    var btnLoopEl = document.getElementById('btnLoop');
+    if(btnLoopEl){
+      btnLoopEl.textContent = (mode === 'all')
+        ? (paused ? '▶ 继续循环' : '⏸ 暂停循环')
+        : '▶ 全文循环播放';
+    }
+    sentences.forEach(function(el, i){
+      var cur = (mode !== 'idle' && i === currentIdx);
+      var bp = el.querySelector('.btn-pause');
+      var bl = el.querySelector('.btn-play');
+      if(bp) bp.disabled = !(cur && !paused);
+      if(bl) bl.textContent = (cur && paused) ? '▶ 继续' : '▶ 播放';
+    });
+  }
+  function finish(){
+    mode = 'idle'; currentIdx = -1; paused = false;
+    clearHighlight(); refresh();
+  }
+  function speak(index, nextMode){
+    if(!synth){ alert('当前浏览器不支持语音朗读，请改用 Chrome / Edge / Safari 打开。'); return; }
+    synth.cancel();
+    var myToken = ++token;
+    currentIdx = index; mode = nextMode; paused = false;
+    var el = sentences[index];
+    var text = el.getAttribute('data-spoken') || el.textContent;
+    highlight(index); refresh();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US';
+    u.rate = 0.9;
+    u.pitch = 1.02;
+    u.volume = 1;
+    var v = pickVoice();
+    if(v) u.voice = v;
+    u.onend = function(){
+      if(myToken !== token) return;
+      if(mode === 'all') advanceAll(); else finish();
+    };
+    u.onerror = function(){ if(myToken !== token) return; finish(); };
+    var wasActive = !!synth.speaking;
+    function fire(){
+      if(myToken !== token) return;
+      try { synth.speak(u); } catch(err){ finish(); }
+    }
+    /* 空闲时立即朗读（保留 iOS 的用户手势授权）；从上一句切过来才延迟，规避 Chrome 丢音 */
+    if(wasActive){ setTimeout(fire, 40); } else { fire(); }
+  }
+  function advanceAll(){
+    if(mode !== 'all') return;
+    var next = currentIdx + 1;
+    if(next < sentences.length){ speak(next, 'all'); return; }
+    loopCount++;
+    if(loopCount < MAX_LOOP){
+      loopInfo.textContent = '第 ' + (loopCount + 1) + ' / ' + MAX_LOOP + ' 轮';
+      speak(0, 'all');
+    } else {
+      loopInfo.textContent = '已完成 ' + MAX_LOOP + ' 轮';
+      finish();
+    }
+  }
+  function playSingle(i){
+    if(mode !== 'idle' && currentIdx === i && paused){
+      if(synth) synth.resume();
+      paused = false; refresh(); return;
+    }
+    loopCount = 0;
+    loopInfo.textContent = '单句跟读';
+    speak(i, 'single');
+  }
+  function pauseAt(i){
+    if(mode === 'idle' || currentIdx !== i || paused) return;
+    if(synth && synth.speaking && !synth.paused){
+      synth.pause(); paused = true;
+      if(mode === 'all') loopInfo.textContent = '已暂停';
+      refresh();
+    }
+  }
+  function stopAll(){
+    if(synth) synth.cancel();
+    token++; loopCount = 0;
+    loopInfo.textContent = '已停止';
+    finish();
+  }
+
+  var btnLoop = document.getElementById('btnLoop');
+  var btnStop = document.getElementById('btnStop');
+  btnLoop.addEventListener('click', function(){
+    if(mode === 'all' && !paused){
+      if(synth && synth.speaking && !synth.paused){ synth.pause(); paused = true; loopInfo.textContent = '已暂停'; refresh(); }
+      return;
+    }
+    if(mode === 'all' && paused){
+      if(synth) synth.resume();
+      paused = false; refresh();
+      loopInfo.textContent = '第 ' + (loopCount + 1) + ' / ' + MAX_LOOP + ' 轮';
+      return;
+    }
+    loopCount = 0;
+    loopInfo.textContent = '第 1 / ' + MAX_LOOP + ' 轮';
+    speak(0, 'all');
+  });
+  btnStop.addEventListener('click', stopAll);
+
+  var btnTogglePh = document.getElementById('btnTogglePh');
+  function syncLabel(){
+    btnTogglePh.textContent = document.body.classList.contains('hide-ph') ? '显示音标注释' : '隐藏音标注释';
+  }
+  btnTogglePh.addEventListener('click', function(){
+    document.body.classList.toggle('hide-ph');
+    syncLabel();
+  });
+  syncLabel();
+
+  if(synth && typeof synth.onvoiceschanged !== 'undefined'){
+    synth.onvoiceschanged = function(){ voiceCache = null; };
+  }
+})();
+</script>
 </body>
 </html>

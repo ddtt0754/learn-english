@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2ebd85">
+<title>八年级下册 Unit 7 课标单词表 · A Good Read</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{
+    font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+    background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);
+    min-height:100vh;
+    padding:24px 14px 60px;
+    color:#33434b;
+  }
+  .wrap{max-width:760px;margin:0 auto;}
+  header{
+    text-align:center;
+    background:linear-gradient(135deg,#35d29a,#2f9df0);
+    color:#fff;border-radius:18px;
+    padding:30px 22px 26px;
+    box-shadow:0 10px 30px rgba(47,157,240,.18);
+  }
+  header .badge{
+    display:inline-block;background:rgba(255,255,255,.22);
+    border-radius:999px;padding:4px 14px;font-size:13px;letter-spacing:1px;
+    margin-bottom:12px;
+  }
+  header h1{font-size:24px;margin-bottom:8px;}
+  header p{font-size:14px;opacity:.92;}
+  .toggle-row{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px;
+  }
+  .tip{
+    background:#fff;border-radius:14px;padding:14px 18px;
+    margin:18px 0 8px;font-size:14px;line-height:1.9;
+    box-shadow:0 4px 14px rgba(47,157,240,.08);
+  }
+  .tip b{color:#1fa873;}
+  .section-title{
+    font-size:18px;margin:26px 0 12px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .section-title::before{
+    content:"";width:5px;height:20px;border-radius:3px;
+    background:linear-gradient(180deg,#35d29a,#2f9df0);
+  }
+  .legend{
+    font-size:12.5px;color:#8aa09a;margin:-4px 0 10px 13px;line-height:1.7;
+  }
+  .legend .star{vertical-align:0;}
+  .card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(47,157,240,.08);}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;}
+  thead th{
+    background:#f0faf6;color:#1fa873;font-size:13.5px;
+    padding:11px 10px;text-align:left;white-space:nowrap;
+    border-bottom:2px solid #d9f2e8;
+  }
+  tbody td{
+    padding:11px 10px;border-bottom:1px solid #eef4f2;vertical-align:top;
+  }
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:nth-child(even){background:#fafdfb;}
+  .num{color:#8aa09a;font-size:12.5px;width:40px;}
+  .word{font-weight:700;font-size:16px;color:#2f6ba3;}
+  .ipa{color:#b05a2e;font-family:"Segoe UI",Georgia,serif;white-space:nowrap;}
+  .pos{color:#1fa873;font-weight:600;white-space:nowrap;}
+  .cn{color:#4a5a63;}
+  .star{color:#2f9df0;font-size:11px;margin-right:3px;vertical-align:2px;}
+  .dim{color:#b9c7c2;}
+  .note{
+    background:#fff8ef;border-left:4px solid #f5a623;
+    border-radius:0 10px 10px 0;padding:12px 16px;margin:16px 0 4px;
+    font-size:13.5px;line-height:1.9;color:#7a5b23;
+  }
+  footer{text-align:center;font-size:12px;color:#8aa09a;margin-top:30px;letter-spacing:1px;}
+  /* 窄屏自适应：允许音标/词性换行、词头断词，卡片横向滚动兜底 */
+  @media (max-width:600px){
+    table{font-size:12px;}
+    thead th{padding:8px 5px;font-size:11px;white-space:normal;}
+    tbody td{padding:8px 5px;}
+    .num{width:20px;font-size:10.5px;}
+    .word{font-size:13px;}
+    .word-table{table-layout:fixed;}
+    .word-table th:nth-child(1),.word-table td:nth-child(1){width:20px;}
+    .word-table th:nth-child(2),.word-table td:nth-child(2){width:30%;}
+    .word-table th:nth-child(3),.word-table td:nth-child(3){width:25%;}
+    .word-table th:nth-child(4),.word-table td:nth-child(4){width:13%;}
+    .ipa{font-size:11px;white-space:nowrap;}
+    .pos{font-size:11px;white-space:normal;}
+    .cn{font-size:12px;}
+    .card{overflow-x:auto;}
+  }
+  @media print{
+    body{background:#fff;padding:0;}
+    header{box-shadow:none;}
+    .card{box-shadow:none;border:1px solid #ddd;}
+    .toggle-row{display:none;}
+  }
+
+  /* 隐藏/显示列 切换按钮 */
+  .top-toggle{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    min-height:38px;
+    padding:0 16px;
+    border:1.5px solid rgba(255,255,255,.85);
+    background:rgba(255,255,255,.16);
+    color:#fff;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    transition:background .2s,transform .08s;
+    touch-action:manipulation;
+    user-select:none;
+    -webkit-user-select:none;
+  }
+  .top-toggle:active{transform:scale(.97);}
+  @media (hover:hover){
+    .top-toggle:hover{background:rgba(255,255,255,.30);}
+  }
+  /* 一键隐藏/恢复 单词列（主词表第 2 列） */
+  body.hide-word .word-table th:nth-child(2),
+  body.hide-word .word-table td:nth-child(2){display:none;}
+  /* 一键隐藏/恢复 释义列（主词表第 5 列） */
+  body.hide-cn .word-table th:nth-child(5),
+  body.hide-cn .word-table td:nth-child(5){display:none;}
+  /* 底部返回主页按钮（链接至 passage/index.html） */
+  .back-home{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    width:max-content;margin:18px auto 0;padding:12px 34px;
+    background:#fff;color:#1fa873;border:1.5px solid #2e9e6b;border-radius:14px;
+    font-size:14.5px;font-weight:700;text-decoration:none;
+    box-shadow:0 4px 12px rgba(46,158,107,.12);
+    transition:transform .15s;touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  }
+  .back-home:active{transform:scale(.97);}
+  /* 打印时隐藏返回主页按钮（纸面不留交互元素） */
+  @media print{.back-home{display:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">2026秋 · 人教新目标版（2024新版）· 新课标</span>
+    <h1>八年级下册 Unit 7 A Good Read</h1>
+    <p>一本好书 · 课标单词表（含音标 / 词性 / 释义）</p>
+    <div class="toggle-row">
+      <button class="top-toggle" id="btnToggleWord" type="button">隐藏单词列</button>
+      <button class="top-toggle" id="btnToggleCn" type="button">隐藏释义列</button>
+    </div>
+  </header>
+
+  <div class="tip">
+    本单元话题为 <b>文学阅读与好书推荐（A Good Read）</b>，围绕小说类型（adventure / fantasy / mystery / fiction）、阅读感受与读书报告，用现在完成时搭配 ever / never / just / already / yet 谈论阅读经历，以及探讨「我们为什么要读好书」展开。教材词汇表共 <b>89 个词条</b>，其中按《义务教育英语课程标准（2022年版）》加粗标注的重点词汇 <b>31 个</b>。
+  </div>
+
+  <div class="section-title">📖 一、课标单词表（教材词汇表 89 词条）</div>
+  <div class="legend"><span class="star">★</span>标记为教材加粗的课标重点词汇（共 31 个）；音标为教材标注的英式（DJ）音标，短语教材未给音标，用「—」表示</div>
+  <div class="card">
+    <table class="word-table">
+      <thead>
+        <tr><th>#</th><th>单词</th><th>音标（英式）</th><th>词性</th><th>释义</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="word">a good read</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">好的读物；好书（或文章等）</td></tr>
+        <tr><td class="num">2</td><td class="word">adventure</td><td class="ipa">/ədˈventʃə(r)/</td><td class="pos">n.</td><td class="cn">冒险；冒险经历</td></tr>
+        <tr><td class="num">3</td><td class="word">fantasy</td><td class="ipa">/ˈfæntəsi/</td><td class="pos">n.</td><td class="cn">幻想作品；幻想</td></tr>
+        <tr><td class="num">4</td><td class="word">mystery</td><td class="ipa">/ˈmɪstri/</td><td class="pos">n.</td><td class="cn">悬疑小说（或电影、戏剧）；神秘的事物；奥秘</td></tr>
+        <tr><td class="num">5</td><td class="word">fiction</td><td class="ipa">/ˈfɪkʃn/</td><td class="pos">n.</td><td class="cn">小说</td></tr>
+        <tr><td class="num">6</td><td class="word">detective</td><td class="ipa">/dɪˈtektɪv/</td><td class="pos">n.</td><td class="cn">侦探</td></tr>
+        <tr><td class="num">7</td><td class="word">alien</td><td class="ipa">/ˈeɪliən/</td><td class="pos">n.</td><td class="cn">外星人</td></tr>
+        <tr><td class="num">8</td><td class="word"><span class="star">★</span>attack</td><td class="ipa">/əˈtæk/</td><td class="pos">v. & n.</td><td class="cn">攻击；进攻</td></tr>
+        <tr><td class="num">9</td><td class="word">hear of</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">听说；得知</td></tr>
+        <tr><td class="num">10</td><td class="word">kingdom</td><td class="ipa">/ˈkɪŋdəm/</td><td class="pos">n.</td><td class="cn">王国</td></tr>
+        <tr><td class="num">11</td><td class="word"><span class="star">★</span>historical</td><td class="ipa">/hɪˈstɒrɪkl/</td><td class="pos">adj.</td><td class="cn">历史的；有关历史的</td></tr>
+        <tr><td class="num">12</td><td class="word"><span class="star">★</span>force</td><td class="ipa">/fɔːs/</td><td class="pos">v. & n.</td><td class="cn">强迫；迫使；用力推动；力；武力</td></tr>
+        <tr><td class="num">13</td><td class="word"><span class="star">★</span>steal</td><td class="ipa">/stiːl/</td><td class="pos">v.</td><td class="cn">偷；窃取（过去式 stole /stəʊl/，过去分词 stolen /ˈstəʊlən/）</td></tr>
+        <tr><td class="num">14</td><td class="word"><span class="star">★</span>punish</td><td class="ipa">/ˈpʌnɪʃ/</td><td class="pos">v.</td><td class="cn">惩罚；处罚</td></tr>
+        <tr><td class="num">15</td><td class="word">idiom</td><td class="ipa">/ˈɪdiəm/</td><td class="pos">n.</td><td class="cn">习语；成语</td></tr>
+        <tr><td class="num">16</td><td class="word"><span class="star">★</span>recently</td><td class="ipa">/ˈriːsntli/</td><td class="pos">adv.</td><td class="cn">最近；不久前</td></tr>
+        <tr><td class="num">17</td><td class="word"><span class="star">★</span>lost</td><td class="ipa">/lɒst/</td><td class="pos">adj.</td><td class="cn">迷路的；丢失的；失去的</td></tr>
+        <tr><td class="num">18</td><td class="word">get lost</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">迷路</td></tr>
+        <tr><td class="num">19</td><td class="word"><span class="star">★</span>recommend</td><td class="ipa">/ˌrekəˈmend/</td><td class="pos">v.</td><td class="cn">推荐；建议</td></tr>
+        <tr><td class="num">20</td><td class="word"><span class="star">★</span>society</td><td class="ipa">/səˈsaɪəti/</td><td class="pos">n.</td><td class="cn">社会；社团</td></tr>
+        <tr><td class="num">21</td><td class="word"><span class="star">★</span>literary</td><td class="ipa">/ˈlɪtərəri/</td><td class="pos">adj.</td><td class="cn">文学的；文学上的</td></tr>
+        <tr><td class="num">22</td><td class="word"><span class="star">★</span>base</td><td class="ipa">/beɪs/</td><td class="pos">v. & n.</td><td class="cn">以……为据点；根基；基础；根据地</td></tr>
+        <tr><td class="num">23</td><td class="word">base sth on sth</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">以……为基础（或根据）</td></tr>
+        <tr><td class="num">24</td><td class="word">summary</td><td class="ipa">/ˈsʌməri/</td><td class="pos">n.</td><td class="cn">总结；概要</td></tr>
+        <tr><td class="num">25</td><td class="word">spoiled</td><td class="ipa">/spɔɪld/</td><td class="pos">adj.</td><td class="cn">宠坏的；娇惯坏的（= spoilt）</td></tr>
+        <tr><td class="num">26</td><td class="word">selfish</td><td class="ipa">/ˈselfɪʃ/</td><td class="pos">adj.</td><td class="cn">自私的</td></tr>
+        <tr><td class="num">27</td><td class="word"><span class="star">★</span>painful</td><td class="ipa">/ˈpeɪnfl/</td><td class="pos">adj.</td><td class="cn">令人痛苦的；（身体部位）疼痛的</td></tr>
+        <tr><td class="num">28</td><td class="word"><span class="star">★</span>lock</td><td class="ipa">/lɒk/</td><td class="pos">v. & n.</td><td class="cn">用锁锁上；锁</td></tr>
+        <tr><td class="num">29</td><td class="word">lock up</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">锁好（建筑物的）门</td></tr>
+        <tr><td class="num">30</td><td class="word"><span class="star">★</span>unlock</td><td class="ipa">/ʌnˈlɒk/</td><td class="pos">v.</td><td class="cn">开……的锁；发现；揭开</td></tr>
+        <tr><td class="num">31</td><td class="word"><span class="star">★</span>hidden</td><td class="ipa">/ˈhɪdn/</td><td class="pos">adj.</td><td class="cn">隐藏的；秘密的</td></tr>
+        <tr><td class="num">32</td><td class="word"><span class="star">★</span>nobody</td><td class="ipa">/ˈnəʊbədi/</td><td class="pos">pron.</td><td class="cn">没有人；谁也不</td></tr>
+        <tr><td class="num">33</td><td class="word"><span class="star">★</span>therefore</td><td class="ipa">/ˈðeəfɔː(r)/</td><td class="pos">adv.</td><td class="cn">因此；所以</td></tr>
+        <tr><td class="num">34</td><td class="word"><span class="star">★</span>state</td><td class="ipa">/steɪt/</td><td class="pos">n. & v.</td><td class="cn">状态；国家；州；陈述；说明</td></tr>
+        <tr><td class="num">35</td><td class="word"><span class="star">★</span>weak</td><td class="ipa">/wiːk/</td><td class="pos">adj.</td><td class="cn">虚弱的；（能力）弱的</td></tr>
+        <tr><td class="num">36</td><td class="word"><span class="star">★</span>since</td><td class="ipa">/sɪns/</td><td class="pos">prep. adv. & conj.</td><td class="cn">自……以后；从……以来；既然；由于</td></tr>
+        <tr><td class="num">37</td><td class="word"><span class="star">★</span>secretly</td><td class="ipa">/ˈsiːkrətli/</td><td class="pos">adv.</td><td class="cn">秘密地</td></tr>
+        <tr><td class="num">38</td><td class="word"><span class="star">★</span>prove</td><td class="ipa">/pruːv/</td><td class="pos">v.</td><td class="cn">证明；证实；显示是（过去式 proved，过去分词 proved 或 proven /ˈpruːvn/）</td></tr>
+        <tr><td class="num">39</td><td class="word">get to one's feet</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">站起身来</td></tr>
+        <tr><td class="num">40</td><td class="word">day by day</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">一天天；逐日</td></tr>
+        <tr><td class="num">41</td><td class="word">build-up</td><td class="ipa">/ˈbɪldʌp/</td><td class="pos">n.</td><td class="cn">准备期；准备过程</td></tr>
+        <tr><td class="num">42</td><td class="word">climax</td><td class="ipa">/ˈklaɪmæks/</td><td class="pos">n.</td><td class="cn">高潮；极点</td></tr>
+        <tr><td class="num">43</td><td class="word"><span class="star">★</span>effect</td><td class="ipa">/ɪˈfekt/</td><td class="pos">n.</td><td class="cn">影响；结果</td></tr>
+        <tr><td class="num">44</td><td class="word">in time</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">及时；来得及</td></tr>
+        <tr><td class="num">45</td><td class="word"><span class="star">★</span>reader</td><td class="ipa">/ˈriːdə(r)/</td><td class="pos">n.</td><td class="cn">读者；简易读物</td></tr>
+        <tr><td class="num">46</td><td class="word"><span class="star">★</span>librarian</td><td class="ipa">/laɪˈbreəriən/</td><td class="pos">n.</td><td class="cn">图书管理员；图书馆馆长</td></tr>
+        <tr><td class="num">47</td><td class="word"><span class="star">★</span>consider</td><td class="ipa">/kənˈsɪdə(r)/</td><td class="pos">v.</td><td class="cn">认为；仔细考虑</td></tr>
+        <tr><td class="num">48</td><td class="word"><span class="star">★</span>enemy</td><td class="ipa">/ˈenəmi/</td><td class="pos">n.</td><td class="cn">敌人</td></tr>
+        <tr><td class="num">49</td><td class="word">naughty</td><td class="ipa">/ˈnɔːti/</td><td class="pos">adj.</td><td class="cn">淘气的</td></tr>
+        <tr><td class="num">50</td><td class="word">gentle</td><td class="ipa">/ˈdʒentl/</td><td class="pos">adj.</td><td class="cn">温柔的</td></tr>
+        <tr><td class="num">51</td><td class="word">defeat</td><td class="ipa">/dɪˈfiːt/</td><td class="pos">v. & n.</td><td class="cn">击败；战胜；失败；击败</td></tr>
+        <tr><td class="num">52</td><td class="word"><span class="star">★</span>basic</td><td class="ipa">/ˈbeɪsɪk/</td><td class="pos">adj.</td><td class="cn">基本的；初步的</td></tr>
+        <tr><td class="num">53</td><td class="word"><span class="star">★</span>recommendation</td><td class="ipa">/ˌrekəmenˈdeɪʃn/</td><td class="pos">n.</td><td class="cn">推荐；提议</td></tr>
+        <tr><td class="num">54</td><td class="word">American</td><td class="ipa">/əˈmerɪkən/</td><td class="pos">adj. & n.</td><td class="cn">美国的；美洲的；美国人；美洲人</td></tr>
+        <tr><td class="num">55</td><td class="word">bone</td><td class="ipa">/bəʊn/</td><td class="pos">n.</td><td class="cn">骨头</td></tr>
+        <tr><td class="num">56</td><td class="word"><span class="star">★</span>doubt</td><td class="ipa">/daʊt/</td><td class="pos">v. & n.</td><td class="cn">怀疑；疑惑；不确定</td></tr>
+        <tr><td class="num">57</td><td class="word">inspire</td><td class="ipa">/ɪnˈspaɪə(r)/</td><td class="pos">v.</td><td class="cn">激励；鼓舞</td></tr>
+        <tr><td class="num">58</td><td class="word">destroy</td><td class="ipa">/dɪˈstrɔɪ/</td><td class="pos">v.</td><td class="cn">破坏；摧毁</td></tr>
+        <tr><td class="num">59</td><td class="word"><span class="star">★</span>introduction</td><td class="ipa">/ˌɪntrəˈdʌkʃn/</td><td class="pos">n.</td><td class="cn">介绍；序言</td></tr>
+        <tr><td class="num">60</td><td class="word">Journey to the West</td><td class="ipa dim">—</td><td class="pos">n.</td><td class="cn">《西游记》</td></tr>
+        <tr><td class="num">61</td><td class="word">Harry Potter and the Philosopher's Stone</td><td class="ipa">/ˈpɒtə(r)/</td><td class="pos">n.</td><td class="cn">《哈利·波特与魔法石》</td></tr>
+        <tr><td class="num">62</td><td class="word">The Time Machine</td><td class="ipa dim">—</td><td class="pos">n.</td><td class="cn">《时间机器》</td></tr>
+        <tr><td class="num">63</td><td class="word">The Final Problem</td><td class="ipa dim">—</td><td class="pos">n.</td><td class="cn">《最后一案》</td></tr>
+        <tr><td class="num">64</td><td class="word">The Three-Body Problem</td><td class="ipa dim">—</td><td class="pos">n.</td><td class="cn">《三体》</td></tr>
+        <tr><td class="num">65</td><td class="word">Around the World in Eighty Days</td><td class="ipa dim">—</td><td class="pos">n.</td><td class="cn">《八十天环游地球》</td></tr>
+        <tr><td class="num">66</td><td class="word">Sherlock Holmes</td><td class="ipa">/ˈʃɜːlɒk həʊmz/</td><td class="pos">n.</td><td class="cn">夏洛克·福尔摩斯</td></tr>
+        <tr><td class="num">67</td><td class="word">The Romance of the Three Kingdoms</td><td class="ipa">/rəʊˈmæns/</td><td class="pos">n.</td><td class="cn">《三国演义》</td></tr>
+        <tr><td class="num">68</td><td class="word">Oliver Twist</td><td class="ipa">/ˈɒlɪvə(r)/</td><td class="pos">n.</td><td class="cn">《雾都孤儿》</td></tr>
+        <tr><td class="num">69</td><td class="word">Charles Dickens</td><td class="ipa">/tʃɑːlz ˈdɪkɪnz/</td><td class="pos">n.</td><td class="cn">查尔斯·狄更斯</td></tr>
+        <tr><td class="num">70</td><td class="word">Alice's Adventures in Wonderland</td><td class="ipa">/ˈwʌndəlænd/</td><td class="pos">n.</td><td class="cn">《爱丽丝梦游仙境》</td></tr>
+        <tr><td class="num">71</td><td class="word">Lewis Carroll</td><td class="ipa">/ˈluːɪs ˈkærəl/</td><td class="pos">n.</td><td class="cn">刘易斯·卡罗尔</td></tr>
+        <tr><td class="num">72</td><td class="word">The Little Prince</td><td class="ipa dim">—</td><td class="pos">n.</td><td class="cn">《小王子》</td></tr>
+        <tr><td class="num">73</td><td class="word">The Little Match Girl</td><td class="ipa dim">—</td><td class="pos">n.</td><td class="cn">《卖火柴的小女孩》</td></tr>
+        <tr><td class="num">74</td><td class="word">Outlaws of the Marsh</td><td class="ipa">/ˈaʊtlɔːz/</td><td class="pos">n.</td><td class="cn">《水浒传》</td></tr>
+        <tr><td class="num">75</td><td class="word">The Adventures of Tom Sawyer</td><td class="ipa">/ˈsɔːjə(r)/</td><td class="pos">n.</td><td class="cn">《汤姆·索亚历险记》</td></tr>
+        <tr><td class="num">76</td><td class="word">My Childhood</td><td class="ipa">/ˈtʃaɪldhʊd/</td><td class="pos">n.</td><td class="cn">《童年》</td></tr>
+        <tr><td class="num">77</td><td class="word">The Wonderful Wizard of Oz</td><td class="ipa">/ˈwɪzəd/</td><td class="pos">n.</td><td class="cn">《绿野仙踪》</td></tr>
+        <tr><td class="num">78</td><td class="word">A Dream of Red Mansions</td><td class="ipa">/ˈmænʃnz/</td><td class="pos">n.</td><td class="cn">《红楼梦》</td></tr>
+        <tr><td class="num">79</td><td class="word">Treasure Island</td><td class="ipa dim">—</td><td class="pos">n.</td><td class="cn">《金银岛》</td></tr>
+        <tr><td class="num">80</td><td class="word">Red Star over China</td><td class="ipa dim">—</td><td class="pos">n.</td><td class="cn">《红星照耀中国》</td></tr>
+        <tr><td class="num">81</td><td class="word">The Secret Garden</td><td class="ipa dim">—</td><td class="pos">n.</td><td class="cn">《秘密花园》</td></tr>
+        <tr><td class="num">82</td><td class="word">Frances Hodgson Burnett</td><td class="ipa" style="white-space:normal;word-break:break-word">/ˈfrɑːnsɪs ˈhɒdʒsn bɜ:ˈnet;ˈbɜ:nɪt /</td><td class="pos">n.</td><td class="cn">弗朗西丝·霍奇森·伯内特</td></tr>
+        <tr><td class="num">83</td><td class="word">Lennox</td><td class="ipa">/ˈlenəks/</td><td class="pos">n.</td><td class="cn">伦诺克斯</td></tr>
+        <tr><td class="num">84</td><td class="word">Craven</td><td class="ipa">/ˈkreɪvn/</td><td class="pos">n.</td><td class="cn">克雷文</td></tr>
+        <tr><td class="num">85</td><td class="word">Dickon</td><td class="ipa">/ˈdɪkən/</td><td class="pos">n.</td><td class="cn">迪康</td></tr>
+        <tr><td class="num">86</td><td class="word">Colin</td><td class="ipa">/ˈkɒlɪn/</td><td class="pos">n.</td><td class="cn">科林</td></tr>
+        <tr><td class="num">87</td><td class="word">The Old Man and the Sea</td><td class="ipa dim">—</td><td class="pos">n.</td><td class="cn">《老人与海》</td></tr>
+        <tr><td class="num">88</td><td class="word">Ernest Hemingway</td><td class="ipa">/ˈɜːnɪst ˈhemɪŋweɪ/</td><td class="pos">n.</td><td class="cn">欧内斯特·海明威</td></tr>
+        <tr><td class="num">89</td><td class="word">Pulitzer Prize</td><td class="ipa">/ˈpʊlɪtsə(r)/</td><td class="pos">n.</td><td class="cn">普利策奖</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-title">🔁 二、小学已学基础词（教材 Vocabulary from Primary School · Unit 7）</div>
+  <div class="legend">教材本单元仅回溯 <b>2</b> 个小学已学词，其余均为本单元新学词</div>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>#</th><th>单词</th><th>音标（英式）</th><th>词性</th><th>释义</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="word">ill</td><td class="ipa">/ɪl/</td><td class="pos">adj.</td><td class="cn">生病的</td></tr>
+        <tr><td class="num">2</td><td class="word">foot</td><td class="ipa">/fʊt/</td><td class="pos">n.</td><td class="cn">脚（复数 feet /fiːt/）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-title">🗣️ 三、重点句型（教材 Grammar Focus 原句）</div>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>#</th><th>句型</th><th>释义</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="word">Have you decided on a book for your report? — Yes, I have. / No, I haven't.</td><td class="cn">你定好书评要写的书了吗？——定了。/ 还没定。</td></tr>
+        <tr><td class="num">2</td><td class="word">Has Peter ever heard of this book? — No, he's never heard of it.</td><td class="cn">彼得听说过这本书吗？——没有，他从没听说过。</td></tr>
+        <tr><td class="num">3</td><td class="word">Has Chen Jie read this book yet? — No, but she's already borrowed it from the library.</td><td class="cn">陈洁读过这本书了吗？——还没有，但她已经从图书馆借来了。</td></tr>
+        <tr><td class="num">4</td><td class="word">What have you read recently? — I've just finished The Romance of the Three Kingdoms.</td><td class="cn">你最近读了什么？——我刚读完《三国演义》。</td></tr>
+        <tr><td class="num">5</td><td class="word">A good book can open up a new world for you.</td><td class="cn">一本好书能为你打开一个新世界。</td></tr>
+        <tr><td class="num">6</td><td class="word">The characters in the story are so real that you feel you know them.</td><td class="cn">故事里的人物如此真实，让你觉得好像认识他们。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    💡 说明：本表依据 2026 秋人教版（2024 新版，人教新目标版）义务教育教科书《英语》八年级下册 Unit 7《A Good Read》书末「Vocabulary in Each Unit / Vocabulary from Primary School」整理，词条顺序与教材完全一致，音标采用教材标注的英式（DJ）音标。<span class="star" style="vertical-align:0;">★</span>为教材按《义务教育英语课程标准（2022年版）》加粗显示的重点词汇（共 31 个）。书目与作家（Journey to the West / Harry Potter and the Philosopher's Stone 等 20 部作品、Sherlock Holmes / Charles Dickens 等）教材列为词条并标注音标，本表按 n. 收录；短语教材未给音标，用「—」表示；steal / prove 等不规则动词的变化形式已并入释义。
+  </div>
+
+  <footer>© 2026 两英豆豆教练 · 人教版八年级下册 Unit 7 课标单词表</footer>
+<a class="back-home" href="../index.html">🏠 返回主页</a>
+</div>
+<script>
+(function(){
+  "use strict";
+  function makeToggle(btnId, cls, showText, hideText, tipOnHide){
+    var btn = document.getElementById(btnId);
+    if(!btn) return;
+    function sync(){
+      var on = document.body.classList.contains(cls);
+      btn.textContent = on ? showText : hideText;
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.title = on ? tipOnHide : '';
+    }
+    btn.addEventListener('click', function(){
+      document.body.classList.toggle(cls);
+      sync();
+    });
+    sync();
+  }
+  makeToggle('btnToggleWord', 'hide-word', '显示单词列', '隐藏单词列', '当前已隐藏单词列，点击恢复');
+  makeToggle('btnToggleCn', 'hide-cn', '显示释义列', '隐藏释义列', '当前已隐藏释义列，点击恢复');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2ebd85">
+<title>Telling Tales · 语法精读</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--green:#2ebd85;--blue:#2f9df0;--text:#33434b;--card:#ffffff;--shadow:0 8px 22px rgba(47,157,240,.10);--radius:16px}
+body{font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);color:var(--text);line-height:1.9;min-height:100vh;display:flex;justify-content:center;padding:28px 16px 60px}
+.container{width:100%;max-width:800px}
+.title-card{position:relative;width:100%;background:linear-gradient(135deg,#35d29a 0%,#2f9df0 100%);border-radius:22px;padding:32px 20px 28px;text-align:center;color:#fff;overflow:hidden;box-shadow:0 14px 30px rgba(47,157,240,.25)}
+.title-card::before,.title-card::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
+.title-card::before{width:120px;height:120px;top:-40px;right:-30px}
+.title-card::after{width:70px;height:70px;bottom:-24px;left:-16px}
+.title-card h1{position:relative;font-size:22px;letter-spacing:2px;font-weight:700}
+.title-card .sub{position:relative;margin-top:10px;font-size:13px;letter-spacing:3px;opacity:.94}
+.title-card .meta{position:relative;margin-top:14px;font-size:12px;opacity:.88}
+.sec{background:#fff;border-radius:var(--radius);padding:24px 24px 20px;margin-top:18px;box-shadow:var(--shadow)}
+.sec h2{font-size:17px;color:#2f6ba3;display:flex;align-items:center;gap:8px;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid #e8f2ec}
+.sec h2 .no{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;font-size:14px;flex-shrink:0}
+.sec h3{font-size:15px;color:#1fa873;margin:18px 0 8px}
+.sec p{font-size:14.5px;color:#4a5a63;margin:8px 0}
+.sec ul{margin:8px 0 8px 4px;padding-left:4px;list-style:none}
+.sec ul li{font-size:14px;color:#4a5a63;padding:6px 0 6px 26px;position:relative}
+.sec ul li::before{content:"";position:absolute;left:6px;top:13px;width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#35d29a,#2f9df0)}
+.sec ul li b{color:#2f6ba3}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+thead th{background:#f0faf6;color:#1fa873;padding:10px 12px;text-align:left;border-bottom:2px solid #d9f2e8;font-weight:600}
+tbody td{padding:9px 12px;border-bottom:1px solid #eef4f2;color:#4a5a63;vertical-align:top}
+tbody td.sen{font-size:13.5px;line-height:1.7;color:#33434b}
+tbody td.gram{font-size:13px;color:#5a6c76;min-width:160px}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:#fafdfc}
+.tag{display:inline-block;background:#eef4fb;border:1px solid #d3e5f6;border-radius:6px;padding:1px 8px;font-size:12px;color:#2f6ba3;font-weight:600;margin:1px 2px}
+.tag.g{background:#eefaf4;border-color:#cdeee0;color:#1fa873}
+.tag.r{background:#fff8ef;border-color:#fbd9a8;color:#c07a1a}
+.sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+@media(max-width:560px){.sum-grid{grid-template-columns:1fr}}
+.sum-item{background:linear-gradient(180deg,#f7fcf9,#eef6f2);border:1.5px solid #d9efe4;border-radius:12px;padding:14px 16px}
+.sum-item .label{font-size:12px;color:#6b7c86;margin-bottom:4px}
+.sum-item .value{font-size:15px;font-weight:700;color:#2f6ba3}
+footer{text-align:center;font-size:12px;color:#a8bcb4;margin-top:28px}
+@media print{body{background:#fff}.sec{box-shadow:none;border:1px solid #ddd}}
+@media(max-width:560px){
+  body{padding:20px 12px 48px}
+  .title-card{padding:26px 16px 24px}
+  .title-card h1{font-size:20px}
+  .title-card .sub{font-size:12px;letter-spacing:2px}
+  .sec{padding:20px 14px 16px}
+  .sec h2{font-size:16px}
+  thead th{padding:9px}
+  tbody td{padding:8px 9px}
+  tbody td.sen{font-size:13px}
+  tbody td.gram{font-size:12.5px;min-width:0}
+}
+
+  /* 底部导航：返回主页 / 跟读练习 / 演讲稿 / 单词表 */
+  .page-footer{
+    max-width:760px;
+    margin:18px auto calc(28px + env(safe-area-inset-bottom));
+    padding:14px 12px 18px;
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+  }
+  .page-footer a{
+    flex:1 1 130px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:42px;padding:10px 14px;border-radius:14px;font-size:14px;font-weight:700;
+    text-decoration:none;color:#fff;background:linear-gradient(135deg,#2e9e6b,#3bb98a);
+    box-shadow:0 4px 12px rgba(46,158,107,.18);transition:transform .15s,box-shadow .15s;
+    -webkit-tap-highlight-color:transparent;white-space:nowrap;
+  }
+  .page-footer a:active{transform:scale(.97);}
+  .page-footer a.home,
+  .page-footer a.follow,
+  .page-footer a.oral,
+  .page-footer a.speech,
+  .page-footer a.words,
+  .page-footer a.spelling{
+    background:#fff;color:#2e9e6b;border:1.5px solid #2e9e6b;
+    box-shadow:0 2px 6px rgba(46,158,107,.10);
+  }
+  @media print{.page-footer{display:none}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header class="title-card"><h1>📖 Telling Tales</h1><p class="sub">七年级下册 · 语法精读与搭配分类</p><p class="meta">2024新版 · 人教 PEP · 65 个课标单词 · 47 句逐句精读</p></header>
+<section class="sec"><h2><span class="no">一</span>语法要点逐段解读</h2>
+<p style="font-size:13.5px;color:#6b7c86">按跟读页的卡片顺序逐句排列，共 47 句；右侧为该句最值得注意的语法点。</p>
+<h3>开场 · 点题</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Good morning, my dear teachers and friends!</td><td class="gram">问候语 + 呼语：称呼语前后用逗号；teachers / friends 并列复数</td></tr><tr><td class="sen">Once upon a time, people sat around a fire and told stories.</td><td class="gram"><b>Once upon a time</b> 故事开头固定语 · sat / told 用一般过去时交代“很久以前”</td></tr><tr><td class="sen">Today I want to tell you three of them.</td><td class="gram"><b>want to tell you about sth</b> · <b>three of them</b>（of + 代词宾格表范围）</td></tr></tbody></table>
+<h3>狮子与老鼠</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Long ago, a lion catches a mouse.</td><td class="gram">Long ago 时间状语 · <b>catches 用一般现在时</b>：讲故事时改用“叙事现在时”，画面更生动</td></tr><tr><td class="sen">The mouse says, “Set me free, and I will help you one day.”</td><td class="gram">引语用祈使句 Set me free · <b>祈使句 + and + 将来时</b>：放了我，我将来就帮你</td></tr><tr><td class="sen">The lion does not bite the mouse; he only laughs and lets it go.</td><td class="gram">does not bite 否定 · <b>only laughs</b>（only 限定“只是”）· <b>lets it go</b>：let + 宾语 + 动词原形（it 须置中）</td></tr><tr><td class="sen">That night a hunter comes with a net.</td><td class="gram">That night 时间状语 · comes with a net（叙事现在时）</td></tr><tr><td class="sen">The mouse is small enough to bite through the net with its sharp teeth, and the lion is able to get out.</td><td class="gram"><b>small enough to bite through</b>：形容词 + enough + to do · <b>be able to get out</b>＝can，但可带其他时态</td></tr><tr><td class="sen">A promise is a promise, even a small friend can save a king.</td><td class="gram"><b>A promise is a promise</b>：同词重复表示“说到就要做到” · even 递进（连小个子朋友也能救国王）</td></tr></tbody></table>
+<h3>皇帝的新装</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">The second story is by Hans Christian Andersen.</td><td class="gram"><b>is by Andersen</b>：by 表作者（作品出自谁手）</td></tr><tr><td class="sen">An emperor loves fine clothes.</td><td class="gram">loves fine clothes：一般现在时描述人物特点</td></tr><tr><td class="sen">Two men pretend to make him a magic coat.</td><td class="gram"><b>pretend to do sth</b> 假装做</td></tr><tr><td class="sen">“Only if you are wise,” they say, “can you see it.”</td><td class="gram"><b>Only if you are wise, can you see it</b>：only + 状语从句置于句首，主句<b>部分倒装</b>（助动词 can 提前）</td></tr><tr><td class="sen">The emperor can see nothing, but he is afraid to say so.</td><td class="gram"><b>can see nothing</b> 全部否定 · <b>be afraid to do sth</b>（不敢说）· so 替代前面说过的内容</td></tr><tr><td class="sen">An official and a neighbour both praise the coat.</td><td class="gram"><b>both</b> 作同位语置于主语后，谓语用复数 praise</td></tr><tr><td class="sen">At first people lie, because nobody wants to look silly.</td><td class="gram"><b>at first</b> · lie 此处是不及物动词（说谎）· because 引导原因从句</td></tr><tr><td class="sen">Then a child suddenly speaks up quickly: “He has nothing on!”</td><td class="gram">suddenly 副词 · <b>speak up</b> 大声说出来 · <b>He has nothing on</b>：have sth on＝穿着</td></tr><tr><td class="sen">The truth will come out, and the emperor has to decide what to do.</td><td class="gram"><b>will come out</b> 真相终会显露 · <b>what to do</b> 疑问词 + 不定式作 decide 的宾语</td></tr><tr><td class="sen">It is always better to tell the truth: a true friend tells you what he thinks, and we hate a kind lie.</td><td class="gram"><b>It is better to do sth</b>：it 是形式主语、to tell the truth 是真正主语 · <b>what he thinks</b> 宾语从句 · hate a kind lie</td></tr></tbody></table>
+<h3>丑小鸭</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">The third story is about an ugly duckling.</td><td class="gram"><b>be about sb/sth</b>＝讲的是… · The third story 序数词</td></tr><tr><td class="sen">All over the farm, animals laugh at him.</td><td class="gram"><b>all over the farm</b> 到处 · <b>laugh at sb</b> 嘲笑</td></tr><tr><td class="sen">“Go away!”</td><td class="gram">引语：Go away! 祈使句表达驱赶</td></tr><tr><td class="sen">they say.</td><td class="gram">they say：叙事现在时下交代说话人（也可用倒装 said they）</td></tr><tr><td class="sen">He has to search for a home, and he wants to search for friends, but nobody wants him.</td><td class="gram"><b>has to search for</b>（不得不）· wants to search for · but 转折，nobody 作主语视为单数</td></tr><tr><td class="sen">A hen says, “You cannot lay eggs.”</td><td class="gram">引语：<b>cannot lay eggs</b>（cannot 表能力否定）· lay 的过去式仍是 laid，此处原形</td></tr><tr><td class="sen">A cat can only purr.</td><td class="gram"><b>can only purr</b>：only 限定“只会”</td></tr><tr><td class="sen">He waits all winter.</td><td class="gram"><b>all winter</b> 整个冬天（all + 时间段）</td></tr><tr><td class="sen">Hopefully, the warm days will return soon.</td><td class="gram"><b>Hopefully</b> 作句子副词（希望…）· will return 表预测</td></tr><tr><td class="sen">In spring he looks at the water and sees a beautiful swan.</td><td class="gram">In spring 时间状语 · looks at … and sees 两个谓语并列</td></tr><tr><td class="sen">Every feather is white.</td><td class="gram"><b>Every feather</b> + 单数 → 谓语 is</td></tr><tr><td class="sen">To his surprise, the ugly duckling has been a swan all along.</td><td class="gram"><b>To his surprise</b>＝让他吃惊的是（to one's surprise）· <b>has been a swan all along</b>：现在完成时 + all along（一直都是）</td></tr></tbody></table>
+<h3>渔夫与瓶子</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">The last story comes from a fisherman.</td><td class="gram">The last story comes from a fisherman（come from 表来源）</td></tr><tr><td class="sen">One morning he goes fishing and pulls up a small bottle.</td><td class="gram">One morning · <b>goes fishing</b>（go + doing）· <b>pulls up</b> 拉上来</td></tr><tr><td class="sen">A genie appears and says, “Make me a promise: let me go, and I will make you rich.”</td><td class="gram">A genie appears · 引语里 Make me a promise 是祈使句 · <b>let me go, and I will make you rich</b>：祈使句 + and + 将来；<b>make sb + 形容词</b></td></tr><tr><td class="sen">The fisherman is not powerful, and he does not want to make money from a trick.</td><td class="gram">is not powerful · <b>make money from sth</b>（从…赚钱）· a trick 指骗局</td></tr><tr><td class="sen">He asks the genie to go back into the bottle, and the genie has to obey.</td><td class="gram"><b>ask sb to do sth</b>（要求妖怪回到瓶里）· has to obey 不得不服从</td></tr><tr><td class="sen">Instead of a reward, the fisherman keeps his freedom.</td><td class="gram"><b>Instead of + 名词</b>（而不是）· keeps his freedom（keep 表保有）</td></tr></tbody></table>
+<h3>我们为什么讲故事</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Why do we tell stories?</td><td class="gram">Why do we tell stories? 特殊疑问句引出下文</td></tr><tr><td class="sen">A story can set us thinking, and it can make us smile.</td><td class="gram"><b>set us thinking</b>：set + 宾语 + doing（使我们思考）· <b>make us smile</b>：make + 宾语 + 动词原形 · 两个使役结构并列</td></tr><tr><td class="sen">Upon every page a new world waits.</td><td class="gram"><b>Upon every page a new world waits</b>：状语前置的倒装语序，诗句般的节奏</td></tr><tr><td class="sen">Someone once said that anyone can tell a story; the only question is whether we dare.</td><td class="gram">Someone once said <b>that anyone can tell a story</b>（宾语从句）· <b>whether we dare</b> 引导表语从句（问题在于我们敢不敢）</td></tr><tr><td class="sen">An artist draws with one line, and a story is drawn word after word.</td><td class="gram">draws with one line · <b>is drawn 被动语态</b>（故事被一个字一个字地写出来）· word after word</td></tr><tr><td class="sen">The coat looks the right size, but it is not real, and the emperor makes a fool of himself.</td><td class="gram"><b>the right size</b>（尺寸正好）· but it is not real · <b>makes a fool of himself</b> 使自己出洋相</td></tr><tr><td class="sen">In the end, the truth is stronger than a lie, and a kind heart is the best gift of all.</td><td class="gram"><b>In the end</b> · <b>the truth is stronger than a lie</b> 比较级 · <b>the best gift of all</b> 最高级 + of 范围</td></tr><tr><td class="sen">Only those who try can succeed in touching another heart.</td><td class="gram"><b>Only those who try can succeed</b>：only 修饰主语时不倒装 · <b>those who</b> 定语从句（…的人）· <b>succeed in doing</b></td></tr><tr><td class="sen">Some stories are about war; all of them are about people.</td><td class="gram"><b>分号</b>连接对比的两个分句（有的讲战争，但全都讲人）</td></tr><tr><td class="sen">In the old tales, heroes never really die. They wait for us to open the book again.</td><td class="gram">heroes never really die（never 频度）· <b>wait for sb to do sth</b>（等我们再次打开书）</td></tr></tbody></table>
+</section>
+<section class="sec"><h2><span class="no">二</span>固定搭配分类整理</h2>
+<h3>① 动词短语（故事里的动作）</h3>
+<table><thead><tr><th style="width:34%">短语</th><th style="width:28%">释义</th><th style="width:38%">文中语境</th></tr></thead><tbody><tr><td><b>once upon a time</b></td><td>从前（故事开头）</td><td class="sen">Once upon a time, people sat around a fire.</td></tr><tr><td><b>tell a story</b></td><td>讲故事</td><td class="sen">Today I want to tell you three of them.</td></tr><tr><td><b>set sb free</b></td><td>释放某人</td><td class="sen">Set me free, and I will help you.</td></tr><tr><td><b>let sb/sth go</b></td><td>放走</td><td class="sen">he only laughs and lets it go</td></tr><tr><td><b>bite through</b></td><td>咬穿</td><td class="sen">bite through the net</td></tr><tr><td><b>be able to do</b></td><td>能够做（＝can）</td><td class="sen">the lion is able to get out</td></tr><tr><td><b>pretend to do</b></td><td>假装做</td><td class="sen">Two men pretend to make him a magic coat.</td></tr><tr><td><b>speak up</b></td><td>大声说出来</td><td class="sen">a child suddenly speaks up</td></tr><tr><td><b>have sth on</b></td><td>穿着…</td><td class="sen">He has nothing on!</td></tr><tr><td><b>come out</b></td><td>（真相）显露；出来</td><td class="sen">The truth will come out.</td></tr><tr><td><b>laugh at sb</b></td><td>嘲笑某人</td><td class="sen">animals laugh at him</td></tr><tr><td><b>search for</b></td><td>寻找</td><td class="sen">search for a home / friends</td></tr><tr><td><b>lay eggs</b></td><td>下蛋</td><td class="sen">You cannot lay eggs.</td></tr><tr><td><b>pull up</b></td><td>拉上来</td><td class="sen">pulls up a small bottle</td></tr><tr><td><b>make money from</b></td><td>从…赚钱</td><td class="sen">make money from a trick</td></tr><tr><td><b>ask sb to do</b></td><td>要求某人做</td><td class="sen">He asks the genie to go back</td></tr><tr><td><b>make a fool of oneself</b></td><td>使自己出洋相</td><td class="sen">the emperor makes a fool of himself</td></tr><tr><td><b>succeed in doing</b></td><td>成功做成</td><td class="sen">can succeed in touching another heart</td></tr><tr><td><b>wait for sb to do</b></td><td>等某人做</td><td class="sen">They wait for us to open the book again.</td></tr></tbody></table>
+<h3>② 介词短语与表语结构</h3>
+<table><thead><tr><th style="width:52%">搭配</th><th style="width:48%">释义</th></tr></thead><tbody><tr><td><b>around a fire</b></td><td>围着火堆</td></tr><tr><td><b>all over the farm</b></td><td>农场各处</td></tr><tr><td><b>in spring</b></td><td>在春天</td></tr><tr><td><b>all winter</b></td><td>整个冬天</td></tr><tr><td><b>to one's surprise</b></td><td>令某人吃惊的是</td></tr><tr><td><b>instead of + 名词</b></td><td>而不是…</td></tr><tr><td><b>upon every page</b></td><td>在每一页上（诗歌语体）</td></tr><tr><td><b>in the end</b></td><td>最后；终于</td></tr><tr><td><b>on the back of</b></td><td>在…的背面</td></tr><tr><td><b>at first</b></td><td>起初</td></tr></tbody></table>
+<h3>③ 数量、程度与否定</h3>
+<table><thead><tr><th style="width:52%">结构</th><th style="width:48%">用法</th></tr></thead><tbody><tr><td><b>形容词 + enough + to do</b></td><td>足够…以致能做</td></tr><tr><td><b>nothing / nobody</b></td><td>全部否定（谓语不再加 not）</td></tr><tr><td><b>all along</b></td><td>一直；始终</td></tr><tr><td><b>word after word</b></td><td>一个字接一个字</td></tr><tr><td><b>even a small friend</b></td><td>甚至连小个子朋友（even 递进）</td></tr><tr><td><b>the best gift of all</b></td><td>最高级 + of 范围</td></tr><tr><td><b>only</b></td><td>只；仅仅（位置决定修饰对象）</td></tr></tbody></table>
+<h3>④ 连接词与句式骨架</h3>
+<table><thead><tr><th style="width:52%">结构</th><th style="width:48%">功能</th></tr></thead><tbody><tr><td><b>叙事现在时</b></td><td>讲故事用一般现在时，画面更生动</td></tr><tr><td><b>祈使句 + and + 将来时</b></td><td>Set me free, and I will help you.</td></tr><tr><td><b>Only + 状语从句 → 部分倒装</b></td><td>Only if you are wise, can you see it.</td></tr><tr><td><b>whether 表语从句</b></td><td>the only question is whether we dare</td></tr><tr><td><b>what 宾语从句</b></td><td>a true friend tells you what he thinks</td></tr><tr><td><b>those who …</b></td><td>…的人（定语从句）</td></tr><tr><td><b>比较级</b></td><td>the truth is stronger than a lie</td></tr><tr><td><b>被动语态</b></td><td>a story is drawn word after word</td></tr></tbody></table>
+</section>
+<section class="sec"><h2><span class="no">三</span>语法核心总结</h2><h3>时态与情态</h3>
+<table><thead><tr><th style="width:22%">项目</th><th style="width:32%">分布</th><th style="width:46%">典型例句</th></tr></thead><tbody><tr><td><span class="tag g">一般现在时</span></td><td>主体：三个故事都用“叙事现在时”讲述</td><td class="sen">catches / says / comes / laughs / waits</td></tr><tr><td><span class="tag g">一般过去时</span></td><td>开场回忆远古，及个别收束句</td><td class="sen">sat / told</td></tr><tr><td><span class="tag g">现在完成时</span></td><td>1 处：从过去一直到现在</td><td class="sen">the ugly duckling has been a swan all along</td></tr><tr><td><span class="tag g">一般将来时</span></td><td>承诺与预告</td><td class="sen">I will help you / The truth will come out</td></tr></tbody></table>
+<p style="font-size:14px;color:#4a5a63">这一篇最值得学的是<b>叙事现在时</b>：讲《狮子与老鼠》《皇帝的新装》《丑小鸭》全用一般现在时，读者像在看直播；只有开场“很久以前”和结尾的回顾用<b>一般过去时</b>。写故事时不妨照这个比例来。</p>
+<h3>从句与非谓语</h3>
+<table><thead><tr><th style="width:32%">结构</th><th style="width:12%">数量</th><th style="width:56%">文例</th></tr></thead><tbody><tr><td>叙事现在时</td><td>38</td><td class="sen">a lion catches a mouse</td></tr><tr><td>Only + 状语从句 → 部分倒装</td><td>1</td><td class="sen">Only if you are wise, can you see it.</td></tr><tr><td>whether 表语从句</td><td>1</td><td class="sen">the only question is whether we dare</td></tr><tr><td>what 宾语从句</td><td>1</td><td class="sen">a true friend tells you what he thinks</td></tr><tr><td>that 宾语从句</td><td>1</td><td class="sen">Someone once said that anyone can tell a story</td></tr><tr><td>those who 定语从句</td><td>1</td><td class="sen">Only those who try can succeed</td></tr><tr><td>祈使句 + and + 将来时</td><td>2</td><td class="sen">Set me free, and I will help you</td></tr><tr><td>形容词 + enough + to do</td><td>1</td><td class="sen">small enough to bite through the net</td></tr><tr><td>be able to do</td><td>1</td><td class="sen">the lion is able to get out</td></tr><tr><td>被动语态</td><td>1</td><td class="sen">a story is drawn word after word</td></tr><tr><td>现在完成时</td><td>1</td><td class="sen">has been a swan all along</td></tr><tr><td>比较级 / 最高级</td><td>2</td><td class="sen">stronger than a lie / the best gift of all</td></tr></tbody></table>
+<h3>统计</h3><div class="sum-grid">
+<div class="sum-item"><div class="label">时态</div><div class="value">4 种（叙事现在 / 一般过去 / 现在完成 / 一般将来）</div></div>
+<div class="sum-item"><div class="label">倒装</div><div class="value">1 处：Only if … can you see it</div></div>
+<div class="sum-item"><div class="label">从句</div><div class="value">4 类 4 处（whether / what / that / those who）</div></div>
+<div class="sum-item"><div class="label">非谓语</div><div class="value">不定式 5 处（enough to、able to、ask sb to、wait for sb to）</div></div>
+</div>
+<h3>备考要点</h3><ul>
+<li><b>叙事现在时</b>：讲故事、复述情节时用一般现在时（A lion catches a mouse），比全用过去时更有画面感。</li>
+<li><b>Only 置于句首的倒装</b>：Only + 状语（从句）放句首，主句部分倒装（Only then did I know）；但 Only 修饰主语时不倒装（Only he knows）。</li>
+<li><b>be able to 与 can</b>：can 只有现在与过去（could）两式，其它时态一律用 be able to（will be able to）。</li>
+<li><b>形容词 + enough + to do</b>：small enough to bite through（注意 enough 在形容词之后）。</li>
+<li><b>whether 与 if</b>：介词后、句首、表语从句一律用 whether（The question is whether we dare）。</li>
+<li><b>使役动词</b>：make / let / have + 宾语 + 动词原形；set + 宾语 + doing（set us thinking）。</li>
+<li><b>succeed in doing</b>：in 后接动名词，不能接不定式。</li>
+</ul></section>
+<footer>© 2026 两英豆豆教练 · 七年级下册 · 语法精读分析</footer>
+  <nav class="page-footer" aria-label="页面导航">
+  <a href="index.html" class="home">🏠 返回主页</a>
+  <a href="7b-unit8.html" class="follow">🎧 跟读练习</a>
+  <a href="7b-unit8-oral-test.html" class="oral">🎤 口语测评</a>
+  <a href="7b-unit8-spelling.html" class="spelling">✏️ 拼写练习</a>
+</nav>
+</div>
+</body></html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2ebd85">
+<title>Crossing Cultures · 语法精读</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--green:#2ebd85;--blue:#2f9df0;--text:#33434b;--card:#ffffff;--shadow:0 8px 22px rgba(47,157,240,.10);--radius:16px}
+body{font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);color:var(--text);line-height:1.9;min-height:100vh;display:flex;justify-content:center;padding:28px 16px 60px}
+.container{width:100%;max-width:800px}
+.title-card{position:relative;width:100%;background:linear-gradient(135deg,#35d29a 0%,#2f9df0 100%);border-radius:22px;padding:32px 20px 28px;text-align:center;color:#fff;overflow:hidden;box-shadow:0 14px 30px rgba(47,157,240,.25)}
+.title-card::before,.title-card::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
+.title-card::before{width:120px;height:120px;top:-40px;right:-30px}
+.title-card::after{width:70px;height:70px;bottom:-24px;left:-16px}
+.title-card h1{position:relative;font-size:22px;letter-spacing:2px;font-weight:700}
+.title-card .sub{position:relative;margin-top:10px;font-size:13px;letter-spacing:3px;opacity:.94}
+.title-card .meta{position:relative;margin-top:14px;font-size:12px;opacity:.88}
+.sec{background:#fff;border-radius:var(--radius);padding:24px 24px 20px;margin-top:18px;box-shadow:var(--shadow)}
+.sec h2{font-size:17px;color:#2f6ba3;display:flex;align-items:center;gap:8px;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid #e8f2ec}
+.sec h2 .no{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;font-size:14px;flex-shrink:0}
+.sec h3{font-size:15px;color:#1fa873;margin:18px 0 8px}
+.sec p{font-size:14.5px;color:#4a5a63;margin:8px 0}
+.sec ul{margin:8px 0 8px 4px;padding-left:4px;list-style:none}
+.sec ul li{font-size:14px;color:#4a5a63;padding:6px 0 6px 26px;position:relative}
+.sec ul li::before{content:"";position:absolute;left:6px;top:13px;width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#35d29a,#2f9df0)}
+.sec ul li b{color:#2f6ba3}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+thead th{background:#f0faf6;color:#1fa873;padding:10px 12px;text-align:left;border-bottom:2px solid #d9f2e8;font-weight:600}
+tbody td{padding:9px 12px;border-bottom:1px solid #eef4f2;color:#4a5a63;vertical-align:top}
+tbody td.sen{font-size:13.5px;line-height:1.7;color:#33434b}
+tbody td.gram{font-size:13px;color:#5a6c76;min-width:160px}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:#fafdfc}
+.tag{display:inline-block;background:#eef4fb;border:1px solid #d3e5f6;border-radius:6px;padding:1px 8px;font-size:12px;color:#2f6ba3;font-weight:600;margin:1px 2px}
+.tag.g{background:#eefaf4;border-color:#cdeee0;color:#1fa873}
+.tag.r{background:#fff8ef;border-color:#fbd9a8;color:#c07a1a}
+.sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+@media(max-width:560px){.sum-grid{grid-template-columns:1fr}}
+.sum-item{background:linear-gradient(180deg,#f7fcf9,#eef6f2);border:1.5px solid #d9efe4;border-radius:12px;padding:14px 16px}
+.sum-item .label{font-size:12px;color:#6b7c86;margin-bottom:4px}
+.sum-item .value{font-size:15px;font-weight:700;color:#2f6ba3}
+footer{text-align:center;font-size:12px;color:#a8bcb4;margin-top:28px}
+@media print{body{background:#fff}.sec{box-shadow:none;border:1px solid #ddd}}
+@media(max-width:560px){
+  body{padding:20px 12px 48px}
+  .title-card{padding:26px 16px 24px}
+  .title-card h1{font-size:20px}
+  .title-card .sub{font-size:12px;letter-spacing:2px}
+  .sec{padding:20px 14px 16px}
+  .sec h2{font-size:16px}
+  thead th{padding:9px}
+  tbody td{padding:8px 9px}
+  tbody td.sen{font-size:13px}
+  tbody td.gram{font-size:12.5px;min-width:0}
+}
+
+  /* 底部导航：返回主页 / 跟读练习 / 演讲稿 / 单词表 */
+  .page-footer{
+    max-width:760px;
+    margin:18px auto calc(28px + env(safe-area-inset-bottom));
+    padding:14px 12px 18px;
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+  }
+  .page-footer a{
+    flex:1 1 130px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:42px;padding:10px 14px;border-radius:14px;font-size:14px;font-weight:700;
+    text-decoration:none;color:#fff;background:linear-gradient(135deg,#2e9e6b,#3bb98a);
+    box-shadow:0 4px 12px rgba(46,158,107,.18);transition:transform .15s,box-shadow .15s;
+    -webkit-tap-highlight-color:transparent;white-space:nowrap;
+  }
+  .page-footer a:active{transform:scale(.97);}
+  .page-footer a.home,
+  .page-footer a.follow,
+  .page-footer a.oral,
+  .page-footer a.speech,
+  .page-footer a.words,
+  .page-footer a.spelling{
+    background:#fff;color:#2e9e6b;border:1.5px solid #2e9e6b;
+    box-shadow:0 2px 6px rgba(46,158,107,.10);
+  }
+  @media print{.page-footer{display:none}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header class="title-card"><h1>🌏 Crossing Cultures</h1><p class="sub">八年级下册 · 语法精读与搭配分类</p><p class="meta">2024新版 · 人教 PEP · 76 个课标单词 · 61 句逐句精读</p></header>
+<section class="sec"><h2><span class="no">一</span>语法要点逐段解读</h2>
+<p style="font-size:13.5px;color:#6b7c86">按跟读页的卡片顺序逐句排列，共 61 句；右侧为该句最值得注意的语法点。</p>
+<h3>开场 · 点题</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Good morning, everyone!</td><td class="gram">问候语（everyone 作呼语，前后用逗号）</td></tr><tr><td class="sen">Today my topic is Crossing Cultures.</td><td class="gram">主系表；动名词短语 Crossing Cultures 作表语</td></tr><tr><td class="sen">Last month our school held an exchange week, and students from Türkiye, Mexico, Peru and Germany came to visit us.</td><td class="gram">Last month · <b>held an exchange week</b> · <b>students from Türkiye, Mexico, Peru and Germany</b>（多个来源并列）<b>came to visit</b>（不定式表目的）</td></tr></tbody></table>
+<h3>不同的问候</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">The first thing I noticed was how people greet each other.</td><td class="gram"><b>The first thing I noticed</b>：省略关系代词的定语从句 · <b>was how people greet each other</b>：how 引导表语从句</td></tr><tr><td class="sen">My new friend Kaito from Japan bowed when we met.</td><td class="gram">bowed when we met（when 时间从句）· My new friend Kaito 是同位语</td></tr><tr><td class="sen">A girl from Paris gave me a light kiss on both cheeks, and I was so embarrassed that I did not know where to look.</td><td class="gram"><b>gave me a light kiss on both cheeks</b>（give sb sth + on 部位）· <b>so embarrassed that I did not know where to look</b>：so + 形容词 + that 结果从句，从句内套 where</td></tr><tr><td class="sen">A boy from India put his palms together and said, "Namaste!"</td><td class="gram"><b>put his palms together</b>（双手合十）· and said 并列谓语</td></tr><tr><td class="sen">My Asian classmates laughed at my red face.</td><td class="gram"><b>laugh at</b> 嘲笑 · my red face（脸红）</td></tr><tr><td class="sen">I answered with a polite shake, because that is what we do here.</td><td class="gram"><b>answered with a polite shake</b>（用礼貌的握手回应，with 表方式）· because <b>that is what we do here</b>（what 表语从句）</td></tr><tr><td class="sen">Some of these greetings looked uncommon to me, and some were really confusing.</td><td class="gram"><b>looked uncommon</b>（look 系动词）· <b>some were really confusing</b>（confusing 是现在分词变来的形容词，修饰物）</td></tr><tr><td class="sen">But none of them was rude.</td><td class="gram"><b>none of them was rude</b>：none of + 复数，谓语可用单数（强调“一个也不”）</td></tr><tr><td class="sen">A fist bump, a warm hug, a quick touch of hands, every country has its own way.</td><td class="gram">三个名词短语并列铺陈（a fist bump, a warm hug, a quick touch of hands）· <b>every country has its own way</b></td></tr><tr><td class="sen">When in Rome, do as the Romans do.</td><td class="gram"><b>When in Rome, do as the Romans do</b>：谚语；When in Rome 是省略式（＝When you are in Rome），<b>as 引导方式状语从句</b></td></tr><tr><td class="sen">A greeting also gives a first impression.</td><td class="gram"><b>gives a first impression</b>（给人第一印象）</td></tr><tr><td class="sen">Stand up, look at the person and use his family name.</td><td class="gram">三个祈使动词并列：<b>Stand up</b> / <b>look at</b> / <b>use his family name</b></td></tr><tr><td class="sen">Do not rub your eyes or turn your back while someone is speaking to you.</td><td class="gram"><b>Do not rub your eyes or turn your back</b>：否定祈使 + or 连接两个动作 · <b>while someone is speaking to you</b>（while 从句）</td></tr><tr><td class="sen">It is improper to look at your phone when a guest is talking.</td><td class="gram"><b>It is improper to look at your phone</b>：it 形式主语，真正主语 to look … · when a guest is talking</td></tr></tbody></table>
+<h3>餐桌上的差别</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">At dinner the differences were even bigger.</td><td class="gram">At dinner · <b>the differences were even bigger</b>（even + 比较级，表“更加”）</td></tr><tr><td class="sen">In China we use chopsticks, and we put serving chopsticks on the table for our guests.</td><td class="gram"><b>use chopsticks</b> · <b>put serving chopsticks on the table for our guests</b>（for 表为谁准备）</td></tr><tr><td class="sen">A serving spoon sits beside every dish.</td><td class="gram"><b>A serving spoon sits beside every dish</b>（sit 表“位于”，拟人）</td></tr><tr><td class="sen">In India many people eat with their fingers, so a fork is not always needed.</td><td class="gram"><b>eat with their fingers</b>（with 表工具）· so 结果 · <b>a fork is not always needed</b>（被动语态 + 部分否定）</td></tr><tr><td class="sen">The Indian curry was wonderful, but I was confused about which hand to use.</td><td class="gram">was wonderful 表语 · <b>was confused about which hand to use</b>（be confused about + 疑问词 + 不定式）</td></tr><tr><td class="sen">Table manners are deeply cultural.</td><td class="gram"><b>deeply cultural</b>：副词修饰形容词</td></tr><tr><td class="sen">You should sit up and keep your elbows off the table.</td><td class="gram"><b>should sit up</b>（坐直）· <b>keep your elbows off the table</b>：keep + 宾语 + 介词短语（宾补）</td></tr><tr><td class="sen">Your elbow should never point at the person beside you.</td><td class="gram"><b>should never point at</b>（never 在实义动词前）· <b>the person beside you</b>（方位短语作后置定语）</td></tr><tr><td class="sen">Unless you know the custom, watch what others do and follow them.</td><td class="gram"><b>Unless</b> 引导条件从句（＝if not，除非）· <b>watch what others do</b>（what 宾语从句）· and follow them</td></tr><tr><td class="sen">That is the proper way to behave.</td><td class="gram"><b>the proper way to behave</b>：不定式作后置定语（得体的举止方式）</td></tr><tr><td class="sen">On the last evening our teacher talked about food traditions.</td><td class="gram">On the last evening · <b>talked about food traditions</b></td></tr><tr><td class="sen">"A meal is not only food," she said.</td><td class="gram">引语：<b>not only food</b>（不只是食物）· she said 作插入语</td></tr><tr><td class="sen">"It is an occasion for people to meet."</td><td class="gram"><b>It is an occasion for people to meet</b>：for sb to do 结构（供人们相聚的场合）</td></tr><tr><td class="sen">My friend Marie wore a white blouse and behaved nicely and spoke in a friendly manner all evening.</td><td class="gram"><b>wore a white blouse</b> / <b>behaved nicely</b> / <b>spoke in a friendly manner</b>：三个谓语并列，最后一个用 in a … manner 表方式</td></tr><tr><td class="sen">She is a private person, so I did not ask whether she was married.</td><td class="gram"><b>is a private person</b>（不爱谈私事的人）· so 结果 · <b>whether she was married</b>（whether 引导宾语从句）</td></tr></tbody></table>
+<h3>写邮件与说小词</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">I also learned to write a good email.</td><td class="gram"><b>learned to write a good email</b>（learn to do）</td></tr><tr><td class="sen">Firstly, use a correct title and the person's full name.</td><td class="gram"><b>Firstly</b> 序列副词 · a correct title and the person's full name（两项并列）</td></tr><tr><td class="sen">Secondly, keep the main point short.</td><td class="gram"><b>Secondly</b> · <b>keep the main point short</b>（keep + 宾语 + 形容词）</td></tr><tr><td class="sen">Thirdly, choose the right sign-off: "Yours sincerely" for a formal letter, and "Cheers" for a friend.</td><td class="gram"><b>Thirdly</b> · <b>choose the right sign-off</b> · 冒号后并列两种落款，for 表适用对象</td></tr><tr><td class="sen">If you receive an email, answer it within a day.</td><td class="gram"><b>If you receive an email</b> 条件从句 · <b>answer it within a day</b>（within + 时间＝在…之内）</td></tr><tr><td class="sen">Small words travel far.</td><td class="gram"><b>Small words travel far</b>：travel 不及物（“走得远”），far 副词</td></tr><tr><td class="sen">In France I learned to say "Merci" for "thank you" and "Au revoir" when I left a shop.</td><td class="gram">learned to say “Merci” for “thank you”（用…表示…）· <b>when I left a shop</b> 时间从句</td></tr><tr><td class="sen">A kind word will go a long way, even if your accent is not perfect.</td><td class="gram"><b>will go a long way</b>（会起很大作用）· <b>even if your accent is not perfect</b>（even if 让步从句）</td></tr></tbody></table>
+<h3>衣服也会说话</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Clothes can send a false message too.</td><td class="gram"><b>send a false message</b>（传递错误信息，拟人）· too 表“也”</td></tr><tr><td class="sen">Jeans are fine at a picnic but strange at a wedding.</td><td class="gram"><b>are fine at a picnic but strange at a wedding</b>：两个表语并列 + but 转折，at 表场合</td></tr><tr><td class="sen">Informal language is fine with friends, but it may seem rude in a letter to a stranger.</td><td class="gram">is fine with friends · but <b>it may seem rude</b>（seem 系动词）· <b>in a letter to a stranger</b></td></tr><tr><td class="sen">Taking photos of people without asking is unsafe and unkind.</td><td class="gram"><b>动名词 Taking photos 作主语</b> · <b>without asking</b>（介词 + 动名词）· is unsafe and unkind（两个形容词并列）</td></tr></tbody></table>
+<h3>韩国朋友的纸牌</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Ji-Hoon comes from Korea.</td><td class="gram">comes from Korea（come from 表来源）</td></tr><tr><td class="sen">He taught us a card game, and we got along well from the very first day.</td><td class="gram"><b>taught us a card game</b>（teach sb sth 双宾语）· <b>got along well from the very first day</b>（get along 相处）</td></tr><tr><td class="sen">"When you marry," he said, "you will bow to your parents and thank them."</td><td class="gram">引语被 he said 分成两截 · <b>When you marry</b>（时间从句，主将从现）· <b>bow to your parents and thank them</b>（两个动词并列）</td></tr><tr><td class="sen">I think that is beautiful.</td><td class="gram"><b>I think that is beautiful</b>：宾语从句（省略 that）</td></tr></tbody></table>
+<h3>谢谢英语老师</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">I want to congratulate our English teacher.</td><td class="gram"><b>congratulate sb</b>（congratulate 是及物动词，直接接人）</td></tr><tr><td class="sen">She planned everything correctly, and not one guest felt lost.</td><td class="gram">planned everything correctly（副词修饰动词）· <b>not one guest felt lost</b>（not one 表强调否定）</td></tr><tr><td class="sen">We did not always understand each other, but now I am used to the mix of languages, and I like it.</td><td class="gram"><b>did not always understand each other</b>（部分否定）· but now <b>I am used to the mix of languages</b>（be used to + 名词，习惯于）</td></tr></tbody></table>
+<h3>尴尬时刻</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Surprising as it may seem, the embarrassing moments taught me the most.</td><td class="gram"><b>Surprising as it may seem</b>：as 引导让步状语从句的<b>倒装</b>（表语提前，＝Although it may seem surprising）· the embarrassing moments taught me the most</td></tr><tr><td class="sen">I once used the wrong hand at dinner and everybody laughed.</td><td class="gram">once 时间副词 · used the wrong hand · everybody laughed</td></tr><tr><td class="sen">Nobody was angry, and that night I learned more than in a whole term of lessons.</td><td class="gram"><b>Nobody was angry</b>（nobody 单数）· <b>learned more than in a whole term of lessons</b>（比较级 + than 短语）</td></tr></tbody></table>
+<h3>和 Marie 的通信</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">I still hear from Marie now and then.</td><td class="gram"><b>hear from sb</b>（收到某人来信）· <b>now and then</b>＝时不时</td></tr><tr><td class="sen">She writes about her school in Germany, and I write about mine.</td><td class="gram">writes about her school · <b>I write about mine</b>（mine 替代 my school）</td></tr><tr><td class="sen">Our letters are short, but they cover a lot of distance.</td><td class="gram">are short · but <b>they cover a lot of distance</b>（cover 表跨越）</td></tr></tbody></table>
+<h3>别丢掉自己的文化</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Crossing cultures does not mean forgetting your own.</td><td class="gram"><b>does not mean forgetting</b>：mean doing＝意味着（mean to do＝打算做）· your own（＝your own culture）</td></tr><tr><td class="sen">Keep your own tradition and respect other people's.</td><td class="gram"><b>Keep your own tradition and respect other people's</b>：祈使并列；people's 后省略 tradition</td></tr><tr><td class="sen">A custom is only strange until you know its story.</td><td class="gram"><b>is only strange until you know its story</b>（until 时间从句，only … until 表“直到…才不”）</td></tr><tr><td class="sen">When we get along, the world becomes a smaller and warmer place.</td><td class="gram"><b>When we get along</b>（when 从句）· <b>becomes a smaller and warmer place</b>（两个比较级并列作定语）</td></tr></tbody></table>
+</section>
+<section class="sec"><h2><span class="no">二</span>固定搭配分类整理</h2>
+<h3>① 动词短语（礼仪与交往）</h3>
+<table><thead><tr><th style="width:36%">短语</th><th style="width:26%">释义</th><th style="width:38%">文中语境</th></tr></thead><tbody><tr><td><b>greet each other</b></td><td>互相问候</td><td class="sen">how people greet each other</td></tr><tr><td><b>bow to sb</b></td><td>向某人鞠躬</td><td class="sen">bow to your parents</td></tr><tr><td><b>shake hands</b></td><td>握手</td><td class="sen">answered with a polite shake</td></tr><tr><td><b>laugh at</b></td><td>嘲笑</td><td class="sen">laughed at my red face</td></tr><tr><td><b>give a first impression</b></td><td>给人第一印象</td><td class="sen">A greeting also gives a first impression.</td></tr><tr><td><b>rub one's eyes</b></td><td>揉眼睛</td><td class="sen">Do not rub your eyes.</td></tr><tr><td><b>turn one's back</b></td><td>转身背对</td><td class="sen">turn your back while someone is speaking</td></tr><tr><td><b>point at</b></td><td>指向</td><td class="sen">should never point at the person</td></tr><tr><td><b>be confused about</b></td><td>对…感到困惑</td><td class="sen">I was confused about which hand to use.</td></tr><tr><td><b>get along (with)</b></td><td>相处</td><td class="sen">we got along well</td></tr><tr><td><b>be used to + 名词/doing</b></td><td>习惯于</td><td class="sen">I am used to the mix of languages</td></tr><tr><td><b>congratulate sb</b></td><td>祝贺某人</td><td class="sen">congratulate our English teacher</td></tr><tr><td><b>hear from sb</b></td><td>收到某人来信</td><td class="sen">I still hear from Marie now and then.</td></tr><tr><td><b>go a long way</b></td><td>起很大作用</td><td class="sen">A kind word will go a long way.</td></tr><tr><td><b>be married</b></td><td>已婚</td><td class="sen">whether she was married</td></tr></tbody></table>
+<h3>② 介词短语与表语结构</h3>
+<table><thead><tr><th style="width:52%">搭配</th><th style="width:48%">释义</th></tr></thead><tbody><tr><td><b>on both cheeks</b></td><td>在双颊上</td></tr><tr><td><b>at dinner</b></td><td>在晚餐时</td></tr><tr><td><b>with their fingers</b></td><td>用手指（with 表工具）</td></tr><tr><td><b>in a friendly manner</b></td><td>以友好的方式</td></tr><tr><td><b>within a day</b></td><td>一天之内</td></tr><tr><td><b>at a picnic / at a wedding</b></td><td>在野餐／婚礼场合</td></tr><tr><td><b>in a letter to a stranger</b></td><td>在给陌生人的信中</td></tr><tr><td><b>from the very first day</b></td><td>从第一天起</td></tr><tr><td><b>now and then</b></td><td>时不时</td></tr><tr><td><b>off the table</b></td><td>离开桌面</td></tr></tbody></table>
+<h3>③ 数量、程度与否定</h3>
+<table><thead><tr><th style="width:52%">结构</th><th style="width:48%">用法</th></tr></thead><tbody><tr><td><b>none of them</b></td><td>没有一个（谓语可用单数）</td></tr><tr><td><b>not one guest</b></td><td>没有一位客人（强调否定）</td></tr><tr><td><b>even + 比较级</b></td><td>更加…（even bigger）</td></tr><tr><td><b>more than</b></td><td>比…多；不止</td></tr><tr><td><b>the most</b></td><td>最多（副词最高级）</td></tr><tr><td><b>not always</b></td><td>并非总是（部分否定）</td></tr><tr><td><b>a lot of distance</b></td><td>很长的距离</td></tr></tbody></table>
+<h3>④ 连接词与句式骨架</h3>
+<table><thead><tr><th style="width:52%">结构</th><th style="width:48%">功能</th></tr></thead><tbody><tr><td><b>how / what / whether 从句</b></td><td>表语从句与宾语从句</td></tr><tr><td><b>when / while / until 从句</b></td><td>时间状语从句</td></tr><tr><td><b>unless + 从句</b></td><td>＝if not，除非</td></tr><tr><td><b>even if + 从句</b></td><td>让步（即使）</td></tr><tr><td><b>形容词 + as + 主语 + 谓语</b></td><td>让步倒装：Surprising as it may seem</td></tr><tr><td><b>so + 形容词 + that</b></td><td>结果状语从句</td></tr><tr><td><b>It is + adj. + to do</b></td><td>it 形式主语</td></tr><tr><td><b>mean doing</b></td><td>意味着（对比 mean to do 打算）</td></tr><tr><td><b>动名词作主语</b></td><td>Taking photos of people without asking is unkind.</td></tr></tbody></table>
+</section>
+<section class="sec"><h2><span class="no">三</span>语法核心总结</h2><h3>时态与情态</h3>
+<table><thead><tr><th style="width:22%">项目</th><th style="width:32%">分布</th><th style="width:46%">典型例句</th></tr></thead><tbody><tr><td><span class="tag g">一般过去时</span></td><td>主体：上个月交换周的经历</td><td class="sen">held / bowed / gave / laughed / wore / taught</td></tr><tr><td><span class="tag g">一般现在时</span></td><td>讲礼仪常识与现在的状态</td><td class="sen">use / is / travel / mean / get along</td></tr><tr><td><span class="tag g">一般将来时</span></td><td>建议会带来的结果</td><td class="sen">will go a long way / you will bow to your parents</td></tr><tr><td><span class="tag g">情态动词</span></td><td>should / may / can</td><td class="sen">should sit up / it may seem rude / Clothes can send</td></tr></tbody></table>
+<p style="font-size:14px;color:#4a5a63">这一篇的时态分工非常“教科书”：讲<b>经历</b>用一般过去时（鞠躬、贴面、合十），讲<b>规矩</b>用一般现在时（用筷子、别指人、邮件一天内回），讲<b>后果与承诺</b>用一般将来时。写“跨文化”类作文，照这个分工排时态就不会乱。</p>
+<h3>从句与非谓语</h3>
+<table><thead><tr><th style="width:32%">结构</th><th style="width:12%">数量</th><th style="width:56%">文例</th></tr></thead><tbody><tr><td>how / what 表语从句</td><td>3</td><td class="sen">was how people greet each other / that is what we do here</td></tr><tr><td>whether 宾语从句</td><td>1</td><td class="sen">I did not ask whether she was married</td></tr><tr><td>when / while / until 从句</td><td>5</td><td class="sen">while someone is speaking to you</td></tr><tr><td>unless 条件从句</td><td>1</td><td class="sen">Unless you know the custom, watch what others do.</td></tr><tr><td>even if 让步从句</td><td>1</td><td class="sen">even if your accent is not perfect</td></tr><tr><td>形容词 + as 让步倒装</td><td>1</td><td class="sen">Surprising as it may seem</td></tr><tr><td>so + 形容词 + that</td><td>1</td><td class="sen">I was so embarrassed that I did not know where to look.</td></tr><tr><td>It is + adj. + to do</td><td>1</td><td class="sen">It is improper to look at your phone.</td></tr><tr><td>mean doing</td><td>1</td><td class="sen">does not mean forgetting your own</td></tr><tr><td>动名词作主语</td><td>1</td><td class="sen">Taking photos of people without asking is unsafe.</td></tr><tr><td>双宾语 teach sb sth</td><td>1</td><td class="sen">He taught us a card game.</td></tr><tr><td>疑问词 + 不定式</td><td>1</td><td class="sen">which hand to use</td></tr></tbody></table>
+<h3>统计</h3><div class="sum-grid">
+<div class="sum-item"><div class="label">时态</div><div class="value">4 种（过去 / 现在 / 将来 / 情态）</div></div>
+<div class="sum-item"><div class="label">从句</div><div class="value">6 类 12 处（how / what / whether / when / unless / even if）</div></div>
+<div class="sum-item"><div class="label">非谓语</div><div class="value">动名词 3 处（作主语、介词宾语、mean doing）</div></div>
+<div class="sum-item"><div class="label">句式</div><div class="value">让步倒装 1 处、so … that、It is + adj. + to do</div></div>
+</div>
+<h3>备考要点</h3><ul>
+<li><b>none of + 复数</b>：谓语可单可复，强调“一个也不”时用单数（None of them was rude）。</li>
+<li><b>be used to doing 与 used to do</b>：前者“习惯于”，后者“过去常常”，一字之差意思全变。</li>
+<li><b>unless ＝ if not</b>：引导条件从句，自身已含否定，后面不再加 not。</li>
+<li><b>形容词 + as + 主语 + 谓语</b>：让步倒装，＝Although it may seem surprising。</li>
+<li><b>mean doing 与 mean to do</b>：前者“意味着”，后者“打算做”。</li>
+<li><b>hear from 与 hear of</b>：hear from sb 收到某人来信；hear of sth 听说某事。</li>
+<li><b>congratulate sb on sth</b>：祝贺某人某事，介词用 on。</li>
+</ul></section>
+<footer>© 2026 两英豆豆教练 · 八年级下册 · 语法精读分析</footer>
+  <nav class="page-footer" aria-label="页面导航">
+  <a href="index.html" class="home">🏠 返回主页</a>
+  <a href="8b-unit6.html" class="follow">🎧 跟读练习</a>
+  <a href="8b-unit6-oral-test.html" class="oral">🎤 口语测评</a>
+  <a href="8b-unit6-spelling.html" class="spelling">✏️ 拼写练习</a>
+</nav>
+</div>
+</body></html>

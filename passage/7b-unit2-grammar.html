@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2ebd85">
+<title>No Rules, No Order · 语法精读</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--green:#2ebd85;--blue:#2f9df0;--text:#33434b;--card:#ffffff;--shadow:0 8px 22px rgba(47,157,240,.10);--radius:16px}
+body{font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);color:var(--text);line-height:1.9;min-height:100vh;display:flex;justify-content:center;padding:28px 16px 60px}
+.container{width:100%;max-width:800px}
+.title-card{position:relative;width:100%;background:linear-gradient(135deg,#35d29a 0%,#2f9df0 100%);border-radius:22px;padding:32px 20px 28px;text-align:center;color:#fff;overflow:hidden;box-shadow:0 14px 30px rgba(47,157,240,.25)}
+.title-card::before,.title-card::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
+.title-card::before{width:120px;height:120px;top:-40px;right:-30px}
+.title-card::after{width:70px;height:70px;bottom:-24px;left:-16px}
+.title-card h1{position:relative;font-size:22px;letter-spacing:2px;font-weight:700}
+.title-card .sub{position:relative;margin-top:10px;font-size:13px;letter-spacing:3px;opacity:.94}
+.title-card .meta{position:relative;margin-top:14px;font-size:12px;opacity:.88}
+.sec{background:#fff;border-radius:var(--radius);padding:24px 24px 20px;margin-top:18px;box-shadow:var(--shadow)}
+.sec h2{font-size:17px;color:#2f6ba3;display:flex;align-items:center;gap:8px;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid #e8f2ec}
+.sec h2 .no{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;font-size:14px;flex-shrink:0}
+.sec h3{font-size:15px;color:#1fa873;margin:18px 0 8px}
+.sec p{font-size:14.5px;color:#4a5a63;margin:8px 0}
+.sec ul{margin:8px 0 8px 4px;padding-left:4px;list-style:none}
+.sec ul li{font-size:14px;color:#4a5a63;padding:6px 0 6px 26px;position:relative}
+.sec ul li::before{content:"";position:absolute;left:6px;top:13px;width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#35d29a,#2f9df0)}
+.sec ul li b{color:#2f6ba3}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+thead th{background:#f0faf6;color:#1fa873;padding:10px 12px;text-align:left;border-bottom:2px solid #d9f2e8;font-weight:600}
+tbody td{padding:9px 12px;border-bottom:1px solid #eef4f2;color:#4a5a63;vertical-align:top}
+tbody td.sen{font-size:13.5px;line-height:1.7;color:#33434b}
+tbody td.gram{font-size:13px;color:#5a6c76;min-width:160px}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:#fafdfc}
+.tag{display:inline-block;background:#eef4fb;border:1px solid #d3e5f6;border-radius:6px;padding:1px 8px;font-size:12px;color:#2f6ba3;font-weight:600;margin:1px 2px}
+.tag.g{background:#eefaf4;border-color:#cdeee0;color:#1fa873}
+.tag.r{background:#fff8ef;border-color:#fbd9a8;color:#c07a1a}
+.sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+@media(max-width:560px){.sum-grid{grid-template-columns:1fr}}
+.sum-item{background:linear-gradient(180deg,#f7fcf9,#eef6f2);border:1.5px solid #d9efe4;border-radius:12px;padding:14px 16px}
+.sum-item .label{font-size:12px;color:#6b7c86;margin-bottom:4px}
+.sum-item .value{font-size:15px;font-weight:700;color:#2f6ba3}
+footer{text-align:center;font-size:12px;color:#a8bcb4;margin-top:28px}
+@media print{body{background:#fff}.sec{box-shadow:none;border:1px solid #ddd}}
+@media(max-width:560px){
+  body{padding:20px 12px 48px}
+  .title-card{padding:26px 16px 24px}
+  .title-card h1{font-size:20px}
+  .title-card .sub{font-size:12px;letter-spacing:2px}
+  .sec{padding:20px 14px 16px}
+  .sec h2{font-size:16px}
+  thead th{padding:9px}
+  tbody td{padding:8px 9px}
+  tbody td.sen{font-size:13px}
+  tbody td.gram{font-size:12.5px;min-width:0}
+}
+
+  /* 底部导航：返回主页 / 跟读练习 / 演讲稿 / 单词表 */
+  .page-footer{
+    max-width:760px;
+    margin:18px auto calc(28px + env(safe-area-inset-bottom));
+    padding:14px 12px 18px;
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+  }
+  .page-footer a{
+    flex:1 1 130px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:42px;padding:10px 14px;border-radius:14px;font-size:14px;font-weight:700;
+    text-decoration:none;color:#fff;background:linear-gradient(135deg,#2e9e6b,#3bb98a);
+    box-shadow:0 4px 12px rgba(46,158,107,.18);transition:transform .15s,box-shadow .15s;
+    -webkit-tap-highlight-color:transparent;white-space:nowrap;
+  }
+  .page-footer a:active{transform:scale(.97);}
+  .page-footer a.home,
+  .page-footer a.follow,
+  .page-footer a.oral,
+  .page-footer a.speech,
+  .page-footer a.words,
+  .page-footer a.spelling{
+    background:#fff;color:#2e9e6b;border:1.5px solid #2e9e6b;
+    box-shadow:0 2px 6px rgba(46,158,107,.10);
+  }
+  @media print{.page-footer{display:none}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header class="title-card"><h1>🚦 No Rules, No Order</h1><p class="sub">七年级下册 · 语法精读与搭配分类</p><p class="meta">2024新版 · 人教 PEP · 59 个课标单词 · 52 句逐句精读</p></header>
+<section class="sec"><h2><span class="no">一</span>语法要点逐段解读</h2>
+<p style="font-size:13.5px;color:#6b7c86">按跟读页的卡片顺序逐句排列，共 52 句；右侧为该句最值得注意的语法点。</p>
+<h3>开场 · 点题</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Good morning, my dear teachers and friends!</td><td class="gram">问候语 + 呼语：称呼语前后用逗号 · teachers / friends 并列复数</td></tr><tr><td class="sen">Today my topic is No Rules, No Order.</td><td class="gram">主系表（my topic <b>is</b> …）· 标题作表语，实词首字母大写</td></tr><tr><td class="sen">Every rule in our school has a reason, and good order makes our day easy.</td><td class="gram"><b>every + 单数名词</b> 作主语，谓语用 has · <b>make + 宾语 + 形容词</b>（make our day easy）宾补结构</td></tr><tr><td class="sen">So we should follow them, not because we are afraid, but because we care.</td><td class="gram"><b>should + 动词原形</b> 表“应当” · <b>not because … but because …</b> 两个原因从句并列：否定前者、肯定后者</td></tr></tbody></table>
+<h3>迟到的早晨</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Let me tell you about my worst morning.</td><td class="gram"><b>let sb do sth</b> 祈使句 · tell sb about sth · worst 是 bad 的最高级</td></tr><tr><td class="sen">I was late for school, so I ran down the hallway with my jacket open.</td><td class="gram"><b>be late for</b> 迟到 · so 引出结果 · <b>with + 名词 + 形容词</b>（with my jacket open）表伴随状态</td></tr><tr><td class="sen">When I got to the classroom, the bell had already gone.</td><td class="gram">when 引导时间状语从句 · <b>get to</b>＝到达 · 主句用<b>过去完成时</b> had gone（比过去更早发生），already 置于助动词后</td></tr><tr><td class="sen">I did not arrive on time.</td><td class="gram">一般过去时否定式 <b>did not + 动词原形</b> · <b>on time</b>＝准时（对比 in time＝及时）</td></tr><tr><td class="sen">That day I learned a lesson: getting up ten minutes earlier makes a big difference.</td><td class="gram">冒号引出解释；<b>动名词短语 getting up … 作主语</b>，谓语用单数 makes · 比较级 earlier 修饰 ten minutes · <b>make a difference</b> 起作用</td></tr></tbody></table>
+<h3>从校服到课堂</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Rules start with small things.</td><td class="gram"><b>start with</b>＝从…开始 · 一般现在时陈述普遍事实</td></tr><tr><td class="sen">On Mondays we wear our school uniform.</td><td class="gram">时间状语前置 · <b>on + 星期复数</b> 表“每逢周几” · wear 表状态（穿着）</td></tr><tr><td class="sen">We do not litter, and we keep our desks clean.</td><td class="gram">一般现在时否定 · <b>keep + 宾语 + 形容词</b>（keep our desks clean）</td></tr><tr><td class="sen">We are polite to our teachers, and we treat every classmate with respect.</td><td class="gram"><b>be polite to sb</b> · <b>treat sb with respect</b>（with + 抽象名词表方式）</td></tr><tr><td class="sen">If someone is in trouble, we give a hand.</td><td class="gram"><b>if 引导条件状语从句</b>，从句用一般现在时、主句用一般现在时表习惯 · in trouble · <b>give sb a hand</b>＝帮一把</td></tr><tr><td class="sen">In class we have to listen carefully.</td><td class="gram"><b>have to + 动词原形</b> 表客观必要（区别于 must 的主观要求）· listen 是不及物动词，带宾语须加 to</td></tr><tr><td class="sen">We share everything, books, pens and ideas.</td><td class="gram"><b>share sth (with sb)</b> · 逗号后 books, pens and ideas 是 everything 的同位语式列举</td></tr><tr><td class="sen">If you forget your ruler, I can lend you mine.</td><td class="gram">条件从句用一般现在时替代将来（主将从现）· <b>lend sb sth</b>＝lend sth to sb · <b>mine</b> 名词性物主代词</td></tr><tr><td class="sen">Of course, I never take things without asking.</td><td class="gram">never 频度副词置于实义动词前 · <b>without + 动名词</b>（介词后接 -ing）· of course 插入语</td></tr><tr><td class="sen">We do not eat sweet food in class, and we finish our snack during the break.</td><td class="gram"><b>during + 名词</b> 表“在…期间” · sweet food 不可数，不加 -s</td></tr></tbody></table>
+<h3>手机与图书馆</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Phones are a big question.</td><td class="gram">复数主语 + 表语 · a big question 是比喻说法（“大问题”）</td></tr><tr><td class="sen">Our science teacher brings a mobile robot to class, and we love it.</td><td class="gram"><b>bring sth to + 地点</b> · 一般现在时表经常性动作 · it 指 a mobile robot</td></tr><tr><td class="sen">But our mobile phone must stay in the bag.</td><td class="gram"><b>must + 动词原形</b> 表规定 · stay 后接地点状语（待在包里）</td></tr><tr><td class="sen">We turn off every phone before the lesson starts.</td><td class="gram"><b>turn off</b> 短语动词（宾语为代词须置中：turn it off）· before 从句用一般现在时表将来</td></tr><tr><td class="sen">At lunch we stand in a queue, and nobody tries to jump the queue.</td><td class="gram"><b>stand in a queue</b> 排队 · <b>nobody</b> 作主语视为第三人称单数（tries）· <b>jump the queue</b> 插队</td></tr><tr><td class="sen">After lunch we do not feed the fish in the pond, and we leave the dining hall clean.</td><td class="gram">feed 后直接接被喂养的对象 · <b>leave + 宾语 + 形容词</b>（leave the dining hall clean）</td></tr><tr><td class="sen">Shh!</td><td class="gram">拟声感叹词独立成句，制造现场感（演讲稿的口语化手法）</td></tr><tr><td class="sen">This is the library.</td><td class="gram">主系表；this 指说话人所在地点</td></tr><tr><td class="sen">We walk quietly and never make noise.</td><td class="gram">副词 quietly 修饰 walk · <b>make noise</b> 搭配（noise 不可数，不加 a）</td></tr><tr><td class="sen">When it is cold, we put on our coats; when we ride in the car, we wear our seat belt.</td><td class="gram">两个 when 从句并列，用<b>分号</b>连接两大块 · <b>put on 是动作、wear 是状态</b> · it 指天气</td></tr><tr><td class="sen">Last week Tony was absent for a day.</td><td class="gram"><b>be absent for + 时间段</b> · 一般过去时</td></tr><tr><td class="sen">He was absent from school simply because he had a cold, so we sent him our notes.</td><td class="gram"><b>be absent from</b> · because 引导原因从句（had a cold 用过去时）· so 引出结果 · <b>send sb sth</b></td></tr></tbody></table>
+<h3>家里的规矩</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Rules also help at home.</td><td class="gram">also 位于实义动词前 · help 此处不及物（帮助我们）</td></tr><tr><td class="sen">My mother was unhappy last Saturday, because my room was untidy.</td><td class="gram">主系表 + because 原因从句 · unhappy 由否定前缀 un- 构成</td></tr><tr><td class="sen">My books were on the floor, and my clothes were on the chair.</td><td class="gram">was / were 与主语的单复数一致 · 介词短语 on the floor 作表语</td></tr><tr><td class="sen">Now I make my bed every morning and hang my coat behind the door.</td><td class="gram"><b>make one's bed</b> 整理床铺 · hang 的过去式仍是 hang（hung 亦可，此处原形）· every + 单数表频率</td></tr><tr><td class="sen">Every weekday, I go home first after school, and I do not hang out in the street.</td><td class="gram">every weekday 作时间状语 · <b>hang out</b> 闲逛 · 否定式 do not + 原形</td></tr><tr><td class="sen">I do not watch TV on school nights, and I do not play games either.</td><td class="gram"><b>either</b> 用于否定句末表“也”（肯定句末用 too）</td></tr><tr><td class="sen">After that I practise basketball for half an hour.</td><td class="gram"><b>practise + 名词 / 动名词</b>（英式拼写，美式为 practice）· for + 时间段表持续</td></tr></tbody></table>
+<h3>规则像红绿灯</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Dr Li, our head teacher, says that rules are like traffic lights.</td><td class="gram">Dr Li 与 our head teacher 是<b>同位语</b> · <b>that 引导宾语从句</b> · be like＝像</td></tr><tr><td class="sen">At first I thought the phone rule was awful.</td><td class="gram"><b>at first</b>＝起初 · 宾语从句省略 that · thought 后接从句，从句时态随主句用过去时</td></tr><tr><td class="sen">But slowly I began to change and become a better person.</td><td class="gram"><b>begin to do sth</b> · change 与 become 并列，共用前面的 to</td></tr><tr><td class="sen">In class I can focus my attention on the blackboard, and I can focus on one thing for a whole hour.</td><td class="gram"><b>focus sth on sth</b> 与 <b>focus on sth</b> 两种搭配 · for + 时间段</td></tr><tr><td class="sen">Good rules build a warm class spirit.</td><td class="gram">主谓宾；build 用于抽象事物（营造氛围）</td></tr><tr><td class="sen">Before I act, I think about other people.</td><td class="gram"><b>before 引导时间状语从句</b>（主句用一般现在时）· think about</td></tr><tr><td class="sen">After a busy day, I relax with music.</td><td class="gram">after + 名词构成介词短语 · <b>relax with sth</b> 借…放松</td></tr><tr><td class="sen">When I have a problem, I ask my teacher for advice.</td><td class="gram"><b>ask sb for sth</b> · advice 是不可数名词（不加 -s，不说 an advice）</td></tr><tr><td class="sen">Now I understand why we need rules: they keep us safe and happy.</td><td class="gram"><b>why 引导宾语从句</b>（用陈述语序）· <b>keep + 宾语 + 形容词</b> · 冒号后解释规则的作用</td></tr><tr><td class="sen">Last Friday we had a class meeting.</td><td class="gram">一般过去时 · <b>have a class meeting</b> 开班会</td></tr><tr><td class="sen">Mary said, “Rules are not walls; they are roads.”</td><td class="gram">引语内用<b>分号</b>对比两个分句 · said 后接格言式真理，从句仍用一般现在时</td></tr><tr><td class="sen">Anne said, “A rule is a promise we make to each other.”</td><td class="gram"><b>省略关系代词</b>的定语从句：a promise (that) we make · <b>make a promise to sb</b></td></tr><tr><td class="sen">Eric said, “With rules, our class is a family.”</td><td class="gram"><b>with + 名词</b> 表“有了…” · 比喻：班级是一个家庭</td></tr><tr><td class="sen">I think all of them are right.</td><td class="gram">宾语从句（省略 that）· <b>all of + 代词宾格</b> 作主语，谓语用复数 are</td></tr></tbody></table>
+</section>
+<section class="sec"><h2><span class="no">二</span>固定搭配分类整理</h2>
+<h3>① 动词短语（校规与日常）</h3>
+<table><thead><tr><th style="width:34%">短语</th><th style="width:28%">释义</th><th style="width:38%">文中语境</th></tr></thead><tbody><tr><td><b>be late for</b></td><td>迟到</td><td class="sen">I was late for school.</td></tr><tr><td><b>get to</b></td><td>到达</td><td class="sen">When I got to the classroom</td></tr><tr><td><b>arrive on time</b></td><td>准时到达</td><td class="sen">I did not arrive on time.</td></tr><tr><td><b>start with</b></td><td>从…开始</td><td class="sen">Rules start with small things.</td></tr><tr><td><b>give sb a hand</b></td><td>帮某人一把</td><td class="sen">If someone is in trouble, we give a hand.</td></tr><tr><td><b>turn off</b></td><td>关掉（电器）</td><td class="sen">turn off every phone</td></tr><tr><td><b>stand in a queue</b></td><td>排队</td><td class="sen">we stand in a queue</td></tr><tr><td><b>jump the queue</b></td><td>插队</td><td class="sen">nobody tries to jump the queue</td></tr><tr><td><b>feed …</b></td><td>喂…</td><td class="sen">feed the fish in the pond</td></tr><tr><td><b>put on / wear</b></td><td>穿上（动作）/ 穿着（状态）</td><td class="sen">put on our coats / wear our seat belt</td></tr><tr><td><b>be absent from</b></td><td>缺席</td><td class="sen">He was absent from school.</td></tr><tr><td><b>make one's bed</b></td><td>整理床铺</td><td class="sen">I make my bed every morning</td></tr><tr><td><b>hang out</b></td><td>闲逛</td><td class="sen">do not hang out in the street</td></tr><tr><td><b>practise + 名词/doing</b></td><td>练习</td><td class="sen">practise basketball</td></tr><tr><td><b>focus … on</b></td><td>把…集中在</td><td class="sen">focus my attention on the blackboard</td></tr><tr><td><b>ask sb for advice</b></td><td>向某人求建议</td><td class="sen">ask my teacher for advice</td></tr><tr><td><b>make a difference</b></td><td>有影响；起作用</td><td class="sen">makes a big difference</td></tr><tr><td><b>make a promise</b></td><td>许下承诺</td><td class="sen">a promise we make to each other</td></tr></tbody></table>
+<h3>② 介词短语与表语结构</h3>
+<table><thead><tr><th style="width:52%">搭配</th><th style="width:48%">释义</th></tr></thead><tbody><tr><td><b>in trouble</b></td><td>处于困境</td></tr><tr><td><b>with respect</b></td><td>带着尊重（with + 抽象名词）</td></tr><tr><td><b>with my jacket open</b></td><td>with + 名词 + 形容词（伴随状态）</td></tr><tr><td><b>during the break</b></td><td>在课间</td></tr><tr><td><b>in class</b></td><td>在课堂上</td></tr><tr><td><b>at first</b></td><td>起初</td></tr><tr><td><b>after that</b></td><td>那之后</td></tr><tr><td><b>on school nights</b></td><td>在上学的晚上</td></tr><tr><td><b>for half an hour</b></td><td>持续半小时</td></tr></tbody></table>
+<h3>③ 数量、程度与否定</h3>
+<table><thead><tr><th style="width:52%">结构</th><th style="width:48%">用法</th></tr></thead><tbody><tr><td><b>every + 单数名词</b></td><td>每一个…（谓语用单数）</td></tr><tr><td><b>nobody / hardly anyone</b></td><td>否定意义的主语，谓语用单数</td></tr><tr><td><b>do not … either</b></td><td>也不（只用于否定句末）</td></tr><tr><td><b>never</b></td><td>从不（频度副词，置于实义动词前）</td></tr><tr><td><b>a few / few</b></td><td>有一些 / 几乎没有</td></tr><tr><td><b>not because … but because …</b></td><td>不是因为…而是因为…</td></tr><tr><td><b>one more</b></td><td>再来一个</td></tr><tr><td><b>all of + 宾格</b></td><td>…当中的全部（谓语随所指）</td></tr></tbody></table>
+<h3>④ 连接词与句式骨架</h3>
+<table><thead><tr><th style="width:52%">结构</th><th style="width:48%">功能</th></tr></thead><tbody><tr><td><b>if + 从句</b></td><td>条件状语从句，主将从现</td></tr><tr><td><b>when / before / after + 从句</b></td><td>时间状语从句</td></tr><tr><td><b>because + 从句</b></td><td>原因状语从句</td></tr><tr><td><b>so + 分句</b></td><td>引出结果</td></tr><tr><td><b>that 宾语从句</b></td><td>says that rules are like traffic lights（可省略）</td></tr><tr><td><b>why 宾语从句</b></td><td>I understand why we need rules（陈述语序）</td></tr><tr><td><b>a promise we make</b></td><td>省略关系代词的定语从句</td></tr><tr><td><b>keep / make / leave + 宾语 + 形容词</b></td><td>宾补结构</td></tr><tr><td><b>分号</b></td><td>连接两个对比分句，比分句号更紧凑</td></tr></tbody></table>
+</section>
+<section class="sec"><h2><span class="no">三</span>语法核心总结</h2><h3>时态与情态</h3>
+<table><thead><tr><th style="width:22%">项目</th><th style="width:32%">分布</th><th style="width:46%">典型例句</th></tr></thead><tbody><tr><td><span class="tag g">一般现在时</span></td><td>主体：讲校规、家规与日常习惯</td><td class="sen">wear / keep / has / makes / do not litter</td></tr><tr><td><span class="tag g">一般过去时</span></td><td>回忆最糟的早晨、上周的事</td><td class="sen">was late / got / was absent / sent</td></tr><tr><td><span class="tag g">过去完成时</span></td><td>1 处：比过去更早发生</td><td class="sen">the bell had already gone</td></tr><tr><td><span class="tag g">情态动词</span></td><td>4 个：should / have to / must / can</td><td class="sen">should follow / have to listen / must stay / can lend</td></tr></tbody></table>
+<p style="font-size:14px;color:#4a5a63">全篇是“讲规则”的说明性演讲，所以<b>一般现在时</b>打底；讲到自己的经历（迟到、房间乱、同学缺席）就切到<b>一般过去时</b>；只有“到教室时铃已经响过”这一句用<b>过去完成时</b>，点出“更早发生”。时态的切换就是叙事层次的切换。</p>
+<h3>从句与非谓语</h3>
+<table><thead><tr><th style="width:32%">结构</th><th style="width:12%">数量</th><th style="width:56%">文例</th></tr></thead><tbody><tr><td>if 条件状语从句</td><td>3</td><td class="sen">If someone is in trouble / If you forget your ruler</td></tr><tr><td>when 时间状语从句</td><td>3</td><td class="sen">When I got to the classroom</td></tr><tr><td>because 原因状语从句</td><td>2</td><td class="sen">because we care / because my room was untidy</td></tr><tr><td>that 宾语从句</td><td>1</td><td class="sen">says that rules are like traffic lights</td></tr><tr><td>why 宾语从句</td><td>1</td><td class="sen">I understand why we need rules</td></tr><tr><td>省略关系代词的定语从句</td><td>1</td><td class="sen">a promise (that) we make to each other</td></tr><tr><td>not because … but because …</td><td>1</td><td class="sen">not because we are afraid, but because we care</td></tr><tr><td>动名词作主语</td><td>1</td><td class="sen">getting up ten minutes earlier makes a big difference</td></tr><tr><td>不定式 to do</td><td>2</td><td class="sen">began to change and become / tries to jump</td></tr><tr><td>过去完成时</td><td>1</td><td class="sen">the bell had already gone</td></tr><tr><td>宾补结构</td><td>3</td><td class="sen">makes our day easy / keep us safe / leave the hall clean</td></tr></tbody></table>
+<h3>统计</h3><div class="sum-grid">
+<div class="sum-item"><div class="label">时态</div><div class="value">3 种（一般现在 / 一般过去 / 过去完成）</div></div>
+<div class="sum-item"><div class="label">情态动词</div><div class="value">4 个：should / have to / must / can</div></div>
+<div class="sum-item"><div class="label">从句</div><div class="value">4 类 10 处（if 3 / when 3 / because 2 / 宾语从句 2）</div></div>
+<div class="sum-item"><div class="label">非谓语</div><div class="value">2 类 4 处（不定式 2 / 动名词 2）</div></div>
+</div>
+<h3>备考要点</h3><ul>
+<li><b>主谓一致</b>：every / nobody / hardly anyone 作主语，谓语一律用单数（has a reason、nobody tries、hardly anyone swims）。</li>
+<li><b>if 从句「主将从现」</b>：从句用一般现在时表将来（If you forget your ruler, I can lend you mine）。</li>
+<li><b>not because … but because …</b>：先否定一个原因、再肯定真正的原因，比单用 because 更有层次，写作可套用。</li>
+<li><b>have to 与 must</b>：have to 偏客观规定（校规、制度），must 偏说话人主观要求；否定式意思差别很大（don't have to＝不必，mustn't＝禁止）。</li>
+<li><b>put on / wear / dress</b>：put on 是动作，wear 是状态，dress 后接人（dress the baby）。</li>
+<li><b>make / keep / leave + 宾语 + 形容词</b>：make our day easy、keep us safe、leave the dining hall clean —— 宾补是中考高频。</li>
+<li><b>either 与 too</b>：否定句末用 either，肯定句末用 too。</li>
+</ul></section>
+<footer>© 2026 两英豆豆教练 · 七年级下册 · 语法精读分析</footer>
+  <nav class="page-footer" aria-label="页面导航">
+  <a href="index.html" class="home">🏠 返回主页</a>
+  <a href="7b-unit2.html" class="follow">🎧 跟读练习</a>
+  <a href="7b-unit2-oral-test.html" class="oral">🎤 口语测评</a>
+  <a href="7b-unit2-spelling.html" class="spelling">✏️ 拼写练习</a>
+</nav>
+</div>
+</body></html>

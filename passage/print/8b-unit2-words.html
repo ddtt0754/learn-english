@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2ebd85">
+<title>八年级下册 Unit 2 课标单词表 · Stay Healthy</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{
+    font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+    background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);
+    min-height:100vh;
+    padding:24px 14px 60px;
+    color:#33434b;
+  }
+  .wrap{max-width:760px;margin:0 auto;}
+  header{
+    text-align:center;
+    background:linear-gradient(135deg,#35d29a,#2f9df0);
+    color:#fff;border-radius:18px;
+    padding:30px 22px 26px;
+    box-shadow:0 10px 30px rgba(47,157,240,.18);
+  }
+  header .badge{
+    display:inline-block;background:rgba(255,255,255,.22);
+    border-radius:999px;padding:4px 14px;font-size:13px;letter-spacing:1px;
+    margin-bottom:12px;
+  }
+  header h1{font-size:24px;margin-bottom:8px;}
+  header p{font-size:14px;opacity:.92;}
+  .toggle-row{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px;
+  }
+  .tip{
+    background:#fff;border-radius:14px;padding:14px 18px;
+    margin:18px 0 8px;font-size:14px;line-height:1.9;
+    box-shadow:0 4px 14px rgba(47,157,240,.08);
+  }
+  .tip b{color:#1fa873;}
+  .section-title{
+    font-size:18px;margin:26px 0 12px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .section-title::before{
+    content:"";width:5px;height:20px;border-radius:3px;
+    background:linear-gradient(180deg,#35d29a,#2f9df0);
+  }
+  .legend{
+    font-size:12.5px;color:#8aa09a;margin:-4px 0 10px 13px;line-height:1.7;
+  }
+  .legend .star{vertical-align:0;}
+  .card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(47,157,240,.08);}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;}
+  thead th{
+    background:#f0faf6;color:#1fa873;font-size:13.5px;
+    padding:11px 10px;text-align:left;white-space:nowrap;
+    border-bottom:2px solid #d9f2e8;
+  }
+  tbody td{
+    padding:11px 10px;border-bottom:1px solid #eef4f2;vertical-align:top;
+  }
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:nth-child(even){background:#fafdfb;}
+  .num{color:#8aa09a;font-size:12.5px;width:40px;}
+  .word{font-weight:700;font-size:16px;color:#2f6ba3;}
+  .ipa{color:#b05a2e;font-family:"Segoe UI",Georgia,serif;white-space:nowrap;}
+  .pos{color:#1fa873;font-weight:600;white-space:nowrap;}
+  .cn{color:#4a5a63;}
+  .star{color:#2f9df0;font-size:11px;margin-right:3px;vertical-align:2px;}
+  .dim{color:#b9c7c2;}
+  .note{
+    background:#fff8ef;border-left:4px solid #f5a623;
+    border-radius:0 10px 10px 0;padding:12px 16px;margin:16px 0 4px;
+    font-size:13.5px;line-height:1.9;color:#7a5b23;
+  }
+  footer{text-align:center;font-size:12px;color:#8aa09a;margin-top:30px;letter-spacing:1px;}
+  /* 窄屏自适应：允许音标/词性换行、词头断词，卡片横向滚动兜底 */
+  @media (max-width:600px){
+    table{font-size:12px;}
+    thead th{padding:8px 5px;font-size:11px;white-space:normal;}
+    tbody td{padding:8px 5px;}
+    .num{width:20px;font-size:10.5px;}
+    .word{font-size:13px;}
+    .word-table{table-layout:fixed;}
+    .word-table th:nth-child(1),.word-table td:nth-child(1){width:20px;}
+    .word-table th:nth-child(2),.word-table td:nth-child(2){width:30%;}
+    .word-table th:nth-child(3),.word-table td:nth-child(3){width:25%;}
+    .word-table th:nth-child(4),.word-table td:nth-child(4){width:13%;}
+    .ipa{font-size:11px;white-space:nowrap;}
+    .pos{font-size:11px;white-space:normal;}
+    .cn{font-size:12px;}
+    .card{overflow-x:auto;}
+  }
+  @media print{
+    body{background:#fff;padding:0;}
+    header{box-shadow:none;}
+    .card{box-shadow:none;border:1px solid #ddd;}
+    .toggle-row{display:none;}
+  }
+
+  /* 隐藏/显示列 切换按钮 */
+  .top-toggle{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    min-height:38px;
+    padding:0 16px;
+    border:1.5px solid rgba(255,255,255,.85);
+    background:rgba(255,255,255,.16);
+    color:#fff;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    transition:background .2s,transform .08s;
+    touch-action:manipulation;
+    user-select:none;
+    -webkit-user-select:none;
+  }
+  .top-toggle:active{transform:scale(.97);}
+  @media (hover:hover){
+    .top-toggle:hover{background:rgba(255,255,255,.30);}
+  }
+  /* 一键隐藏/恢复 单词列（主词表第 2 列） */
+  body.hide-word .word-table th:nth-child(2),
+  body.hide-word .word-table td:nth-child(2){display:none;}
+  /* 一键隐藏/恢复 释义列（主词表第 5 列） */
+  body.hide-cn .word-table th:nth-child(5),
+  body.hide-cn .word-table td:nth-child(5){display:none;}
+  /* 底部返回主页按钮（链接至 passage/index.html） */
+  .back-home{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    width:max-content;margin:18px auto 0;padding:12px 34px;
+    background:#fff;color:#1fa873;border:1.5px solid #2e9e6b;border-radius:14px;
+    font-size:14.5px;font-weight:700;text-decoration:none;
+    box-shadow:0 4px 12px rgba(46,158,107,.12);
+    transition:transform .15s;touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  }
+  .back-home:active{transform:scale(.97);}
+  /* 打印时隐藏返回主页按钮（纸面不留交互元素） */
+  @media print{.back-home{display:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">2026秋 · 人教新目标版（2024新版）· 新课标</span>
+    <h1>八年级下册 Unit 2 Stay Healthy</h1>
+    <p>保持健康 · 课标单词表（含音标 / 词性 / 释义）</p>
+    <div class="toggle-row">
+      <button class="top-toggle" id="btnToggleWord" type="button">隐藏单词列</button>
+      <button class="top-toggle" id="btnToggleCn" type="button">隐藏释义列</button>
+    </div>
+  </header>
+
+  <div class="tip">
+    本单元话题为 <b>身体健康与疾病防护（Stay Healthy）</b>，围绕描述常见病症（sore throat / stomachache / toothache / fever 等）、用 should / could / shouldn't 给出建议、用反身代词指代自身，以及探讨「我们该如何照顾自己」展开。教材词汇表共 <b>87 个词条</b>，其中按《义务教育英语课程标准（2022年版）》加粗标注的重点词汇 <b>52 个</b>。
+  </div>
+
+  <div class="section-title">📖 一、课标单词表（教材词汇表 87 词条）</div>
+  <div class="legend"><span class="star">★</span>标记为教材加粗的课标重点词汇（共 52 个）；音标为教材标注的英式（DJ）音标，短语教材未给音标，用「—」表示</div>
+  <div class="card">
+    <table class="word-table">
+      <thead>
+        <tr><th>#</th><th>单词</th><th>音标（英式）</th><th>词性</th><th>释义</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="word"><span class="star">★</span>ourselves</td><td class="ipa">/ˌaʊəˈselvz; ɑːˈselvz/</td><td class="pos">pron.</td><td class="cn">我们自己</td></tr>
+        <tr><td class="num">2</td><td class="word"><span class="star">★</span>sore</td><td class="ipa">/sɔː(r)/</td><td class="pos">adj.</td><td class="cn">疼痛的；酸痛的</td></tr>
+        <tr><td class="num">3</td><td class="word"><span class="star">★</span>throat</td><td class="ipa">/θrəʊt/</td><td class="pos">n.</td><td class="cn">喉咙</td></tr>
+        <tr><td class="num">4</td><td class="word"><span class="star">★</span>stomachache</td><td class="ipa">/ˈstʌməkeɪk/</td><td class="pos">n.</td><td class="cn">胃痛；肚子疼（= stomach ache）</td></tr>
+        <tr><td class="num">5</td><td class="word"><span class="star">★</span>headache</td><td class="ipa">/ˈhedeɪk/</td><td class="pos">n.</td><td class="cn">头痛</td></tr>
+        <tr><td class="num">6</td><td class="word"><span class="star">★</span>toothache</td><td class="ipa">/ˈtuːθeɪk/</td><td class="pos">n.</td><td class="cn">牙痛</td></tr>
+        <tr><td class="num">7</td><td class="word"><span class="star">★</span>backache</td><td class="ipa">/ˈbækeɪk/</td><td class="pos">n.</td><td class="cn">背痛；腰痛</td></tr>
+        <tr><td class="num">8</td><td class="word"><span class="star">★</span>suffer</td><td class="ipa">/ˈsʌfə(r)/</td><td class="pos">v.</td><td class="cn">受苦；遭受</td></tr>
+        <tr><td class="num">9</td><td class="word">suffer from</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">受苦；受折磨</td></tr>
+        <tr><td class="num">10</td><td class="word"><span class="star">★</span>press</td><td class="ipa">/pres/</td><td class="pos">v.</td><td class="cn">压；按</td></tr>
+        <tr><td class="num">11</td><td class="word">nosebleed</td><td class="ipa">/ˈnəʊzbliːd/</td><td class="pos">n.</td><td class="cn">鼻出血</td></tr>
+        <tr><td class="num">12</td><td class="word"><span class="star">★</span>dentist</td><td class="ipa">/ˈdentɪst/</td><td class="pos">n.</td><td class="cn">牙科医生</td></tr>
+        <tr><td class="num">13</td><td class="word"><span class="star">★</span>fever</td><td class="ipa">/ˈfiːvə(r)/</td><td class="pos">n.</td><td class="cn">发烧</td></tr>
+        <tr><td class="num">14</td><td class="word"><span class="star">★</span>stomach</td><td class="ipa">/ˈstʌmək/</td><td class="pos">n.</td><td class="cn">胃；腹部</td></tr>
+        <tr><td class="num">15</td><td class="word"><span class="star">★</span>avoid</td><td class="ipa">/əˈvɔɪd/</td><td class="pos">v.</td><td class="cn">避免；防止</td></tr>
+        <tr><td class="num">16</td><td class="word"><span class="star">★</span>gas</td><td class="ipa">/ɡæs/</td><td class="pos">n.</td><td class="cn">气体；燃气</td></tr>
+        <tr><td class="num">17</td><td class="word"><span class="star">★</span>ache</td><td class="ipa">/eɪk/</td><td class="pos">n. & v.</td><td class="cn">疼痛</td></tr>
+        <tr><td class="num">18</td><td class="word"><span class="star">★</span>X-ray</td><td class="ipa">/ˈeksreɪ/</td><td class="pos">n.</td><td class="cn">X 射线检查；X 射线</td></tr>
+        <tr><td class="num">19</td><td class="word"><span class="star">★</span>careless</td><td class="ipa">/ˈkeələs/</td><td class="pos">adj.</td><td class="cn">不小心的；粗心的</td></tr>
+        <tr><td class="num">20</td><td class="word"><span class="star">★</span>runny</td><td class="ipa">/ˈrʌni/</td><td class="pos">adj.</td><td class="cn">流鼻涕的；流眼泪的</td></tr>
+        <tr><td class="num">21</td><td class="word"><span class="star">★</span>cough</td><td class="ipa">/kɒf/</td><td class="pos">n. & v.</td><td class="cn">咳嗽</td></tr>
+        <tr><td class="num">22</td><td class="word">bruised</td><td class="ipa">/bruːzd/</td><td class="pos">adj.</td><td class="cn">受了瘀伤的</td></tr>
+        <tr><td class="num">23</td><td class="word">take a seat</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">坐下</td></tr>
+        <tr><td class="num">24</td><td class="word">take sb's temperature</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">给某人量体温</td></tr>
+        <tr><td class="num">25</td><td class="word"><span class="star">★</span>test</td><td class="ipa">/test/</td><td class="pos">n. & v.</td><td class="cn">检查；测验</td></tr>
+        <tr><td class="num">26</td><td class="word"><span class="star">★</span>flu</td><td class="ipa">/fluː/</td><td class="pos">n.</td><td class="cn">流行性感冒</td></tr>
+        <tr><td class="num">27</td><td class="word"><span class="star">★</span>medicine</td><td class="ipa">/ˈmedsn/</td><td class="pos">n.</td><td class="cn">药；医学</td></tr>
+        <tr><td class="num">28</td><td class="word">mask</td><td class="ipa">/mɑːsk/</td><td class="pos">n.</td><td class="cn">口罩</td></tr>
+        <tr><td class="num">29</td><td class="word">stop … from doing</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">防止……；阻止……</td></tr>
+        <tr><td class="num">30</td><td class="word"><span class="star">★</span>virus</td><td class="ipa">/ˈvaɪrəs/</td><td class="pos">n.</td><td class="cn">病毒</td></tr>
+        <tr><td class="num">31</td><td class="word"><span class="star">★</span>description</td><td class="ipa">/dɪˈskrɪpʃn/</td><td class="pos">n.</td><td class="cn">描写；形容</td></tr>
+        <tr><td class="num">32</td><td class="word"><span class="star">★</span>patient</td><td class="ipa">/ˈpeɪʃnt/</td><td class="pos">n. & adj.</td><td class="cn">病人；有耐心的</td></tr>
+        <tr><td class="num">33</td><td class="word">injury</td><td class="ipa">/ˈɪndʒəri/</td><td class="pos">n.</td><td class="cn">伤害；损伤</td></tr>
+        <tr><td class="num">34</td><td class="word"><span class="star">★</span>illness</td><td class="ipa">/ˈɪlnəs/</td><td class="pos">n.</td><td class="cn">疾病</td></tr>
+        <tr><td class="num">35</td><td class="word"><span class="star">★</span>knife</td><td class="ipa">/naɪf/</td><td class="pos">n.</td><td class="cn">刀（复数 knives /naɪvz/）</td></tr>
+        <tr><td class="num">36</td><td class="word"><span class="star">★</span>safety</td><td class="ipa">/ˈseɪfti/</td><td class="pos">n.</td><td class="cn">安全；安全处所</td></tr>
+        <tr><td class="num">37</td><td class="word"><span class="star">★</span>clear</td><td class="ipa">/klɪə(r)/</td><td class="pos">adj. & v.</td><td class="cn">清晰的；清楚的；清理</td></tr>
+        <tr><td class="num">38</td><td class="word"><span class="star">★</span>pain</td><td class="ipa">/peɪn/</td><td class="pos">n.</td><td class="cn">疼痛；痛苦</td></tr>
+        <tr><td class="num">39</td><td class="word">what's more</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">更为重要的是</td></tr>
+        <tr><td class="num">40</td><td class="word"><span class="star">★</span>brightness</td><td class="ipa">/ˈbraɪtnəs/</td><td class="pos">n.</td><td class="cn">亮度</td></tr>
+        <tr><td class="num">41</td><td class="word"><span class="star">★</span>environment</td><td class="ipa">/ɪnˈvaɪrənmənt/</td><td class="pos">n.</td><td class="cn">环境</td></tr>
+        <tr><td class="num">42</td><td class="word"><span class="star">★</span>cross</td><td class="ipa">/krɒs/</td><td class="pos">v.</td><td class="cn">穿越；横过；交叉</td></tr>
+        <tr><td class="num">43</td><td class="word">catch fire</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">着火</td></tr>
+        <tr><td class="num">44</td><td class="word"><span class="star">★</span>themselves</td><td class="ipa">/ðəmˈselvz/</td><td class="pos">pron.</td><td class="cn">他（或她、它）们自己</td></tr>
+        <tr><td class="num">45</td><td class="word">fry</td><td class="ipa">/fraɪ/</td><td class="pos">v.</td><td class="cn">油炸；油煎；油炒</td></tr>
+        <tr><td class="num">46</td><td class="word">turn on</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">接通（电流、煤气、水等）；打开</td></tr>
+        <tr><td class="num">47</td><td class="word">stove</td><td class="ipa">/stəʊv/</td><td class="pos">n.</td><td class="cn">厨房灶具；炉子</td></tr>
+        <tr><td class="num">48</td><td class="word"><span class="star">★</span>happily</td><td class="ipa">/ˈhæpɪli/</td><td class="pos">adv.</td><td class="cn">快乐地；高兴地</td></tr>
+        <tr><td class="num">49</td><td class="word">no way</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">不可能；没门</td></tr>
+        <tr><td class="num">50</td><td class="word"><span class="star">★</span>burn</td><td class="ipa">/bɜːn/</td><td class="pos">v. & n.</td><td class="cn">燃烧；着火；烧伤（过去式与过去分词 burnt /bɜːnt/）</td></tr>
+        <tr><td class="num">51</td><td class="word">on fire</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">着火；起火</td></tr>
+        <tr><td class="num">52</td><td class="word">flame</td><td class="ipa">/fleɪm/</td><td class="pos">n.</td><td class="cn">火焰</td></tr>
+        <tr><td class="num">53</td><td class="word">panic</td><td class="ipa">/ˈpænɪk/</td><td class="pos">n.</td><td class="cn">惊恐；恐慌</td></tr>
+        <tr><td class="num">54</td><td class="word">onto</td><td class="ipa">/ˈɒntu;ˈɒntə/</td><td class="pos">prep.</td><td class="cn">向；朝</td></tr>
+        <tr><td class="num">55</td><td class="word"><span class="star">★</span>throw</td><td class="ipa">/θrəʊ/</td><td class="pos">v. & n.</td><td class="cn">猛动（身体部位）；扔；抛；扔；投（球）（过去式 threw /θruː/，过去分词 thrown /θrəʊn/）</td></tr>
+        <tr><td class="num">56</td><td class="word">roll</td><td class="ipa">/rəʊl/</td><td class="pos">v.</td><td class="cn">（使）翻滚；滚动</td></tr>
+        <tr><td class="num">57</td><td class="word"><span class="star">★</span>quick</td><td class="ipa">/kwɪk/</td><td class="pos">adj. & adv.</td><td class="cn">快的；迅速的；迅速地；快速地</td></tr>
+        <tr><td class="num">58</td><td class="word">be about to</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">即将；正要（做某事）</td></tr>
+        <tr><td class="num">59</td><td class="word">stop short</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">突然停住</td></tr>
+        <tr><td class="num">60</td><td class="word"><span class="star">★</span>aid</td><td class="ipa">/eɪd/</td><td class="pos">n. & v.</td><td class="cn">帮助；援助</td></tr>
+        <tr><td class="num">61</td><td class="word">first aid</td><td class="ipa dim">—</td><td class="pos">n.</td><td class="cn">急救</td></tr>
+        <tr><td class="num">62</td><td class="word">extinguisher</td><td class="ipa">/ɪkˈstɪŋɡwɪʃə(r)/</td><td class="pos">n.</td><td class="cn">灭火器</td></tr>
+        <tr><td class="num">63</td><td class="word">eat out</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">上馆子吃饭；在外用餐</td></tr>
+        <tr><td class="num">64</td><td class="word"><span class="star">★</span>tonight</td><td class="ipa">/təˈnaɪt/</td><td class="pos">adv. & n.</td><td class="cn">在今晚；今夜；今晚</td></tr>
+        <tr><td class="num">65</td><td class="word"><span class="star">★</span>sadly</td><td class="ipa">/ˈsædli/</td><td class="pos">adv.</td><td class="cn">伤心地；令人遗憾</td></tr>
+        <tr><td class="num">66</td><td class="word"><span class="star">★</span>smoke</td><td class="ipa">/sməʊk/</td><td class="pos">n. & v.</td><td class="cn">烟；吸烟；冒烟</td></tr>
+        <tr><td class="num">67</td><td class="word"><span class="star">★</span>luckily</td><td class="ipa">/ˈlʌkɪli/</td><td class="pos">adv.</td><td class="cn">幸运地</td></tr>
+        <tr><td class="num">68</td><td class="word"><span class="star">★</span>badly</td><td class="ipa">/ˈbædli/</td><td class="pos">adv.</td><td class="cn">严重地（比较级 worse /wɜːs/，最高级 worst /wɜːst/）</td></tr>
+        <tr><td class="num">69</td><td class="word"><span class="star">★</span>harm</td><td class="ipa">/hɑːm/</td><td class="pos">n. & v.</td><td class="cn">伤害；损害</td></tr>
+        <tr><td class="num">70</td><td class="word"><span class="star">★</span>pill</td><td class="ipa">/pɪl/</td><td class="pos">n.</td><td class="cn">药丸；药片</td></tr>
+        <tr><td class="num">71</td><td class="word"><span class="star">★</span>harmful</td><td class="ipa">/ˈhɑːmfl/</td><td class="pos">adj.</td><td class="cn">有害的</td></tr>
+        <tr><td class="num">72</td><td class="word"><span class="star">★</span>hit</td><td class="ipa">/hɪt/</td><td class="pos">v. & n.</td><td class="cn">碰撞；击；打；击；击中（过去式与过去分词 hit）</td></tr>
+        <tr><td class="num">73</td><td class="word"><span class="star">★</span>shock</td><td class="ipa">/ʃɒk/</td><td class="pos">n. & v.</td><td class="cn">震惊；令人震惊的事；使震惊；使惊愕</td></tr>
+        <tr><td class="num">74</td><td class="word"><span class="star">★</span>bleed</td><td class="ipa">/bliːd/</td><td class="pos">v.</td><td class="cn">流血；出血（过去式与过去分词 bled /bled/）</td></tr>
+        <tr><td class="num">75</td><td class="word"><span class="star">★</span>check</td><td class="ipa">/tʃek/</td><td class="pos">v. & n.</td><td class="cn">检查；查明；检查；调查</td></tr>
+        <tr><td class="num">76</td><td class="word">tight</td><td class="ipa">/taɪt/</td><td class="pos">adj.</td><td class="cn">憋气的；紧的；牢固的</td></tr>
+        <tr><td class="num">77</td><td class="word">peanut</td><td class="ipa">/ˈpiːnʌt/</td><td class="pos">n.</td><td class="cn">花生</td></tr>
+        <tr><td class="num">78</td><td class="word"><span class="star">★</span>nervously</td><td class="ipa">/ˈnɜːvəsli/</td><td class="pos">adv.</td><td class="cn">紧张不安地</td></tr>
+        <tr><td class="num">79</td><td class="word">allergic</td><td class="ipa">/əˈlɜːdʒɪk/</td><td class="pos">adj.</td><td class="cn">过敏的</td></tr>
+        <tr><td class="num">80</td><td class="word">from now on</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">从现在起</td></tr>
+        <tr><td class="num">81</td><td class="word">Ben</td><td class="ipa">/ben/</td><td class="pos">n.</td><td class="cn">本</td></tr>
+        <tr><td class="num">82</td><td class="word">Nancy</td><td class="ipa">/ˈnænsi/</td><td class="pos">n.</td><td class="cn">南希</td></tr>
+        <tr><td class="num">83</td><td class="word">Jeff</td><td class="ipa">/dʒef/</td><td class="pos">n.</td><td class="cn">杰夫</td></tr>
+        <tr><td class="num">84</td><td class="word">James</td><td class="ipa">/dʒeɪmz/</td><td class="pos">n.</td><td class="cn">詹姆斯</td></tr>
+        <tr><td class="num">85</td><td class="word">Allen</td><td class="ipa">/ˈælən/</td><td class="pos">n.</td><td class="cn">艾伦</td></tr>
+        <tr><td class="num">86</td><td class="word">Kelly</td><td class="ipa">/ˈkeli/</td><td class="pos">n.</td><td class="cn">凯莉</td></tr>
+        <tr><td class="num">87</td><td class="word">Cooper</td><td class="ipa">/ˈkuːpə(r)/</td><td class="pos">n.</td><td class="cn">库珀</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-title">🔁 二、小学已学基础词（教材 Vocabulary from Primary School · Unit 2）</div>
+  <div class="legend">教材本单元仅回溯 <b>3</b> 个小学已学词，其余均为本单元新学词</div>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>#</th><th>单词</th><th>音标（英式）</th><th>词性</th><th>释义</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="word">hurt</td><td class="ipa">/hɜːt/</td><td class="pos">v. &amp; adj.</td><td class="cn">（使）疼痛；受伤的（过去式与过去分词 hurt）</td></tr>
+        <tr><td class="num">2</td><td class="word">shirt</td><td class="ipa">/ʃɜːt/</td><td class="pos">n.</td><td class="cn">衬衫</td></tr>
+        <tr><td class="num">3</td><td class="word">driver</td><td class="ipa">/ˈdraɪvə(r)/</td><td class="pos">n.</td><td class="cn">司机</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-title">🗣️ 三、重点句型（教材 Grammar Focus 原句）</div>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>#</th><th>句型</th><th>释义</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="word">What's wrong? — I ate too much last night. Now my stomach aches.</td><td class="cn">怎么了？——我昨晚吃太多了，现在胃疼。</td></tr>
+        <tr><td class="num">2</td><td class="word">You shouldn't eat so much next time.</td><td class="cn">下次你不该吃这么多。</td></tr>
+        <tr><td class="num">3</td><td class="word">What's the matter? — I have a really bad toothache.</td><td class="cn">怎么了？——我牙疼得厉害。</td></tr>
+        <tr><td class="num">4</td><td class="word">You should see the dentist and get an X-ray.</td><td class="cn">你应该去看牙医，拍个 X 光片。</td></tr>
+        <tr><td class="num">5</td><td class="word">You could eat some soft food for a few days.</td><td class="cn">你可以吃几天软一点的食物。</td></tr>
+        <tr><td class="num">6</td><td class="word">How did you hurt yourself?</td><td class="cn">你是怎么伤到自己的？</td></tr>
+        <tr><td class="num">7</td><td class="word">I hurt myself when I fell off my bike.</td><td class="cn">我从自行车上摔下来时伤到了自己。</td></tr>
+        <tr><td class="num">8</td><td class="word">Be more careful next time.</td><td class="cn">下次小心一点。</td></tr>
+        <tr><td class="num">9</td><td class="word">If we are not careful, we can easily hurt ourselves.</td><td class="cn">如果不小心，我们很容易伤到自己。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    💡 说明：本表依据 2026 秋人教版（2024 新版，人教新目标版）义务教育教科书《英语》八年级下册 Unit 2《Stay Healthy》书末「Vocabulary in Each Unit / Vocabulary from Primary School」整理，词条顺序与教材完全一致，音标采用教材标注的英式（DJ）音标。<span class="star" style="vertical-align:0;">★</span>为教材按《义务教育英语课程标准（2022年版）》加粗显示的重点词汇（共 52 个）。专有名词（Ben / Nancy / Jeff / James / Allen / Kelly / Cooper）教材未标注词性，本表按 n. 标注；短语教材未给音标，用「—」表示；burn / throw / bleed / hit 等不规则动词的变化形式已并入释义。
+  </div>
+
+  <footer>© 2026 两英豆豆教练 · 人教版八年级下册 Unit 2 课标单词表</footer>
+<a class="back-home" href="../index.html">🏠 返回主页</a>
+</div>
+<script>
+(function(){
+  "use strict";
+  function makeToggle(btnId, cls, showText, hideText, tipOnHide){
+    var btn = document.getElementById(btnId);
+    if(!btn) return;
+    function sync(){
+      var on = document.body.classList.contains(cls);
+      btn.textContent = on ? showText : hideText;
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.title = on ? tipOnHide : '';
+    }
+    btn.addEventListener('click', function(){
+      document.body.classList.toggle(cls);
+      sync();
+    });
+    sync();
+  }
+  makeToggle('btnToggleWord', 'hide-word', '显示单词列', '隐藏单词列', '当前已隐藏单词列，点击恢复');
+  makeToggle('btnToggleCn', 'hide-cn', '显示释义列', '隐藏释义列', '当前已隐藏释义列，点击恢复');
+})();
+</script>
+</body>
+</html>

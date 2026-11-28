@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2ebd85">
+<title>七年级下册 Unit 7 课标单词表 · A Day to Remember</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{
+    font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+    background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);
+    min-height:100vh;
+    padding:24px 14px 60px;
+    color:#33434b;
+  }
+  .wrap{max-width:760px;margin:0 auto;}
+  header{
+    text-align:center;
+    background:linear-gradient(135deg,#35d29a,#2f9df0);
+    color:#fff;border-radius:18px;
+    padding:30px 22px 26px;
+    box-shadow:0 10px 30px rgba(47,157,240,.18);
+  }
+  header .badge{
+    display:inline-block;background:rgba(255,255,255,.22);
+    border-radius:999px;padding:4px 14px;font-size:13px;letter-spacing:1px;
+    margin-bottom:12px;
+  }
+  header h1{font-size:24px;margin-bottom:8px;}
+  header p{font-size:14px;opacity:.92;}
+  .toggle-row{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px;
+  }
+  .tip{
+    background:#fff;border-radius:14px;padding:14px 18px;
+    margin:18px 0 8px;font-size:14px;line-height:1.9;
+    box-shadow:0 4px 14px rgba(47,157,240,.08);
+  }
+  .tip b{color:#1fa873;}
+  .section-title{
+    font-size:18px;margin:26px 0 12px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .section-title::before{
+    content:"";width:5px;height:20px;border-radius:3px;
+    background:linear-gradient(180deg,#35d29a,#2f9df0);
+  }
+  .legend{
+    font-size:12.5px;color:#8aa09a;margin:-4px 0 10px 13px;line-height:1.7;
+  }
+  .legend .star{vertical-align:0;}
+  .card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(47,157,240,.08);}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;}
+  thead th{
+    background:#f0faf6;color:#1fa873;font-size:13.5px;
+    padding:11px 10px;text-align:left;white-space:nowrap;
+    border-bottom:2px solid #d9f2e8;
+  }
+  tbody td{
+    padding:11px 10px;border-bottom:1px solid #eef4f2;vertical-align:top;
+  }
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:nth-child(even){background:#fafdfb;}
+  .num{color:#8aa09a;font-size:12.5px;width:40px;}
+  .word{font-weight:700;font-size:16px;color:#2f6ba3;}
+  .ipa{color:#b05a2e;font-family:"Segoe UI",Georgia,serif;white-space:nowrap;}
+  .pos{color:#1fa873;font-weight:600;}
+  .cn{color:#4a5a63;}
+  .star{color:#2f9df0;font-size:11px;margin-right:3px;vertical-align:2px;}
+  .dim{color:#b9c7c2;}
+  .note{
+    background:#fff8ef;border-left:4px solid #f5a623;
+    border-radius:0 10px 10px 0;padding:12px 16px;margin:16px 0 4px;
+    font-size:13.5px;line-height:1.9;color:#7a5b23;
+  }
+  footer{text-align:center;font-size:12px;color:#8aa09a;margin-top:30px;letter-spacing:1px;}
+  @media print{
+    body{background:#fff;padding:0;}
+    header{box-shadow:none;}
+    .card{box-shadow:none;border:1px solid #ddd;}
+    .toggle-row{display:none;}
+  }
+
+  /* 隐藏/显示列 切换按钮 */
+  .top-toggle{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    min-height:38px;
+    padding:0 16px;
+    border:1.5px solid rgba(255,255,255,.85);
+    background:rgba(255,255,255,.16);
+    color:#fff;
+    border-radius:20px;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    transition:background .2s,transform .08s;
+    touch-action:manipulation;
+    user-select:none;
+    -webkit-user-select:none;
+  }
+  .top-toggle:active{transform:scale(.97);}
+  @media (hover:hover){
+    .top-toggle:hover{background:rgba(255,255,255,.30);}
+  }
+  /* 一键隐藏/恢复 单词列（主词表第 2 列） */
+  body.hide-word .word-table th:nth-child(2),
+  body.hide-word .word-table td:nth-child(2){display:none;}
+  /* 一键隐藏/恢复 释义列（主词表第 5 列） */
+  body.hide-cn .word-table th:nth-child(5),
+  body.hide-cn .word-table td:nth-child(5){display:none;}
+  /* 底部返回主页按钮（链接至 passage/index.html） */
+  .back-home{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    width:max-content;margin:18px auto 0;padding:12px 34px;
+    background:#fff;color:#1fa873;border:1.5px solid #2e9e6b;border-radius:14px;
+    font-size:14.5px;font-weight:700;text-decoration:none;
+    box-shadow:0 4px 12px rgba(46,158,107,.12);
+    transition:transform .15s;touch-action:manipulation;user-select:none;-webkit-user-select:none;
+  }
+  .back-home:active{transform:scale(.97);}
+  /* 打印时隐藏返回主页按钮（纸面不留交互元素） */
+  @media print{.back-home{display:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">2026秋 · 人教新目标版（2024新版）· 新课标</span>
+    <h1>七年级下册 Unit 7 A Day to Remember</h1>
+    <p>难忘的一天 · 课标单词表（含音标 / 词性 / 释义）</p>
+    <div class="toggle-row">
+      <button class="top-toggle" id="btnToggleWord" type="button">隐藏单词列</button>
+      <button class="top-toggle" id="btnToggleCn" type="button">隐藏释义列</button>
+    </div>
+  </header>
+
+  <div class="tip">
+    本单元话题为 <b>难忘的一天（A Day to Remember）</b>，围绕「难忘的一天」展开：用一般过去时谈论过去发生的事，谈论学校旅行与从中获得的收获，学习写日记。教材词汇表共 <b>52 个词条</b>，其中按《义务教育英语课程标准（2022年版）》加粗标注的重点词汇 <b>35 个</b>。
+  </div>
+
+  <div class="section-title">📖 一、课标单词表（教材词汇表 52 词条）</div>
+  <div class="legend"><span class="star">★</span>标记为教材加粗的课标重点词汇（共 35 个）</div>
+  <div class="card">
+    <table class="word-table">
+      <thead>
+        <tr><th>#</th><th>单词</th><th>音标（英式）</th><th>词性</th><th>释义</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="word">meet up</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">碰头；相聚</td></tr>
+        <tr><td class="num">2</td><td class="word"><span class="star">★</span>museum</td><td class="ipa">/mjuˈziːəm/</td><td class="pos">n.</td><td class="cn">博物馆</td></tr>
+        <tr><td class="num">3</td><td class="word">exhibition</td><td class="ipa">/ˌeksɪˈbɪʃn/</td><td class="pos">n.</td><td class="cn">展览</td></tr>
+        <tr><td class="num">4</td><td class="word">direction</td><td class="ipa">/dɪˈrekʃn; daɪˈrekʃn/</td><td class="pos">n.</td><td class="cn">方向</td></tr>
+        <tr><td class="num">5</td><td class="word"><span class="star">★</span>trip</td><td class="ipa">/trɪp/</td><td class="pos">n.</td><td class="cn">旅行</td></tr>
+        <tr><td class="num">6</td><td class="word">wastewater</td><td class="ipa">/ˈweɪstwɔːtə(r)/</td><td class="pos">n.</td><td class="cn">废水</td></tr>
+        <tr><td class="num">7</td><td class="word"><span class="star">★</span>plant</td><td class="ipa">/plɑːnt/</td><td class="pos">n.</td><td class="cn">工厂</td></tr>
+        <tr><td class="num">8</td><td class="word"><span class="star">★</span>into</td><td class="ipa">/ˈɪntuː; ˈɪntə/</td><td class="pos">prep.</td><td class="cn">到……里面；进入</td></tr>
+        <tr><td class="num">9</td><td class="word"><span class="star">★</span>screen</td><td class="ipa">/skriːn/</td><td class="pos">n.</td><td class="cn">滤网；隔板；屏障</td></tr>
+        <tr><td class="num">10</td><td class="word">remove</td><td class="ipa">/rɪˈmuːv/</td><td class="pos">v.</td><td class="cn">移开；拿走</td></tr>
+        <tr><td class="num">11</td><td class="word"><span class="star">★</span>piece</td><td class="ipa">/piːs/</td><td class="pos">n.</td><td class="cn">片；块</td></tr>
+        <tr><td class="num">12</td><td class="word"><span class="star">★</span>waste</td><td class="ipa">/weɪst/</td><td class="pos">n. &amp; v.</td><td class="cn">废弃物；浪费</td></tr>
+        <tr><td class="num">13</td><td class="word"><span class="star">★</span>machine</td><td class="ipa">/məˈʃiːn/</td><td class="pos">n.</td><td class="cn">机器</td></tr>
+        <tr><td class="num">14</td><td class="word">germ</td><td class="ipa">/dʒɜːm/</td><td class="pos">n.</td><td class="cn">微生物；细菌</td></tr>
+        <tr><td class="num">15</td><td class="word"><span class="star">★</span>step</td><td class="ipa">/step/</td><td class="pos">n.</td><td class="cn">步骤；脚步</td></tr>
+        <tr><td class="num">16</td><td class="word">used to</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">过去常常（做）</td></tr>
+        <tr><td class="num">17</td><td class="word"><span class="star">★</span>realize</td><td class="ipa">/ˈrɪəlaɪz/</td><td class="pos">v.</td><td class="cn">认识到；实现（= realise）</td></tr>
+        <tr><td class="num">18</td><td class="word"><span class="star">★</span>inside</td><td class="ipa">/ˌɪnˈsaɪd/</td><td class="pos">prep. &amp; adv.</td><td class="cn">在……里面；在里面</td></tr>
+        <tr><td class="num">19</td><td class="word">go on a trip</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">去旅行</td></tr>
+        <tr><td class="num">20</td><td class="word">process</td><td class="ipa">/ˈprəʊses/</td><td class="pos">n.</td><td class="cn">过程</td></tr>
+        <tr><td class="num">21</td><td class="word"><span class="star">★</span>theatre</td><td class="ipa">/ˈθɪətə(r)/</td><td class="pos">n.</td><td class="cn">戏院；剧场；电影院</td></tr>
+        <tr><td class="num">22</td><td class="word"><span class="star">★</span>factory</td><td class="ipa">/ˈfæktri; ˈfæktəri/</td><td class="pos">n.</td><td class="cn">工厂</td></tr>
+        <tr><td class="num">23</td><td class="word"><span class="star">★</span>terrible</td><td class="ipa">/ˈterəbl/</td><td class="pos">adj.</td><td class="cn">糟糕的</td></tr>
+        <tr><td class="num">24</td><td class="word"><span class="star">★</span>actor</td><td class="ipa">/ˈæktə(r)/</td><td class="pos">n.</td><td class="cn">演员</td></tr>
+        <tr><td class="num">25</td><td class="word"><span class="star">★</span>gun</td><td class="ipa">/ɡʌn/</td><td class="pos">n.</td><td class="cn">枪</td></tr>
+        <tr><td class="num">26</td><td class="word">try on</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">试穿</td></tr>
+        <tr><td class="num">27</td><td class="word"><span class="star">★</span>along</td><td class="ipa">/əˈlɒŋ/</td><td class="pos">prep.</td><td class="cn">沿着；顺着</td></tr>
+        <tr><td class="num">28</td><td class="word"><span class="star">★</span>road</td><td class="ipa">/rəʊd/</td><td class="pos">n.</td><td class="cn">道路</td></tr>
+        <tr><td class="num">29</td><td class="word"><span class="star">★</span>create</td><td class="ipa">/kriˈeɪt/</td><td class="pos">v.</td><td class="cn">创造</td></tr>
+        <tr><td class="num">30</td><td class="word"><span class="star">★</span>record</td><td class="ipa">/rɪˈkɔːd/</td><td class="pos">v. &amp; n.</td><td class="cn">记录；记录</td></tr>
+        <tr><td class="num">31</td><td class="word"><span class="star">★</span>thought</td><td class="ipa">/θɔːt/</td><td class="pos">n.</td><td class="cn">想法</td></tr>
+        <tr><td class="num">32</td><td class="word"><span class="star">★</span>skill</td><td class="ipa">/skɪl/</td><td class="pos">n.</td><td class="cn">技能</td></tr>
+        <tr><td class="num">33</td><td class="word">write down</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">写下；记下</td></tr>
+        <tr><td class="num">34</td><td class="word"><span class="star">★</span>explore</td><td class="ipa">/ɪkˈsplɔː(r)/</td><td class="pos">v.</td><td class="cn">探索</td></tr>
+        <tr><td class="num">35</td><td class="word"><span class="star">★</span>tent</td><td class="ipa">/tent/</td><td class="pos">n.</td><td class="cn">帐篷</td></tr>
+        <tr><td class="num">36</td><td class="word"><span class="star">★</span>cucumber</td><td class="ipa">/ˈkjuːkʌmbə(r)/</td><td class="pos">n.</td><td class="cn">黄瓜</td></tr>
+        <tr><td class="num">37</td><td class="word">from … to …</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">从……到……</td></tr>
+        <tr><td class="num">38</td><td class="word"><span class="star">★</span>straight</td><td class="ipa">/streɪt/</td><td class="pos">adv. &amp; adj.</td><td class="cn">直接；立即；笔直地；直的</td></tr>
+        <tr><td class="num">39</td><td class="word"><span class="star">★</span>fill</td><td class="ipa">/fɪl/</td><td class="pos">v.</td><td class="cn">装满；盛满</td></tr>
+        <tr><td class="num">40</td><td class="word"><span class="star">★</span>basket</td><td class="ipa">/ˈbɑːskɪt/</td><td class="pos">n.</td><td class="cn">篮子；筐</td></tr>
+        <tr><td class="num">41</td><td class="word"><span class="star">★</span>teach</td><td class="ipa">/tiːtʃ/</td><td class="pos">v.</td><td class="cn">教（过去式 taught）</td></tr>
+        <tr><td class="num">42</td><td class="word">branch</td><td class="ipa">/brɑːntʃ/</td><td class="pos">n.</td><td class="cn">分支；树枝</td></tr>
+        <tr><td class="num">43</td><td class="word"><span class="star">★</span>leaf</td><td class="ipa">/liːf/</td><td class="pos">n.</td><td class="cn">叶；叶子（复数 leaves）</td></tr>
+        <tr><td class="num">44</td><td class="word"><span class="star">★</span>finally</td><td class="ipa">/ˈfaɪnəli/</td><td class="pos">adv.</td><td class="cn">终于</td></tr>
+        <tr><td class="num">45</td><td class="word">think of</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">考虑；想起</td></tr>
+        <tr><td class="num">46</td><td class="word">grain</td><td class="ipa">/ɡreɪn/</td><td class="pos">n.</td><td class="cn">谷物；谷粒</td></tr>
+        <tr><td class="num">47</td><td class="word"><span class="star">★</span>fresh</td><td class="ipa">/freʃ/</td><td class="pos">adj.</td><td class="cn">新鲜的</td></tr>
+        <tr><td class="num">48</td><td class="word"><span class="star">★</span>certainly</td><td class="ipa">/ˈsɜːtnli/</td><td class="pos">adv.</td><td class="cn">肯定；当然</td></tr>
+        <tr><td class="num">49</td><td class="word"><span class="star">★</span>diary</td><td class="ipa">/ˈdaɪəri/</td><td class="pos">n.</td><td class="cn">日记；日记本</td></tr>
+        <tr><td class="num">50</td><td class="word">entry</td><td class="ipa">/ˈentri/</td><td class="pos">n.</td><td class="cn">（日记的）一则；入口</td></tr>
+        <tr><td class="num">51</td><td class="word"><span class="star">★</span>agree</td><td class="ipa">/əˈɡriː/</td><td class="pos">v.</td><td class="cn">赞成；同意</td></tr>
+        <tr><td class="num">52</td><td class="word">agree with</td><td class="ipa dim">—</td><td class="pos">phr.</td><td class="cn">赞成；同意</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-title">🔁 二、小学已学基础词（教材 Vocabulary from Primary School · Unit 7）</div>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>类别</th><th>单词（音标 / 词性 / 释义）</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="pos" style="white-space:normal;">名词</td><td class="cn">bus /bʌs/ n. 公交车；astronaut /ˈæstrənɔːt/ n. 宇航员；robot /ˈrəʊbɒt/ n. 机器人；zoo /zuː/ n. 动物园；yesterday /ˈjestədeɪ; ˈjestədi/ n. 昨天；space /speɪs/ n. 太空；空间；farmer /ˈfɑːmə(r)/ n. 农场主；农民</td></tr>
+        <tr><td class="pos" style="white-space:normal;">动词</td><td class="cn">stop /stɒp/ v. 停下</td></tr>
+        <tr><td class="pos" style="white-space:normal;">形容词</td><td class="cn">wrong /rɒŋ/ adj. 错误的</td></tr>
+        <tr><td class="pos" style="white-space:normal;">其他（副词 · 介词 · 连词等）</td><td class="cn">again /əˈɡen; əˈɡeɪn/ adv. 再一次；又一次</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-title">🗣️ 三、重点句型（教材 Section A / Section B 原句）</div>
+  <div class="card">
+    <table>
+      <thead>
+        <tr><th>#</th><th>句型</th><th>释义</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="word">What was your special day like?</td><td class="cn">你特别的一天过得怎么样？</td></tr>
+        <tr><td class="num">2</td><td class="word">How was Peter's weekend?</td><td class="cn">彼得的周末过得怎么样？</td></tr>
+        <tr><td class="num">3</td><td class="word">How was Teng Fei's weekend?</td><td class="cn">腾飞的周末过得怎么样？</td></tr>
+        <tr><td class="num">4</td><td class="word">What did Peter like about the museum?</td><td class="cn">彼得喜欢博物馆的哪些地方？</td></tr>
+        <tr><td class="num">5</td><td class="word">What did he do?</td><td class="cn">他做了什么？</td></tr>
+        <tr><td class="num">6</td><td class="word">How did Teng Fei feel after he talked to the tourists?</td><td class="cn">腾飞和游客交谈后感觉怎么样？</td></tr>
+        <tr><td class="num">7</td><td class="word">How was your school trip to the wastewater plant?</td><td class="cn">你们去污水处理厂的学校旅行怎么样？</td></tr>
+        <tr><td class="num">8</td><td class="word">It was really interesting!</td><td class="cn">真的很有趣！</td></tr>
+        <tr><td class="num">9</td><td class="word">What did you see?</td><td class="cn">你看到了什么？</td></tr>
+        <tr><td class="num">10</td><td class="word">Then, special screens remove large pieces of waste from the water.</td><td class="cn">然后，特殊的筛网把大块垃圾从水中去除。</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    💡 说明：本表依据 2026 秋人教版（2024 新版，人教新目标版）义务教育教科书《英语》七年级下册 Unit 7《A Day to Remember》书末「Vocabulary in Each Unit / Vocabulary from Primary School」整理，音标采用教材标注的英式（DJ）音标。<span class="star" style="vertical-align:0;">★</span>为教材按《义务教育英语课程标准（2022年版）》加粗显示的重点词汇；专有名词（人名、地名、节日名等）教材未标注词性，本表按 n. 标注；短语无独立音标，用「—」表示。
+  </div>
+
+  <footer>© 2026 豆豆助理 · 人教版七年级下册 Unit 7 课标单词表</footer>
+<a class="back-home" href="../index.html">🏠 返回主页</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  function makeToggle(btnId, cls, showText, hideText, tipOnHide){
+    var btn = document.getElementById(btnId);
+    if(!btn) return;
+    function sync(){
+      var on = document.body.classList.contains(cls);
+      btn.textContent = on ? showText : hideText;
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.title = on ? tipOnHide : '';
+    }
+    btn.addEventListener('click', function(){
+      document.body.classList.toggle(cls);
+      sync();
+    });
+    sync();
+  }
+  makeToggle('btnToggleWord', 'hide-word', '显示单词列', '隐藏单词列', '当前已隐藏单词列，点击恢复');
+  makeToggle('btnToggleCn', 'hide-cn', '显示释义列', '隐藏释义列', '当前已隐藏释义列，点击恢复');
+})();
+</script>
+</body>
+</html>

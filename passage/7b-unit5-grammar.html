@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2ebd85">
+<title>Now and Then · 语法精读</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--green:#2ebd85;--blue:#2f9df0;--text:#33434b;--card:#ffffff;--shadow:0 8px 22px rgba(47,157,240,.10);--radius:16px}
+body{font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);color:var(--text);line-height:1.9;min-height:100vh;display:flex;justify-content:center;padding:28px 16px 60px}
+.container{width:100%;max-width:800px}
+.title-card{position:relative;width:100%;background:linear-gradient(135deg,#35d29a 0%,#2f9df0 100%);border-radius:22px;padding:32px 20px 28px;text-align:center;color:#fff;overflow:hidden;box-shadow:0 14px 30px rgba(47,157,240,.25)}
+.title-card::before,.title-card::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
+.title-card::before{width:120px;height:120px;top:-40px;right:-30px}
+.title-card::after{width:70px;height:70px;bottom:-24px;left:-16px}
+.title-card h1{position:relative;font-size:22px;letter-spacing:2px;font-weight:700}
+.title-card .sub{position:relative;margin-top:10px;font-size:13px;letter-spacing:3px;opacity:.94}
+.title-card .meta{position:relative;margin-top:14px;font-size:12px;opacity:.88}
+.sec{background:#fff;border-radius:var(--radius);padding:24px 24px 20px;margin-top:18px;box-shadow:var(--shadow)}
+.sec h2{font-size:17px;color:#2f6ba3;display:flex;align-items:center;gap:8px;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid #e8f2ec}
+.sec h2 .no{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;font-size:14px;flex-shrink:0}
+.sec h3{font-size:15px;color:#1fa873;margin:18px 0 8px}
+.sec p{font-size:14.5px;color:#4a5a63;margin:8px 0}
+.sec ul{margin:8px 0 8px 4px;padding-left:4px;list-style:none}
+.sec ul li{font-size:14px;color:#4a5a63;padding:6px 0 6px 26px;position:relative}
+.sec ul li::before{content:"";position:absolute;left:6px;top:13px;width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#35d29a,#2f9df0)}
+.sec ul li b{color:#2f6ba3}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0}
+thead th{background:#f0faf6;color:#1fa873;padding:10px 12px;text-align:left;border-bottom:2px solid #d9f2e8;font-weight:600}
+tbody td{padding:9px 12px;border-bottom:1px solid #eef4f2;color:#4a5a63;vertical-align:top}
+tbody td.sen{font-size:13.5px;line-height:1.7;color:#33434b}
+tbody td.gram{font-size:13px;color:#5a6c76;min-width:160px}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:nth-child(even){background:#fafdfc}
+.tag{display:inline-block;background:#eef4fb;border:1px solid #d3e5f6;border-radius:6px;padding:1px 8px;font-size:12px;color:#2f6ba3;font-weight:600;margin:1px 2px}
+.tag.g{background:#eefaf4;border-color:#cdeee0;color:#1fa873}
+.tag.r{background:#fff8ef;border-color:#fbd9a8;color:#c07a1a}
+.sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+@media(max-width:560px){.sum-grid{grid-template-columns:1fr}}
+.sum-item{background:linear-gradient(180deg,#f7fcf9,#eef6f2);border:1.5px solid #d9efe4;border-radius:12px;padding:14px 16px}
+.sum-item .label{font-size:12px;color:#6b7c86;margin-bottom:4px}
+.sum-item .value{font-size:15px;font-weight:700;color:#2f6ba3}
+footer{text-align:center;font-size:12px;color:#a8bcb4;margin-top:28px}
+@media print{body{background:#fff}.sec{box-shadow:none;border:1px solid #ddd}}
+@media(max-width:560px){
+  body{padding:20px 12px 48px}
+  .title-card{padding:26px 16px 24px}
+  .title-card h1{font-size:20px}
+  .title-card .sub{font-size:12px;letter-spacing:2px}
+  .sec{padding:20px 14px 16px}
+  .sec h2{font-size:16px}
+  thead th{padding:9px}
+  tbody td{padding:8px 9px}
+  tbody td.sen{font-size:13px}
+  tbody td.gram{font-size:12.5px;min-width:0}
+}
+
+  /* 底部导航：返回主页 / 跟读练习 / 演讲稿 / 单词表 */
+  .page-footer{
+    max-width:760px;
+    margin:18px auto calc(28px + env(safe-area-inset-bottom));
+    padding:14px 12px 18px;
+    display:flex;flex-wrap:wrap;gap:10px;justify-content:center;
+  }
+  .page-footer a{
+    flex:1 1 130px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    min-height:42px;padding:10px 14px;border-radius:14px;font-size:14px;font-weight:700;
+    text-decoration:none;color:#fff;background:linear-gradient(135deg,#2e9e6b,#3bb98a);
+    box-shadow:0 4px 12px rgba(46,158,107,.18);transition:transform .15s,box-shadow .15s;
+    -webkit-tap-highlight-color:transparent;white-space:nowrap;
+  }
+  .page-footer a:active{transform:scale(.97);}
+  .page-footer a.home,
+  .page-footer a.follow,
+  .page-footer a.oral,
+  .page-footer a.speech,
+  .page-footer a.words,
+  .page-footer a.spelling{
+    background:#fff;color:#2e9e6b;border:1.5px solid #2e9e6b;
+    box-shadow:0 2px 6px rgba(46,158,107,.10);
+  }
+  @media print{.page-footer{display:none}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<header class="title-card"><h1>🌍 Now and Then</h1><p class="sub">七年级下册 · 语法精读与搭配分类</p><p class="meta">2024新版 · 人教 PEP · 64 个课标单词 · 44 句逐句精读</p></header>
+<section class="sec"><h2><span class="no">一</span>语法要点逐段解读</h2>
+<p style="font-size:13.5px;color:#6b7c86">按跟读页的卡片顺序逐句排列，共 44 句；右侧为该句最值得注意的语法点。</p>
+<h3>开场 · 点题</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Good morning, my dear teachers and friends!</td><td class="gram">问候语 + 呼语：称呼语前后用逗号；teachers / friends 并列复数</td></tr><tr><td class="sen">Right now, at this very moment, millions of people are doing different things.</td><td class="gram"><b>现在进行时</b> are doing：此刻正在发生 · at this very moment 用 very 加强“就在这一刻”</td></tr><tr><td class="sen">Let me take you on a short trip around the world.</td><td class="gram"><b>let sb do sth</b> · <b>take sb on a trip</b> 带某人去旅行 · around the world</td></tr></tbody></table>
+<h3>一通越洋电话</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">The phone rings.</td><td class="gram">一般现在时 rings：现场解说式用法，用现在时制造“正在直播”的即时感</td></tr><tr><td class="sen">“Hello, could I speak to Beth, please?”</td><td class="gram"><b>could I …?</b> 比 can I 更客气的请求 · <b>speak to sb</b> 电话用语（请某某接电话）</td></tr><tr><td class="sen">“Hold on, please.”</td><td class="gram"><b>Hold on</b> 电话固定说法：稍等、别挂</td></tr><tr><td class="sen">A soft voice answers, “She is out.</td><td class="gram">引语 · be out＝外出不在 · 前面的逗号说明后面还有话</td></tr><tr><td class="sen">Can I take a message?”</td><td class="gram"><b>Can I take a message?</b> 电话固定说法（要不要我帮您记下口信）</td></tr><tr><td class="sen">“Yes, please ask her to call back.”</td><td class="gram"><b>ask sb to do sth</b>（请她回个电话）· call back＝回电话</td></tr><tr><td class="sen">“Would you like to leave a message?”</td><td class="gram"><b>Would you like to do …?</b> 委婉邀请 · <b>leave a message</b> 留言</td></tr><tr><td class="sen">“No, thanks.</td><td class="gram">简略回答 No, thanks：口语中省去完整句</td></tr><tr><td class="sen">I will call again.”</td><td class="gram"><b>will + 动词原形</b> 表意愿、临时决定（我会再打）</td></tr><tr><td class="sen">My mother smiles at me.</td><td class="gram"><b>smile at sb</b> 对某人微笑</td></tr><tr><td class="sen">“Darling, it is for you.”</td><td class="gram">it 指电话那件事 · for you＝找你的</td></tr><tr><td class="sen">Somebody from my class is on the phone, and I write the message on a small card.</td><td class="gram"><b>Somebody</b> 作主语视为第三人称单数（is）· <b>on the phone</b> 在通电话 · write sth on sth</td></tr></tbody></table>
+<h3>端午的龙舟</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Today is the Dragon Boat Festival.</td><td class="gram">主系表；节日名称实词首字母大写</td></tr><tr><td class="sen">During this festival, people hold a boat race on the river.</td><td class="gram"><b>during + 名词</b> 表“在…期间” · <b>hold a boat race</b> 举办龙舟赛</td></tr><tr><td class="sen">The boats are painted in bright colours; every boat looks like a dragon, and the teams paddle hard while the oars kick up white water.</td><td class="gram"><b>分号</b>分成三层；<b>are painted 被动语态</b>（被涂成鲜艳的颜色）· look like · <b>while 引导时间状语从句</b>，同时带出两支队伍动作的对比 · <b>kick up</b> 激起（白浪）</td></tr><tr><td class="sen">“Wow!</td><td class="gram">Wow! 感叹词独立成句</td></tr><tr><td class="sen">Look at that sight!”</td><td class="gram">祈使句 Look at + 宾语 · that sight 指龙舟竞渡的场面</td></tr><tr><td class="sen">my sister shouts.</td><td class="gram">my sister shouts：与前面的现场解说一致，用一般现在时</td></tr><tr><td class="sen">On the bank, children play with a shuttlecock.</td><td class="gram"><b>on the bank</b>（河岸上）· <b>play with sth</b></td></tr></tbody></table>
+<h3>网上旅行 · 第一站</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">This morning our class took an online tour.</td><td class="gram">一般过去时 took · <b>take an online tour</b> 网上游览</td></tr><tr><td class="sen">Our teacher can explain every picture to us.</td><td class="gram"><b>explain sth to sb</b>（不能说 explain sb sth）· can + 原形</td></tr><tr><td class="sen">First we visited Nairobi in Kenya.</td><td class="gram">First 顺序副词 · visited 一般过去时</td></tr><tr><td class="sen">Because of the time zone, it was early morning there, and the city was in another zone of light.</td><td class="gram"><b>because of + 名词</b>（后接名词，不是从句；对比 because + 从句）· was in another zone of light 表语</td></tr></tbody></table>
+<h3>纽约中央公园</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Then we flew to New York in the USA.</td><td class="gram">Then 顺序副词 · flew 是 fly 的过去式</td></tr><tr><td class="sen">In Central Park, people were running side by side along a central path.</td><td class="gram"><b>过去进行时 were running</b>：过去某一刻正在进行 · <b>side by side</b> 并排 · along 沿着</td></tr><tr><td class="sen">An old man showed us his painting of the park.</td><td class="gram"><b>show sb sth</b> 双宾语（showed us his painting）· of the park 作定语</td></tr><tr><td class="sen">Near the market on the side of the street, it was rush hour, the time when people rush to work.</td><td class="gram">it was rush hour · <b>the time when …</b> 同位语 + when 引导的定语从句 · <b>rush to work</b></td></tr><tr><td class="sen">A bus stopped to drop off a passenger.</td><td class="gram"><b>stop to do sth</b>：停下车来做某事（目的不定式；对比 stop doing＝停止做）· drop off 让…下车</td></tr><tr><td class="sen">Some people take the subway; others ride a bike.</td><td class="gram"><b>some … others …</b> 对照并列 · take the subway 乘地铁（交通工具前加 the）</td></tr><tr><td class="sen">Everyone is in a hurry.</td><td class="gram"><b>everyone</b> 作主语视为单数（is）· <b>in a hurry</b> 匆忙</td></tr></tbody></table>
+<h3>此刻的家里</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">Here at home, things happen every minute.</td><td class="gram">Here at home 地点状语前置 · happen every minute（every + 单数表频率）</td></tr><tr><td class="sen">Our English exam is on Friday, and I hope to do well.</td><td class="gram">be on Friday（be + on + 星期）· <b>hope to do sth</b></td></tr><tr><td class="sen">I look forward to the summer holiday.</td><td class="gram"><b>look forward to + 名词/动名词</b>（to 是介词，后接 doing，不接 do）</td></tr><tr><td class="sen">One step forward is enough each day.</td><td class="gram">one step forward：forward 副词作后置定语 · enough 作表语（足够的）</td></tr><tr><td class="sen">I want to take part in the sports meeting, and I play many games, such as basketball and badminton.</td><td class="gram"><b>take part in</b> 参加（活动）· <b>such as</b> 列举（后接名词，不接句子）</td></tr><tr><td class="sen">Such a day is full of fun.</td><td class="gram"><b>such a + 单数可数名词</b>（这样的日子）· <b>be full of</b></td></tr><tr><td class="sen">The sun begins to shine brightly, the market is colourful, and we sit in the sunshine watching the boats go slowly by.</td><td class="gram">三个分句并列，画面由远及近 · <b>watch sb do sth</b>（看着船慢慢驶过，不带 to）· begin to shine</td></tr></tbody></table>
+<h3>朋友们在做什么</h3>
+<table><thead><tr><th style="width:46%">句子要点</th><th style="width:54%">语法点</th></tr></thead><tbody><tr><td class="sen">At the moment, what are my friends doing?</td><td class="gram"><b>现在进行时特殊疑问句</b>：What are my friends doing?（疑问词 + be + 主语 + doing）</td></tr><tr><td class="sen">Adam wants to work on a model plane.</td><td class="gram"><b>want to do sth</b> · <b>work on</b>＝从事、做（模型飞机）</td></tr><tr><td class="sen">Lily is learning to skate.</td><td class="gram"><b>现在进行时 + learn to do</b>：is learning to skate（正在学滑冰）</td></tr><tr><td class="sen">My uncle can drive a taxi, and yellow leaves drop from the trees along the road.</td><td class="gram">can + 原形 · drop from the trees along the road（along 介词短语作定语）</td></tr></tbody></table>
+</section>
+<section class="sec"><h2><span class="no">二</span>固定搭配分类整理</h2>
+<h3>① 动词短语（电话与出行）</h3>
+<table><thead><tr><th style="width:34%">短语</th><th style="width:28%">释义</th><th style="width:38%">文中语境</th></tr></thead><tbody><tr><td><b>speak to sb</b></td><td>与某人通话；请某人接电话</td><td class="sen">could I speak to Beth</td></tr><tr><td><b>hold on</b></td><td>（打电话）稍等，别挂</td><td class="sen">Hold on, please.</td></tr><tr><td><b>take a message</b></td><td>记下口信</td><td class="sen">Can I take a message?</td></tr><tr><td><b>leave a message</b></td><td>留言</td><td class="sen">Would you like to leave a message?</td></tr><tr><td><b>call back</b></td><td>回电话</td><td class="sen">ask her to call back</td></tr><tr><td><b>smile at sb</b></td><td>对某人微笑</td><td class="sen">My mother smiles at me.</td></tr><tr><td><b>hold a race</b></td><td>举办比赛</td><td class="sen">hold a boat race on the river</td></tr><tr><td><b>play with sth</b></td><td>玩…</td><td class="sen">play with a shuttlecock</td></tr><tr><td><b>take a tour</b></td><td>游览；参观</td><td class="sen">took an online tour</td></tr><tr><td><b>explain sth to sb</b></td><td>向某人解释</td><td class="sen">explain every picture to us</td></tr><tr><td><b>rush to work</b></td><td>赶去上班</td><td class="sen">people rush to work</td></tr><tr><td><b>drop off</b></td><td>让…下车</td><td class="sen">drop off a passenger</td></tr><tr><td><b>take the subway</b></td><td>乘地铁</td><td class="sen">take the subway</td></tr><tr><td><b>look forward to</b></td><td>期待（后接名词或 doing）</td><td class="sen">look forward to the summer holiday</td></tr><tr><td><b>take part in</b></td><td>参加（活动）</td><td class="sen">take part in the sports meeting</td></tr><tr><td><b>work on</b></td><td>做；从事</td><td class="sen">work on a model plane</td></tr></tbody></table>
+<h3>② 介词短语与表语结构</h3>
+<table><thead><tr><th style="width:52%">搭配</th><th style="width:48%">释义</th></tr></thead><tbody><tr><td><b>at this very moment</b></td><td>就在此刻</td></tr><tr><td><b>on the phone</b></td><td>在通电话</td></tr><tr><td><b>on the river / on the bank</b></td><td>在河上／在岸上</td></tr><tr><td><b>in bright colours</b></td><td>用鲜艳的颜色</td></tr><tr><td><b>because of + 名词</b></td><td>因为…（后接名词，不是从句）</td></tr><tr><td><b>side by side</b></td><td>并排；并肩</td></tr><tr><td><b>on the side of the street</b></td><td>在街边</td></tr><tr><td><b>in a hurry</b></td><td>匆忙</td></tr><tr><td><b>on Friday</b></td><td>在周五</td></tr><tr><td><b>at home</b></td><td>在家</td></tr></tbody></table>
+<h3>③ 数量、程度与否定</h3>
+<table><thead><tr><th style="width:52%">结构</th><th style="width:48%">用法</th></tr></thead><tbody><tr><td><b>millions of</b></td><td>数百万的（概数）</td></tr><tr><td><b>every minute</b></td><td>每一分钟（表频率）</td></tr><tr><td><b>one step forward</b></td><td>向前一步</td></tr><tr><td><b>such a + 单数名词</b></td><td>这样的一个…</td></tr><tr><td><b>some … others …</b></td><td>一些…另一些…</td></tr><tr><td><b>enough</b></td><td>足够的（作表语或后置定语）</td></tr><tr><td><b>with the boats going by</b></td><td>with 复合结构（伴随）</td></tr></tbody></table>
+<h3>④ 连接词与句式骨架</h3>
+<table><thead><tr><th style="width:52%">结构</th><th style="width:48%">功能</th></tr></thead><tbody><tr><td><b>现在进行时</b></td><td>be + doing，此刻正在</td></tr><tr><td><b>过去进行时</b></td><td>was/were + doing，过去某刻正在</td></tr><tr><td><b>could I / would you like</b></td><td>委婉请求与邀请</td></tr><tr><td><b>while + 从句</b></td><td>时间状语从句，兼表对比</td></tr><tr><td><b>the time when …</b></td><td>同位语 + when 定语从句</td></tr><tr><td><b>such as</b></td><td>列举（后接名词）</td></tr><tr><td><b>watch sb do sth</b></td><td>看着某人做（不带 to）</td></tr><tr><td><b>祈使句</b></td><td>Look at that sight! / Hold on, please.</td></tr></tbody></table>
+</section>
+<section class="sec"><h2><span class="no">三</span>语法核心总结</h2><h3>时态与情态</h3>
+<table><thead><tr><th style="width:22%">项目</th><th style="width:32%">分布</th><th style="width:46%">典型例句</th></tr></thead><tbody><tr><td><span class="tag g">现在进行时</span></td><td>主体：此刻世界各地正在发生的事</td><td class="sen">are doing / is learning / are my friends doing</td></tr><tr><td><span class="tag g">一般现在时</span></td><td>电话对话、习惯与日常</td><td class="sen">rings / speaks / take the subway / is in a hurry</td></tr><tr><td><span class="tag g">一般过去时</span></td><td>今早的网上旅行</td><td class="sen">took an online tour / visited / flew / showed</td></tr><tr><td><span class="tag g">过去进行时</span></td><td>3 处：过去某刻正在</td><td class="sen">were running / was in another zone of light</td></tr></tbody></table>
+<p style="font-size:14px;color:#4a5a63">这一篇的骨架是<b>现在进行时</b>——“此刻，世界各地的人们正在……”，镜头一路切换；回忆今早的旅行时切到<b>一般过去时</b>，而“公园里人们正在跑步”这种背景画面用<b>过去进行时</b>。两种进行时一前一后，练的就是“正在”的时间坐标。</p>
+<h3>从句与非谓语</h3>
+<table><thead><tr><th style="width:32%">结构</th><th style="width:12%">数量</th><th style="width:56%">文例</th></tr></thead><tbody><tr><td>现在进行时（含疑问句）</td><td>6</td><td class="sen">are doing / is learning / What are my friends doing?</td></tr><tr><td>过去进行时</td><td>2</td><td class="sen">people were running side by side</td></tr><tr><td>一般过去时</td><td>5</td><td class="sen">took / visited / flew / showed / stopped</td></tr><tr><td>could I / would you like</td><td>3</td><td class="sen">could I speak to Beth / Would you like to leave a message</td></tr><tr><td>while 时间状语从句</td><td>1</td><td class="sen">while the oars kick up white water</td></tr><tr><td>when 定语从句</td><td>1</td><td class="sen">the time when people rush to work</td></tr><tr><td>some … others …</td><td>1</td><td class="sen">Some people take the subway; others ride a bike.</td></tr><tr><td>watch sb do sth</td><td>1</td><td class="sen">watching the boats go slowly by</td></tr><tr><td>祈使句</td><td>3</td><td class="sen">Hold on, please. / Look at that sight!</td></tr><tr><td>被动语态</td><td>1</td><td class="sen">The boats are painted in bright colours</td></tr><tr><td>with 复合结构</td><td>1</td><td class="sen">with the boats going slowly by</td></tr></tbody></table>
+<h3>统计</h3><div class="sum-grid">
+<div class="sum-item"><div class="label">时态</div><div class="value">4 种（现在进行 / 一般现在 / 一般过去 / 过去进行）</div></div>
+<div class="sum-item"><div class="label">进行时</div><div class="value">现在进行 6 处 + 过去进行 2 处</div></div>
+<div class="sum-item"><div class="label">从句</div><div class="value">2 类 2 处（while / when 定语从句）</div></div>
+<div class="sum-item"><div class="label">句式</div><div class="value">委婉请求 3 处、some … others、watch sb do</div></div>
+</div>
+<h3>备考要点</h3><ul>
+<li><b>现在进行时 vs 一般现在时</b>：此刻正在用 be + doing，经常性动作用一般现在时——“Every day I take the subway” vs “Look! He is taking the subway”。</li>
+<li><b>-ing 的变化</b>：run→running（双写）、shine→shining（去 e）、lie→lying（ie→y）。</li>
+<li><b>过去进行时</b>：was/were + doing，常与 at that time、when、while 连用，用来做背景画面。</li>
+<li><b>look forward to 的 to 是介词</b>：后接名词或动名词（look forward to seeing you），不能接动词原形。</li>
+<li><b>because of 与 because</b>：because of + 名词/代词/doing；because + 完整从句。</li>
+<li><b>电话固定表达</b>：Could I speak to …? / Hold on, please. / Can I take a message? / I'll call back. —— 听力高频场景。</li>
+<li><b>stop to do 与 stop doing</b>：stop to do 停下来去做另一件事，stop doing 停止正在做的事。</li>
+</ul></section>
+<footer>© 2026 两英豆豆教练 · 七年级下册 · 语法精读分析</footer>
+  <nav class="page-footer" aria-label="页面导航">
+  <a href="index.html" class="home">🏠 返回主页</a>
+  <a href="7b-unit5.html" class="follow">🎧 跟读练习</a>
+  <a href="7b-unit5-oral-test.html" class="oral">🎤 口语测评</a>
+  <a href="7b-unit5-spelling.html" class="spelling">✏️ 拼写练习</a>
+</nav>
+</div>
+</body></html>
