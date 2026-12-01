@@ -357,6 +357,7 @@ html{-webkit-text-size-adjust:100%;}
 </style>
 </head>
 <body data-page-node-id="YmGu7BxBQjLpZEry6d66DT">
+<script src="../dd-video.js" data-subject="english"></script>
 
 <!-- 手机号或学号验证锁屏 -->
 <div class="lock-overlay" id="lockOverlay">
@@ -435,10 +436,10 @@ html{-webkit-text-size-adjust:100%;}
 
 /* 年级 → 资源目录映射（上册=Volume1，下册=Volume2） */
 const FOLDER = {
-  "三年级": { "上册":"../resources/textbook/grade3Volume1/", "下册":"../resources/textbook/grade3Volume2/" },
-  "四年级": { "上册":"../resources/textbook/grade4Volume1/", "下册":"../resources/textbook/grade4Volume2/" },
-  "五年级": { "上册":"../resources/textbook/grade5Volume1/", "下册":"../resources/textbook/grade5Volume2/" },
-  "六年级": { "上册":"../resources/textbook/grade6Volume1/", "下册":"../resources/textbook/grade6Volume2/" }
+  "三年级": { "上册":DDVideo.dir("textbook/grade3Volume1/"), "下册":DDVideo.dir("textbook/grade3Volume2/") },
+  "四年级": { "上册":DDVideo.dir("textbook/grade4Volume1/"), "下册":DDVideo.dir("textbook/grade4Volume2/") },
+  "五年级": { "上册":DDVideo.dir("textbook/grade5Volume1/"), "下册":DDVideo.dir("textbook/grade5Volume2/") },
+  "六年级": { "上册":DDVideo.dir("textbook/grade6Volume1/"), "下册":DDVideo.dir("textbook/grade6Volume2/") }
 };
 
 /* 单元页覆盖：未列出的单元仍跳转视频目录；已列出的单元跳转到对应单元页 / 情景视频页 */

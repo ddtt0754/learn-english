@@ -120,24 +120,24 @@
    desc : 一句话说明
    fmt  : 'pdf' | 'doc'  —— 决定标签配色与图标底
    size : 文件大小（换文件后请同步更新）
-   path : 相对本页的路径（本页与 index.html 同目录，即 course/nce/book{N}/）
+   path : 同源媒体路径（网关 /resources/ 托管，与盘符、目录深度无关）
    preview : 是否提供「在线预览」（PDF 可预览，DOCX 不可）
    ======================================================================== */
 var DOCS = [
   {
     icon:"📕", name:"新概念英语第二册.pdf", desc:"教材原版 PDF · 全册课文与词汇表",
     fmt:"pdf", fmtName:"PDF", size:"16.84 MB", preview:true,
-    path:"../../../resources/nce/book2/document/新概念英语第二册.pdf"
+    path:"/resources/english/nce/book2/document/新概念英语第二册.pdf"
   },
   {
     icon:"📐", name:"整理第二册前 48 课语法.pdf", desc:"前 48 课语法要点整理 · 便携速查",
     fmt:"pdf", fmtName:"PDF", size:"238 KB", preview:true,
-    path:"../../../resources/nce/book2/document/整理第二册前 48 课语法.pdf"
+    path:"/resources/english/nce/book2/document/整理第二册前 48 课语法.pdf"
   },
   {
     icon:"📝", name:"新概念英语第二册笔记.docx", desc:"配套学习笔记 · 知识点与语法梳理",
     fmt:"doc", fmtName:"DOCX", size:"2.14 MB", preview:false,
-    path:"../../../resources/nce/book2/document/新概念英语第二册笔记.docx"
+    path:"/resources/english/nce/book2/document/新概念英语第二册笔记.docx"
   }
 ];
 
