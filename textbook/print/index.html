@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2ebd85">
+<title>课文文字稿 · 打印版导航</title>
+<style>
+  /* ============ 全局 ============ */
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  :root{
+    --green:#2ebd85;
+    --green-deep:#1fa873;
+    --blue:#2f9df0;
+    --text:#33434b;
+    --text-light:#8aa09a;
+    --card:#ffffff;
+    --shadow:0 8px 22px rgba(47,157,240,.10);
+    --radius:16px;
+  }
+  html,body{height:100%;}
+  body{
+    font-family:-apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+    background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);
+    color:var(--text);
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    padding:28px 16px calc(40px + env(safe-area-inset-bottom));
+    min-height:100vh;
+  }
+  .container{
+    width:100%;
+    max-width:760px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+
+  /* ============ 顶部标题卡（绿蓝渐变） ============ */
+  .title-card{
+    position:relative;
+    width:100%;
+    background:linear-gradient(135deg,#35d29a 0%,#2f9df0 100%);
+    border-radius:22px;
+    padding:30px 20px 26px;
+    text-align:center;
+    color:#fff;
+    overflow:hidden;
+    box-shadow:0 14px 30px rgba(47,157,240,.25);
+  }
+  .title-card::before,.title-card::after{
+    content:"";
+    position:absolute;
+    border-radius:50%;
+    background:rgba(255,255,255,.14);
+  }
+  .title-card::before{width:120px;height:120px;top:-40px;right:-30px;}
+  .title-card::after{width:70px;height:70px;bottom:-24px;left:-16px;}
+  .title-card h1{
+    position:relative;
+    font-size:22px;
+    letter-spacing:2px;
+    font-weight:700;
+    text-shadow:0 2px 6px rgba(0,0,0,.12);
+  }
+  .title-card .sub{
+    position:relative;
+    margin-top:10px;
+    font-size:13px;
+    letter-spacing:4px;
+    opacity:.92;
+    text-wrap:balance;
+  }
+  .title-card .sub b{font-weight:600;margin:0 2px;}
+
+  /* ============ 年级标签页 ============ */
+  .tabs{
+    width:100%;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:8px;
+    margin-top:16px;
+  }
+  .tab{
+    border:none;
+    background:#fff;
+    color:var(--text-light);
+    font-size:14px;
+    padding:10px 0;
+    border-radius:12px;
+    cursor:pointer;
+    box-shadow:0 4px 10px rgba(47,157,240,.08);
+    transition:transform .15s ease,box-shadow .25s,background-color .25s,color .25s;
+    touch-action:manipulation;
+    user-select:none;
+    -webkit-user-select:none;
+  }
+  .tab:active{transform:scale(.95);}
+  .tab.active{
+    background:linear-gradient(135deg,#35d29a,#2f9df0);
+    color:#fff;
+    font-weight:600;
+    box-shadow:0 8px 16px rgba(47,157,240,.28);
+  }
+
+  /* ============ 下拉单选（年级 + 学期） ============ */
+  .controls{
+    width:100%;
+    display:flex;
+    gap:10px;
+    margin-top:14px;
+  }
+  .select-wrap{position:relative;flex:1;}
+  .select-wrap select{
+    width:100%;
+    appearance:none;
+    -webkit-appearance:none;
+    border:1.5px solid #d8ebe3;
+    border-radius:12px;
+    background:#fff;
+    padding:11px 34px 11px 14px;
+    font-size:15px;
+    color:var(--text);
+    cursor:pointer;
+    outline:none;
+    transition:border-color .25s,box-shadow .25s;
+  }
+  .select-wrap select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(46,189,133,.15);}
+  .select-wrap::after{
+    content:"";
+    position:absolute;
+    right:14px;top:50%;
+    width:7px;height:7px;
+    border-right:2px solid #9db8ae;
+    border-bottom:2px solid #9db8ae;
+    transform:translateY(-65%) rotate(45deg);
+    pointer-events:none;
+  }
+
+  /* ============ 当前学期信息栏 ============ */
+  .info{
+    width:100%;
+    margin-top:14px;
+    background:#fff;
+    border-radius:12px;
+    padding:9px 12px;
+    text-align:center;
+    font-size:13px;
+    color:var(--text-light);
+    box-shadow:0 4px 10px rgba(47,157,240,.06);
+  }
+  .info b{color:var(--green-deep);font-weight:600;}
+
+  /* ============ 该册尚未制作时的占位卡 ============ */
+  .placeholder{
+    grid-column:1 / -1;
+    background:var(--card);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:28px 18px;
+    text-align:center;
+    font-size:13.5px;
+    line-height:2;
+    color:var(--text-light);
+  }
+  .placeholder .big{display:block;font-size:26px;line-height:1;margin-bottom:8px;}
+  .placeholder b{color:var(--green-deep);font-weight:600;}
+
+  /* ============ 单元网格 ============ */
+  .grid{
+    width:100%;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+    margin-top:14px;
+  }
+  @media (min-width:560px){ .grid{grid-template-columns:repeat(3,1fr);} }
+  .cell{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    background:var(--card);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:22px 10px 14px;
+    text-align:center;
+    color:var(--text);
+    border:1.5px solid transparent;
+    transition:transform .15s ease,box-shadow .3s,border-color .3s;
+    touch-action:manipulation;
+    user-select:none;
+    -webkit-user-select:none;
+    -webkit-touch-callout:none;
+    animation:riseIn .35s ease backwards;
+  }
+  @keyframes riseIn{
+    from{opacity:0;transform:translateY(10px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  @media (hover:hover){
+    .cell:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(47,157,240,.16);}
+  }
+  .cell .num{
+    position:absolute;
+    top:9px;left:12px;
+    font-size:11px;
+    font-weight:700;
+    color:#a8d9c3;
+  }
+  .cell .cnt{
+    position:absolute;
+    top:9px;right:12px;
+    font-size:10.5px;
+    font-weight:600;
+    color:#c3d8d0;
+    letter-spacing:.5px;
+  }
+  .cell .icon{font-size:24px;line-height:1;}
+  .cell .name{font-size:15px;font-weight:600;letter-spacing:.5px;margin-top:5px;}
+  .cell .hint{
+    font-size:10.5px;
+    line-height:1.45;
+    color:#9fb4ac;
+    margin-top:4px;
+    min-height:2.9em;
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+    word-break:break-word;
+  }
+
+  .entry{
+    display:flex;
+    gap:8px;
+    width:100%;
+    margin-top:10px;
+  }
+  .btn-link{
+    flex:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+    min-height:38px;
+    border-radius:10px;
+    font-size:12.5px;
+    font-weight:600;
+    text-decoration:none;
+    background:#eefaf4;
+    color:var(--green-deep);
+    border:1.5px solid #cdeee0;
+    cursor:pointer;
+    transition:transform .1s,filter .2s,background-color .3s,color .3s;
+    touch-action:manipulation;
+  }
+  .btn-link:active{transform:scale(.95);}
+  .btn-link.opening{
+    background:linear-gradient(135deg,#2ebd85,#22a06f);
+    color:#fff;
+    border-color:var(--green-deep);
+  }
+  .btn-link.opening span{color:#fff;}
+
+  /* ============ 底部版权 ============ */
+  footer{
+    width:100%;
+    margin-top:26px;
+    text-align:center;
+    font-size:12px;
+    color:#a8bcb4;
+    letter-spacing:1px;
+  }
+
+  @media (max-width:360px){
+    .title-card h1{font-size:19px;letter-spacing:1px;}
+    .tab{font-size:13px;}
+    .cell .name{font-size:14px;}
+  }
+
+  .back-home{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    padding:12px 32px;
+    background:#fff;
+    color:var(--green-deep);
+    border:1.5px solid var(--green);
+    border-radius:14px;
+    font-size:14.5px;
+    font-weight:700;
+    text-decoration:none;
+    box-shadow:0 4px 12px rgba(46,158,107,.12);
+    transition:transform .15s;
+  }
+  .back-home:active{transform:scale(.97);}
+
+  /* 教练微信号提示框 */
+  .coach-tip{position:relative;display:inline-block;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .coach-tip .tip{visibility:hidden;opacity:0;position:absolute;bottom:145%;left:50%;transform:translateX(-50%) translateY(4px);background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;padding:7px 14px;border-radius:10px;font-size:12.5px;font-weight:700;white-space:nowrap;letter-spacing:.5px;z-index:99;pointer-events:none;box-shadow:0 6px 18px rgba(47,157,240,.35);transition:opacity .2s ease,transform .2s ease,visibility .2s}
+  .coach-tip .tip::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top-color:#2f9df0}
+  .coach-tip:hover .tip,.coach-tip:active .tip,.coach-tip:focus .tip{visibility:visible;opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* 打印时隐藏交互元素 */
+  @media print{.back-home{display:none!important}.tabs,.controls{display:none!important}}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="title-card">
+    <h1>🖨️ 课文文字稿 · 打印版</h1>
+    <p class="sub">人教版PEP英语3-6年级 · 单元导航</p>
+  </header>
+
+  <nav class="tabs" id="tabs"></nav>
+
+  <div class="controls">
+    <div class="select-wrap">
+      <select id="gradeSelect" aria-label="选择年级"></select>
+    </div>
+    <div class="select-wrap">
+      <select id="semesterSelect" aria-label="选择学期"></select>
+    </div>
+  </div>
+
+  <p class="info" id="info"></p>
+
+  <div class="grid" id="grid"></div>
+
+  <div style="text-align:center;margin:18px 0 6px;">
+    <a class="back-home" href="../index.html">🏠 返回主页</a>
+  </div>
+  <footer>© 2026 <span class="coach-tip" tabindex="0">两英豆豆教练<span class="tip">微信号 ddtt0754</span></span><br/><br/></footer>
+</div>
+
+<script>
+/* =====================================================================
+ * ★ 静态数据区 —— 由 _textprint/gen_index.py 自动生成，请勿手工改 ★
+ *   新增单元后重跑脚本即可：python gen_index.py
+ *   字段：n=单元号  t=话题  c=句数  f=文件名
+ * ===================================================================== */
+const DATA = {
+ "三年级": {
+  "上册": [
+   {
+    "n": 1,
+    "t": "Making friends",
+    "c": 14,
+    "f": "3a-unit1-text.html"
+   },
+   {
+    "n": 2,
+    "t": "Different families",
+    "c": 12,
+    "f": "3a-unit2-text.html"
+   },
+   {
+    "n": 3,
+    "t": "Our animal friends",
+    "c": 15,
+    "f": "3a-unit3-text.html"
+   },
+   {
+    "n": 4,
+    "t": "Plants around us",
+    "c": 12,
+    "f": "3a-unit4-text.html"
+   },
+   {
+    "n": 5,
+    "t": "The colourful world",
+    "c": 9,
+    "f": "3a-unit5-text.html"
+   },
+   {
+    "n": 6,
+    "t": "Useful numbers",
+    "c": 8,
+    "f": "3a-unit6-text.html"
+   }
+  ],
+  "下册": [
+   {
+    "n": 1,
+    "t": "Meeting new people",
+    "c": 17,
+    "f": "3b-unit1-text.html"
+   },
+   {
+    "n": 2,
+    "t": "Expressing yourself",
+    "c": 13,
+    "f": "3b-unit2-text.html"
+   },
+   {
+    "n": 3,
+    "t": "Learning better",
+    "c": 12,
+    "f": "3b-unit3-text.html"
+   },
+   {
+    "n": 4,
+    "t": "Healthy food",
+    "c": 10,
+    "f": "3b-unit4-text.html"
+   },
+   {
+    "n": 5,
+    "t": "Old toys",
+    "c": 9,
+    "f": "3b-unit5-text.html"
+   },
+   {
+    "n": 6,
+    "t": "Numbers in life",
+    "c": 12,
+    "f": "3b-unit6-text.html"
+   }
+  ]
+ },
+ "四年级": {
+  "上册": [
+   {
+    "n": 1,
+    "t": "Helping at home",
+    "c": 17,
+    "f": "4a-unit1-text.html"
+   },
+   {
+    "n": 2,
+    "t": "My friends",
+    "c": 13,
+    "f": "4a-unit2-text.html"
+   },
+   {
+    "n": 3,
+    "t": "Places we live in",
+    "c": 15,
+    "f": "4a-unit3-text.html"
+   },
+   {
+    "n": 4,
+    "t": "Helping in the community",
+    "c": 14,
+    "f": "4a-unit4-text.html"
+   },
+   {
+    "n": 5,
+    "t": "The weather and us",
+    "c": 16,
+    "f": "4a-unit5-text.html"
+   },
+   {
+    "n": 6,
+    "t": "Changing for the seasons",
+    "c": 13,
+    "f": "4a-unit6-text.html"
+   }
+  ],
+  "下册": [
+   {
+    "n": 1,
+    "t": "Class rules",
+    "c": 17,
+    "f": "4b-unit1-text.html"
+   },
+   {
+    "n": 2,
+    "t": "Family rules",
+    "c": 14,
+    "f": "4b-unit2-text.html"
+   },
+   {
+    "n": 3,
+    "t": "Time for school",
+    "c": 13,
+    "f": "4b-unit3-text.html"
+   },
+   {
+    "n": 4,
+    "t": "Going shopping",
+    "c": 16,
+    "f": "4b-unit4-text.html"
+   },
+   {
+    "n": 5,
+    "t": "Farms and us",
+    "c": 7,
+    "f": "4b-unit5-text.html"
+   },
+   {
+    "n": 6,
+    "t": "On the farm",
+    "c": 17,
+    "f": "4b-unit6-text.html"
+   }
+  ]
+ },
+ "五年级": {
+  "上册": [
+   {
+    "n": 1,
+    "t": "Different friends",
+    "c": 14,
+    "f": "5a-unit1-text.html"
+   },
+   {
+    "n": 2,
+    "t": "My feelings",
+    "c": 13,
+    "f": "5a-unit2-text.html"
+   },
+   {
+    "n": 3,
+    "t": "Work and play",
+    "c": 15,
+    "f": "5a-unit3-text.html"
+   },
+   {
+    "n": 4,
+    "t": "Healthy habits",
+    "c": 18,
+    "f": "5a-unit4-text.html"
+   },
+   {
+    "n": 5,
+    "t": "Food we eat",
+    "c": 16,
+    "f": "5a-unit5-text.html"
+   },
+   {
+    "n": 6,
+    "t": "Nature and us",
+    "c": 15,
+    "f": "5a-unit6-text.html"
+   }
+  ],
+  "下册": [
+   {
+    "n": 1,
+    "t": "Following the rules",
+    "c": 13,
+    "f": "5b-unit1-text.html"
+   },
+   {
+    "n": 2,
+    "t": "Our community",
+    "c": 17,
+    "f": "5b-unit2-text.html"
+   },
+   {
+    "n": 3,
+    "t": "Life in different seasons",
+    "c": 20,
+    "f": "5b-unit3-text.html"
+   },
+   {
+    "n": 4,
+    "t": "My hometown",
+    "c": 19,
+    "f": "5b-unit4-text.html"
+   },
+   {
+    "n": 5,
+    "t": "Travelling around",
+    "c": 11,
+    "f": "5b-unit5-text.html"
+   },
+   {
+    "n": 6,
+    "t": "Making a travel plan",
+    "c": 11,
+    "f": "5b-unit6-text.html"
+   }
+  ]
+ },
+ "六年级": {
+  "上册": [
+   {
+    "n": 1,
+    "t": "Amazing landmarks",
+    "c": 21,
+    "f": "6a-unit1-text.html"
+   },
+   {
+    "n": 2,
+    "t": "Getting together",
+    "c": 22,
+    "f": "6a-unit2-text.html"
+   },
+   {
+    "n": 3,
+    "t": "Healthy life",
+    "c": 17,
+    "f": "6a-unit3-text.html"
+   },
+   {
+    "n": 4,
+    "t": "Managing money well",
+    "c": 18,
+    "f": "6a-unit4-text.html"
+   },
+   {
+    "n": 5,
+    "t": "Exploring space",
+    "c": 24,
+    "f": "6a-unit5-text.html"
+   },
+   {
+    "n": 6,
+    "t": "Energy, nature and us",
+    "c": 20,
+    "f": "6a-unit6-text.html"
+   }
+  ],
+  "下册": []
+ }
+};
+
+const tabsEl = document.getElementById("tabs");
+const gradeSelect = document.getElementById("gradeSelect");
+const semesterSelect = document.getElementById("semesterSelect");
+const infoEl = document.getElementById("info");
+const gridEl = document.getElementById("grid");
+
+const GRADES = Object.keys(DATA);
+const state = { grade: GRADES[0], semester: "" };
+
+function getSemesters(){
+  const sems = DATA[state.grade] ? Object.keys(DATA[state.grade]) : [];
+  return sems.length ? sems : ["上册"];
+}
+
+function buildTabs(){
+  tabsEl.innerHTML = "";
+  GRADES.forEach(g=>{
+    const b = document.createElement("button");
+    b.className = "tab" + (g===state.grade ? " active" : "");
+    b.textContent = g;
+    b.dataset.grade = g;
+    b.addEventListener("click", ()=>selectGrade(g));
+    tabsEl.appendChild(b);
+  });
+}
+
+function buildGradeSelect(){
+  gradeSelect.innerHTML = "";
+  GRADES.forEach(g=>{
+    const o = document.createElement("option");
+    o.value = g; o.textContent = g;
+    gradeSelect.appendChild(o);
+  });
+  gradeSelect.value = state.grade;
+}
+
+function buildSemesterSelect(){
+  semesterSelect.innerHTML = "";
+  const sems = getSemesters();
+  if(!sems.includes(state.semester)) state.semester = sems[0];
+  sems.forEach(s=>{
+    const o = document.createElement("option");
+    o.value = s; o.textContent = s;
+    semesterSelect.appendChild(o);
+  });
+  semesterSelect.value = state.semester;
+}
+
+function selectGrade(g){
+  if(!DATA[g]) return;
+  state.grade = g;
+  gradeSelect.value = g;
+  [...tabsEl.children].forEach(t=>t.classList.toggle("active", t.dataset.grade===g));
+  buildSemesterSelect();
+  renderGrid();
+}
+
+/* 点击整块按钮变绿显示"打开中…"，再跳转 */
+function bindEntry(a, url){
+  a.addEventListener("click", e=>{
+    e.preventDefault();
+    a.classList.add("opening");
+    const t = a.querySelector("span");
+    if(t) t.textContent = "打开中…";
+    setTimeout(()=>{ location.href = url; }, 450);
+  });
+}
+
+function renderGrid(){
+  const units = (DATA[state.grade] && DATA[state.grade][state.semester]) || [];
+  gridEl.innerHTML = "";
+
+  if(!units.length){
+    infoEl.innerHTML = `当前：<b>${state.grade}</b> · <b>${state.semester}</b> · 本册资源尚未制作`;
+    const tip = document.createElement("div");
+    tip.className = "placeholder";
+    tip.innerHTML =
+      `<span class="big">📚</span>` +
+      `${state.grade}${state.semester} 的课文文字稿正在制作中<br/>` +
+      `可先切换到 <b>另一册</b> 或 <b>其他年级</b> 查看已有内容`;
+    gridEl.appendChild(tip);
+    return;
+  }
+
+  const total = units.reduce((s,u)=>s+u.c,0);
+  infoEl.innerHTML = `当前：<b>${state.grade}</b> · <b>${state.semester}</b> · 共 <b>${units.length}</b> 个单元 · <b>${total}</b> 句`;
+
+  units.forEach((u,i)=>{
+    const d = document.createElement("div");
+    d.className = "cell";
+    d.style.animationDelay = (i*40)+"ms";
+    d.innerHTML =
+      `<span class="num">${String(u.n).padStart(2,"0")}</span>` +
+      `<span class="cnt">${u.c} 句</span>` +
+      `<span class="icon">📄</span>` +
+      `<span class="name">Unit ${u.n}</span>` +
+      `<span class="hint">${u.t}</span>` +
+      `<span class="entry"></span>`;
+
+    const a = document.createElement("a");
+    a.className = "btn-link";
+    a.href = u.f;
+    a.innerHTML = "<span>📄 文字稿</span>";
+    d.querySelector(".entry").appendChild(a);
+    bindEntry(a, u.f);
+
+    gridEl.appendChild(d);
+  });
+}
+
+gradeSelect.addEventListener("change", ()=>selectGrade(gradeSelect.value));
+semesterSelect.addEventListener("change", ()=>{ state.semester = semesterSelect.value; renderGrid(); });
+
+state.semester = getSemesters()[0];
+buildTabs();
+buildGradeSelect();
+buildSemesterSelect();
+renderGrid();
+</script>
+</body>
+</html>

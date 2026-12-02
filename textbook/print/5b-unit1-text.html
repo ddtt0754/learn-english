@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>五年级下册 Unit 1 课文文字稿 · Following the rules</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);min-height:100vh;padding:24px 14px 60px;color:#33434b;line-height:1.8;}
+  .wrap{max-width:780px;margin:0 auto;}
+  header{text-align:center;background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;border-radius:18px;padding:30px 22px 26px;box-shadow:0 10px 30px rgba(47,157,240,.18);}
+  header .badge{display:inline-block;background:rgba(255,255,255,.22);border-radius:999px;padding:4px 14px;font-size:12.5px;letter-spacing:1px;margin-bottom:12px;}
+  header h1{font-size:23px;margin-bottom:8px;}
+  header p{font-size:14px;opacity:.92;text-wrap:balance;}
+  @media (max-width:430px){header{padding:26px 18px 22px;}header h1{font-size:20px;}header p{font-size:13px;}}
+
+  .zone{background:#fff;border-radius:16px;padding:24px 26px 16px;margin-top:18px;box-shadow:0 4px 16px rgba(47,157,240,.08);}
+  .zone-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding-bottom:10px;margin-bottom:4px;border-bottom:1px dashed #e4ece9;}
+  .zone-tag{flex:none;display:inline-block;background:#1fa873;color:#fff;font-size:11.5px;font-weight:700;letter-spacing:1px;border-radius:6px;padding:2px 9px;}
+  .cn-zone .zone-tag{background:#4a90d9;}
+  .zone-title{font-size:16px;font-weight:700;color:#16242c;}
+  .zone-sub{font-size:12.5px;color:#8aa09a;margin-left:auto;}
+  .part{margin-top:14px;}
+  .part-title{font-size:14px;font-weight:700;color:#2f6ba3;border-left:4px solid #1fa873;padding-left:9px;margin-bottom:6px;}
+  .cn-zone .part-title{border-left-color:#4a90d9;}
+  .line{display:flex;align-items:flex-start;gap:8px;margin:8px 0;padding:8px 12px;border-radius:10px;background:#fbfdfc;border:1px solid #eef3f1;}
+  .cn-zone .line{background:#f7fafd;border-color:#e8eff6;}
+  .line .n{flex:none;min-width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;background:#1fa873;color:#fff;font-size:12px;font-weight:700;margin-top:2px;}
+  .cn-zone .line .n{background:#4a90d9;}
+  .line .t{flex:1;min-width:0;text-align:left;}
+  .en-zone .line .t{font-size:16.5px;color:#1f3a5c;line-height:1.75;}
+  .en-zone strong{font-weight:700;color:#16242c;}
+  .cn-zone .line .t{font-size:15.5px;color:#44555f;line-height:1.8;}
+
+  .back-home{display:flex;align-items:center;justify-content:center;gap:6px;width:max-content;margin:18px auto 0;padding:12px 34px;background:#fff;color:#1fa873;border:1.5px solid #2e9e6b;border-radius:14px;font-size:14.5px;font-weight:700;text-decoration:none;box-shadow:0 4px 12px rgba(46,158,107,.12);transition:transform .15s;touch-action:manipulation;user-select:none;-webkit-user-select:none;}
+  .back-home:active{transform:scale(.97);}
+  footer{text-align:center;font-size:12px;color:#8aa09a;margin-top:28px;}
+
+  /* 打印：纸面只留正文，句子与板块标题不被切断 */
+  @media print{
+    @page{size:A4;margin:13mm 11mm;}
+    body{background:#fff;padding:0;font-size:14px;}
+    .wrap{max-width:none;}
+    header{border-radius:0;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:14px 14px 11px;}
+    header .badge{margin-bottom:7px;font-size:11.5px;}
+    header h1{font-size:18px;margin-bottom:5px;}
+    header p{font-size:12.5px;}
+    .zone{border:0;border-radius:0;box-shadow:none;padding:0;margin-top:12px;}
+    .cn-zone{page-break-inside:avoid;break-inside:avoid;margin-top:16px;}
+    /* 句数少的单元：英文区 + 中文区同页排布，行距略收紧以容纳 */
+    .compact .cn-zone{page-break-before:avoid;break-before:avoid;page-break-inside:auto;break-inside:auto;margin-top:12px;}
+    .compact .part{margin-top:5px;}
+    .compact .zone-head{padding-bottom:3px;margin-bottom:0;}
+    .compact .part-title{margin-bottom:0;}
+    .compact .line{margin:0;}
+    .compact footer{margin-top:6px;}
+    .compact .en-zone .line .t{font-size:15.5px;line-height:1.55;}
+    .compact .cn-zone .line .t{font-size:15px;line-height:1.55;}
+    /* 长单元（≥18 句）：英文区压进第 1 页，中文区独占第 2 页 */
+    .dense .zone-head{padding-bottom:4px;margin-bottom:0;}
+    .dense .part{margin-top:6px;}
+    .dense .part-title{font-size:12.5px;margin-bottom:1px;}
+    .dense .line{margin:1px 0;}
+    .dense .en-zone .line .t{font-size:15px;line-height:1.62;}
+    .dense .cn-zone .line .t{font-size:14.5px;line-height:1.62;}
+    .dense .line .n{min-width:18px;height:18px;line-height:18px;font-size:11px;margin-top:3px;}
+    .dense footer{margin-top:8px;}
+    /* 分页稳定：板块标题不落页尾，页脚不单独占页 */
+    footer{page-break-before:avoid;break-before:avoid;}
+    .zone-head{padding-bottom:5px;margin-bottom:2px;}
+    .zone-title{font-size:14px;}
+    .zone-sub{font-size:11px;}
+    .part{margin-top:8px;}
+    .part-title{font-size:13px;margin-bottom:2px;page-break-after:avoid;break-after:avoid;}
+    .line{margin:5px 0;padding:2px 0;background:none;border:0;border-radius:0;page-break-inside:avoid;break-inside:avoid;}
+    .en-zone .line .t{font-size:16px;line-height:1.85;}
+    .cn-zone .line .t{font-size:15px;line-height:1.85;}
+    .line .n{margin-top:3px;}
+    .zone-tag,.line .n{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    footer{margin-top:12px;}
+    .back-home{display:none!important;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">2026秋 · 人教PEP（2024新版）· 小学英语</span>
+    <h1>课文文字稿 · 五年级下册 Unit 1</h1>
+    <p>Following the rules</p>
+  </header>
+  <div class="zone en-zone">
+    <div class="zone-head">
+      <span class="zone-tag">EN</span>
+      <span class="zone-title">英文区 · 课文原句</span>
+    </div>
+    <div class="part">
+      <div class="line"><span class="n">1</span><div class="t">You <strong>must</strong> keep your hands <strong>inside</strong> the bus.</div></div>
+      <div class="line"><span class="n">2</span><div class="t">Yes, <strong>sir</strong>. Can we touch the animals?</div></div>
+      <div class="line"><span class="n">3</span><div class="t">Please don't <strong>scare</strong> the animals.</div></div>
+    </div>
+    <div class="part">
+      <div class="line"><span class="n">4</span><div class="t">Don't give out your <strong>password</strong>.</div></div>
+    </div>
+    <div class="part">
+      <div class="line"><span class="n">5</span><div class="t">Please <strong>stand</strong> in <strong>line</strong>. No <strong>shouting</strong>.</div></div>
+      <div class="line"><span class="n">6</span><div class="t">Everyone should take their turn. We must <strong>wait</strong>.</div></div>
+      <div class="line"><span class="n">7</span><div class="t">Look! What's the <strong>guard</strong> doing?</div></div>
+    </div>
+    <div class="part">
+      <div class="line"><span class="n">8</span><div class="t">No <strong>smoking</strong>.</div></div>
+      <div class="line"><span class="n">9</span><div class="t">No <strong>flash</strong>.</div></div>
+    </div>
+    <div class="part">
+      <div class="line"><span class="n">10</span><div class="t">The new school library will <strong>open</strong> soon!</div></div>
+      <div class="line"><span class="n">11</span><div class="t">You should <strong>return</strong> your books on time.</div></div>
+      <div class="line"><span class="n">12</span><div class="t">You can <strong>borrow</strong> 30 books each time.</div></div>
+      <div class="line"><span class="n">13</span><div class="t"><strong>Write</strong> the new rules below.</div></div>
+    </div>
+  </div>
+
+  <div class="zone cn-zone">
+    <div class="zone-head">
+      <span class="zone-tag">中</span>
+      <span class="zone-title">中文区 · 参考译文</span>
+    </div>
+    <div class="part">
+      <div class="line"><span class="n">1</span><div class="t">你必须把手放在公交车内。</div></div>
+      <div class="line"><span class="n">2</span><div class="t">好的，先生。我们可以摸动物吗？</div></div>
+      <div class="line"><span class="n">3</span><div class="t">请不要惊吓动物。</div></div>
+    </div>
+    <div class="part">
+      <div class="line"><span class="n">4</span><div class="t">不要泄露你的密码。</div></div>
+    </div>
+    <div class="part">
+      <div class="line"><span class="n">5</span><div class="t">请排队。不要大声叫。</div></div>
+      <div class="line"><span class="n">6</span><div class="t">每个人都应该按顺序来。我们必须等待。</div></div>
+      <div class="line"><span class="n">7</span><div class="t">看！那个门卫在做什么？</div></div>
+    </div>
+    <div class="part">
+      <div class="line"><span class="n">8</span><div class="t">禁止吸烟。</div></div>
+      <div class="line"><span class="n">9</span><div class="t">禁止使用闪光灯。</div></div>
+    </div>
+    <div class="part">
+      <div class="line"><span class="n">10</span><div class="t">新的学校图书馆很快就要开放了！</div></div>
+      <div class="line"><span class="n">11</span><div class="t">你应该按时归还图书。</div></div>
+      <div class="line"><span class="n">12</span><div class="t">你每次可以借 30 本书。</div></div>
+      <div class="line"><span class="n">13</span><div class="t">在下面写出新的规则。</div></div>
+    </div>
+  </div>
+  <footer>© 2026 两英豆豆教练 · 人教PEP五年级下册 Unit 1</footer>
+<a class="back-home" href="index.html">🏠 返回主页</a>
+</div>
+</body>
+</html>

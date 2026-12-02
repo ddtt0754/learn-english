@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>六年级上册 Unit 5 课文文字稿 · Exploring space</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);min-height:100vh;padding:24px 14px 60px;color:#33434b;line-height:1.8;}
+  .wrap{max-width:780px;margin:0 auto;}
+  header{text-align:center;background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;border-radius:18px;padding:30px 22px 26px;box-shadow:0 10px 30px rgba(47,157,240,.18);}
+  header .badge{display:inline-block;background:rgba(255,255,255,.22);border-radius:999px;padding:4px 14px;font-size:12.5px;letter-spacing:1px;margin-bottom:12px;}
+  header h1{font-size:23px;margin-bottom:8px;}
+  header p{font-size:14px;opacity:.92;text-wrap:balance;}
+  @media (max-width:430px){header{padding:26px 18px 22px;}header h1{font-size:20px;}header p{font-size:13px;}}
+
+  .zone{background:#fff;border-radius:16px;padding:24px 26px 16px;margin-top:18px;box-shadow:0 4px 16px rgba(47,157,240,.08);}
+  .zone-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding-bottom:10px;margin-bottom:4px;border-bottom:1px dashed #e4ece9;}
+  .zone-tag{flex:none;display:inline-block;background:#1fa873;color:#fff;font-size:11.5px;font-weight:700;letter-spacing:1px;border-radius:6px;padding:2px 9px;}
+  .cn-zone .zone-tag{background:#4a90d9;}
+  .zone-title{font-size:16px;font-weight:700;color:#16242c;}
+  .zone-sub{font-size:12.5px;color:#8aa09a;margin-left:auto;}
+  .part{margin-top:14px;}
+  .part-title{font-size:14px;font-weight:700;color:#2f6ba3;border-left:4px solid #1fa873;padding-left:9px;margin-bottom:6px;}
+  .cn-zone .part-title{border-left-color:#4a90d9;}
+  .line{display:flex;align-items:flex-start;gap:8px;margin:8px 0;padding:8px 12px;border-radius:10px;background:#fbfdfc;border:1px solid #eef3f1;}
+  .cn-zone .line{background:#f7fafd;border-color:#e8eff6;}
+  .line .n{flex:none;min-width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;background:#1fa873;color:#fff;font-size:12px;font-weight:700;margin-top:2px;}
+  .cn-zone .line .n{background:#4a90d9;}
+  .line .t{flex:1;min-width:0;text-align:left;}
+  .en-zone .line .t{font-size:16.5px;color:#1f3a5c;line-height:1.75;}
+  .en-zone strong{font-weight:700;color:#16242c;}
+  .cn-zone .line .t{font-size:15.5px;color:#44555f;line-height:1.8;}
+
+  .back-home{display:flex;align-items:center;justify-content:center;gap:6px;width:max-content;margin:18px auto 0;padding:12px 34px;background:#fff;color:#1fa873;border:1.5px solid #2e9e6b;border-radius:14px;font-size:14.5px;font-weight:700;text-decoration:none;box-shadow:0 4px 12px rgba(46,158,107,.12);transition:transform .15s;touch-action:manipulation;user-select:none;-webkit-user-select:none;}
+  .back-home:active{transform:scale(.97);}
+  footer{text-align:center;font-size:12px;color:#8aa09a;margin-top:28px;}
+
+  /* 打印：纸面只留正文，句子与板块标题不被切断 */
+  @media print{
+    @page{size:A4;margin:13mm 11mm;}
+    body{background:#fff;padding:0;font-size:14px;}
+    .wrap{max-width:none;}
+    header{border-radius:0;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:14px 14px 11px;}
+    header .badge{margin-bottom:7px;font-size:11.5px;}
+    header h1{font-size:18px;margin-bottom:5px;}
+    header p{font-size:12.5px;}
+    .zone{border:0;border-radius:0;box-shadow:none;padding:0;margin-top:12px;}
+    .cn-zone{page-break-inside:avoid;break-inside:avoid;margin-top:16px;}
+    /* 句数少的单元：英文区 + 中文区同页排布，行距略收紧以容纳 */
+    .compact .cn-zone{page-break-before:avoid;break-before:avoid;page-break-inside:auto;break-inside:auto;margin-top:12px;}
+    .compact .part{margin-top:5px;}
+    .compact .zone-head{padding-bottom:3px;margin-bottom:0;}
+    .compact .part-title{margin-bottom:0;}
+    .compact .line{margin:0;}
+    .compact footer{margin-top:6px;}
+    .compact .en-zone .line .t{font-size:15.5px;line-height:1.55;}
+    .compact .cn-zone .line .t{font-size:15px;line-height:1.55;}
+    /* 长单元（≥18 句）：英文区压进第 1 页，中文区独占第 2 页 */
+    .dense .zone-head{padding-bottom:4px;margin-bottom:0;}
+    .dense .part{margin-top:6px;}
+    .dense .part-title{font-size:12.5px;margin-bottom:1px;}
+    .dense .line{margin:1px 0;}
+    .dense .en-zone .line .t{font-size:15px;line-height:1.62;}
+    .dense .cn-zone .line .t{font-size:14.5px;line-height:1.62;}
+    .dense .line .n{min-width:18px;height:18px;line-height:18px;font-size:11px;margin-top:3px;}
+    .dense footer{margin-top:8px;}
+    /* 分页稳定：板块标题不落页尾，页脚不单独占页 */
+    footer{page-break-before:avoid;break-before:avoid;}
+    .zone-head{padding-bottom:5px;margin-bottom:2px;}
+    .zone-title{font-size:14px;}
+    .zone-sub{font-size:11px;}
+    .part{margin-top:8px;}
+    .part-title{font-size:13px;margin-bottom:2px;page-break-after:avoid;break-after:avoid;}
+    .line{margin:5px 0;padding:2px 0;background:none;border:0;border-radius:0;page-break-inside:avoid;break-inside:avoid;}
+    .en-zone .line .t{font-size:16px;line-height:1.85;}
+    .cn-zone .line .t{font-size:15px;line-height:1.85;}
+    .line .n{margin-top:3px;}
+    .zone-tag,.line .n{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    footer{margin-top:12px;}
+    .back-home{display:none!important;}
+  }
+</style>
+</head>
+<body class="dense">
+<div class="wrap">
+  <header>
+    <span class="badge">2026秋 · 人教PEP（2024新版）· 小学英语</span>
+    <h1>课文文字稿 · 六年级上册 Unit 5</h1>
+    <p>Exploring space</p>
+  </header>
+  <div class="zone en-zone">
+    <div class="zone-head">
+      <span class="zone-tag">EN</span>
+      <span class="zone-title">英文区 · 课文原句</span>
+    </div>
+    <div class="part">
+      <div class="line"><span class="n">1</span><div class="t">Let's talk about our <strong>planet</strong> <strong>Earth</strong> today.</div></div>
+      <div class="line"><span class="n">2</span><div class="t">What can you see in the <strong>sky</strong>?</div></div>
+      <div class="line"><span class="n">3</span><div class="t">The sky is often blue in the <strong>daytime</strong>.</div></div>
+      <div class="line"><span class="n">4</span><div class="t">We can see the Sun and the <strong>clouds</strong>.</div></div>
+      <div class="line"><span class="n">5</span><div class="t">At night, we can see the <strong>Moon</strong> and the <strong>stars</strong>.</div></div>
+      <div class="line"><span class="n">6</span><div class="t">But what can we see from <strong>outer space</strong>?</div></div>
+      <div class="line"><span class="n">7</span><div class="t">Let's look at some photos from a <strong>space station</strong>.</div></div>
+      <div class="line"><span class="n">8</span><div class="t">We can see mountains, <strong>oceans</strong> and clouds.</div></div>
+      <div class="line"><span class="n">9</span><div class="t">There are large oceans on Earth. It looks like a big blue <strong>marble</strong>.</div></div>
+    </div>
+    <div class="part">
+      <div class="line"><span class="n">10</span><div class="t"><strong>Satellites</strong> travel around me.</div></div>
+    </div>
+    <div class="part">
+      <div class="line"><span class="n">11</span><div class="t">Is there any water on <strong>Mars</strong>?</div></div>
+      <div class="line"><span class="n">12</span><div class="t">Yes, there is. There is <strong>soil</strong> too.</div></div>
+      <div class="line"><span class="n">13</span><div class="t">Are there any <strong>aliens</strong>?</div></div>
+      <div class="line"><span class="n">14</span><div class="t">Look! This is the <strong>sunrise</strong> on Mars.</div></div>
+      <div class="line"><span class="n">15</span><div class="t">China already put a <strong>rover</strong> on Mars.</div></div>
+    </div>
+    <div class="part">
+      <div class="line"><span class="n">16</span><div class="t">We can look <strong>into</strong> <strong>space</strong> with <strong>telescopes</strong>.</div></div>
+      <div class="line"><span class="n">17</span><div class="t"><strong>Astronauts</strong> go into space.</div></div>
+      <div class="line"><span class="n">18</span><div class="t">They use a <strong>spaceship</strong> to fly there.</div></div>
+      <div class="line"><span class="n">19</span><div class="t">Some astronauts live for <strong>months</strong> on a space station.</div></div>
+    </div>
+    <div class="part">
+      <div class="line"><span class="n">20</span><div class="t">Chinese astronauts are called <strong>taikonauts</strong>.</div></div>
+      <div class="line"><span class="n">21</span><div class="t">So taikonauts have to use a wet <strong>cloth</strong>.</div></div>
+      <div class="line"><span class="n">22</span><div class="t">They brush their teeth with a special <strong>toothpaste</strong> and have to "eat" it!</div></div>
+      <div class="line"><span class="n">23</span><div class="t">Sometimes, they also give classes to children and answer <strong>questions</strong> about space.</div></div>
+      <div class="line"><span class="n">24</span><div class="t">They can see the sunrise and <strong>sunset</strong> 16 <strong>times</strong> a day.</div></div>
+    </div>
+  </div>
+
+  <div class="zone cn-zone">
+    <div class="zone-head">
+      <span class="zone-tag">中</span>
+      <span class="zone-title">中文区 · 参考译文</span>
+    </div>
+    <div class="part">
+      <div class="line"><span class="n">1</span><div class="t">今天我们来谈谈我们的星球——地球。</div></div>
+      <div class="line"><span class="n">2</span><div class="t">你在天空中能看到什么？</div></div>
+      <div class="line"><span class="n">3</span><div class="t">白天天空常常是蓝色的。</div></div>
+      <div class="line"><span class="n">4</span><div class="t">我们能看见太阳和云。</div></div>
+      <div class="line"><span class="n">5</span><div class="t">晚上，我们能看见月亮和星星。</div></div>
+      <div class="line"><span class="n">6</span><div class="t">但是从外太空我们能看到什么？</div></div>
+      <div class="line"><span class="n">7</span><div class="t">我们来看一些来自空间站的照片。</div></div>
+      <div class="line"><span class="n">8</span><div class="t">我们能看到山脉、海洋和云。</div></div>
+      <div class="line"><span class="n">9</span><div class="t">地球上有大片海洋。它看起来像一颗巨大的蓝色玻璃弹子。</div></div>
+    </div>
+    <div class="part">
+      <div class="line"><span class="n">10</span><div class="t">人造卫星绕着我转。</div></div>
+    </div>
+    <div class="part">
+      <div class="line"><span class="n">11</span><div class="t">火星上有水吗？</div></div>
+      <div class="line"><span class="n">12</span><div class="t">有的。还有土壤。</div></div>
+      <div class="line"><span class="n">13</span><div class="t">有外星生物吗？</div></div>
+      <div class="line"><span class="n">14</span><div class="t">看！这是火星上的日出。</div></div>
+      <div class="line"><span class="n">15</span><div class="t">中国已经在火星上放置了探测器。</div></div>
+    </div>
+    <div class="part">
+      <div class="line"><span class="n">16</span><div class="t">我们可以用望远镜观察太空。</div></div>
+      <div class="line"><span class="n">17</span><div class="t">宇航员进入太空。</div></div>
+      <div class="line"><span class="n">18</span><div class="t">他们乘宇宙飞船飞到那里。</div></div>
+      <div class="line"><span class="n">19</span><div class="t">一些宇航员在空间站上生活几个月。</div></div>
+    </div>
+    <div class="part">
+      <div class="line"><span class="n">20</span><div class="t">中国宇航员被称为 taikonauts（中国航天员）。</div></div>
+      <div class="line"><span class="n">21</span><div class="t">所以航天员只能用湿布。</div></div>
+      <div class="line"><span class="n">22</span><div class="t">他们用特制的牙膏刷牙，还得把它“吃”下去！</div></div>
+      <div class="line"><span class="n">23</span><div class="t">有时他们还给孩子上课，回答关于太空的问题。</div></div>
+      <div class="line"><span class="n">24</span><div class="t">他们一天能看到 16 次日出和日落。</div></div>
+    </div>
+  </div>
+  <footer>© 2026 两英豆豆教练 · 人教PEP六年级上册 Unit 5</footer>
+<a class="back-home" href="index.html">🏠 返回主页</a>
+</div>
+</body>
+</html>

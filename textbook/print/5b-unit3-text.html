@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>五年级下册 Unit 3 课文文字稿 · Life in different seasons</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(180deg,#eefaf4 0%,#eef4fb 100%);min-height:100vh;padding:24px 14px 60px;color:#33434b;line-height:1.8;}
+  .wrap{max-width:780px;margin:0 auto;}
+  header{text-align:center;background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;border-radius:18px;padding:30px 22px 26px;box-shadow:0 10px 30px rgba(47,157,240,.18);}
+  header .badge{display:inline-block;background:rgba(255,255,255,.22);border-radius:999px;padding:4px 14px;font-size:12.5px;letter-spacing:1px;margin-bottom:12px;}
+  header h1{font-size:23px;margin-bottom:8px;}
+  header p{font-size:14px;opacity:.92;text-wrap:balance;}
+  @media (max-width:430px){header{padding:26px 18px 22px;}header h1{font-size:20px;}header p{font-size:13px;}}
+
+  .zone{background:#fff;border-radius:16px;padding:24px 26px 16px;margin-top:18px;box-shadow:0 4px 16px rgba(47,157,240,.08);}
+  .zone-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding-bottom:10px;margin-bottom:4px;border-bottom:1px dashed #e4ece9;}
+  .zone-tag{flex:none;display:inline-block;background:#1fa873;color:#fff;font-size:11.5px;font-weight:700;letter-spacing:1px;border-radius:6px;padding:2px 9px;}
+  .cn-zone .zone-tag{background:#4a90d9;}
+  .zone-title{font-size:16px;font-weight:700;color:#16242c;}
+  .zone-sub{font-size:12.5px;color:#8aa09a;margin-left:auto;}
+  .part{margin-top:14px;}
+  .part-title{font-size:14px;font-weight:700;color:#2f6ba3;border-left:4px solid #1fa873;padding-left:9px;margin-bottom:6px;}
+  .cn-zone .part-title{border-left-color:#4a90d9;}
+  .line{display:flex;align-items:flex-start;gap:8px;margin:8px 0;padding:8px 12px;border-radius:10px;background:#fbfdfc;border:1px solid #eef3f1;}
+  .cn-zone .line{background:#f7fafd;border-color:#e8eff6;}
+  .line .n{flex:none;min-width:20px;height:20px;line-height:20px;text-align:center;border-radius:50%;background:#1fa873;color:#fff;font-size:12px;font-weight:700;margin-top:2px;}
+  .cn-zone .line .n{background:#4a90d9;}
+  .line .t{flex:1;min-width:0;text-align:left;}
+  .en-zone .line .t{font-size:16.5px;color:#1f3a5c;line-height:1.75;}
+  .en-zone strong{font-weight:700;color:#16242c;}
+  .cn-zone .line .t{font-size:15.5px;color:#44555f;line-height:1.8;}
+
+  .back-home{display:flex;align-items:center;justify-content:center;gap:6px;width:max-content;margin:18px auto 0;padding:12px 34px;background:#fff;color:#1fa873;border:1.5px solid #2e9e6b;border-radius:14px;font-size:14.5px;font-weight:700;text-decoration:none;box-shadow:0 4px 12px rgba(46,158,107,.12);transition:transform .15s;touch-action:manipulation;user-select:none;-webkit-user-select:none;}
+  .back-home:active{transform:scale(.97);}
+  footer{text-align:center;font-size:12px;color:#8aa09a;margin-top:28px;}
+
+  /* 打印：纸面只留正文，句子与板块标题不被切断 */
+  @media print{
+    @page{size:A4;margin:13mm 11mm;}
+    body{background:#fff;padding:0;font-size:14px;}
+    .wrap{max-width:none;}
+    header{border-radius:0;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:14px 14px 11px;}
+    header .badge{margin-bottom:7px;font-size:11.5px;}
+    header h1{font-size:18px;margin-bottom:5px;}
+    header p{font-size:12.5px;}
+    .zone{border:0;border-radius:0;box-shadow:none;padding:0;margin-top:12px;}
+    .cn-zone{page-break-inside:avoid;break-inside:avoid;margin-top:16px;}
+    /* 句数少的单元：英文区 + 中文区同页排布，行距略收紧以容纳 */
+    .compact .cn-zone{page-break-before:avoid;break-before:avoid;page-break-inside:auto;break-inside:auto;margin-top:12px;}
+    .compact .part{margin-top:5px;}
+    .compact .zone-head{padding-bottom:3px;margin-bottom:0;}
+    .compact .part-title{margin-bottom:0;}
+    .compact .line{margin:0;}
+    .compact footer{margin-top:6px;}
+    .compact .en-zone .line .t{font-size:15.5px;line-height:1.55;}
+    .compact .cn-zone .line .t{font-size:15px;line-height:1.55;}
+    /* 长单元（≥18 句）：英文区压进第 1 页，中文区独占第 2 页 */
+    .dense .zone-head{padding-bottom:4px;margin-bottom:0;}
+    .dense .part{margin-top:6px;}
+    .dense .part-title{font-size:12.5px;margin-bottom:1px;}
+    .dense .line{margin:1px 0;}
+    .dense .en-zone .line .t{font-size:15px;line-height:1.62;}
+    .dense .cn-zone .line .t{font-size:14.5px;line-height:1.62;}
+    .dense .line .n{min-width:18px;height:18px;line-height:18px;font-size:11px;margin-top:3px;}
+    .dense footer{margin-top:8px;}
+    /* 分页稳定：板块标题不落页尾，页脚不单独占页 */
+    footer{page-break-before:avoid;break-before:avoid;}
+    .zone-head{padding-bottom:5px;margin-bottom:2px;}
+    .zone-title{font-size:14px;}
+    .zone-sub{font-size:11px;}
+    .part{margin-top:8px;}
+    .part-title{font-size:13px;margin-bottom:2px;page-break-after:avoid;break-after:avoid;}
+    .line{margin:5px 0;padding:2px 0;background:none;border:0;border-radius:0;page-break-inside:avoid;break-inside:avoid;}
+    .en-zone .line .t{font-size:16px;line-height:1.85;}
+    .cn-zone .line .t{font-size:15px;line-height:1.85;}
+    .line .n{margin-top:3px;}
+    .zone-tag,.line .n{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    footer{margin-top:12px;}
+    .back-home{display:none!important;}
+  }
+</style>
+</head>
+<body class="dense">
+<div class="wrap">
+  <header>
+    <span class="badge">2026秋 · 人教PEP（2024新版）· 小学英语</span>
+    <h1>课文文字稿 · 五年级下册 Unit 3</h1>
+    <p>Life in different seasons</p>
+  </header>
+  <div class="zone en-zone">
+    <div class="zone-head">
+      <span class="zone-tag">EN</span>
+      <span class="zone-title">英文区 · 课文原句</span>
+    </div>
+    <div class="part">
+      <div class="line"><span class="n">1</span><div class="t">In <strong>January</strong> and <strong>February</strong>, I often <strong>skate</strong> on the lake.</div></div>
+    </div>
+    <div class="part">
+      <div class="line"><span class="n">2</span><div class="t">We usually have a New Year's <strong>party</strong>.</div></div>
+      <div class="line"><span class="n">3</span><div class="t">We celebrate <strong>Labour Day</strong> in this month.</div></div>
+    </div>
+    <div class="part">
+      <div class="line"><span class="n">4</span><div class="t">We <strong>celebrate</strong> Dongzhi in late <strong>December</strong>.</div></div>
+      <div class="line"><span class="n">5</span><div class="t">We celebrate <strong>Christmas</strong> in December too. My mother cooks <strong>turkey</strong>.</div></div>
+    </div>
+    <div class="part">
+      <div class="line"><span class="n">6</span><div class="t">In <strong>July</strong> and <strong>August</strong>, we have our summer <strong>holidays</strong>.</div></div>
+      <div class="line"><span class="n">7</span><div class="t">We have <strong>CPC Founding Day</strong> and the summer holidays.</div></div>
+      <div class="line"><span class="n">8</span><div class="t">In <strong>September</strong>, we have Teachers' Day and the Mid-Autumn Festival.</div></div>
+      <div class="line"><span class="n">9</span><div class="t">In <strong>October</strong>, we celebrate China's <strong>National Day</strong>.</div></div>
+      <div class="line"><span class="n">10</span><div class="t">In <strong>November</strong>, we have a school trip.</div></div>
+    </div>
+    <div class="part">
+      <div class="line"><span class="n">11</span><div class="t">China is a big <strong>country</strong>.</div></div>
+      <div class="line"><span class="n">12</span><div class="t">You can <strong>sit</strong> <strong>beside</strong> the <strong>West</strong> Lake and enjoy a <strong>cup</strong> of tea.</div></div>
+      <div class="line"><span class="n">13</span><div class="t">You can enjoy the <strong>sunshine</strong> or swim in the sea.</div></div>
+      <div class="line"><span class="n">14</span><div class="t">You can also go fishing and cook the fish you <strong>catch</strong>!</div></div>
+      <div class="line"><span class="n">15</span><div class="t">Saihanba is a big forest now, but years <strong>ago</strong> there were no trees.</div></div>
+      <div class="line"><span class="n">16</span><div class="t">Harbin is a world of <strong>ice</strong> in winter!</div></div>
+      <div class="line"><span class="n">17</span><div class="t">What do you think, dear brother <strong>March</strong>?</div></div>
+      <div class="line"><span class="n">18</span><div class="t">These are my brothers: January, February, <strong>April</strong>, <strong>May</strong>, <strong>June</strong>, July, August, September, October, November and December.</div></div>
+    </div>
+    <div class="part">
+      <div class="line"><span class="n">19</span><div class="t"><strong>Dragon Boat Festival</strong></div></div>
+      <div class="line"><span class="n">20</span><div class="t"><strong>PLA Day</strong></div></div>
+    </div>
+  </div>
+
+  <div class="zone cn-zone">
+    <div class="zone-head">
+      <span class="zone-tag">中</span>
+      <span class="zone-title">中文区 · 参考译文</span>
+    </div>
+    <div class="part">
+      <div class="line"><span class="n">1</span><div class="t">在一月和二月，我经常在湖上滑冰。</div></div>
+    </div>
+    <div class="part">
+      <div class="line"><span class="n">2</span><div class="t">我们通常会举办新年联欢会。</div></div>
+      <div class="line"><span class="n">3</span><div class="t">我们在这个月庆祝劳动节。</div></div>
+    </div>
+    <div class="part">
+      <div class="line"><span class="n">4</span><div class="t">我们在十二月下旬庆祝冬至。</div></div>
+      <div class="line"><span class="n">5</span><div class="t">我们也在十二月庆祝圣诞节。我妈妈会做火鸡。</div></div>
+    </div>
+    <div class="part">
+      <div class="line"><span class="n">6</span><div class="t">在七月和八月，我们放暑假。</div></div>
+      <div class="line"><span class="n">7</span><div class="t">我们有中国共产党建党日和暑假。</div></div>
+      <div class="line"><span class="n">8</span><div class="t">在九月，我们有教师节和中秋节。</div></div>
+      <div class="line"><span class="n">9</span><div class="t">在十月，我们庆祝中国的国庆节。</div></div>
+      <div class="line"><span class="n">10</span><div class="t">在十一月，我们有学校旅行。</div></div>
+    </div>
+    <div class="part">
+      <div class="line"><span class="n">11</span><div class="t">中国是一个大国。</div></div>
+      <div class="line"><span class="n">12</span><div class="t">你可以坐在西湖边，喝一杯茶。</div></div>
+      <div class="line"><span class="n">13</span><div class="t">你可以享受阳光，或者在海里游泳。</div></div>
+      <div class="line"><span class="n">14</span><div class="t">你还可以去钓鱼，把钓到的鱼煮来吃！</div></div>
+      <div class="line"><span class="n">15</span><div class="t">塞罕坝现在是片大森林，但多年前那里没有树。</div></div>
+      <div class="line"><span class="n">16</span><div class="t">哈尔滨的冬天是一个冰雪世界！</div></div>
+      <div class="line"><span class="n">17</span><div class="t">你觉得怎么样，亲爱的三月哥哥？</div></div>
+      <div class="line"><span class="n">18</span><div class="t">这些是我的兄弟们：一月、二月、四月、五月、六月、七月、八月、九月、十月、十一月和十二月。</div></div>
+    </div>
+    <div class="part">
+      <div class="line"><span class="n">19</span><div class="t">端午节（在五月）</div></div>
+      <div class="line"><span class="n">20</span><div class="t">中国人民解放军建军节（在八月）</div></div>
+    </div>
+  </div>
+  <footer>© 2026 两英豆豆教练 · 人教PEP五年级下册 Unit 3</footer>
+<a class="back-home" href="index.html">🏠 返回主页</a>
+</div>
+</body>
+</html>
