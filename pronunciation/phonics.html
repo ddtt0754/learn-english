@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#2ebd85">
+<title>自然拼读规则速查 · 104 条</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --red:#e5484d;--ink:#2f3b42;--ink-2:#5c6b73;--ink-3:#8fa3ad;
+  --line:#e2edf3;--muted:#46585f;
+}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+  background:linear-gradient(180deg,#eafaf3 0%,#eef4fb 46%,#f7fbfd 100%);
+  color:var(--ink);line-height:1.6;min-height:100vh;padding-bottom:40px;
+}
+
+/* ===== 顶部 ===== */
+.hero{max-width:860px;margin:0 auto;padding:18px 14px 0}
+.hero-card{
+  position:relative;overflow:hidden;border-radius:22px;padding:26px 20px 22px;color:#fff;text-align:center;
+  background:linear-gradient(135deg,#35d29a 0%,#2f9df0 100%);
+  box-shadow:0 14px 32px rgba(47,157,240,.26);
+}
+.hero-card::before,.hero-card::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
+.hero-card::before{width:130px;height:130px;top:-46px;right:-34px}
+.hero-card::after{width:76px;height:76px;bottom:-28px;left:-20px}
+.hero-card h1{position:relative;font-size:21px;font-weight:800;letter-spacing:1.5px}
+.hero-card .sub{position:relative;margin-top:8px;font-size:12.5px;letter-spacing:3px;opacity:.94}
+.hero-card .kpi{position:relative;display:flex;justify-content:center;gap:26px;margin-top:16px}
+.hero-card .kpi div{font-size:11.5px;letter-spacing:1px;opacity:.9}
+.hero-card .kpi b{display:block;font-size:22px;letter-spacing:0;margin-bottom:2px}
+.hero-card .tag{
+  position:relative;display:inline-block;margin-top:14px;padding:6px 16px;border-radius:999px;
+  background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);
+  font-size:12.5px;font-weight:700;letter-spacing:.5px;backdrop-filter:blur(4px);
+  color:#fff;text-decoration:none;
+}
+
+/* ===== 搜索 ===== */
+.toolbar{position:sticky;top:0;z-index:20;max-width:860px;margin:0 auto;padding:10px 14px;
+  background:rgba(242,248,246,.86);backdrop-filter:blur(10px)}
+.search{position:relative;display:flex;align-items:center;gap:8px;background:#fff;border-radius:14px;
+  padding:10px 14px;box-shadow:0 6px 18px rgba(47,157,240,.12);border:1px solid #e8f2f7}
+.search svg{flex:0 0 auto;width:16px;height:16px;fill:none;stroke:#9db3bf;stroke-width:2}
+.search input{flex:1;border:0;outline:0;font-size:14px;color:var(--ink);background:transparent;font-family:inherit;min-width:0}
+.search input::placeholder{color:#a9bcc5}
+.search .clr{display:none;flex:0 0 auto;border:0;background:#eef4f8;color:#7d939e;width:20px;height:20px;
+  border-radius:50%;font-size:13px;line-height:1;cursor:pointer}
+.search.has .clr{display:block}
+
+/* ===== 图例 & 目录 ===== */
+.wrap{max-width:860px;margin:0 auto;padding:0 14px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;background:#fff;border-radius:14px;
+  padding:10px 14px;font-size:11.5px;color:var(--ink-2);box-shadow:0 6px 18px rgba(47,157,240,.08);margin:4px 0 12px}
+.legend .k{display:inline-flex;align-items:center;gap:5px}
+.legend .sw{width:9px;height:9px;border-radius:3px;background:var(--red)}
+.legend .sw2{width:9px;height:9px;border-radius:3px;background:var(--muted)}
+
+.toc{background:#fff;border-radius:16px;padding:13px 13px 11px;box-shadow:0 8px 22px rgba(47,157,240,.09);margin:0 0 14px}
+.toc h3{display:flex;align-items:center;gap:7px;font-size:13px;color:#31709e;margin-bottom:10px;font-weight:700}
+.toc h3::before{content:"";width:4px;height:13px;border-radius:2px;background:linear-gradient(135deg,#35d29a,#2f9df0)}
+.toc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.toc a{display:block;min-width:0;padding:8px 4px;border-radius:9px;text-align:center;text-decoration:none;
+  font-size:11.5px;font-weight:700;line-height:1.35;color:#fff;transition:transform .16s;overflow:hidden;text-overflow:ellipsis}
+.toc a:active{transform:scale(.96)}
+.toc a span{display:block;font-size:10px;opacity:.85;font-weight:500;margin-top:1px}
+
+/* ===== 卡片 ===== */
+.card{background:#fff;border-radius:16px;margin-bottom:14px;overflow:hidden;
+  box-shadow:0 8px 22px rgba(47,157,240,.09);scroll-margin-top:70px}
+.card-head{display:flex;align-items:center;gap:10px;padding:11px 14px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.12)}
+.card-head .num{flex:0 0 auto;width:24px;height:24px;border-radius:8px;background:rgba(255,255,255,.25);
+  display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800}
+.card-head h2{flex:1;font-size:14.5px;font-weight:800;letter-spacing:1.2px}
+.card-head .cnt{flex:0 0 auto;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;
+  background:rgba(255,255,255,.24);letter-spacing:.5px}
+.card .tip{padding:9px 14px 0;font-size:11.5px;color:var(--ink-3);line-height:1.7}
+
+.c2{background:linear-gradient(135deg,#34d399,#059669)}
+.c3{background:linear-gradient(135deg,#60a5fa,#2563eb)}
+.c4{background:linear-gradient(135deg,#f59e0b,#ea580c)}
+.c5{background:linear-gradient(135deg,#f472b6,#db2777)}
+.c6{background:linear-gradient(135deg,#22d3ee,#0891b2)}
+.c7{background:linear-gradient(135deg,#a78bfa,#7c3aed)}
+
+/* ===== 音标网格 ===== */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;padding:12px 12px 14px}
+.cell{background:#f7fbfd;border:1px solid #e8f2f7;border-radius:11px;padding:8px 10px;
+  display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;min-width:0}
+.cell .cb{font-size:16px;font-weight:800;letter-spacing:.3px;color:#33434b;
+  font-family:"Lucida Sans Unicode","Arial Unicode MS",-apple-system,sans-serif}
+.cell .ip{font-size:13.5px;font-weight:600;color:var(--muted);letter-spacing:.2px;
+  font-family:"Lucida Sans Unicode","Arial Unicode MS",-apple-system,sans-serif;word-break:break-word}
+.cell .ip.u{color:var(--red);font-weight:800}
+.cell .ip em{font-style:italic;font-size:11px;color:#9bb0ba;font-weight:600;margin-left:2px}
+
+/* ===== 一行说明 ===== */
+.line{margin:0 12px 13px;padding:9px 12px;border-radius:10px;background:#fcfdfe;
+  border:1px dashed #dfebf2;font-size:11.5px;color:var(--ink-2);line-height:2;
+  font-family:"Lucida Sans Unicode","Arial Unicode MS",-apple-system,"Microsoft YaHei",sans-serif}
+.line b{color:#1fa873;font-weight:800}
+.line i{font-style:normal;color:#22333b;font-weight:700;font-family:"Lucida Sans Unicode",Arial,sans-serif}
+
+/* ===== 隐藏 / 发音 ===== */
+.bar{display:flex;align-items:stretch;gap:8px}
+.bar .search{flex:1;min-width:0}
+.btn-ipa{flex:0 0 auto;display:flex;align-items:center;gap:5px;border:1px solid #e8f2f7;background:#fff;
+  color:#2f7d63;border-radius:14px;padding:0 13px;font-size:12.5px;font-weight:700;font-family:inherit;
+  cursor:pointer;white-space:nowrap;box-shadow:0 6px 18px rgba(47,157,240,.12);transition:transform .15s}
+.btn-ipa:active{transform:scale(.96)}
+.btn-ipa.on{background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;border-color:transparent}
+
+/* 单个音标可点击 */
+.ph{cursor:pointer;border-radius:5px;padding:0 1px;transition:background .14s,box-shadow .14s}
+.ph:active,.ph.on{background:#ffe3e4;box-shadow:inset 0 0 0 1.5px #f7b6b8}
+/* 全部隐藏状态 */
+.hide-ipa .cell{cursor:pointer}
+.hide-ipa .cell:hover{background:#eef7fc}
+.hide-ipa .cell:not(.shown) .ipt{visibility:hidden}
+.hide-ipa .cell:not(.shown) .ip{position:relative}
+.hide-ipa .cell:not(.shown) .ip::after{
+  content:"点按显示";position:absolute;left:0;top:0;bottom:0;
+  display:flex;align-items:center;font-size:10.5px;font-weight:600;letter-spacing:.5px;color:#a9bcc5;
+  white-space:nowrap;pointer-events:none;
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+
+/* 播放提示 */
+.say{position:fixed;left:50%;bottom:28px;z-index:50;transform:translate(-50%,12px);
+  padding:7px 16px;border-radius:999px;background:rgba(35,60,52,.9);color:#fff;font-size:12.5px;
+  font-weight:700;letter-spacing:.4px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.say.on{opacity:1;transform:translate(-50%,0)}
+
+/* ===== 底部 ===== */
+.to-top{display:block;text-align:center;margin:4px 0 0}
+.to-top a{display:inline-block;font-size:12px;color:#8aa09a;text-decoration:none;padding:6px 16px;
+  border-radius:999px;border:1px solid #d9e6ee;background:#fff}
+footer{text-align:center;font-size:11px;color:#a8bcb4;padding:18px 0 6px;line-height:1.9}
+.empty{padding:26px 10px;text-align:center;font-size:13px;color:#9db3bf}
+
+@media (max-width:400px){
+  .hero-card h1{font-size:19px}
+  .toc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid{grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:7px;padding:10px}
+  .cell .cb{font-size:15px}.cell .ip{font-size:12.5px}
+}
+@media (min-width:720px){
+  .toc-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .grid{grid-template-columns:repeat(auto-fit,minmax(158px,1fr))}
+  .cell .cb{font-size:17px}.cell .ip{font-size:14px}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-card">
+    <h1>自然拼读 · 规则速查</h1>
+    <p class="sub">P H O N I C S · 104 条 一图速查</p>
+    <div class="kpi">
+      <div><b>104</b>规则条目</div>
+      <div><b>12</b>规则分组</div>
+      <div><b>6</b>大类体系</div>
+    </div>
+    <a class="tag" href="phonics-print.html">📄 打印版</a>
+  </div>
+</div>
+
+<div class="toolbar">
+  <div class="bar">
+    <div class="search" id="searchBox">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      <input id="q" type="search" placeholder="搜索组合或音标，如 a_e / igh / tch / [ʃn]" autocomplete="off">
+      <button class="clr" id="clr" aria-label="清除">×</button>
+    </div>
+    <button class="btn-ipa" id="btnIpa" aria-pressed="false" title="隐藏或显示全部发音">👁 隐藏发音</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="legend">
+    <span class="k"><i class="sw"></i><b style="color:var(--red)">红色</b> = 单一读音，不用按词判断</span>
+    <span class="k"><i class="sw2"></i>深灰 = 多个读音，需按词判断</span>
+    <span class="k">斜体「不发音」= 该字母静默</span>
+    <span class="k" style="color:#9bb0ba">音标为英式 IPA</span>
+    <span class="k" style="color:#2f7d63">🔊 点音标可听发音</span>
+  </div>
+
+  <div class="toc">
+    <h3>目录 · 点按跳转</h3>
+    <div class="toc-grid" id="toc"></div>
+  </div>
+
+  <div id="sections"></div>
+  <div class="to-top"><a href="#" onclick="goBack();return false;" title="返回上一页">← 返回</a></div>
+
+  <footer>© 两英豆豆教练</footer>
+</div>
+
+<script>
+/* 返回上一页：有历史则后退，直接打开时退到配套打印版 */
+function goBack(){
+  if(history.length > 1){ history.back(); }
+  else { location.href = 'phonics-print.html'; }
+}
+/* [组合, 音标, 'u'=单一读音] ，音标可含 <em>不发音</em> */
+const DATA = [
+  { id:'g1', cls:'c2', num:'①', title:'单个元音字母的发音', short:'单个元音',
+    tip:'闭音节读短音（cat / bed / sit / hot / sun）；开音节读字母名音（cake / he / bike / home / cute）。a 在 w 后读 [ɒ] / [ɔː]（want / water / ball）。o 另外三种：m/n/v/th 前常读 [ʌ]（son / love / mother）、在 do / to / who 中读 [uː]、非重读弱化为 [ə]（today / -tion）',
+    items:[
+      ['a','[æ][eɪ][ɒ][ɔː][ɑː][ə]',''],
+      ['e','[e][iː][ə][i]<em>不发音</em>',''],
+      ['i','[ɪ][aɪ][ə]',''],
+      ['o','[ɒ][əʊ][ʌ][uː][ʊ][ə]',''],
+      ['u','[ʌ][juː][ʊ][uː][ə]','']
+    ]},
+
+  { id:'g2', cls:'c2', num:'②', title:'分离元音组合（魔法 e）', short:'魔法 e',
+    tip:'词尾不发音的 e 让前面的元音读字母名音 —— cake / theme / bike / home / cube。例外：have / give / live 中仍读短音，come / love / some 中 o_e 读 [ʌ]',
+    items:[
+      ['a_e','[eɪ]','u'],['e_e','[iː]','u'],['i_e','[aɪ]','u'],
+      ['o_e','[əʊ]','u'],['u_e','[juː][uː]','']
+    ]},
+
+  { id:'g3', cls:'c3', num:'③', title:'元 + 元 组合', short:'元 + 元',
+    tip:'元音组合多读第一个元音的长音（ai / ee / oa），但 ou / oo / au / oi 不符此规律，要按词记',
+    items:[
+      ['ai','[eɪ][e][aɪ]',''],['au','[ɔː][ɒ]',''],['aigh','[eɪ]','u'],
+      ['ea','[iː][e][eɪ]',''],['ee','[iː]','u'],['ei','[eɪ][aɪ][iː]',''],
+      ['eigh','[eɪ]','u'],['ie','[aɪ][iː]',''],['igh','[aɪ]','u'],
+      ['oa','[əʊ][ɔː]',''],['oe','[əʊ][uː]',''],['oo','[uː][ʊ][ʌ][ɔː]',''],
+      ['ou','[aʊ][uː][ʌ][əʊ][ʊ]',''],['oi','[ɔɪ]','u'],['oy','[ɔɪ]','u'],
+      ['ue','[juː][uː]',''],['ui','[uː][ɪ]',''],['ough','[əʊ][uː][ɒf][ʌf][aʊ][ɔː]','']
+    ],
+    line:'同类：<i>augh[ɔː]</i>（daughter / caught，laugh 例外读 [ɑːf]） <i>eu[juː]</i>（Europe / neutral）' },
+
+  { id:'g4', cls:'c3', num:'④', title:'R 控制元音', short:'R 控制',
+    tip:'r 改变前面元音的读音，使其变长或双元音化（英式 RP 不卷舌）；are / ere / ure / all 是常见变体',
+    items:[
+      ['ar','[ɑː][ɔː]',''],['er','[ɜː][ə]',''],['ir','[ɜː]','u'],
+      ['or','[ɔː][ɜː]',''],['ur','[ɜː][ə]',''],['air','[eə]','u'],
+      ['are','[eə]','u'],['ear','[ɪə][eə][ɜː]',''],['eer','[ɪə]','u'],
+      ['ere','[ɪə][eə]',''],['ure','[jʊə][ʊə]',''],['oar','[ɔː]','u'],
+      ['ore','[ɔː]','u'],['all','[ɔːl]','u']
+    ],
+    line:'同类：<i>oor[ɔː]</i>（door / floor） <i>our[ɔː]</i>（four / pour）、<i>our[aʊə]</i>（our / hour）' },
+
+  { id:'g5', cls:'c3', num:'⑤', title:'元 + y / w 组合', short:'元 + y/w',
+    tip:'y、w 作半元音收尾',
+    items:[
+      ['ay','[eɪ]','u'],['ey','[i][eɪ]',''],['aw','[ɔː]','u'],
+      ['ew','[uː][juː]',''],['ow','[aʊ][əʊ]',''],['uy','[aɪ]','u']
+    ]},
+
+  { id:'g6', cls:'c4', num:'⑥', title:'需要特别注意的单个辅音', short:'特殊辅音',
+    tip:'一个字母多种读法；其余辅音基本一字母一音',
+    items:[
+      ['c','[k][s]',''],['g','[g][dʒ]',''],['n','[n][ŋ]',''],['s','[s][z][ʃ][ʒ]',''],
+      ['x','[ks][gz]',''],['y','[j][aɪ][i]',''],['h','[h]<em>不发音</em>',''],['w','[w]<em>不发音</em>','']
+    ],
+    line:'一字母一音的辅音：<i>b[b]</i> <i>d[d]</i> <i>f[f]</i> <i>j[dʒ]</i> <i>k[k]</i> <i>l[l]</i> <i>m[m]</i> <i>p[p]</i> <i>r[r]</i> <i>t[t]</i> <i>v[v]</i> <i>z[z]</i>' },
+
+  { id:'g7', cls:'c5', num:'⑦', title:'辅音连缀', short:'辅音连缀',
+    tip:'两个辅音快速连读，各自发音',
+    items:[['br','[br]','u'],['cr','[kr]','u'],['fr','[fr]','u'],['gr','[gr]','u'],['pl','[pl]','u'],['pr','[pr]','u']],
+    line:'同类连缀：<i>bl[bl]</i> <i>cl[kl]</i> <i>fl[fl]</i> <i>gl[gl]</i> <i>sl[sl]</i> <i>dr[dr]</i> <i>tr[tr]</i> <i>sm[sm]</i> <i>sn[sn]</i> <i>sw[sw]</i> <i>tw[tw]</i>' },
+
+  { id:'g8', cls:'c6', num:'⑧', title:'常见辅音组合', short:'辅音组合',
+    tip:'两个字母合作发一个新音；tch / dg 多见于短元音后',
+    items:[
+      ['ch','[tʃ][k][ʃ]',''],['sh','[ʃ]','u'],['th','[θ][ð]',''],['ph','[f]','u'],
+      ['wh','[w][h]',''],['ck','[k]','u'],['qu','[kw][k]',''],['ge','[dʒ]','u'],
+      ['dge','[dʒ]','u'],['tch','[tʃ]','u'],['ng','[ŋ]<em>finger 中 g 也发音</em>',''],['nk','[ŋk]','u'],['dg','[dʒ]','u']
+    ],
+    line:'<b>双写辅音</b>只读一个音、前面元音多读短音：<i>bb</i> <i>dd</i> <i>ff</i> <i>ll</i> <i>mm</i> <i>nn</i> <i>pp</i> <i>rr</i> <i>ss</i> <i>tt</i> <i>zz</i>（rabbit / bell / class / letter）｜另有 <i>ci / ti</i> 在非重读音节读 [ʃ]（social / station / patient）、<i>si</i> 读 [ʒ]（vision / decision）' },
+
+  { id:'g10', cls:'c5', num:'⑨', title:'不发音字母', short:'不发音',
+    tip:'组合中其中一个字母静默，只读另一个',
+    items:[
+      ['kn','[n]','u'],['wr','[r]','u'],['mb','[m]','u'],['mn','[m]','u'],
+      ['gn','[n]','u'],['rh','[r]','u'],['gh','[f]<em>不发音</em>','']
+    ],
+    line:'其他静默字母：<i>l</i>（walk / talk / calm）<i>b</i>（debt / doubt）<i>h</i>（hour / honest）<i>t</i>（castle / listen / often）' },
+
+  { id:'g11', cls:'c4', num:'⑩', title:'s 连缀（不送气）', short:'s 连缀',
+    tip:'s 后的 p / t / k 不送气，听感接近 [b] [d] [g]，但音标仍记作 [sp] [st] [sk]',
+    items:[['sc','[sk][s]',''],['sk','[sk]','u'],['sp','[sp]','u'],['st','[st]','u'],['str','[str]','u']],
+    line:'同类：<i>spl[spl]</i> <i>spr[spr]</i> <i>scr[skr]</i> <i>squ[skw]</i>' },
+
+  { id:'g12', cls:'c7', num:'⑪', title:'成音节（词尾 -le）', short:'成音节',
+    tip:'词尾辅音 + le 自成一个音节',
+    items:[['ble','[bl]','u'],['cle','[kl]','u'],['tle','[tl]','u'],['ple','[pl]','u']],
+    line:'同类：<i>dle[dl]</i>（candle） <i>gle[gl]</i>（angle） <i>kle[kl]</i>（tickle） <i>fle[fl]</i>（rifle） <i>zle[zl]</i>（puzzle）' },
+
+  { id:'g13', cls:'c7', num:'⑫', title:'常见词尾', short:'词尾',
+    tip:'后缀读法随词根末音变化，-s / -ed 尤其明显；-ing 固定 [ɪŋ]、-ly 固定 [li]、-er 非重读 [ə] / 重读 [ɜː]',
+    items:[
+      ['tion','[ʃn]','u'],['sion','[ʒn][ʃn]',''],['cian','[ʃn]','u'],['ture','[tʃə]','u'],
+      ['sure','[ʒə][ʃə]',''],['ous','[əs]','u'],['ful','[fəl]','u'],
+      ['-s','[s][z]',''],['-es','[ɪz]','u'],['-ed','[t][d][ɪd]',''],
+      ['-ing','[ɪŋ]','u'],['-er','[ə][ɜː]',''],['-ly','[li]','u']
+    ],
+    line:'词尾辨音：词根末音是<b>清辅音</b> → -s 读 [s]、-ed 读 [t]；是<b>浊音</b> → 读 [z] / [d]；是<b>咝音</b> → -es 读 [ɪz]；词根末音为 <b>t / d</b> → -ed 另成一音节读 [ɪd]' }
+];
+
+const TOTAL = DATA.reduce((n,s)=>n+s.items.length,0);
+
+/* ---- 目录 ---- */
+document.getElementById('toc').innerHTML = DATA.map(s =>
+  `<a href="#${s.id}" class="${s.cls}">${s.num} ${s.short||s.title}` +
+  `<span>${s.items.length?s.items.length+' 条':'规则'}</span></a>`
+).join('');
+
+/* ---- 单元格 ---- */
+/* 把 [x] 音标拆成可点击的单个音标 */
+function ipTokens(ip){
+  return ip.replace(/\[[^\]]+\]/g, m => {
+    const p = m.slice(1,-1).replace(/"/g,'&quot;');
+    return `<b class="ph" data-p="${p}">${m}</b>`;
+  });
+}
+function cellHtml(it){
+  return `<div class="cell"><span class="cb">${it[0]}</span>` +
+         `<span class="ip${it[2]==='u'?' u':''}"><span class="ipt">${ipTokens(it[1])}</span></span></div>`;
+}
+
+/* ---- 渲染 ---- */
+function render(keyword){
+  const k=(keyword||'').trim().toLowerCase();
+  let html='';
+  DATA.forEach(s=>{
+    const hit = k
+      ? s.items.filter(it => it[0].toLowerCase().includes(k) ||
+                             it[1].replace(/<[^>]+>/g,'').toLowerCase().includes(k))
+      : s.items;
+    if(k && !hit.length) return;
+    html += `<section class="card" id="${s.id}">
+      <div class="card-head ${s.cls}">
+        <div class="num">${s.num}</div>
+        <h2>${s.title}</h2>
+        <div class="cnt">${s.items.length?s.items.length+' 条':'规则'}</div>
+      </div>
+      ${s.tip?`<div class="tip">${s.tip}</div>`:''}
+      ${hit.length?`<div class="grid">${hit.map(cellHtml).join('')}</div>`:''}
+      ${s.line?`<div class="line">${s.line}</div>`:''}
+    </section>`;
+  });
+  if(!html) html = `<div class="card"><div class="empty">没有匹配的规则，换个关键词试试～</div></div>`;
+  document.getElementById('sections').innerHTML = html;
+}
+
+/* ---- 搜索 ---- */
+const q=document.getElementById('q'), box=document.getElementById('searchBox'), clr=document.getElementById('clr');
+q.addEventListener('input',()=>{
+  box.classList.toggle('has', q.value.length>0);
+  render(q.value);
+});
+clr.addEventListener('click',()=>{ q.value=''; box.classList.remove('has'); render(''); q.focus(); });
+
+/* ---------- 隐藏 / 显示全部发音 ---------- */
+const sections = document.getElementById('sections');
+const btnIpa = document.getElementById('btnIpa');
+let ipaHidden = false;
+
+function applyHidden(){
+  sections.classList.toggle('hide-ipa', ipaHidden);
+  btnIpa.classList.toggle('on', ipaHidden);
+  btnIpa.setAttribute('aria-pressed', ipaHidden ? 'true' : 'false');
+  btnIpa.textContent = ipaHidden ? '👁 显示全部' : '👁 隐藏发音';
+  if(!ipaHidden) sections.querySelectorAll('.cell.shown').forEach(c=>c.classList.remove('shown'));
+}
+if(btnIpa) btnIpa.addEventListener('click', ()=>{
+  ipaHidden = !ipaHidden;
+  applyHidden();
+  if(ipaHidden) say('已隐藏全部发音 · 点任一格可单独显示');
+});
+
+/* ---------- 发音 ---------- */
+/* 每个音标对应的示范词（英式 TTS 朗读） */
+const ANCHOR = {
+  'æ':'cat','e':'bed','ɪ':'sit','ɒ':'hot','ʌ':'cup','ʊ':'book','ə':'about','i':'happy',
+  'iː':'see','ɑː':'car','ɔː':'door','ɜː':'bird','uː':'food','juː':'you',
+  'aɪ':'my','aʊ':'now','eɪ':'day','əʊ':'go','ɔɪ':'boy','ɪə':'ear','eə':'hair','ʊə':'tour','jʊə':'pure',
+  'd':'dog','f':'fish','g':'go','h':'hat','j':'yes','k':'key','m':'man','n':'no',
+  'r':'red','s':'sun','t':'top','w':'we','z':'zoo','ð':'this','θ':'think','ŋ':'sing',
+  'ʃ':'ship','ʒ':'vision','dʒ':'jump','tʃ':'chair',
+  'bl':'blue','br':'bread','fr':'frog','gr':'green','kl':'clock','kr':'cry','pl':'play','pr':'prize',
+  'sk':'sky','sp':'spider','st':'star','str':'street','tl':'little','ks':'box','gz':'exam','kw':'queen',
+  'ŋk':'thank','ʃn':'station','ʒn':'vision','ʃə':'pressure','ʒə':'measure','tʃə':'picture',
+  'li':'quickly','fəl':'careful','əs':'famous','ɪd':'wanted','ɪz':'boxes','ɪŋ':'singing',
+  'ɔːl':'ball','ɒf':'off','ʌf':'rough'
+};
+
+const sayBox = document.createElement('div');
+sayBox.className = 'say';
+document.body.appendChild(sayBox);
+let sayTimer = null;
+function say(text){
+  sayBox.textContent = text;
+  sayBox.classList.add('on');
+  clearTimeout(sayTimer);
+  sayTimer = setTimeout(()=>sayBox.classList.remove('on'), 1500);
+}
+
+const canSpeak = 'speechSynthesis' in window;
+let voice = null;
+function pickVoice(){
+  if(!canSpeak) return;
+  const vs = speechSynthesis.getVoices() || [];
+  voice = vs.find(v=>/^en[-_]GB/i.test(v.lang)) || vs.find(v=>/^en/i.test(v.lang)) || null;
+}
+if(canSpeak){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+
+function speakWord(word){
+  if(!canSpeak){ say('当前浏览器不支持语音播放'); return; }
+  try{
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(word);
+    u.lang = 'en-GB'; u.rate = .82; u.pitch = 1;
+    if(voice) u.voice = voice;
+    speechSynthesis.speak(u);
+  }catch(e){ say('播放失败：' + word); }
+}
+
+function playPh(el){
+  const p = el.dataset.p;
+  el.classList.add('on');
+  setTimeout(()=>el.classList.remove('on'), 520);
+  const word = ANCHOR[p] || '';
+  say(word ? `${p} ${word}` : p);
+  speakWord(word || p);
+}
+
+/* 点击：隐藏态先显示该格；已显示则播放所点音标（点格内空白处播放第一个音标） */
+sections.addEventListener('click', e=>{
+  const cell = e.target.closest('.cell');
+  if(!cell) return;
+  if(ipaHidden && !cell.classList.contains('shown')){
+    cell.classList.add('shown');
+    return;
+  }
+  const ph = e.target.closest('.ph');
+  const target = ph || cell.querySelector('.ph');
+  if(target) playPh(target);
+});
+
+render('');
+applyHidden();
+
+/* ---- 自检 ---- */
+if(TOTAL !== 104){
+  console.warn('数据自检：当前共 ' + TOTAL + ' 条，应为 104 条');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自然拼读核心规则 · 两页通（A4 打印版）</title>
+<style>
+@page{size:A4 portrait;margin:12mm 12mm 10mm 12mm}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#e9eef2}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",-apple-system,sans-serif;
+  color:#1e2a30;line-height:1.45;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+.sheet{
+  width:210mm;min-height:297mm;margin:16px auto;padding:12mm 12mm 10mm;
+  background:#fff;box-shadow:0 10px 34px rgba(20,40,60,.16);
+  display:flex;flex-direction:column;
+}
+.sheet+.sheet{margin-top:22px}
+
+/* ---------- 抬头 ---------- */
+.head{flex:0 0 auto;display:flex;align-items:flex-end;gap:8px;border-bottom:2px solid #1fa873;padding-bottom:3px}
+.head .ttl{flex:1}
+.head h1{font-size:14pt;font-weight:800;letter-spacing:.6px;color:#12332a;line-height:1.2}
+.head h1 em{font-style:normal;color:#1fa873;font-size:13pt;letter-spacing:1px}
+.head .sub{margin-top:1.2px;font-size:7.6pt;color:#5b6f78;letter-spacing:.3px}
+.head .badge{
+  flex:0 0 auto;text-align:center;border:1px solid #cfe6dc;border-radius:2mm;
+  padding:1.8mm 3.6mm;color:#1fa873;
+}
+.head .badge b{display:block;font-size:12pt;line-height:1;font-weight:800}
+.head .badge span{font-size:6.6pt;letter-spacing:.4px}
+
+/* 续页小抬头 */
+.head.cont{align-items:center;border-bottom:1px solid #d9e9e3;padding-bottom:4px}
+.head.cont h1{font-size:9.4pt;font-weight:800;color:#2c4d44;letter-spacing:.4px}
+.head.cont .sub{font-size:7pt;color:#7f97a3}
+
+/* ---------- 图例 ---------- */
+.legend{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:3px 14px;margin:4px 0 2.8mm;font-size:7.2pt;color:#4d626c}
+.legend .k{display:inline-flex;align-items:center;gap:3.4px}
+.legend .sw{width:3mm;height:3mm;border-radius:.8mm;background:#e5484d}
+.legend .sw2{width:3mm;height:3mm;border-radius:.8mm;background:#46585f}
+
+/* ---------- 分组 ---------- */
+.group{flex:0 0 auto;break-inside:avoid;page-break-inside:avoid;margin-bottom:2.1mm;
+  border:1px solid #e2ecef;border-left:2.4mm solid #2ebd85;border-radius:1.8mm;overflow:hidden}
+.g-head{display:flex;align-items:center;gap:5px;padding:1.15mm 2.6mm;background:#f6fbf9}
+.g-head .no{font-size:8.4pt;font-weight:800;color:#1fa873;letter-spacing:.3px}
+.g-head h2{flex:1;font-size:9pt;font-weight:800;letter-spacing:.7px;color:#21414c}
+.g-head .tip{font-size:6.8pt;color:#7f97a3}
+.g-head .cnt{font-size:6.8pt;color:#6b828c;font-weight:700}
+
+.grid{display:grid;grid-template-columns:repeat(var(--n,4),1fr);border-top:1px solid #edf4f6}
+.item{display:grid;grid-template-columns:var(--cw,11mm) 1fr;gap:1.4mm;align-items:baseline;
+  padding:1.42mm 1.6mm;border-bottom:1px solid #f2f7f9;white-space:nowrap}
+.item.wide{grid-column:span 2}
+.item .cb{font-size:11.4pt;font-weight:800;letter-spacing:.2px;color:#22333b;text-align:right;
+  font-family:"Lucida Sans Unicode","Arial Unicode MS",Arial,sans-serif}
+.item .ip{font-size:8.8pt;font-weight:700;letter-spacing:.1px;color:#46585f;text-align:left;
+  font-family:"Lucida Sans Unicode","Arial Unicode MS",Arial,sans-serif}
+.item .ip.one{color:#e5484d}
+.item .ip .sil{font-weight:600;color:#8fa3ad;font-size:7pt;white-space:normal}
+
+/* 单行说明 */
+.note-line{padding:1.4mm 2.6mm;font-size:7.2pt;color:#5b6f78;border-top:1px dashed #e6eff3;
+  background:#fcfefd;line-height:1.75;
+  font-family:"Lucida Sans Unicode","Arial Unicode MS",-apple-system,"Microsoft YaHei",sans-serif}
+.note-line b{color:#22333b;font-weight:800}
+
+/* 分组配色 */
+.c2{border-left-color:#059669}.c2 .no{color:#059669}
+.c3{border-left-color:#2563eb}.c3 .no{color:#2563eb}
+.c4{border-left-color:#ea580c}.c4 .no{color:#ea580c}
+.c5{border-left-color:#db2777}.c5 .no{color:#db2777}
+.c6{border-left-color:#0891b2}.c6 .no{color:#0891b2}
+.c7{border-left-color:#7c3aed}.c7 .no{color:#7c3aed}
+
+/* ---------- 页脚 ---------- */
+.foot{margin-top:auto;padding-top:1.6mm;border-top:1px dashed #d5e3e8;
+  display:flex;justify-content:space-between;gap:8px;font-size:7.4pt;color:#8095a0;line-height:1.65}
+.foot .l{flex:1}
+.foot b{color:#1fa873;font-weight:700}
+.foot .r{text-align:right;white-space:nowrap}
+
+/* ---------- 打印按钮 ---------- */
+.print-bar{position:fixed;right:16px;bottom:18px;z-index:9;display:flex;gap:8px}
+.print-bar button{border:0;cursor:pointer;padding:9px 16px;border-radius:11px;font-size:12.5px;
+  font-weight:700;font-family:inherit;background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;
+  box-shadow:0 8px 20px rgba(47,157,240,.34)}
+.print-bar button.ghost{background:#fff;color:#2f7d63;box-shadow:0 6px 16px rgba(20,40,60,.14)}
+
+/* ---------- 顶部筛选条（仅屏幕显示） ---------- */
+.screen-bar{position:sticky;top:0;z-index:12;display:flex;justify-content:center;gap:8px;
+  padding:9px 12px 7px;background:rgba(233,238,242,.92);backdrop-filter:blur(9px)}
+.fbtn{display:inline-flex;align-items:center;gap:7px;border:1px solid #d5e6e0;cursor:pointer;
+  padding:8px 16px;border-radius:999px;font-size:12.5px;font-weight:700;font-family:inherit;
+  background:#fff;color:#23624f;box-shadow:0 4px 14px rgba(20,40,60,.12);
+  transition:background .18s,color .18s,box-shadow .18s,border-color .18s}
+.fbtn .dot{width:7px;height:7px;border-radius:50%;background:#2ebd85;transition:background .18s}
+.fbtn small{font-size:11px;font-weight:600;opacity:.66}
+.fbtn.on{background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;border-color:transparent;
+  box-shadow:0 8px 20px rgba(47,157,240,.3)}
+.fbtn.on .dot{background:#fff}
+.fbtn.on small{opacity:.85}
+.fbtn.fold{padding:8px 13px;font-size:12px;font-weight:600;color:#5b6f78;box-shadow:none;background:#f4f8f9}
+.fbtn.fold span{font-size:11px}
+
+/* 收起后：条子隐藏，左下角留一枚小胶囊 */
+.fab{display:none;position:fixed;left:16px;bottom:18px;z-index:9;align-items:center;gap:6px;
+  border:1px solid #d5e6e0;cursor:pointer;padding:9px 14px;border-radius:999px;
+  font-size:12.5px;font-weight:700;font-family:inherit;background:#fff;color:#23624f;
+  box-shadow:0 6px 16px rgba(20,40,60,.16)}
+.fab .dot{width:7px;height:7px;border-radius:50%;background:#cbd8de}
+body.only-one .fab .dot{background:#2ebd85}
+body.bar-collapsed .screen-bar{display:none}
+body.bar-collapsed .fab{display:inline-flex}
+
+/* 筛选态：只留唯一发音项；整组无唯一发音则整组隐藏 */
+body.only-one .item:not(.uo){display:none}
+body.only-one .group.g-empty{display:none}
+
+
+@media print{
+  html,body{background:#fff}
+  .sheet{width:auto;min-height:0;margin:0;padding:0;box-shadow:none;
+    display:flex;flex-direction:column}
+  .sheet+.sheet{margin-top:0;break-before:page;page-break-before:always}
+  .print-bar{display:none}
+  .screen-bar{display:none}
+  .fab{display:none !important}
+  .group:last-of-type{margin-bottom:0}
+}
+@media (max-width:700px){
+  .sheet{width:auto;margin:0;padding:12px;box-shadow:none;min-height:0}
+  .sheet+.sheet{margin-top:18px}
+  .screen-bar{flex-wrap:wrap;gap:6px;padding:8px 10px 6px}
+  .fbtn{padding:7px 13px;font-size:12px}
+  .fbtn small{font-size:10.5px}
+  .fab{bottom:14px;left:12px;padding:8px 12px;font-size:12px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .item{white-space:normal}
+  .item.wide{grid-column:span 2}
+  .item .cb{font-size:12.5pt}.item .ip{font-size:10pt}
+}
+</style>
+</head>
+<body>
+
+<div class="screen-bar">
+  <button id="btnOnly" class="fbtn" onclick="toggleOnly()" aria-pressed="false" title="只保留只有唯一发音的组合">
+    <i class="dot"></i><span>仅看唯一发音</span><small></small>
+  </button>
+  <button class="fbtn fold" onclick="foldBar(true)" title="收起筛选条"><span>收起</span> ⌃</button>
+</div>
+
+<button class="fab" onclick="foldBar(false)" title="展开筛选条">
+  <i class="dot"></i><span id="fabTxt">筛选</span> ⌃
+</button>
+
+<!-- ==================== 第 1 页 ==================== -->
+<div class="sheet">
+  <div class="head">
+    <div class="ttl">
+      <h1>自然拼读 · 核心规则通表 <em id="cntTop">104 条</em></h1>
+      <div class="sub"><span id="grpTop">12</span> 组完整规则 ｜ 见词能读 · 听音能写 ｜ 音标为英式 IPA</div>
+    </div>
+    <div class="badge"><b>1</b><span>PAGE 1 / 2</span></div>
+  </div>
+
+  <div class="legend">
+    <span class="k"><i class="sw"></i><span style="color:#e5484d;font-weight:700">红色</span> = 该组合只有唯一发音</span>
+    <span class="k"><i class="sw2"></i>深灰 = 有多个发音，需按词判断</span>
+    <span class="k">小字「不发音」= 该字母在组合中静默</span>
+  </div>
+
+  <div class="group c2">
+    <div class="g-head"><span class="no">①</span><h2>单个元音字母的发音</h2><span class="tip">开闭音节决定读法；a / o 另有特殊读法</span><span class="cnt">5</span></div>
+    <div class="grid" style="--n:3;--cw:8mm">
+      <div class="item"><span class="cb">a</span><span class="ip">[æ][eɪ][ɒ][ɔː][ɑː][ə]</span></div>
+      <div class="item"><span class="cb">e</span><span class="ip">[e][iː][ə][i]<span class="sil"> 不发音</span></span></div>
+      <div class="item"><span class="cb">i</span><span class="ip">[ɪ][aɪ][ə]</span></div>
+      <div class="item"><span class="cb">o</span><span class="ip">[ɒ][əʊ][ʌ][uː][ʊ][ə]</span></div>
+      <div class="item"><span class="cb">u</span><span class="ip">[ʌ][juː][ʊ][uː][ə]</span></div>
+    </div>
+    <div class="note-line">a 在 w 后读 [ɒ] / [ɔː]（want / water）；o 在 m / n / v / th 前读 [ʌ]（son / love / mother）、在 do / to 中读 [uː]</div>
+  </div>
+
+  <div class="group c2">
+    <div class="g-head"><span class="no">②</span><h2>分离元音组合（魔法 e）</h2><span class="tip">词尾不发音的 e 让前面元音读字母名音</span><span class="cnt">5</span></div>
+    <div class="grid" style="--n:5;--cw:10mm">
+      <div class="item"><span class="cb">a_e</span><span class="ip one">[eɪ]</span></div>
+      <div class="item"><span class="cb">e_e</span><span class="ip one">[iː]</span></div>
+      <div class="item"><span class="cb">i_e</span><span class="ip one">[aɪ]</span></div>
+      <div class="item"><span class="cb">o_e</span><span class="ip one">[əʊ]</span></div>
+      <div class="item"><span class="cb">u_e</span><span class="ip">[juː][uː]</span></div>
+    </div>
+    <div class="note-line">例外：have / give / live 仍读短音；come / love / some 中 o_e 读 [ʌ]</div>
+  </div>
+
+  <div class="group c3">
+    <div class="g-head"><span class="no">③</span><h2>元 + 元 组合</h2><span class="tip">多读第一个元音的长音，ou / oo / au / oi 另有读法</span><span class="cnt">18</span></div>
+    <div class="grid" style="--n:4;--cw:12mm">
+      <div class="item"><span class="cb">ai</span><span class="ip">[eɪ][e][aɪ]</span></div>
+      <div class="item"><span class="cb">au</span><span class="ip">[ɔː][ɒ]</span></div>
+      <div class="item"><span class="cb">aigh</span><span class="ip one">[eɪ]</span></div>
+      <div class="item"><span class="cb">ea</span><span class="ip">[iː][e][eɪ]</span></div>
+      <div class="item"><span class="cb">ee</span><span class="ip one">[iː]</span></div>
+      <div class="item"><span class="cb">ei</span><span class="ip">[eɪ][aɪ][iː]</span></div>
+      <div class="item"><span class="cb">eigh</span><span class="ip one">[eɪ]</span></div>
+      <div class="item"><span class="cb">ie</span><span class="ip">[aɪ][iː]</span></div>
+      <div class="item"><span class="cb">igh</span><span class="ip one">[aɪ]</span></div>
+      <div class="item"><span class="cb">oa</span><span class="ip">[əʊ][ɔː]</span></div>
+      <div class="item"><span class="cb">oe</span><span class="ip">[əʊ][uː]</span></div>
+      <div class="item"><span class="cb">oo</span><span class="ip">[uː][ʊ][ʌ][ɔː]</span></div>
+      <div class="item wide"><span class="cb">ou</span><span class="ip">[aʊ][uː][ʌ][əʊ][ʊ]</span></div>
+      <div class="item"><span class="cb">oi</span><span class="ip one">[ɔɪ]</span></div>
+      <div class="item"><span class="cb">oy</span><span class="ip one">[ɔɪ]</span></div>
+      <div class="item"><span class="cb">ue</span><span class="ip">[juː][uː]</span></div>
+      <div class="item"><span class="cb">ui</span><span class="ip">[uː][ɪ]</span></div>
+      <div class="item wide"><span class="cb">ough</span><span class="ip">[əʊ][uː][ɒf][ʌf][aʊ][ɔː]</span></div>
+    </div>
+    <div class="note-line">同类：augh[ɔː]（daughter / caught，laugh 例外读 [ɑːf]）　eu[juː]（Europe / neutral）</div>
+  </div>
+
+  <div class="group c3">
+    <div class="g-head"><span class="no">④</span><h2>R 控制元音</h2><span class="tip">r 使前面元音变长或双元音化（英式不卷舌）</span><span class="cnt">14</span></div>
+    <div class="grid" style="--n:4;--cw:11mm">
+      <div class="item"><span class="cb">ar</span><span class="ip">[ɑː][ɔː]</span></div>
+      <div class="item"><span class="cb">er</span><span class="ip">[ɜː][ə]</span></div>
+      <div class="item"><span class="cb">ir</span><span class="ip one">[ɜː]</span></div>
+      <div class="item"><span class="cb">or</span><span class="ip">[ɔː][ɜː]</span></div>
+      <div class="item"><span class="cb">ur</span><span class="ip">[ɜː][ə]</span></div>
+      <div class="item"><span class="cb">air</span><span class="ip one">[eə]</span></div>
+      <div class="item"><span class="cb">are</span><span class="ip one">[eə]</span></div>
+      <div class="item"><span class="cb">ear</span><span class="ip">[ɪə][eə][ɜː]</span></div>
+      <div class="item"><span class="cb">eer</span><span class="ip one">[ɪə]</span></div>
+      <div class="item"><span class="cb">ere</span><span class="ip">[ɪə][eə]</span></div>
+      <div class="item"><span class="cb">ure</span><span class="ip">[jʊə][ʊə]</span></div>
+      <div class="item"><span class="cb">oar</span><span class="ip one">[ɔː]</span></div>
+      <div class="item"><span class="cb">ore</span><span class="ip one">[ɔː]</span></div>
+      <div class="item"><span class="cb">all</span><span class="ip one">[ɔːl]</span></div>
+    </div>
+    <div class="note-line">同类：oor[ɔː]（door / floor）　our[ɔː]（four / pour）、our[aʊə]（our / hour）</div>
+  </div>
+
+  <div class="group c3">
+    <div class="g-head"><span class="no">⑤</span><h2>元 + y / w 组合</h2><span class="tip">y、w 作半元音收尾</span><span class="cnt">6</span></div>
+    <div class="grid" style="--n:3">
+      <div class="item"><span class="cb">ay</span><span class="ip one">[eɪ]</span></div>
+      <div class="item"><span class="cb">ey</span><span class="ip">[i][eɪ]</span></div>
+      <div class="item"><span class="cb">aw</span><span class="ip one">[ɔː]</span></div>
+      <div class="item"><span class="cb">ew</span><span class="ip">[uː][juː]</span></div>
+      <div class="item"><span class="cb">ow</span><span class="ip">[aʊ][əʊ]</span></div>
+      <div class="item"><span class="cb">uy</span><span class="ip one">[aɪ]</span></div>
+    </div>
+  </div>
+
+  <div class="group c4">
+    <div class="g-head"><span class="no">⑥</span><h2>需要特别注意的单个辅音</h2><span class="tip">一个字母多种读法</span><span class="cnt">8</span></div>
+    <div class="grid" style="--n:4;--cw:9mm">
+      <div class="item"><span class="cb">c</span><span class="ip">[k][s]</span></div>
+      <div class="item"><span class="cb">g</span><span class="ip">[g][dʒ]</span></div>
+      <div class="item"><span class="cb">n</span><span class="ip">[n][ŋ]</span></div>
+      <div class="item"><span class="cb">s</span><span class="ip">[s][z][ʃ][ʒ]</span></div>
+      <div class="item"><span class="cb">x</span><span class="ip">[ks][gz]</span></div>
+      <div class="item"><span class="cb">y</span><span class="ip">[j][aɪ][i]</span></div>
+      <div class="item"><span class="cb">h</span><span class="ip">[h]<span class="sil"> 不发音</span></span></div>
+      <div class="item"><span class="cb">w</span><span class="ip">[w]<span class="sil"> 不发音</span></span></div>
+    </div>
+    <div class="note-line">一字母一音的辅音：b[b] d[d] f[f] j[dʒ] k[k] l[l] m[m] p[p] r[r] t[t] v[v] z[z]</div>
+  </div>
+
+  <div class="foot">
+    <div class="l"><b>第 1 页</b>　元音体系：单个元音 · 魔法 e · 元+元 · R 控制 · 元+y/w · 特殊辅音</div>
+    <div class="r">© 两英豆豆教练</div>
+  </div>
+</div>
+
+<!-- ==================== 第 2 页 ==================== -->
+<div class="sheet">
+  <div class="head cont">
+    <div class="ttl">
+      <h1>自然拼读 · 核心规则通表（续）</h1>
+      <div class="sub">辅音组合 · 不发音 · s 连缀 · 成音节 · 常见词尾</div>
+    </div>
+    <div class="badge"><b>2</b><span>PAGE 2 / 2</span></div>
+  </div>
+
+  <div class="group c5" style="margin-top:4mm">
+    <div class="g-head"><span class="no">⑦</span><h2>辅音连缀</h2><span class="tip">两个辅音连读，各自发音</span><span class="cnt">6</span></div>
+    <div class="grid" style="--n:3;--cw:9mm">
+      <div class="item"><span class="cb">br</span><span class="ip one">[br]</span></div>
+      <div class="item"><span class="cb">cr</span><span class="ip one">[kr]</span></div>
+      <div class="item"><span class="cb">fr</span><span class="ip one">[fr]</span></div>
+      <div class="item"><span class="cb">gr</span><span class="ip one">[gr]</span></div>
+      <div class="item"><span class="cb">pl</span><span class="ip one">[pl]</span></div>
+      <div class="item"><span class="cb">pr</span><span class="ip one">[pr]</span></div>
+    </div>
+    <div class="note-line">同类连缀：bl[bl] cl[kl] fl[fl] gl[gl] sl[sl] dr[dr] tr[tr] sm[sm] sn[sn] sw[sw] tw[tw]</div>
+  </div>
+
+  <div class="group c6">
+    <div class="g-head"><span class="no">⑧</span><h2>常见辅音组合</h2><span class="tip">两个字母合作发一个新音；tch / dg 多见于短元音后</span><span class="cnt">13</span></div>
+    <div class="grid" style="--n:5;--cw:11mm">
+      <div class="item"><span class="cb">ch</span><span class="ip">[tʃ][k][ʃ]</span></div>
+      <div class="item"><span class="cb">sh</span><span class="ip one">[ʃ]</span></div>
+      <div class="item"><span class="cb">th</span><span class="ip">[θ][ð]</span></div>
+      <div class="item"><span class="cb">ph</span><span class="ip one">[f]</span></div>
+      <div class="item"><span class="cb">wh</span><span class="ip">[w][h]</span></div>
+      <div class="item"><span class="cb">ck</span><span class="ip one">[k]</span></div>
+      <div class="item"><span class="cb">qu</span><span class="ip">[kw][k]</span></div>
+      <div class="item"><span class="cb">ge</span><span class="ip one">[dʒ]</span></div>
+      <div class="item"><span class="cb">dge</span><span class="ip one">[dʒ]</span></div>
+      <div class="item"><span class="cb">tch</span><span class="ip one">[tʃ]</span></div>
+      <div class="item wide"><span class="cb">ng</span><span class="ip">[ŋ]<span class="sil"> finger 中 g 也发音</span></span></div>
+      <div class="item"><span class="cb">nk</span><span class="ip one">[ŋk]</span></div>
+      <div class="item"><span class="cb">dg</span><span class="ip one">[dʒ]</span></div>
+    </div>
+    <div class="note-line"><b>双写辅音</b>只读一个音、前面元音多读短音：bb dd ff ll mm nn pp rr ss tt zz（rabbit / bell / class）　·　ci / ti 读 [ʃ]、si 读 [ʒ]（social / vision）</div>
+  </div>
+
+  <div class="group c5">
+    <div class="g-head"><span class="no">⑨</span><h2>不发音字母</h2><span class="tip">其中一个字母静默，只读另一个</span><span class="cnt">7</span></div>
+    <div class="grid" style="--n:4;--cw:9mm">
+      <div class="item"><span class="cb">kn</span><span class="ip one">[n]</span></div>
+      <div class="item"><span class="cb">wr</span><span class="ip one">[r]</span></div>
+      <div class="item"><span class="cb">mb</span><span class="ip one">[m]</span></div>
+      <div class="item"><span class="cb">mn</span><span class="ip one">[m]</span></div>
+      <div class="item"><span class="cb">gn</span><span class="ip one">[n]</span></div>
+      <div class="item"><span class="cb">rh</span><span class="ip one">[r]</span></div>
+      <div class="item"><span class="cb">gh</span><span class="ip">[f]<span class="sil"> 不发音</span></span></div>
+    </div>
+    <div class="note-line">其他静默字母：l（walk / talk / calm）　b（debt / doubt）　h（hour / honest）　t（castle / listen / often）</div>
+  </div>
+
+  <div class="group c4">
+    <div class="g-head"><span class="no">⑩</span><h2>s 连缀（不送气）</h2><span class="tip">s 后的 p/t/k 不送气，音标仍记 [sp][st][sk]</span><span class="cnt">5</span></div>
+    <div class="grid" style="--n:3;--cw:9mm">
+      <div class="item"><span class="cb">sc</span><span class="ip">[sk][s]</span></div>
+      <div class="item"><span class="cb">sk</span><span class="ip one">[sk]</span></div>
+      <div class="item"><span class="cb">sp</span><span class="ip one">[sp]</span></div>
+      <div class="item"><span class="cb">st</span><span class="ip one">[st]</span></div>
+      <div class="item"><span class="cb">str</span><span class="ip one">[str]</span></div>
+    </div>
+    <div class="note-line">同类：spl[spl]　spr[spr]　scr[skr]　squ[skw]</div>
+  </div>
+
+  <div class="group c7">
+    <div class="g-head"><span class="no">⑪</span><h2>成音节（词尾 -le）</h2><span class="tip">词尾辅音 + le 自成一个音节</span><span class="cnt">4</span></div>
+    <div class="grid" style="--n:4;--cw:11mm">
+      <div class="item"><span class="cb">ble</span><span class="ip one">[bl]</span></div>
+      <div class="item"><span class="cb">cle</span><span class="ip one">[kl]</span></div>
+      <div class="item"><span class="cb">tle</span><span class="ip one">[tl]</span></div>
+      <div class="item"><span class="cb">ple</span><span class="ip one">[pl]</span></div>
+    </div>
+    <div class="note-line">同类：dle[dl]（candle）　gle[gl]（angle）　kle[kl]（tickle）　fle[fl]（rifle）　zle[zl]（puzzle）</div>
+  </div>
+
+  <div class="group c7">
+    <div class="g-head"><span class="no">⑫</span><h2>常见词尾</h2><span class="tip">后缀读法随词根末音变化，-s / -ed 尤其明显</span><span class="cnt">13</span></div>
+    <div class="grid" style="--n:4;--cw:13mm">
+      <div class="item"><span class="cb">tion</span><span class="ip one">[ʃn]</span></div>
+      <div class="item wide"><span class="cb">sion</span><span class="ip">[ʒn][ʃn]</span></div>
+      <div class="item"><span class="cb">cian</span><span class="ip one">[ʃn]</span></div>
+      <div class="item"><span class="cb">ture</span><span class="ip one">[tʃə]</span></div>
+      <div class="item"><span class="cb">sure</span><span class="ip">[ʒə][ʃə]</span></div>
+      <div class="item"><span class="cb">ous</span><span class="ip one">[əs]</span></div>
+      <div class="item"><span class="cb">ful</span><span class="ip one">[fəl]</span></div>
+      <div class="item"><span class="cb">-s</span><span class="ip">[s][z]</span></div>
+      <div class="item"><span class="cb">-es</span><span class="ip one">[ɪz]</span></div>
+      <div class="item wide"><span class="cb">-ed</span><span class="ip">[t][d][ɪd]</span></div>
+      <div class="item"><span class="cb">-ing</span><span class="ip one">[ɪŋ]</span></div>
+      <div class="item"><span class="cb">-er</span><span class="ip">[ə][ɜː]</span></div>
+      <div class="item"><span class="cb">-ly</span><span class="ip one">[li]</span></div>
+    </div>
+    <div class="note-line">词尾辨音：词根末音是<b>清辅音</b> → -s 读 [s]、-ed 读 [t]；是<b>浊音</b> → 读 [z] / [d]；是<b>咝音</b> → -es 读 [ɪz]；词根末音为 <b>t / d</b> → -ed 另成一音节读 [ɪd]</div>
+  </div>
+
+  <div class="foot">
+    <div class="l"><b>第 2 页</b>　辅音与词尾：辅音连缀 · 辅音组合 · 不发音 · s 连缀 · 成音节 · 常见词尾</div>
+    <div class="r">© 两英豆豆教练</div>
+  </div>
+</div>
+
+<div class="print-bar">
+  <button onclick="window.print()">🖨 打印 / 存为 PDF</button>
+  <button class="ghost" onclick="goBack()" title="返回上一页">← 返回</button>
+</div>
+
+<script>
+/* 返回上一页：有历史则后退，直接打开时退到速查页 */
+function goBack(){
+  if(history.length > 1){ history.back(); }
+  else { location.href = 'phonics.html'; }
+}
+
+/* ---- 一键仅看唯一发音 ---- */
+(function(){
+  var items  = [].slice.call(document.querySelectorAll('.item'));
+  var groups = [].slice.call(document.querySelectorAll('.group'));
+  var TOTAL  = items.length;
+  var btn    = document.getElementById('btnOnly');
+  var cnt    = btn.querySelector('small');
+  var cntTop = document.getElementById('cntTop');
+  var grpTop = document.getElementById('grpTop');
+  var fabTxt = document.getElementById('fabTxt');
+  var ONE    = 0;
+  var GRP    = groups.length;
+
+  items.forEach(function(el){
+    if(el.querySelector('.ip.one')){ el.classList.add('uo'); ONE++; }
+  });
+  /* 没有任何唯一发音项的分组，筛选态下整组收起 */
+  groups.forEach(function(g){
+    if(!g.querySelector('.item.uo')) g.classList.add('g-empty');
+    var c = g.querySelector('.cnt');
+    if(c){
+      c.dataset.all = c.textContent.trim();
+      c.dataset.one = g.querySelectorAll('.item.uo').length;
+    }
+  });
+  var GRP_ONE = groups.filter(function(g){ return !g.classList.contains('g-empty'); }).length;
+
+  function paint(on){
+    document.body.classList.toggle('only-one', on);
+    btn.classList.toggle('on', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.querySelector('span').textContent = on ? '显示全部项' : '仅看唯一发音';
+    cnt.textContent  = on ? (ONE + ' / ' + TOTAL) : (ONE + ' 项唯一 / 共 ' + TOTAL + ' 项');
+    cntTop.textContent = (on ? ONE : TOTAL) + ' 条';
+    grpTop.textContent = on ? GRP_ONE : GRP;
+    fabTxt.textContent = on ? ('唯一发音 ' + ONE) : ('筛选');
+    /* 组头角标同步：筛选态显示该组剩余条数 */
+    groups.forEach(function(g){
+      var c = g.querySelector('.cnt');
+      if(c && c.dataset.all) c.textContent = on ? c.dataset.one : c.dataset.all;
+    });
+  }
+
+  window.toggleOnly = function(){
+    paint(!document.body.classList.contains('only-one'));
+  };
+  window.foldBar = function(fold){
+    document.body.classList.toggle('bar-collapsed', fold);
+  };
+  paint(false);
+})();
+</script>
+</body>
+</html>
