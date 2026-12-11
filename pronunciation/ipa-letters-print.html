@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>音标对应字母表 · 一页通（A4 打印版）</title>
+<style>
+@page{size:A4 portrait;margin:12mm 12mm 10mm 12mm}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#e9eef2}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",-apple-system,sans-serif;
+  color:#1e2a30;line-height:1.45;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+.sheet{
+  width:210mm;min-height:297mm;margin:16px auto;padding:12mm 12mm 10mm;
+  background:#fff;box-shadow:0 10px 34px rgba(20,40,60,.16);
+  display:flex;flex-direction:column;
+}
+
+/* ---------- 抬头 ---------- */
+.head{flex:0 0 auto;display:flex;align-items:flex-end;gap:8px;border-bottom:2px solid #1fa873;padding-bottom:3px}
+.head .ttl{flex:1}
+.head h1{font-size:17pt;font-weight:800;letter-spacing:.6px;color:#12332a;line-height:1.2}
+.head h1 em{font-style:normal;color:#1fa873;font-size:15pt;letter-spacing:1px}
+.head .sub{margin-top:1.6px;font-size:8.6pt;color:#5b6f78;letter-spacing:.25px}
+.head .badge{
+  flex:0 0 auto;text-align:center;border:1px solid #cfe6dc;border-radius:2mm;padding:1.6mm 3.4mm;color:#1fa873;
+}
+.head .badge b{display:block;font-size:12.5pt;line-height:1;font-weight:800}
+.head .badge span{font-size:6.4pt;letter-spacing:.6px}
+
+/* ---------- 图例 ---------- */
+.legend{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:3px 16px;margin:4px 0 4mm;
+  font-size:8pt;color:#4d626c}
+.legend .k{display:inline-flex;align-items:center;gap:3.6px}
+.legend .sw{width:2.8mm;height:2.8mm;border-radius:.7mm;background:#e5484d}
+
+/* ---------- 分组 ---------- */
+.group{flex:0 0 auto;break-inside:avoid;page-break-inside:avoid;margin-bottom:3.0mm;
+  border:1px solid #e2ecef;border-left:2.4mm solid #2ebd85;border-radius:1.8mm;overflow:hidden}
+.g-head{display:flex;align-items:center;gap:5px;padding:1.7mm 2.8mm;background:#f6fbf9}
+.g-head .no{font-size:8.6pt;font-weight:800;color:#1fa873;letter-spacing:.3px}
+.g-head h2{flex:1;font-size:10.6pt;font-weight:800;letter-spacing:.7px;color:#21414c}
+.g-head .tip{font-size:7.6pt;color:#7f97a3}
+.g-head .cnt{font-size:7.6pt;color:#6b828c;font-weight:700}
+
+.cols{display:grid;grid-template-columns:1fr 1fr}
+.col+.col{border-left:1px solid #edf4f6}
+.r{display:grid;grid-template-columns:14.5mm 26mm 1fr;gap:1.8mm;align-items:baseline;
+  padding:1.86mm 2.4mm;border-bottom:1px solid #f2f7f9}
+.col .r:last-child{border-bottom:0}
+.r .ip{font-size:12.4pt;font-weight:800;color:#21414c;white-space:nowrap;
+  font-family:"Lucida Sans Unicode","Arial Unicode MS",Arial,sans-serif}
+.r .lt{font-size:10.2pt;font-weight:700;color:#e5484d;letter-spacing:.3px;white-space:nowrap;
+  font-family:"Lucida Sans Unicode","Arial Unicode MS",Arial,sans-serif}
+.r .lt i{font-style:normal;display:inline-block;margin-right:1.1mm}
+.r .eg{font-size:9.5pt;color:#46585f;letter-spacing:0;white-space:nowrap}
+.r .eg em{font-style:normal;font-weight:800;color:#e5484d}
+
+/* 一音一字母条 */
+.one2one{padding:2.2mm 2.8mm;font-size:8pt;color:#4d626c;line-height:1.9;background:#fcfefd;
+  border-top:1px dashed #e6eff3;font-family:"Lucida Sans Unicode","Arial Unicode MS",-apple-system,"Microsoft YaHei",sans-serif}
+.one2one b{color:#21414c;font-weight:800}
+.one2one .lbl{color:#1fa873;font-weight:800;font-family:-apple-system,"Microsoft YaHei",sans-serif;margin-right:3mm}
+.one2one .pairs{display:inline-grid;grid-template-columns:repeat(7,auto);gap:0 5mm;
+  font-family:"Lucida Sans Unicode","Arial Unicode MS",-apple-system,"Microsoft YaHei",sans-serif}
+.one2one .pp{white-space:nowrap}
+
+/* ---------- 页脚 ---------- */
+.foot{margin-top:auto;padding-top:2mm;border-top:1px dashed #d5e3e8;
+  display:flex;justify-content:space-between;gap:8px;font-size:7.4pt;color:#8095a0;line-height:1.65}
+.foot .l{flex:1}
+.foot b{color:#1fa873;font-weight:700}
+.foot .r{text-align:right;white-space:nowrap}
+
+/* ---------- 打印按钮 ---------- */
+.print-bar{position:fixed;right:16px;bottom:18px;z-index:9;display:flex;gap:8px}
+.print-bar button{border:0;cursor:pointer;padding:9px 16px;border-radius:11px;font-size:12.5px;
+  font-weight:700;font-family:inherit;background:linear-gradient(135deg,#35d29a,#2f9df0);color:#fff;
+  box-shadow:0 8px 20px rgba(47,157,240,.34)}
+.print-bar button.ghost{background:#fff;color:#2f7d63;box-shadow:0 6px 16px rgba(20,40,60,.14)}
+
+@media print{
+  html,body{background:#fff}
+  .sheet{width:auto;min-height:0;margin:0;padding:0;box-shadow:none;display:flex;flex-direction:column}
+  .group:last-of-type{margin-bottom:0}
+  .print-bar{display:none}
+}
+@media (max-width:700px){
+  .sheet{width:auto;margin:0;padding:12px;box-shadow:none;min-height:0}
+  .cols{grid-template-columns:1fr}
+  .col+.col{border-left:0;border-top:1px solid #edf4f6}
+  .r{grid-template-columns:16mm 1fr;row-gap:1mm}
+  .r .eg{grid-column:2}
+  .r .ip{font-size:12pt}.r .lt{font-size:10pt}.r .eg{font-size:9.6pt}
+}
+</style>
+</head>
+<body>
+
+<div class="sheet">
+  <div class="head">
+    <div class="ttl">
+      <h1>音标对应字母表 <em>48 音</em></h1>
+      <div class="sub">见音标找字母 ｜ 例词中标红处 = 发这个音的字母或组合 ｜ 音标为英式 IPA</div>
+    </div>
+    <div class="badge"><b>48</b><span>SOUNDS</span></div>
+  </div>
+
+  <div class="legend">
+    <span class="k"><i class="sw"></i>红色字母 = 该音标的拼写方式</span>
+    <span class="k">同一音标多种拼写，串起来记比背单词省力</span>
+    <span class="k">单字母能一一对应的 13 个辅音收在页尾</span>
+  </div>
+
+  <section class="group c2">
+    <div class="g-head"><span class="no">①</span><h2>单元音</h2><span class="tip">每列上下成对：长音在上、短音在下</span><span class="cnt">12</span></div>
+    <div class="cols">
+      <div class="col">
+      <div class="r"><span class="ip">/iː/</span><span class="lt"><i>ee</i> <i>ea</i> <i>i</i> <i>e</i></span><span class="eg">m<em>ee</em>t t<em>ea</em> pol<em>i</em>ce b<em>e</em></span></div>
+      <div class="r"><span class="ip">/ɪ/</span><span class="lt"><i>i</i> <i>y</i> <i>e</i></span><span class="eg">s<em>i</em>t c<em>i</em>ty beg<em>i</em>n</span></div>
+      <div class="r"><span class="ip">/uː/</span><span class="lt"><i>oo</i> <i>u</i> <i>ou</i></span><span class="eg">f<em>oo</em>d r<em>u</em>le s<em>ou</em>p</span></div>
+      <div class="r"><span class="ip">/ʊ/</span><span class="lt"><i>oo</i> <i>u</i> <i>ou</i></span><span class="eg">b<em>oo</em>k p<em>u</em>t c<em>ou</em>ld</span></div>
+      <div class="r"><span class="ip">/ɑː/</span><span class="lt"><i>a</i> <i>ar</i></span><span class="eg">c<em>ar</em> d<em>ar</em>k</span></div>
+      <div class="r"><span class="ip">/ʌ/</span><span class="lt"><i>u</i> <i>o</i> <i>oo</i></span><span class="eg">b<em>u</em>s l<em>o</em>ve bl<em>oo</em>d</span></div>
+      </div>
+      <div class="col">
+      <div class="r"><span class="ip">/ɔː/</span><span class="lt"><i>aw</i> <i>or</i> <i>al</i></span><span class="eg">dr<em>aw</em> f<em>or</em>k sm<em>al</em>l</span></div>
+      <div class="r"><span class="ip">/ɒ/</span><span class="lt"><i>o</i> <i>a</i></span><span class="eg">h<em>o</em>t w<em>a</em>nt</span></div>
+      <div class="r"><span class="ip">/ɜː/</span><span class="lt"><i>ir</i> <i>er</i> <i>ur</i></span><span class="eg">b<em>ir</em>d h<em>er</em> t<em>ur</em>n</span></div>
+      <div class="r"><span class="ip">/ə/</span><span class="lt"><i>a</i> <i>e</i> <i>o</i> <i>er</i></span><span class="eg"><em>a</em>bout op<em>e</em>n d<em>o</em>ctor teach<em>er</em></span></div>
+      <div class="r"><span class="ip">/e/</span><span class="lt"><i>e</i> <i>ea</i> <i>a</i></span><span class="eg">p<em>e</em>n h<em>ea</em>d m<em>a</em>ny</span></div>
+      <div class="r"><span class="ip">/æ/</span><span class="lt"><i>a</i></span><span class="eg">m<em>a</em>p c<em>a</em>t</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="group c3">
+    <div class="g-head"><span class="no">②</span><h2>双元音</h2><span class="tip">两个元音滑成一个音，前重后轻</span><span class="cnt">8</span></div>
+    <div class="cols">
+      <div class="col">
+      <div class="r"><span class="ip">/eɪ/</span><span class="lt"><i>a</i> <i>ai</i> <i>ay</i></span><span class="eg">c<em>a</em>ke r<em>ai</em>n d<em>ay</em></span></div>
+      <div class="r"><span class="ip">/aɪ/</span><span class="lt"><i>i</i> <i>y</i> <i>igh</i></span><span class="eg"><em>i</em>ce fl<em>y</em> h<em>igh</em></span></div>
+      <div class="r"><span class="ip">/ɔɪ/</span><span class="lt"><i>oy</i> <i>oi</i></span><span class="eg">b<em>oy</em> <em>oi</em>l</span></div>
+      <div class="r"><span class="ip">/aʊ/</span><span class="lt"><i>ou</i> <i>ow</i></span><span class="eg"><em>ou</em>t n<em>ow</em></span></div>
+      </div>
+      <div class="col">
+      <div class="r"><span class="ip">/ɪə/</span><span class="lt"><i>eer</i> <i>ear</i> <i>ier</i></span><span class="eg">d<em>eer</em> n<em>ear</em> f<em>ier</em>ce</span></div>
+      <div class="r"><span class="ip">/eə/</span><span class="lt"><i>air</i> <i>ear</i> <i>are</i></span><span class="eg">h<em>air</em> b<em>ear</em> c<em>are</em></span></div>
+      <div class="r"><span class="ip">/ʊə/</span><span class="lt"><i>oor</i> <i>our</i></span><span class="eg">p<em>oor</em> t<em>our</em></span></div>
+      <div class="r"><span class="ip">/əʊ/</span><span class="lt"><i>o</i> <i>ow</i> <i>oa</i></span><span class="eg">g<em>o</em> sh<em>ow</em> b<em>oa</em>t</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="group c5">
+    <div class="g-head"><span class="no">③</span><h2>辅音</h2><span class="tip">共 28 个：表内 15 个多拼写，13 个单字母对应见页尾</span><span class="cnt">28</span></div>
+    <div class="cols">
+      <div class="col">
+      <div class="r"><span class="ip">/k/</span><span class="lt"><i>k</i> <i>c</i> <i>ck</i></span><span class="eg"><em>k</em>ey <em>c</em>at du<em>ck</em></span></div>
+      <div class="r"><span class="ip">/f/</span><span class="lt"><i>f</i> <i>ph</i></span><span class="eg"><em>f</em>ish <em>ph</em>oto</span></div>
+      <div class="r"><span class="ip">/s/</span><span class="lt"><i>s</i> <i>c</i></span><span class="eg"><em>s</em>un ri<em>c</em>e</span></div>
+      <div class="r"><span class="ip">/z/</span><span class="lt"><i>z</i> <i>s</i></span><span class="eg"><em>z</em>oo i<em>s</em></span></div>
+      <div class="r"><span class="ip">/θ/</span><span class="lt"><i>th</i></span><span class="eg"><em>th</em>ree</span></div>
+      <div class="r"><span class="ip">/ð/</span><span class="lt"><i>th</i></span><span class="eg"><em>th</em>is</span></div>
+      <div class="r"><span class="ip">/ʃ/</span><span class="lt"><i>sh</i> <i>ch</i> <i>s</i></span><span class="eg"><em>sh</em>ip ma<em>ch</em>ine <em>s</em>ure</span></div>
+      <div class="r"><span class="ip">/ʒ/</span><span class="lt"><i>s</i> <i>g</i></span><span class="eg">u<em>s</em>ually gara<em>ge</em></span></div>
+      </div>
+      <div class="col">
+      <div class="r"><span class="ip">/tʃ/</span><span class="lt"><i>ch</i> <i>tch</i></span><span class="eg"><em>ch</em>air wa<em>tch</em></span></div>
+      <div class="r"><span class="ip">/dʒ/</span><span class="lt"><i>j</i> <i>g</i> <i>dge</i></span><span class="eg"><em>j</em>ump <em>g</em>ym bri<em>dge</em></span></div>
+      <div class="r"><span class="ip">/tr/</span><span class="lt"><i>tr</i></span><span class="eg"><em>tr</em>ee</span></div>
+      <div class="r"><span class="ip">/dr/</span><span class="lt"><i>dr</i></span><span class="eg"><em>dr</em>ess</span></div>
+      <div class="r"><span class="ip">/ts/</span><span class="lt"><i>ts</i> <i>tes</i></span><span class="eg">bi<em>ts</em> ga<em>tes</em></span></div>
+      <div class="r"><span class="ip">/dz/</span><span class="lt"><i>ds</i> <i>des</i></span><span class="eg">be<em>ds</em> ri<em>des</em></span></div>
+      <div class="r"><span class="ip">/ŋ/</span><span class="lt"><i>ng</i> <i>nk</i></span><span class="eg">si<em>ng</em> tha<em>nk</em></span></div>
+      </div>
+    </div>
+    <div class="one2one"><span class="lbl">一音一字母（13）</span><span class="pairs"><span class="pp"><b>p</b> → pen</span><span class="pp"><b>b</b> → book</span><span class="pp"><b>t</b> → tea</span><span class="pp"><b>d</b> → dog</span><span class="pp"><b>g</b> → go</span><span class="pp"><b>v</b> → very</span><span class="pp"><b>m</b> → map</span><span class="pp"><b>n</b> → not</span><span class="pp"><b>l</b> → like</span><span class="pp"><b>r</b> → red</span><span class="pp"><b>h</b> → he</span><span class="pp"><b>w</b> → we</span><span class="pp"><b>j</b> → yes</span></span></div>
+  </section>
+
+
+  <div class="foot">
+    <div class="l"><b>48 音</b>　单元音 12 · 双元音 8 · 辅音 28　｜　清浊成对：θ–ð　s–z　ʃ–ʒ　tʃ–dʒ</div>
+    <div class="r">© 两英豆豆教练</div>
+  </div>
+</div>
+
+<div class="print-bar">
+  <button onclick="window.print()">🖨 打印 / 存为 PDF</button>
+  <button class="ghost" onclick="goBack()" title="返回上一页">← 返回</button>
+</div>
+
+<script>
+function goBack(){
+  if(history.length > 1){ history.back(); }
+  else { location.href = 'phonics-print.html'; }
+}
+</script>
+</body>
+</html>
