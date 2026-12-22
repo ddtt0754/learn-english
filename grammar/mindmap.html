@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>小初英语学习 · 知识结构图</title>
+<title>小初高英语学习 · 知识结构图</title>
 <style>
 :root{
   --bg:#f5f7fa;
@@ -23,6 +23,7 @@
   --c-blue:#2f9df0;
   --c-green:#2e9e6b;
   --c-indigo:#6366f1;
+  --c-amber:#d97706;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 html{font-size:16px;-webkit-text-size-adjust:100%;}
@@ -72,6 +73,35 @@ body{
 
 /* ---------- Toolbar ---------- */
 .toolbar{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap;}
+
+/* ---------- 学段切换 ---------- */
+.stage-tabs{display:flex;gap:8px;margin:0 0 12px;}
+.st-btn{
+  flex:1;min-width:0;font-family:inherit;font-size:13.5px;font-weight:700;
+  padding:9px 6px;border-radius:12px;cursor:pointer;
+  border:1.5px solid #dbe7f1;background:#fff;color:var(--text2);
+  transition:all .15s;white-space:nowrap;
+}
+.st-btn:hover{border-color:var(--primary);color:var(--primary);}
+.st-btn.active{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(47,157,240,.25);}
+.st-btn:active{transform:scale(.97);}
+
+/* ---------- 学段考点徽标 ---------- */
+.lvs{display:inline-flex;gap:4px;flex:0 0 auto;flex-wrap:wrap;}
+.lv{
+  display:inline-block;font-size:10.5px;font-weight:700;line-height:1.55;
+  padding:0 6px;border-radius:999px;letter-spacing:.02em;white-space:nowrap;
+}
+.lv-p{background:#e7f8ee;color:#15803d;}
+.lv-j{background:#e8f1fe;color:#1d4ed8;}
+.lv-s{background:#eef0ff;color:#4338ca;}
+.nd.ctx .tx{color:var(--text2);}
+.nd.ctx .lvs{display:none;}
+
+@media (max-width:520px){
+  .stage-tabs{gap:6px;margin-bottom:10px;}
+  .st-btn{font-size:12px;padding:8px 2px;border-radius:10px;}
+}
 .search{
   flex:1;min-width:190px;position:relative;display:flex;align-items:center;
   background:#fff;border:2px solid #e2e8f0;border-radius:999px;
@@ -146,19 +176,26 @@ li{position:relative;}
 .tw.leaf{visibility:hidden;}
 
 .tx{font-size:14.5px;font-weight:600;color:var(--text);line-height:1.4;}
+a.tx-link{
+  color:var(--primary-d);text-decoration:underline;
+  text-decoration-color:rgba(46,158,107,.45);text-decoration-thickness:1.5px;text-underline-offset:3px;
+}
+a.tx-link::after{content:"↗";font-size:11px;font-weight:700;margin-left:4px;opacity:.72;vertical-align:2px;}
+a.tx-link:hover{color:var(--primary);text-decoration-color:var(--primary);}
+a.tx-link:active{transform:scale(.98);}
 .note{
   font-size:12.5px;color:var(--text2);font-weight:500;line-height:1.4;
   letter-spacing:.01em;
 }
 .note::before{content:"·";margin-right:5px;opacity:.55;}
-.tag{
-  font-size:11px;font-weight:700;letter-spacing:.04em;
-  padding:1.5px 7px;border-radius:999px;
-  background:var(--gray-bg);color:var(--text2);
-  flex:0 0 auto;
+/* 例句：单独换行，与节点文字左对齐 */
+.nd.has-ex{flex-wrap:wrap;}
+.ex{
+  flex:0 0 100%;
+  padding-left:28px;
+  font-size:12.5px;color:var(--text2);font-weight:500;line-height:1.5;
+  letter-spacing:.01em;word-break:break-word;
 }
-.tag.hot{background:var(--hot-bg);color:var(--hot);}
-
 /* 一级分支 */
 .br{display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:12px;}
 .br .ic{font-size:17px;line-height:1;}
@@ -176,6 +213,9 @@ li.C-green  > .nd.br .tx{color:var(--primary-d);}
 li.C-indigo > .nd.br{background:#eef0fe;}
 li.C-indigo > .nd.br .cnt{background:var(--c-indigo);}
 li.C-indigo > .nd.br .tx{color:#4338ca;}
+li.C-amber  > .nd.br{background:#fff7ed;}
+li.C-amber  > .nd.br .cnt{background:var(--c-amber);}
+li.C-amber  > .nd.br .tx{color:#b45309;}
 
 /* 折叠 */
 .nd[aria-expanded="false"] + ul{display:none;}
@@ -290,18 +330,24 @@ mark{background:#fff2b8;color:inherit;border-radius:3px;padding:0 1px;}
     <div class="hero-deco d1"></div>
     <div class="hero-deco d2"></div>
     <div class="hero-tag">思维导图</div>
-    <h1>英语语法知识体系</h1>
+    <h1>小初高英语·语法知识体系</h1>
     <div class="hero-core"><span class="ck">英语学习的核心是句子</span></div>
     <div class="hero-stats">
-      <span><b>3</b> 大板块</span>
+      <span><b id="statBlocks">4</b> 大板块</span>
       <span class="sep"></span>
       <span><b id="statNodes">—</b> 个知识点</span>
       <span class="sep"></span>
-      <span><b>6</b> 大必考时态</span>
+      <span><b id="statTenses">16</b> 大时态</span>
       <span class="sep"></span>
-      <span><b>3</b> 大从句</span>
+      <span><b id="statClauses">3</b> 大从句</span>
     </div>
   </header>
+
+  <div class="stage-tabs" id="stageTabs" role="tablist" aria-label="按学段筛选">
+    <button type="button" class="st-btn" data-stage="小" aria-pressed="false">小学语法</button>
+    <button type="button" class="st-btn" data-stage="初" aria-pressed="false">初中语法</button>
+    <button type="button" class="st-btn active" data-stage="高" aria-pressed="true">高中语法</button>
+  </div>
 
   <div class="toolbar">
     <div class="search">
@@ -321,10 +367,9 @@ mark{background:#fff2b8;color:inherit;border-radius:3px;padding:0 1px;}
 
   <div class="legend">
     <span><i style="background:var(--c-blue)"></i>单词</span>
+    <span><i style="background:var(--c-indigo)"></i>句子</span>
     <span><i style="background:var(--c-green)"></i>固定短语</span>
-    <span><i style="background:var(--c-indigo)"></i>语法</span>
-    <span><i style="background:var(--hot)"></i>初中重中之重</span>
-    <span><i style="background:var(--text3)"></i>初中看懂即可</span>
+    <span><i style="background:var(--c-amber)"></i>固定句型</span>
   </div>
 
   <section class="vid-nav" aria-label="视频导播">
@@ -346,104 +391,724 @@ mark{background:#fff2b8;color:inherit;border-radius:3px;padding:0 1px;}
  * 数据区：整棵知识树集中在此维护
  *   name  节点名称
  *   note  补充说明（节点右侧灰字）
- *   tip   灰色小标签（如「初中看懂即可」）
- *   hot   红色高亮（初中重中之重）
+ *   lv    学段标注（小 / 初 / 高 及其组合）
+ *   ex    例句（独占一行显示在节点下方）
  *   kids  子节点
  * ========================================================================== */
 var DATA = [
-  { name:'单词', icon:'🔤', color:'blue', kids:[
-    { name:'48国际音标' },
-    { name:'自然拼读规则' },
-    { name:'十大词性', kids:[
-      { name:'名词n.', kids:[
-        { name:'5种基本形式', kids:[
-            { name:'原形 do', note:'to do 不变形，只是不定式结构' },
-            { name:'三单 does' },
-            { name:'过去式 did' },
-            { name:'现在分词 doing' },
-            { name:'过去分词 done' }
+  { "name":"单词", "icon":"🔤", "color":"blue", "lv":"小初高", kids: [
+    { "name":"48国际音标", "lv":"小", "href":"../pronunciation/IPA.html" },
+    { "name":"自然拼读规则", "lv":"小", "href":"../pronunciation/spelling.html" },
+    { "name":"十大词性", "lv":"小初高", kids: [
+      { "name":"名词n.", "lv":"小初", kids: [
+        { "name":"可数与不可数", "lv":"小", kids: [
+          { "name":"可数名词", "lv":"小", "note":"有单复数，可加 a/an 或数词" },
+          { "name":"不可数名词", "lv":"小", "note":"无复数，不能直接加 a/an" },
+          { "name":"不可数名词的量化", "lv":"小", "note":"a cup of tea / two pieces of paper" }
+        ]},
+        { "name":"单复数变化", "lv":"小初", kids: [
+          { "name":"规则变化", "lv":"小", kids: [
+            { "name":"一般情况 +s", "lv":"小", "note":"book → books" },
+            { "name":"以 s/x/ch/sh 结尾 +es", "lv":"小", "note":"bus → buses / box → boxes / watch → watches" },
+            { "name":"辅音字母+y 结尾，变 y 为 i +es", "lv":"小", "note":"baby → babies" },
+            { "name":"以 o 结尾", "lv":"小", "note":"有生命 +es（tomato / hero），无生命 +s（photo / piano）" },
+            { "name":"以 f/fe 结尾，变 f/fe 为 v +es", "lv":"小", "note":"leaf → leaves / knife → knives" }
           ]},
-        { name:'形容词+名词', kids:[
-          ]}
-      ]},
-      { name:'动词v.', kids:[
-        { name:'16种时态', kids:[
-          { name:'初中必考六大时态', kids:[
-            { name:'一般现在时' },
-            { name:'一般过去时' },
-            { name:'一般将来时' },
-            { name:'现在进行时' },
-            { name:'现在完成时' },
-            { name:'过去进行时' }
+          { "name":"不规则变化", "lv":"小初", kids: [
+            { "name":"元音变化", "lv":"小初", "note":"man → men / woman → women / foot → feet / tooth → teeth" },
+            { "name":"单复同形", "lv":"小初", "note":"sheep / deer / fish / Chinese" },
+            { "name":"只有复数形式", "lv":"小初", "note":"trousers / glasses / clothes" },
+            { "name":"复合名词", "lv":"小初", "note":"man teacher → men teachers" }
           ]}
         ]},
-        { name:'动词+副词' }
+        { "name":"所有格", "lv":"小初", kids: [
+          { "name":"'s 所有格", "lv":"小初", kids: [
+            { "name":"单数名词 + 's", "lv":"小初", "note":"Tom's book" },
+            { "name":"以 s 结尾的复数 + '", "lv":"小初", "note":"teachers' office" },
+            { "name":"不规则复数 + 's", "lv":"小初", "note":"children's Day" },
+            { "name":"共有与各自", "lv":"初", "note":"Tom and Jim's room（共有） / Tom's and Jim's rooms（各自）" }
+          ]},
+          { "name":"of 所有格", "lv":"小初", "note":"the door of the room（无生命事物常用）" },
+          { "name":"双重所有格", "lv":"初", "note":"a friend of my father's" }
+        ]}
       ]},
-      { name:'形容词adj.' },
-      { name:'副词adv.', note:'形容词与副词的关联，如 happy 与 happily' },
-      { name:'介词prep.' },
-	  { name:'代词pron.' },
-	  { name:'冠词art.' },
- 	  { name:'数词num.' },
-	  { name:'连词conj.' },
-      { name:'感叹词interj.' }
+      { "name":"动词v.", "lv":"小初高", kids: [
+        { "name":"动词分类", "lv":"小初高", "note":"按意义和句法功能分为实义动词、系动词、助动词、情态动词（见下方分支）", kids: [
+          { "name":"实义动词", "lv":"小初", "note":"有实在意义，能独立作谓语", kids: [
+            { "name":"及物动词 vt.", "lv":"初", "note":"后接宾语", "ex":"例：She reads books every day." },
+            { "name":"不及物动词 vi.", "lv":"初", "note":"不接宾语；接宾语需加介词", "ex":"例：The baby is sleeping. / He listens to music." },
+            { "name":"双宾语动词", "lv":"初", "note":"give / show / lend / send / buy sb. sth. = … to / for sb.", "ex":"例：He gave me a book. = He gave a book to me." },
+            { "name":"带宾语补足语的动词", "lv":"初", "note":"make / keep / find / call / ask / tell + 宾语 + 宾补", "ex":"例：We keep our classroom clean." }
+          ]},
+          { "name":"系动词", "lv":"小初", "note":"不能单独作谓语，后接表语构成主系表", kids: [
+            { "name":"be 动词", "lv":"小", "note":"am / is / are / was / were / been", "ex":"例：She is a teacher." },
+            { "name":"感官系动词", "lv":"小初", "note":"look / sound / smell / taste / feel + 形容词", "ex":"例：The soup tastes delicious." },
+            { "name":"变化系动词", "lv":"小初", "note":"become / get / turn / grow / come", "ex":"例：The leaves turn yellow in autumn." },
+            { "name":"保持系动词", "lv":"小初", "note":"keep / stay / remain", "ex":"例：Please keep quiet." },
+            { "name":"表像系动词", "lv":"初", "note":"seem / appear", "ex":"例：He seems happy today." },
+            { "name":"系动词的用法要点", "lv":"初", "note":"后接形容词作表语，不接副词；无被动语态", "ex":"例：The flowers smell sweet.（不用 sweetly）" }
+          ]},
+          { "name":"助动词", "lv":"初", "note":"本身无词义，帮助构成时态、语态、否定和疑问", kids: [
+            { "name":"be 助动词", "lv":"初", "note":"be + doing 构成进行时；be + done 构成被动语态", "ex":"例：They are playing football. / The bridge was built in 2000." },
+            { "name":"do 助动词", "lv":"初", "note":"do / does / did 构成否定句、疑问句和强调", "ex":"例：He doesn’t like coffee. / Did you see him?" },
+            { "name":"have 助动词", "lv":"初", "note":"have / has / had + done 构成完成时", "ex":"例：I have finished my homework." },
+            { "name":"will / would 助动词", "lv":"初", "note":"will + do 构成一般将来时；would + do 构成过去将来时", "ex":"例：We will have a picnic tomorrow." }
+          ]}
+        ]},
+        { "name":"5种基本形式", "lv":"小初", kids: [
+          { "name":"原形 do", "lv":"小初", "note":"to do 不变形，只是不定式结构" },
+          { "name":"三单 does", "lv":"小初" },
+          { "name":"过去式 did", "lv":"小初" },
+          { "name":"现在分词 doing", "lv":"小初" },
+          { "name":"过去分词 done", "lv":"小初" }
+        ]},
+        { "name":"16种时态", "lv":"小初高", "note":"初中必考六大 = 小学 4 个 + 现在完成时、过去进行时", kids: [
+          { "name":"一般现在时", "lv":"小初", "note":"结构：do / does（be: am/is/are）", "ex":"例：She plays the piano every evening." },
+          { "name":"现在进行时", "lv":"小初", "note":"结构：am / is / are + doing", "ex":"例：Look! They are playing football." },
+          { "name":"一般过去时", "lv":"小初", "note":"结构：did（be: was/were）", "ex":"例：I visited my grandparents last weekend." },
+          { "name":"一般将来时", "lv":"小初", "note":"结构：will + do / be going to + do", "ex":"例：We will have a picnic tomorrow." },
+          { "name":"现在完成时", "lv":"初高", "note":"结构：have / has + done", "ex":"例：I have already finished my homework." },
+          { "name":"过去进行时", "lv":"初高", "note":"结构：was / were + doing", "ex":"例：He was reading a book at eight last night." },
+          { "name":"过去完成时", "lv":"高", "note":"结构：had + done", "ex":"例：By the time I arrived, the train had left." },
+          { "name":"现在完成进行时", "lv":"高", "note":"结构：have / has been + doing", "ex":"例：She has been learning English for five years." },
+          { "name":"将来进行时", "lv":"高", "note":"结构：will be + doing", "ex":"例：This time tomorrow I will be flying to Beijing." },
+          { "name":"过去将来时", "lv":"高", "note":"结构：would + do / was/were going to + do", "ex":"例：He said he would come back soon." },
+          { "name":"将来完成时", "lv":"高", "note":"结构：will have + done", "ex":"例：By next year, I will have learned 2,000 words." },
+          { "name":"过去完成进行时", "lv":"高", "note":"结构：had been + doing", "ex":"例：It had been raining for hours before we left." },
+          { "name":"过去将来进行时", "lv":"高", "note":"结构：would be + doing", "ex":"例：He said he would be waiting for me at the gate." },
+          { "name":"过去将来完成时", "lv":"高", "note":"结构：would have + done", "ex":"例：She said she would have finished the work by Friday." },
+          { "name":"将来完成进行时", "lv":"高", "note":"结构：will have been + doing", "ex":"例：By June, I will have been studying here for three years." },
+          { "name":"过去将来完成进行时", "lv":"高", "note":"结构：would have been + doing", "ex":"例：He said that by then he would have been teaching for ten years." }
+        ]},
+        { "name":"时态用法与辨析", "lv":"初高", "note":"时间标志词、易混时态辨析、时态呼应", kids: [
+          { "name":"时间标志词", "lv":"初高", kids: [
+            { "name":"一般现在时", "lv":"小初", "note":"always / usually / often / sometimes / every day / on Sundays", "ex":"例：She gets up at six every day." },
+            { "name":"一般过去时", "lv":"小初", "note":"yesterday / last week / two days ago / in 2020 / just now", "ex":"例：I visited my grandparents last weekend." },
+            { "name":"一般将来时", "lv":"小初", "note":"tomorrow / next week / in two days / soon", "ex":"例：We will have a picnic tomorrow." },
+            { "name":"现在进行时", "lv":"小初", "note":"now / look / listen / at the moment / these days", "ex":"例：Look! They are playing football." },
+            { "name":"过去进行时", "lv":"初", "note":"at that time / at eight last night / when + 过去时间点", "ex":"例：He was reading a book at eight last night." },
+            { "name":"现在完成时", "lv":"初高", "note":"already / yet / ever / never / just / since / for + 时间段 / so far", "ex":"例：I have already finished my homework." },
+            { "name":"过去完成时", "lv":"高", "note":"by the time + 过去 / by the end of + 过去时间 / before", "ex":"例：By the time I arrived, the train had left." },
+            { "name":"将来完成时 / 将来进行时", "lv":"高", "note":"by + 将来时间 / at this time tomorrow", "ex":"例：By next year, I will have learned 2,000 words." }
+          ]},
+          { "name":"易混时态辨析", "lv":"初高", kids: [
+            { "name":"一般过去时 vs 现在完成时", "lv":"初高", "note":"一般过去时只陈述过去事实，与具体过去时间连用；现在完成时强调对现在的影响，不与具体过去时间连用", "ex":"例：I saw the film yesterday. / I have seen the film." },
+            { "name":"have been to / have gone to / have been in", "lv":"初", "note":"been to 去过（已回来）；gone to 去了（还没回来）；been in 待在某地多久", "ex":"例：He has been to Beijing twice. / He has gone to Beijing." },
+            { "name":"一般过去时 vs 过去进行时", "lv":"初", "note":"一般过去时叙述完成的动作；过去进行时描绘当时正在进行的动作", "ex":"例：I read a book last night. / I was reading a book at nine last night." },
+            { "name":"一般将来时的两种表达", "lv":"小初", "note":"will + do 表临时意愿或预测；be going to + do 表计划或有迹象发生", "ex":"例：Look at the clouds. It is going to rain." },
+            { "name":"现在完成时 vs 现在完成进行时", "lv":"高", "note":"现在完成时强调结果；现在完成进行时强调动作持续进行，可能还会继续", "ex":"例：I have read the book. / I have been reading the book." }
+          ]},
+          { "name":"瞬间动词与延续性动词", "lv":"初高", "note":"现在完成时表持续时需用延续性动词，瞬间动词要转换", kids: [
+            { "name":"常见转换", "lv":"初高", "note":"buy → have；borrow → keep；leave → be away from；die → be dead；join → be in / be a member of；come → be here；begin → be on", "ex":"例：He has kept the book for two days.（不用 has borrowed）" },
+            { "name":"for / since 与延续性动词", "lv":"初高", "note":"for + 时间段；since + 时间点 / 一般过去时从句", "ex":"例：She has lived here since 2020. / She has lived here for six years." }
+          ]},
+          { "name":"主将从现", "lv":"初", "note":"if / unless / as soon as / when / until 等引导的时间、条件状语从句用一般现在时表将来", "ex":"例：If it rains tomorrow, we will stay at home." },
+          { "name":"时态呼应", "lv":"初高", "note":"宾语从句中主句为过去时，从句用相应过去时态（客观真理除外）", "ex":"例：He said he would come. / He said he was reading." },
+          { "name":"used to 与 be used to", "lv":"初高", "note":"used to do 过去常常做；be used to doing 习惯于做；be used to do 被用来做", "ex":"例：He used to get up late. / I am used to living here." }
+        ]},
+        { "name":"情态动词", "lv":"初高", "note":"can / may / must / should 等，后接动词原形", kids: [
+          { "name":"常见情态动词", "lv":"小初", "note":"can / could / may / might / must / need / dare / should / ought to / will / would / had better", "ex":"例：I can swim. / You should try again." },
+          { "name":"基本用法", "lv":"小初", kids: [
+            { "name":"can / could", "lv":"小初", "note":"表能力、许可、请求；could 比 can 更委婉", "ex":"例：I can swim. / Could you help me?" },
+            { "name":"may / might", "lv":"小初", "note":"表许可、请求、推测；might 语气更弱、可能性更小", "ex":"例：May I come in? / He may be at home." },
+            { "name":"must", "lv":"小初", "note":"表必须、肯定推测（一定）", "ex":"例：You must wear a seat belt. / He must be ill." },
+            { "name":"need / dare", "lv":"小初", "note":"既可作情态动词（后接动词原形），也可作实义动词（need to do）", "ex":"例：You needn't worry. / He needs to go now." },
+            { "name":"should / ought to", "lv":"小初", "note":"should 表建议、义务；ought to + 动词原形", "ex":"例：You should drink more water." },
+            { "name":"will / would", "lv":"小初", "note":"表意愿、请求；would 更委婉", "ex":"例：Would you like some tea?" },
+            { "name":"had better", "lv":"小初", "note":"had better + 动词原形；否定 had better not", "ex":"例：You had better see a doctor." }
+          ]},
+          { "name":"推测用法", "lv":"初高", "note":"可能性：must（一定）> may（可能）> might / could（可能较小）", kids: [
+            { "name":"肯定推测", "lv":"初高", "note":"must be（一定是）", "ex":"例：The light is on. He must be at home." },
+            { "name":"否定推测", "lv":"初高", "note":"can't be（不可能是），不能用 mustn't", "ex":"例：That can't be Tom. He is in Beijing." },
+            { "name":"疑问推测", "lv":"初高", "note":"can / could 用于疑问句", "ex":"例：Can it be true?" }
+          ]},
+          { "name":"情态动词 + have done", "lv":"高", "note":"对过去的推测或虚拟", kids: [
+            { "name":"must have done", "lv":"高", "note":"过去一定做过", "ex":"例：He must have missed the bus." },
+            { "name":"can't / couldn't have done", "lv":"高", "note":"过去不可能做过", "ex":"例：She can't have taken it." },
+            { "name":"may / might have done", "lv":"高", "note":"过去可能做过", "ex":"例：He may have gone home." },
+            { "name":"should have done", "lv":"高", "note":"本应该做（实际没做）", "ex":"例：You should have told me earlier." },
+            { "name":"needn't have done", "lv":"高", "note":"本不必做（实际做了）", "ex":"例：You needn't have bought so much food." }
+          ]},
+          { "name":"常用句型", "lv":"初", kids: [
+            { "name":"must 的否定回答", "lv":"初", "note":"用 needn't / don't have to，不用 mustn't", "ex":"例：— Must I finish it today? — No, you needn't." },
+            { "name":"can't 与 mustn't", "lv":"初", "note":"can't = 不可能；mustn't = 禁止", "ex":"例：You mustn't smoke here." }
+          ]}
+        ]},
+        { "name":"非谓语动词", "lv":"初高", "note":"不作谓语的动词形式：to do / doing / done", kids: [
+          { "name":"三种形式", "lv":"初", kids: [
+            { "name":"不定式 to do", "lv":"初", "note":"表目的、将来；具有名词、形容词、副词性质", "ex":"例：I want to be a doctor." },
+            { "name":"动名词 doing", "lv":"初", "note":"相当于名词，表习惯或进行", "ex":"例：Swimming is my hobby." },
+            { "name":"分词 doing / done", "lv":"初", "note":"现在分词表主动、进行；过去分词表被动、完成", "ex":"例：a sleeping baby / a broken cup" }
+          ]},
+          { "name":"句法功能", "lv":"初高", kids: [
+            { "name":"作主语", "lv":"初高", "ex":"例：To learn English well is not easy. / Reading is useful." },
+            { "name":"作宾语", "lv":"初高", "note":"动词 + to do / doing；介词 + doing", "ex":"例：He wants to go. / She enjoys reading." },
+            { "name":"作定语", "lv":"初高", "note":"名词前或后", "ex":"例：I have a lot of homework to do. / a swimming pool" },
+            { "name":"作状语", "lv":"初高", "note":"表目的、结果、原因、伴随", "ex":"例：He got up early to catch the bus." },
+            { "name":"作宾补", "lv":"初高", "note":"ask / tell / want sb. to do；see / hear sb. do / doing", "ex":"例：The teacher asked us to be quiet." },
+            { "name":"作表语", "lv":"初高", "ex":"例：My hobby is collecting stamps." }
+          ]},
+          { "name":"特殊结构", "lv":"高", kids: [
+            { "name":"不定式省略 to", "lv":"高", "note":"let / make / have sb. do；see / hear / watch sb. do", "ex":"例：Let me help you. / I saw him enter the room." },
+            { "name":"完成式与被动式", "lv":"高", "note":"to have done / having done / to be done / being done / having been done", "ex":"例：The bridge to be built next year is very long." },
+            { "name":"with 复合结构", "lv":"高", "note":"with + 宾语 + doing / done / to do / 形容词 / 介词短语", "ex":"例：With the teacher helping us, we finished the work." },
+            { "name":"独立主格", "lv":"高", "note":"名词/代词 + doing / done / to do / 形容词", "ex":"例：Weather permitting, we will go hiking." }
+          ]}
+        ]}
+      ]},
+      { "name":"形容词adj.", "lv":"小初", kids: [
+        { "name":"比较级和最高级", "lv":"初高", kids: [
+          { "name":"规则变化", "lv":"初", kids: [
+            { "name":"单音节及部分双音节 +er / +est", "lv":"初", "note":"tall → taller → tallest" },
+            { "name":"以 e 结尾 +r / +st", "lv":"初", "note":"nice → nicer → nicest" },
+            { "name":"辅音字母+y 结尾，变 y 为 i +er / +est", "lv":"初", "note":"happy → happier → happiest" },
+            { "name":"重读闭音节双写末尾辅音 +er / +est", "lv":"初", "note":"big → bigger → biggest" },
+            { "name":"多音节及部分双音节前加 more / most", "lv":"初", "note":"beautiful → more beautiful → most beautiful" }
+          ]},
+          { "name":"不规则变化", "lv":"初", kids: [
+            { "name":"good / well → better → best", "lv":"初" },
+            { "name":"bad / badly → worse → worst", "lv":"初" },
+            { "name":"many / much → more → most", "lv":"初" },
+            { "name":"little → less → least", "lv":"初" },
+            { "name":"far → farther/further → farthest/furthest", "lv":"初" }
+          ]},
+          { "name":"用法", "lv":"初高", kids: [
+            { "name":"原级比较", "lv":"初高", "note":"as + 原级 + as / not as(so) + 原级 + as" },
+            { "name":"比较级 + than", "lv":"初高", "note":"He is taller than I." },
+            { "name":"比较级 + and + 比较级", "lv":"初高", "note":"越来越…：taller and taller / more and more beautiful" },
+            { "name":"the + 比较级, the + 比较级", "lv":"初高", "note":"越…越…：The more, the better." },
+            { "name":"the + 最高级 + in/of/among", "lv":"初高", "note":"the tallest in our class" },
+            { "name":"one of the + 最高级 + 复数名词", "lv":"初高", "note":"one of the best students" }
+          ]}
+        ]},
+        { "name":"形容词的位置", "lv":"小初", kids: [
+          { "name":"作定语", "lv":"小初", "note":"一般在名词前：a beautiful flower" },
+          { "name":"后置定语", "lv":"小初", "note":"复合不定代词后：something new" },
+          { "name":"作表语", "lv":"小初", "note":"系动词后：be / look / feel / sound / taste / smell / become / get / turn" },
+          { "name":"enough 的位置", "lv":"小初", "note":"修饰形容词时后置：old enough" }
+        ]},
+        { "name":"-ed 与 -ing 形容词", "lv":"初高", kids: [
+          { "name":"-ed 形容词", "lv":"初高", "note":"感到…的，多修饰人：interested / excited / surprised" },
+          { "name":"-ing 形容词", "lv":"初高", "note":"令人…的，多修饰物：interesting / exciting / surprising" }
+        ]},
+        { "name":"比较级修饰语", "lv":"初高", "note":"much / even / far / a lot / a little + 比较级", "ex":"例：He is much taller than me." },
+        { "name":"形容词排序", "lv":"初", "note":"限定词 + 数词 + 描绘 + 大小 + 形状 + 年龄 + 颜色 + 国籍 + 材料 + 名词", "ex":"例：a nice little old brown wooden table" },
+        { "name":"常见形容词句型", "lv":"初", kids: [
+          { "name":"too…to…", "lv":"初", "ex":"例：He is too young to go to school." },
+          { "name":"enough to do", "lv":"初", "ex":"例：She is old enough to dress herself." },
+          { "name":"so…that… / such…that…", "lv":"初", "note":"so + adj./adv. + that；such + (a/an) + adj. + n. + that", "ex":"例：It was such a hot day that we stayed at home." }
+        ]}
+      ]},
+      { "name":"副词adv.", "lv":"小初高", "note":"形容词与副词的关联，如 happy 与 happily", kids: [
+        { "name":"副词的分类", "lv":"小初", kids: [
+          { "name":"时间副词", "lv":"小初", "note":"now / then / today / already / yet / soon" },
+          { "name":"地点副词", "lv":"小初", "note":"here / there / home / everywhere" },
+          { "name":"方式副词", "lv":"小初", "note":"carefully / quickly / well / hard" },
+          { "name":"频度副词", "lv":"小初", "note":"always / usually / often / sometimes / hardly / never" },
+          { "name":"程度副词", "lv":"小初", "note":"very / quite / too / so / much / a little" }
+        ]},
+        { "name":"形容词变副词", "lv":"初", kids: [
+          { "name":"一般直接 +ly", "lv":"初", "note":"quick → quickly" },
+          { "name":"辅音字母+y 结尾，变 y 为 i +ly", "lv":"初", "note":"happy → happily" },
+          { "name":"特殊变化", "lv":"初", "note":"true → truly / good → well" },
+          { "name":"形容词与副词同形", "lv":"初", "note":"fast / hard / late / early" },
+          { "name":"以 ly 结尾的形容词", "lv":"初", "note":"friendly / lovely / lonely 是形容词，不是副词" }
+        ]},
+        { "name":"比较级和最高级", "lv":"初高", kids: [
+          { "name":"规则变化（同形容词）", "lv":"初高", "note":"fast → faster → fastest / early → earlier → earliest" },
+          { "name":"多音节前加 more / most", "lv":"初高", "note":"quickly → more quickly → most quickly" },
+          { "name":"不规则变化", "lv":"初高", "note":"well → better → best / badly → worse → worst" }
+        ]},
+        { "name":"副词的位置", "lv":"初", kids: [
+          { "name":"频度副词", "lv":"初", "note":"实义动词前；be 动词、助动词、情态动词后" },
+          { "name":"方式副词", "lv":"初", "note":"一般放动词（宾语）后：He speaks English well." },
+          { "name":"程度副词", "lv":"初", "note":"放所修饰的形容词/副词前：very good / run very fast" },
+          { "name":"时间、地点副词", "lv":"初", "note":"一般放句末" }
+        ]}
+      ]},
+      { "name":"介词prep.", "lv":"小初", kids: [
+        { "name":"时间介词", "lv":"小初", kids: [
+          { "name":"at", "lv":"小初", "note":"具体时刻/时间点：at 7:00 / at noon / at night" },
+          { "name":"on", "lv":"小初", "note":"具体某一天：on Monday / on May 1st" },
+          { "name":"in", "lv":"小初", "note":"年/月/季节/上午下午晚上：in 2026 / in May / in the morning" },
+          { "name":"for", "lv":"小初", "note":"持续一段时间：for three days" },
+          { "name":"since", "lv":"小初", "note":"自从（常与完成时连用）：since 2020" },
+          { "name":"by", "lv":"小初", "note":"到…为止：by the end of" },
+          { "name":"before / after / during / until", "lv":"小初" }
+        ]},
+        { "name":"地点与方位介词", "lv":"小初", kids: [
+          { "name":"in / on / under", "lv":"小初", "note":"in 在…里 / on 在…上 / under 在…下" },
+          { "name":"behind / in front of", "lv":"小初", "note":"在…后面 / 在…前面" },
+          { "name":"between / among", "lv":"小初", "note":"两者之间 between，三者及以上 among" },
+          { "name":"next to / near / beside", "lv":"小初", "note":"在…旁边" },
+          { "name":"over / above", "lv":"小初", "note":"over 正上方或越过，above 斜上方" }
+        ]},
+        { "name":"方式及其他", "lv":"初", kids: [
+          { "name":"by", "lv":"初", "note":"by bus / by bike / by doing" },
+          { "name":"with", "lv":"初", "note":"用（工具）；和…一起" },
+          { "name":"in", "lv":"初", "note":"in English / in red" },
+          { "name":"about / from / of / to", "lv":"初" }
+        ]},
+        { "name":"常见介词搭配", "lv":"初高", kids: [
+          { "name":"形容词 + 介词", "lv":"初高", "note":"be good at / be interested in / be afraid of / be proud of" },
+          { "name":"动词 + 介词", "lv":"初高", "note":"look after / listen to / wait for / look for / depend on" },
+          { "name":"介词短语", "lv":"初高", "note":"in the end / at last / on time / in time / by the way" }
+        ]},
+        { "name":"易混介词辨析", "lv":"初", kids: [
+          { "name":"across / through / over", "lv":"初", "note":"across 表面穿过；through 内部穿过；over 越过上方", "ex":"例：walk across the street / go through the forest / jump over the wall" },
+          { "name":"besides / except", "lv":"初", "note":"besides 包括在内（除了…还有）；except 排除在外", "ex":"例：All went except Tom. / Besides English, I like math." },
+          { "name":"with / in / by", "lv":"初", "note":"with 用工具；in 用语言/材料；by 用方式/交通工具", "ex":"例：write with a pen / speak in English / go by bus" }
+        ]}
+      ]},
+      { "name":"代词pron.", "lv":"小初", kids: [
+        { "name":"人称代词", "lv":"小", kids: [
+          { "name":"主格", "lv":"小", "note":"I / you / he / she / it / we / they（作主语）" },
+          { "name":"宾格", "lv":"小", "note":"me / you / him / her / it / us / them（作宾语）" }
+        ]},
+        { "name":"物主代词", "lv":"小", kids: [
+          { "name":"形容词性物主代词", "lv":"小", "note":"my / your / his / her / its / our / their + 名词" },
+          { "name":"名词性物主代词", "lv":"小", "note":"mine / yours / his / hers / its / ours / theirs（= 形容词性 + 名词）" }
+        ]},
+        { "name":"反身代词", "lv":"初", "note":"myself / yourself / himself / herself / itself / ourselves / yourselves / themselves", kids: [
+          { "name":"常用搭配", "lv":"初", "note":"enjoy oneself / by oneself / teach oneself / help oneself" }
+        ]},
+        { "name":"指示代词", "lv":"小", "note":"this / that / these / those" },
+        { "name":"不定代词", "lv":"初", kids: [
+          { "name":"some / any", "lv":"初", "note":"some 多用于肯定句，any 多用于否定句和疑问句" },
+          { "name":"both / all / each / every", "lv":"初" },
+          { "name":"either / neither", "lv":"初", "note":"两者中任一个 / 两者都不" },
+          { "name":"other / another", "lv":"初", "note":"another 另一个（三者及以上），other 其他的" },
+          { "name":"复合不定代词", "lv":"初", "note":"something / anything / nothing / everything 等，形容词后置：something new" }
+        ]},
+        { "name":"疑问代词", "lv":"小", "note":"who / whom / whose / what / which" },
+        { "name":"it 的用法", "lv":"初高", kids: [
+          { "name":"指代事物", "lv":"初高", "ex":"例：I bought a book. It is interesting." },
+          { "name":"形式主语", "lv":"初高", "note":"It is + adj. + (for / of sb.) + to do / that 从句", "ex":"例：It is important to learn English." },
+          { "name":"形式宾语", "lv":"初高", "note":"think / find / make + it + adj. + to do", "ex":"例：I find it easy to learn English." },
+          { "name":"指时间、天气、距离", "lv":"初高", "ex":"例：It is ten o'clock. / It is raining." }
+        ]},
+        { "name":"常用不定代词辨析", "lv":"初", kids: [
+          { "name":"few / a few / little / a little", "lv":"初", "note":"few / a few 修饰可数；little / a little 修饰不可数；带 a 表肯定，不带 a 表否定", "ex":"例：I have a few friends here. / There is little water in the bottle." },
+          { "name":"many / much", "lv":"初", "note":"many 修饰可数；much 修饰不可数", "ex":"例：How many books do you have? / How much milk do you need?" },
+          { "name":"one / ones", "lv":"初", "note":"代替前面提过的可数名词，避免重复", "ex":"例：I don't like this shirt. Show me a blue one." }
+        ]}
+      ]},
+      { "name":"冠词art.", "lv":"小初", kids: [
+        { "name":"不定冠词 a / an", "lv":"小", kids: [
+          { "name":"a 用于辅音音素前", "lv":"小", "note":"a book / a useful book / a university" },
+          { "name":"an 用于元音音素前", "lv":"小", "note":"an apple / an hour / an honest boy" },
+          { "name":"用法", "lv":"小", "note":"表示“一个”；表示一类人或物；第一次提到" }
+        ]},
+        { "name":"定冠词 the", "lv":"小初", kids: [
+          { "name":"特指双方都知道的人或物", "lv":"小初", "note":"The book on the desk is mine." },
+          { "name":"上文提到过的人或物", "lv":"小初", "note":"I have a cat. The cat is white." },
+          { "name":"独一无二的事物", "lv":"小初", "note":"the sun / the moon / the earth" },
+          { "name":"序数词、最高级前", "lv":"小初", "note":"the first / the best" },
+          { "name":"乐器前", "lv":"小初", "note":"play the piano / play the guitar" },
+          { "name":"姓氏复数前", "lv":"小初", "note":"the Greens（格林一家人）" },
+          { "name":"江河湖海、山脉前", "lv":"小初", "note":"the Yellow River / the Great Wall" }
+        ]},
+        { "name":"零冠词（不用冠词）", "lv":"初", kids: [
+          { "name":"专有名词、人名、地名前", "lv":"初" },
+          { "name":"复数名词表泛指", "lv":"初", "note":"Books are our friends." },
+          { "name":"球类、棋类运动前", "lv":"初", "note":"play football / play chess" },
+          { "name":"三餐、星期、月份、季节前", "lv":"初", "note":"have breakfast / on Monday / in May" },
+          { "name":"学科、语言前", "lv":"初", "note":"I like English." },
+          { "name":"称呼、头衔前", "lv":"初", "note":"Mr. Wang / Doctor Li" }
+        ]},
+        { "name":"常见固定搭配", "lv":"小初", kids: [
+          { "name":"in the morning / in the afternoon / at night", "lv":"小初" },
+          { "name":"go to school / go to bed / go home（不加冠词）", "lv":"小初" },
+          { "name":"have a good time / take a walk / give a hand", "lv":"小初" },
+          { "name":"by bus / by bike（交通工具前不加冠词）", "lv":"小初" }
+        ]}
+      ]},
+      { "name":"数词num.", "lv":"小初", kids: [
+        { "name":"基数词", "lv":"小", kids: [
+          { "name":"1–12", "lv":"小", "note":"one / two / three … twelve" },
+          { "name":"13–19", "lv":"小", "note":"以 -teen 结尾：thirteen / fourteen … nineteen" },
+          { "name":"整十数", "lv":"小", "note":"以 -ty 结尾：twenty / thirty … ninety" },
+          { "name":"两位数", "lv":"小", "note":"几十几中间加连字符：twenty-one" },
+          { "name":"百、千", "lv":"小", "note":"hundred / thousand；前有具体数字时不变复数：two hundred" },
+          { "name":"概数", "lv":"小", "note":"hundreds of / thousands of（成百上千）" }
+        ]},
+        { "name":"序数词", "lv":"小初", kids: [
+          { "name":"1–3 特殊", "lv":"小初", "note":"first / second / third" },
+          { "name":"一般 +th", "lv":"小初", "note":"fourth / sixth / seventh / tenth" },
+          { "name":"特殊变化", "lv":"小初", "note":"fifth / eighth / ninth / twelfth / twentieth" },
+          { "name":"缩写", "lv":"小初", "note":"1st / 2nd / 3rd / 4th" },
+          { "name":"用法", "lv":"小初", "note":"前加 the：the second lesson" }
+        ]},
+        { "name":"数词的用法", "lv":"小初", kids: [
+          { "name":"年龄", "lv":"小初", "note":"I am twelve years old." },
+          { "name":"时刻", "lv":"小初", "note":"half past six / a quarter to seven" },
+          { "name":"价格", "lv":"小初", "note":"five yuan / ten dollars" },
+          { "name":"编号", "lv":"小初", "note":"Lesson One / Room 305" },
+          { "name":"分数", "lv":"小初", "note":"one third / two fifths" }
+        ]},
+        { "name":"百分数、倍数与约数", "lv":"初", "note":"20% = twenty percent；twice / three times；about / around / nearly", "ex":"例：About 80 percent of the students like sports." },
+        { "name":"年份、日期与时刻", "lv":"小初", "note":"in 2026 / on May 1st / at half past six", "ex":"例：The sports meeting is on October 12th." }
+      ]},
+      { "name":"连词conj.", "lv":"初", kids: [
+        { "name":"并列连词", "lv":"初", kids: [
+          { "name":"and", "lv":"初", "note":"顺承、并列" },
+          { "name":"but", "lv":"初", "note":"转折" },
+          { "name":"or", "lv":"初", "note":"选择；否则：Hurry up, or you will be late." },
+          { "name":"so", "lv":"初", "note":"因果：It rained, so we stayed at home." },
+          { "name":"both…and…", "lv":"初", "note":"两者都，谓语用复数" },
+          { "name":"either…or…", "lv":"初", "note":"要么…要么…，就近原则" },
+          { "name":"neither…nor…", "lv":"初", "note":"既不…也不…，就近原则" },
+          { "name":"not only…but also…", "lv":"初", "note":"不但…而且…，就近原则" }
+        ]},
+        { "name":"从属连词", "lv":"初高", kids: [
+          { "name":"时间", "lv":"初高", "note":"when / while / as soon as / since / until / before / after" },
+          { "name":"条件", "lv":"初高", "note":"if / unless" },
+          { "name":"原因", "lv":"初高", "note":"because / as / since" },
+          { "name":"让步", "lv":"初高", "note":"though / although / even if" },
+          { "name":"结果", "lv":"初高", "note":"so…that… / such…that…" },
+          { "name":"目的", "lv":"初高", "note":"so that / in order that" },
+          { "name":"比较", "lv":"初高", "note":"than / as…as" },
+          { "name":"宾语从句", "lv":"初高", "note":"that / if / whether" }
+        ]}
+      ]},
+      { "name":"感叹词interj.", "lv":"小", kids: [
+        { "name":"常见感叹词", "lv":"小", "note":"oh / ah / wow / well / hey / hi / hello / goodbye" },
+        { "name":"礼貌用语", "lv":"小", "note":"please / thanks / sorry / excuse me" },
+        { "name":"感叹句", "lv":"小初", kids: [
+          { "name":"What 引导", "lv":"小初", "note":"What + (a/an) + 形容词 + 名词 + 主语 + 谓语！What a nice day!" },
+          { "name":"How 引导", "lv":"小初", "note":"How + 形容词/副词 + 主语 + 谓语！How nice!" }
+        ]}
+      ]}
+    ]},
+    { "name":"构词法", "lv":"初高", kids: [
+      { "name":"前缀", "lv":"初高", "note":"改变词义，一般不改变词性", kids: [
+        { "name":"否定前缀", "lv":"初高", "note":"un- / in- / im- / dis- / non-", "ex":"例：happy → unhappy / possible → impossible" },
+        { "name":"其他前缀", "lv":"初高", "note":"re-（再）/ en-（使）/ mis-（错误地）/ pre-（预先）", "ex":"例：write → rewrite / enable / mistake" }
+      ]},
+      { "name":"后缀", "lv":"初高", "note":"一般改变词性", kids: [
+        { "name":"名词后缀", "lv":"初高", "note":"-er / -or / -ist / -tion / -ment / -ness / -ing", "ex":"例：teach → teacher / move → movement" },
+        { "name":"形容词后缀", "lv":"初高", "note":"-ful / -less / -able / -ous / -y / -al / -ive", "ex":"例：care → careful / help → helpless" },
+        { "name":"副词后缀", "lv":"初高", "note":"-ly", "ex":"例：quick → quickly / happy → happily" },
+        { "name":"动词后缀", "lv":"初高", "note":"-en / -fy / -ize", "ex":"例：wide → widen / beauty → beautify" }
+      ]},
+      { "name":"合成法", "lv":"初高", "note":"两个或以上词合成一个新词", kids: [
+        { "name":"合成名词", "lv":"初高", "note":"blackboard / homework / football / bedroom", "ex":"例：home + work → homework" },
+        { "name":"合成形容词", "lv":"初高", "note":"well-known / kind-hearted / five-year-old", "ex":"例：a five-year-old boy" },
+        { "name":"合成动词 / 副词", "lv":"初高", "note":"overcome / understand / however", "ex":"例：We can overcome the difficulty." }
+      ]},
+      { "name":"转化法", "lv":"初高", "note":"词形不变，词性改变", "ex":"例：water（水→浇水）/ book（书→预订）" },
+      { "name":"派生与缩写", "lv":"初高", "note":"派生词；WTO / VIP / DIY 等缩写", "ex":"例：VIP = Very Important Person" }
     ]}
   ]},
-
-  { name:'固定短语', icon:'🧩', color:'green', kids:[] },
-
-  { name:'语法', icon:'📖', color:'indigo', kids:[
-    { name:'简单句：两大结构', kids:[
-      { name:'主动结构', kids:[
-        { name:'两大基本句型', kids:[
-          { name:'有动作：主谓宾', kids:[
-            { name:'主谓', note:'省略主语：祈使句' },
-            { name:'主谓宾', kids:[
-              { name:'主语', note:'定语+主语' },
-              { name:'谓语', note:'谓语+状语 → 方+地+时' },
-              { name:'宾语', note:'定语+宾语' }
+  { "name":"句子", "icon":"📖", "color":"indigo", "lv":"初高", kids: [
+    { "name":"简单句：两大语态", "lv":"初", kids: [
+      { "name":"主动语态", "lv":"初", kids: [
+        { "name":"两大基本句型", "lv":"初", kids: [
+          { "name":"有动作：主谓宾", "lv":"初", kids: [
+            { "name":"主谓", "lv":"初", "note":"省略主语：祈使句", "ex":"例：The sun rises. / Open the door!（祈使句）" },
+            { "name":"主谓宾", "lv":"初", kids: [
+              { "name":"主语", "lv":"初", "note":"定语+主语", "ex":"例：The tall boy in red is my brother." },
+              { "name":"谓语", "lv":"初", "note":"谓语+状语 → 方+地+时", "ex":"例：He plays football happily at school every day." },
+              { "name":"宾语", "lv":"初", "note":"定语+宾语", "ex":"例：I like the interesting story." }
             ]},
-            { name:'主谓宾宾', kids:[
-              { name:'间接宾语' },
-              { name:'直接宾语' }
+            { "name":"主谓宾宾", "lv":"初", kids: [
+              { "name":"间接宾语", "lv":"初", "ex":"例：He gave me a book.（me 是间接宾语，指人）" },
+              { "name":"直接宾语", "lv":"初", "ex":"例：He gave me a book.（a book 是直接宾语，指物）" }
             ]},
-            { name:'主谓宾补' }
+            { "name":"主谓宾补", "lv":"初", "ex":"例：We keep our classroom clean." }
           ]},
-          { name:'无动作：主系表', kids:[
-            { name:'特殊（表存在）：There be 句型', kids:[
-              { name:'There 作形式主语' }
+          { "name":"无动作：主系表", "lv":"初", kids: [
+            { "name":"特殊（表存在）：There be 句型", "lv":"小初", kids: [
+              { "name":"There 作形式主语", "lv":"小初", "ex":"例：There are many trees in the park." }
             ]}
           ]}
         ]}
       ]},
-      { name:'被动结构' }
+      { "name":"被动语态", "lv":"初高", "note":"be + done（be 随时态和人称变化）", kids: [
+        { "name":"各时态被动", "lv":"初高", kids: [
+          { "name":"一般现在时被动", "lv":"初高", "note":"am / is / are + done", "ex":"例：English is spoken all over the world." },
+          { "name":"一般过去时被动", "lv":"初高", "note":"was / were + done", "ex":"例：The bridge was built in 2000." },
+          { "name":"一般将来时被动", "lv":"初高", "note":"will be + done", "ex":"例：The work will be finished tomorrow." },
+          { "name":"现在进行时被动", "lv":"初高", "note":"am / is / are being + done", "ex":"例：The classroom is being cleaned now." },
+          { "name":"过去进行时被动", "lv":"初高", "note":"was / were being + done", "ex":"例：The road was being repaired at that time." },
+          { "name":"现在完成时被动", "lv":"初高", "note":"have / has been + done", "ex":"例：All the homework has been handed in." },
+          { "name":"过去完成时被动", "lv":"初高", "note":"had been + done", "ex":"例：The letter had been posted before I came." },
+          { "name":"含情态动词的被动", "lv":"初高", "note":"情态动词 + be + done", "ex":"例：Trees must be planted in spring." }
+        ]},
+        { "name":"主动变被动", "lv":"初高", "note":"宾语变主语，谓语变 be + done，原主语变 by 短语", "ex":"例：Tom cleans the room. → The room is cleaned by Tom." },
+        { "name":"主动表被动", "lv":"初高", "note":"sell / wash / write 等表属性；be worth doing；need doing", kids: [
+          { "name":"表属性", "lv":"初高", "note":"sell / wash / write / read 等与 well、easily 连用", "ex":"例：The book sells well. / This pen writes smoothly." },
+          { "name":"be worth doing", "lv":"初高", "note":"值得做", "ex":"例：The film is worth seeing." },
+          { "name":"need / want / require + doing", "lv":"初高", "note":"need doing = need to be done", "ex":"例：The flowers need watering." }
+        ]},
+        { "name":"不用被动的情况", "lv":"初高", kids: [
+          { "name":"不及物动词无被动", "lv":"初高", "note":"happen / take place / appear / disappear / belong to / come true", "ex":"例：The accident happened last night.（不能说 was happened）" },
+          { "name":"系表结构表状态", "lv":"初高", "note":"be + done 表示状态而非动作", "ex":"例：The door is closed, so we can't go in." },
+          { "name":"短语动词变被动", "lv":"初高", "note":"介词、副词要一起保留", "ex":"例：The baby is looked after by her grandma." }
+        ]},
+        { "name":"by 短语", "lv":"初高", "note":"动作执行者用 by 引出；不知道或不重要时可省略", "ex":"例：The window was broken by a ball." }
+      ]}
     ]},
-    { name:'并列句' },
-    { name:'复合句：三大从句', kids:[
-      { name:'名词性从句', kids:[
-        { name:'宾语从句', hot:true, note:'初中重中之重' },
-        { name:'主语从句' },
-        { name:'表语从句' },
-        { name:'同位语从句' }
-      ]},
-      { name:'定语从句', kids:[
-        { name:'形容词性从句', kids:[
-          { name:'非限制性定语从句' },
-          { name:'限制性定语从句' }
+    { "name":"并列句", "lv":"初", "ex":"例：I like tea, and my sister likes coffee. / It was raining, so we stayed at home." },
+    { "name":"复合句：三大从句", "lv":"初高", kids: [
+      { "name":"名词性从句", "lv":"初高", "note":"在句中作主语、宾语、表语、同位语的从句", kids: [
+        { "name":"连接词分类", "lv":"初高", kids: [
+          { "name":"that", "lv":"初", "note":"无词义、不充当成分，只起连接作用；宾语从句中常可省略", "ex":"例：I think (that) he is right." },
+          { "name":"whether / if", "lv":"初", "note":"意为“是否”，不作成分；whether 可用于介词后、句首、不定式前", "ex":"例：I wonder whether / if he will come." },
+          { "name":"连接代词 what / who / whom / whose / which", "lv":"初高", "note":"在从句中作主语、宾语、定语等，有词义", "ex":"例：What he said is true. / Who will go is still unknown." },
+          { "name":"连接副词 when / where / why / how", "lv":"初高", "note":"在从句中作状语，有词义", "ex":"例：I don’t know when he will arrive." }
+        ]},
+        { "name":"宾语从句", "lv":"初", "note":"三要素：引导词、陈述语序、时态呼应", kids: [
+          { "name":"引导词的选择", "lv":"初", "note":"陈述句用 that；一般疑问句用 if / whether；特殊疑问句用疑问词", "ex":"例：He asked me if I liked music." },
+          { "name":"陈述语序", "lv":"初", "note":"从句一律用“主语 + 谓语”的陈述语序", "ex":"例：I don’t know where he lives.（不用 where does he live）" },
+          { "name":"时态呼应", "lv":"初高", "note":"主句现在时，从句按需要选时态；主句过去时，从句用相应过去时态", "ex":"例：He said he would come. / He said he was watching TV." },
+          { "name":"客观真理时态不变", "lv":"初", "note":"从句表客观真理、科学事实，即使主句是过去时也用一般现在时", "ex":"例：The teacher told us that the earth moves around the sun." },
+          { "name":"if 与 whether", "lv":"初", "note":"常可互换；介词后、紧跟 or not、不定式前、句首主语从句只用 whether", "ex":"例：It depends on whether he agrees. / I’m not sure whether or not he will come." },
+          { "name":"否定转移", "lv":"初高", "note":"think / believe / suppose / imagine 后的否定转移到主句", "ex":"例：I don’t think he is right.（意为他不对）" },
+          { "name":"it 作形式宾语", "lv":"初高", "note":"think / find / make / feel + it + adj./n. + to do / that 从句", "ex":"例：I find it important to learn English." }
+        ]},
+        { "name":"主语从句", "lv":"高", kids: [
+          { "name":"引导词", "lv":"高", "note":"that / whether / 连接代词 / 连接副词", "ex":"例：Whether he will come is still a question." },
+          { "name":"it 作形式主语", "lv":"初高", "note":"It is + adj./n. + that 从句 / to do；真正主语放句末", "ex":"例：It is important that we should protect the environment." },
+          { "name":"主谓一致", "lv":"高", "note":"单个主语从句作主语，谓语用单数", "ex":"例：What she said is true." },
+          { "name":"that 不能省略", "lv":"高", "note":"主语从句位于句首时 that 不可省略", "ex":"例：That he passed the exam pleased us." }
+        ]},
+        { "name":"表语从句", "lv":"初", kids: [
+          { "name":"引导词", "lv":"初", "note":"that / whether / 连接代词 / 连接副词 / because / as if", "ex":"例：The problem is that we have no time." },
+          { "name":"that 可省略", "lv":"初", "note":"口语中 that 常可省略", "ex":"例：My opinion is (that) we should start early." },
+          { "name":"because / as if", "lv":"初高", "note":"because 表原因；as if / as though 表“好像”", "ex":"例：It looks as if it is going to rain." },
+          { "name":"This / That is why / because…", "lv":"初高", "note":"This is why… 这也就是为什么…；This is because… 这是因为…", "ex":"例：That’s why he was late." }
+        ]},
+        { "name":"同位语从句", "lv":"高", kids: [
+          { "name":"常见先行名词", "lv":"高", "note":"news / fact / idea / hope / truth / promise / question 等", "ex":"例：The news that our team won excited us." },
+          { "name":"that 引导", "lv":"高", "note":"that 无词义、不作成分，一般不省略", "ex":"例：The fact that he is innocent is clear." },
+          { "name":"同位语从句与定语从句辨析", "lv":"高", "note":"同位语从句解释名词内容，that 不作成分；定语从句修饰名词，that 作成分", "ex":"例：The news that he told me is true.（定语从句）/ The news that he won is true.（同位语从句）" }
         ]}
       ]},
-      { name:'状语从句', kids:[
-        { name:'时间状语从句', note:'when / while / before / after / until / as soon as' },
-        { name:'条件状语从句', note:'if' },
-        { name:'原因状语从句', note:'because' },
-        { name:'让步状语从句', note:'though / although' },
-        { name:'结果状语从句', note:'so...that...' },
-        { name:'目的状语从句', note:'so that' },
-        { name:'比较状语从句', note:'than' },
-        { name:'地点状语从句', note:'where', tip:'初中看懂即可' },
-        { name:'方式状语从句', note:'as', tip:'初中看懂即可' }
+      { "name":"定语从句", "lv":"初高", "note":"修饰名词或代词（先行词）的从句，相当于形容词", kids: [
+        { "name":"关系词", "lv":"初高", kids: [
+          { "name":"关系代词 who / whom / whose", "lv":"初", "note":"指人；who 作主语或宾语，whom 作宾语，whose 作定语", "ex":"例：The girl who is singing is my sister. / The man whose son is a doctor is my neighbor." },
+          { "name":"关系代词 which / that", "lv":"初", "note":"指物，在从句中作主语或宾语", "ex":"例：The book that / which I bought is new." },
+          { "name":"关系副词 when / where / why", "lv":"初高", "note":"when 表时间、where 表地点、why 表原因，在从句中作状语", "ex":"例：I still remember the day when I first came here." },
+          { "name":"关系词的选择", "lv":"初高", "note":"看先行词指人还是指物，再看关系词在从句中作主语、宾语还是状语", "ex":"例：This is the school where my father works." }
+        ]},
+        { "name":"形容词性从句", "lv":"初", "note":"即定语从句，相当于形容词修饰先行词", kids: [
+          { "name":"限制性定语从句", "lv":"初", "note":"紧跟先行词，不用逗号隔开，去掉后句意不完整", "ex":"例：The book that you lent me is interesting." },
+          { "name":"非限制性定语从句", "lv":"高", "note":"用逗号与主句隔开，补充说明；不用 that，关系词不可省略", "ex":"例：My father, who is a doctor, works hard." }
+        ]},
+        { "name":"只用 that 的情况", "lv":"初高", "note":"先行词为 all / everything / nothing / the only / the very / 最高级 / 序数词 / 人和物时", "ex":"例：This is the best film that I have ever seen." },
+        { "name":"只用 which 的情况", "lv":"初高", "note":"介词后只用 which；非限制性定语从句指物不用 that", "ex":"例：This is the house in which he lived." },
+        { "name":"介词 + 关系代词", "lv":"高", "note":"介词 + which（物）/ whom（人）；介词由从句动词搭配、形容词搭配或先行词决定", "ex":"例：The pen with which I wrote the letter is lost." },
+        { "name":"as 引导的定语从句", "lv":"高", "note":"such…as… / the same…as… / as is known to all 等", "ex":"例：As is known to all, the earth is round." },
+        { "name":"定语从句的主谓一致", "lv":"初高", "note":"关系代词作主语时，从句谓语与先行词保持一致", "ex":"例：The students who are here are from Class One." }
+      ]},
+      { "name":"状语从句", "lv":"初高", "note":"九类：时间 / 条件 / 原因 / 让步 / 结果 / 目的 / 比较 / 地点 / 方式", kids: [
+        { "name":"时间状语从句", "lv":"初", kids: [
+          { "name":"when / while / as", "lv":"初", "note":"when 可指瞬间或持续；while 强调持续或对比；as 表“一边…一边…”或“随着”", "ex":"例：While I was reading, he came in." },
+          { "name":"before / after / until / not…until", "lv":"初", "note":"until 表“直到”；not…until 表“直到…才”", "ex":"例：He didn’t go to bed until he finished his homework." },
+          { "name":"as soon as / since", "lv":"初", "note":"as soon as 一…就…；since 自从", "ex":"例：I will call you as soon as I arrive." }
+        ]},
+        { "name":"条件状语从句", "lv":"初", kids: [
+          { "name":"if", "lv":"初", "ex":"例：If it rains tomorrow, we will stay at home." },
+          { "name":"unless / as long as", "lv":"初", "note":"unless = if…not 除非；as long as 只要", "ex":"例：You will fail unless you work harder." },
+          { "name":"主将从现", "lv":"初", "note":"主句用一般将来时，时间 / 条件状语从句用一般现在时表将来", "ex":"例：If he comes, I will tell him." }
+        ]},
+        { "name":"原因状语从句", "lv":"初", "note":"because / since / as；because 语气最强，常回答 why", "ex":"例：He didn’t come to school because he was ill." },
+        { "name":"让步状语从句", "lv":"初", kids: [
+          { "name":"though / although", "lv":"初", "note":"不能与 but 连用", "ex":"例：Although it was late, we kept working." },
+          { "name":"even if / even though / no matter what…", "lv":"初高", "note":"即使…；无论…", "ex":"例：Even if it rains, we will go." }
+        ]},
+        { "name":"结果状语从句", "lv":"初", kids: [
+          { "name":"so…that…", "lv":"初", "note":"so + adj./adv. + that 从句", "ex":"例：He was so tired that he fell asleep at once." },
+          { "name":"such…that…", "lv":"初", "note":"such + (a/an) + adj. + n. + that 从句", "ex":"例：It was such a hot day that we stayed at home." },
+          { "name":"so…that 与 such…that 辨析", "lv":"初", "note":"so 修饰形容词 / 副词，such 修饰名词", "ex":"例：The box is so heavy that I can’t carry it. / It is such a heavy box that I can’t carry it." }
+        ]},
+        { "name":"目的状语从句", "lv":"初", "note":"so that / in order that + 从句；in order to + 动词原形", "ex":"例：Speak louder so that everyone can hear you." },
+        { "name":"比较状语从句", "lv":"初", "note":"than / as…as / not as(so)…as", "ex":"例：He runs faster than I do." },
+        { "name":"地点状语从句", "lv":"初", "note":"where / wherever", "ex":"例：Put the book where you found it." },
+        { "name":"方式状语从句", "lv":"初", "note":"as / as if / as though", "ex":"例：Do as I tell you." }
       ]}
+    ]},
+    { "name":"主谓一致", "lv":"初高", "note":"谓语动词与主语的单复数保持一致", kids: [
+      { "name":"语法一致", "lv":"初高", "note":"主语单复数决定谓语单复数", kids: [
+        { "name":"单数主语 + 单数谓语", "lv":"初高", "ex":"例：The boy plays football." },
+        { "name":"复数主语 + 复数谓语", "lv":"初高", "ex":"例：The boys play football." },
+        { "name":"不可数名词作主语", "lv":"初高", "note":"谓语用单数", "ex":"例：The news is exciting." },
+        { "name":"不定式 / 动名词 / 从句作主语", "lv":"初高", "note":"谓语用单数", "ex":"例：Reading is important. / What he said is true." }
+      ]},
+      { "name":"就近原则", "lv":"初高", "note":"谓语与最近的主语一致", kids: [
+        { "name":"there be", "lv":"初高", "ex":"例：There is a pen and two books on the desk." },
+        { "name":"either…or… / neither…nor…", "lv":"初高", "ex":"例：Either you or he is right." },
+        { "name":"not only…but also…", "lv":"初高", "ex":"例：Not only he but also I am tired." }
+      ]},
+      { "name":"就远原则", "lv":"初高", "note":"谓语与前面的主语一致（as well as / with / together with / except / but）", kids: [
+        { "name":"as well as", "lv":"初高", "ex":"例：The teacher, as well as the students, is happy." },
+        { "name":"with / together with", "lv":"初高", "ex":"例：Tom with his friends is going to the park." },
+        { "name":"except / but / besides", "lv":"初高", "ex":"例：Everyone except Tom is here." }
+      ]},
+      { "name":"特殊规则", "lv":"初高", kids: [
+        { "name":"and 连接两个主语", "lv":"初高", "note":"一般用复数；表同一人或同一概念用单数", "ex":"例：Tom and Jim are friends. / Bread and butter is my breakfast." },
+        { "name":"each / every / no", "lv":"初高", "note":"each / every / no + 单数名词，谓语用单数", "ex":"例：Each student has a book." },
+        { "name":"集体名词", "lv":"初高", "note":"family / class / team 强调整体用单数，强调成员用复数", "ex":"例：My family is big. / My family are watching TV." },
+        { "name":"the number of / a number of", "lv":"初高", "note":"the number of + 复数名词谓语用单数；a number of + 复数名词谓语用复数", "ex":"例：The number of students is 50. / A number of students are playing." },
+        { "name":"时间 / 金钱 / 距离的复数", "lv":"初高", "note":"作整体看，谓语用单数", "ex":"例：Ten years is a long time." },
+        { "name":"分数 / 百分数 + of + 名词", "lv":"初高", "note":"谓语看 of 后的名词", "ex":"例：Two thirds of the water is clean. / Half of the students are girls." },
+        { "name":"the + 形容词表一类人", "lv":"初高", "note":"谓语用复数", "ex":"例：The young are active." },
+        { "name":"a lot of / some of / most of", "lv":"初高", "note":"谓语看 of 后的名词", "ex":"例：Some of the water is dirty. / Some of the books are new." }
+      ]}
+    ]},
+    { "name":"疑问句与反意疑问句", "lv":"小初", kids: [
+      { "name":"一般疑问句", "lv":"小", "note":"用 yes / no 回答；be 动词、助动词、情态动词提到句首", kids: [
+        { "name":"be 动词提前", "lv":"小", "ex":"例：She is a teacher. → Is she a teacher?" },
+        { "name":"助动词提前", "lv":"小", "note":"do / does / did + 主语 + 动词原形", "ex":"例：He likes music. → Does he like music?" },
+        { "name":"情态动词提前", "lv":"小", "ex":"例：They can swim. → Can they swim?" },
+        { "name":"回答方式", "lv":"小", "note":"肯定 Yes, 主语 + 助动词；否定 No, 主语 + 助动词 + not", "ex":"例：— Does he like music? — Yes, he does. / No, he doesn't." }
+      ]},
+      { "name":"特殊疑问句", "lv":"小", "note":"疑问词 + 一般疑问句语序；不能用 yes / no 回答", kids: [
+        { "name":"常用疑问词", "lv":"小", "note":"who / whom / whose / what / which / when / where / why / how", "ex":"例：Where do you live? / Why are you late?" },
+        { "name":"how 短语", "lv":"小", "note":"how old / how many / how much / how long / how often / how far / how soon", "ex":"例：How often do you exercise? — Twice a week." },
+        { "name":"对划线部分提问", "lv":"小", "note":"根据划线内容选疑问词，再变成一般疑问句语序", "ex":"例：He goes to school by bus. → How does he go to school?" },
+        { "name":"主语提问", "lv":"小", "note":"疑问词作主语时用陈述语序，不加助动词", "ex":"例：Who is singing? / What happened?" }
+      ]},
+      { "name":"选择疑问句", "lv":"小", "note":"用 or 连接两个选项，不用 yes / no 回答", kids: [
+        { "name":"一般疑问句 + or + 选项", "lv":"小", "ex":"例：Do you like tea or coffee? — I like tea." },
+        { "name":"特殊疑问句 + 选项 A or B", "lv":"小", "ex":"例：Which do you prefer, apples or bananas?" }
+      ]},
+      { "name":"反意疑问句", "lv":"初", "note":"陈述句 + 简短疑问；前肯后否，前否后肯", kids: [
+        { "name":"基本结构", "lv":"初", "note":"肯定陈述 + 否定疑问 / 否定陈述 + 肯定疑问", "ex":"例：He is a student, isn't he? / He isn't a student, is he?" },
+        { "name":"助动词的选择", "lv":"初", "note":"简短疑问的助动词与前句谓语一致（be / do / will / have / 情态动词）", "ex":"例：She likes music, doesn't she?" },
+        { "name":"There be 句型", "lv":"初", "note":"简短疑问用 there 作主语", "ex":"例：There is a book on the desk, isn't there?" },
+        { "name":"祈使句", "lv":"初", "note":"Let's… 用 shall we；其他祈使句用 will you", "ex":"例：Let's go home, shall we? / Open the door, will you?" },
+        { "name":"I think / I believe 引导的宾语从句", "lv":"初", "note":"简短疑问与从句的主语、谓语一致", "ex":"例：I think he is right, isn't he?" },
+        { "name":"否定词的处理", "lv":"初", "note":"no / never / nothing / nobody / hardly / seldom / few / little 视为否定，反意部分用肯定", "ex":"例：He never tells lies, does he?" },
+        { "name":"回答方式", "lv":"初", "note":"根据事实回答，Yes / No 与事实一致", "ex":"例：— Tom doesn't like coffee, does he? — No, he doesn't.（是的，他不喜欢）" }
+      ]}
+    ]},
+    { "name":"祈使句", "lv":"小初", "note":"表请求、命令、建议；省略主语 you，动词用原形", kids: [
+      { "name":"肯定式", "lv":"小", kids: [
+        { "name":"动词原形开头", "lv":"小", "ex":"例：Open the door, please." },
+        { "name":"Be + 形容词 / 名词", "lv":"小", "ex":"例：Be careful! / Be a good boy." },
+        { "name":"Let 开头", "lv":"小", "note":"Let's + 动词原形；Let sb. + 动词原形", "ex":"例：Let's go home. / Let him try again." },
+        { "name":"please 的位置", "lv":"小", "note":"句首或句末（句末常加逗号）", "ex":"例：Please sit down. / Sit down, please." }
+      ]},
+      { "name":"否定式", "lv":"小", kids: [
+        { "name":"Don't / Never + 动词原形", "lv":"小", "ex":"例：Don't be late. / Never give up." },
+        { "name":"Let's 的否定", "lv":"小", "note":"Let's not + 动词原形", "ex":"例：Let's not waste time." },
+        { "name":"No + 名词 / 动名词", "lv":"小", "note":"表禁止（公共标识）", "ex":"例：No smoking! / No parking!" }
+      ]},
+      { "name":"祈使句的反意疑问", "lv":"初", kids: [
+        { "name":"Let's…, shall we?", "lv":"初", "ex":"例：Let's have a rest, shall we?" },
+        { "name":"其他祈使句, will you?", "lv":"初", "ex":"例：Close the window, will you?" }
+      ]},
+      { "name":"祈使句 + and / or", "lv":"初", "note":"祈使句相当于条件句", kids: [
+        { "name":"祈使句 + and + 陈述句", "lv":"初", "note":"相当于 If you…, you will…", "ex":"例：Work hard, and you will succeed." },
+        { "name":"祈使句 + or + 陈述句", "lv":"初", "note":"or 表“否则”", "ex":"例：Hurry up, or you will be late." }
+      ]}
+    ]},
+    { "name":"直接引语与间接引语", "lv":"初高", "note":"直接引用原话 vs 用自己的话转述（宾语从句）", kids: [
+      { "name":"陈述句", "lv":"初", "note":"去引号，加 that（口语可省），按规则变人称、时态、状语", kids: [
+        { "name":"人称变化", "lv":"初", "note":"一随主、二随宾、第三人称不变", "ex":"例：He said, “I am tired.” → He said (that) he was tired." },
+        { "name":"时态变化", "lv":"初", kids: [
+          { "name":"一般现在 → 一般过去", "lv":"初", "ex":"例：“I like English,” he said. → He said he liked English." },
+          { "name":"现在进行 → 过去进行", "lv":"初", "ex":"例：“I am reading,” she said. → She said she was reading." },
+          { "name":"一般过去 → 过去完成", "lv":"初", "ex":"例：“I saw him,” Tom said. → Tom said he had seen him." },
+          { "name":"现在完成 → 过去完成", "lv":"初", "ex":"例：“I have finished,” he said. → He said he had finished." },
+          { "name":"一般将来 → 过去将来", "lv":"初", "ex":"例：“I will go,” she said. → She said she would go." },
+          { "name":"情态动词变化", "lv":"初", "note":"can → could / may → might / must → had to", "ex":"例：“I can swim,” he said. → He said he could swim." }
+        ]},
+        { "name":"状语变化", "lv":"初", "note":"now→then / today→that day / yesterday→the day before / tomorrow→the next day / ago→before / here→there", "ex":"例：“I will come here tomorrow,” he said. → He said he would go there the next day." },
+        { "name":"指示代词变化", "lv":"初", "note":"this → that / these → those", "ex":"例：“I like this book,” she said. → She said she liked that book." },
+        { "name":"时态不变的情况", "lv":"初高", "note":"主句为现在时；客观真理；直接引语有明确的过去时间状语", "ex":"例：The teacher said that the earth moves around the sun." }
+      ]},
+      { "name":"疑问句", "lv":"初", "note":"said → asked；改为陈述语序", kids: [
+        { "name":"一般疑问句", "lv":"初", "note":"用 if / whether 引导", "ex":"例：He asked me, “Are you ready?” → He asked me if I was ready." },
+        { "name":"特殊疑问句", "lv":"初", "note":"用原疑问词引导，去助动词，陈述语序", "ex":"例：She asked, “Where do you live?” → She asked where I lived." },
+        { "name":"选择疑问句", "lv":"初", "note":"用 whether…or… 引导", "ex":"例：He asked, “Do you like tea or coffee?” → He asked whether I liked tea or coffee." }
+      ]},
+      { "name":"祈使句", "lv":"初", "note":"根据语气用 asked / told / ordered 等", kids: [
+        { "name":"肯定祈使句", "lv":"初", "note":"ask / tell sb. to do", "ex":"例：He said, “Open the door.” → He told me to open the door." },
+        { "name":"否定祈使句", "lv":"初", "note":"ask / tell sb. not to do", "ex":"例：She said, “Don't be late.” → She asked me not to be late." },
+        { "name":"Let's 开头", "lv":"初", "note":"用 suggested doing", "ex":"例：He said, “Let's go home.” → He suggested going home." }
+      ]}
+    ]},
+    { "name":"虚拟语气", "lv":"高", "note":"表示与事实相反的假设、愿望或建议", kids: [
+      { "name":"if 虚拟条件句", "lv":"高", kids: [
+        { "name":"与现在事实相反", "lv":"高", "note":"if + 过去式（be 用 were），主句 would / could / should / might + do", "ex":"例：If I were you, I would take the job." },
+        { "name":"与过去事实相反", "lv":"高", "note":"if + had done，主句 would / could / should / might + have done", "ex":"例：If he had studied hard, he would have passed the exam." },
+        { "name":"与将来事实相反", "lv":"高", "note":"if + 过去式 / were to do / should do，主句 would + do", "ex":"例：If it rained tomorrow, we would stay at home." },
+        { "name":"混合虚拟", "lv":"高", "note":"主从句时间不一致，各自按时间选形式", "ex":"例：If I had taken your advice, I would be better now." }
+      ]},
+      { "name":"wish 后的宾语从句", "lv":"高", "note":"与现在相反用过去式；与过去相反用 had done；与将来相反用 would / could + do", "ex":"例：I wish I were a bird. / I wish I had seen the film." },
+      { "name":"as if / as though", "lv":"高", "note":"好像…；与事实相反时用虚拟", "ex":"例：He talks as if he knew everything." },
+      { "name":"would rather", "lv":"高", "note":"would rather + 主语 + 过去式 / had done", "ex":"例：I would rather you came tomorrow." },
+      { "name":"建议、要求、命令类", "lv":"高", "note":"suggest / advise / order / demand / require / insist 后 that 从句用 (should) + 动词原形", "ex":"例：The doctor suggested that he (should) give up smoking." },
+      { "name":"It is time…", "lv":"高", "note":"It is (high) time that + 主语 + 过去式 / should do", "ex":"例：It is time that we went home." },
+      { "name":"情态动词表虚拟", "lv":"高", "note":"should / would / could / might + have done", "ex":"例：You should have come earlier." }
+    ]},
+    { "name":"倒装句", "lv":"高", "note":"谓语部分或全部提到主语前面", kids: [
+      { "name":"完全倒装", "lv":"高", "note":"整个谓语提到主语前", kids: [
+        { "name":"here / there / now / then 开头", "lv":"高", "note":"谓语为 come / go / be 等，主语是名词", "ex":"例：Here comes the bus. / There goes the bell." },
+        { "name":"表示地点的介词短语开头", "lv":"高", "ex":"例：On the hill stands an old tower." },
+        { "name":"表语或分词开头", "lv":"高", "ex":"例：Gone are the days when we were poor." }
+      ]},
+      { "name":"部分倒装", "lv":"高", "note":"只把助动词 / 情态动词 / be 提到主语前", kids: [
+        { "name":"否定词开头", "lv":"高", "note":"never / hardly / seldom / little / not until / nowhere", "ex":"例：Never have I seen such a beautiful place." },
+        { "name":"only + 状语开头", "lv":"高", "ex":"例：Only in this way can we learn English well." },
+        { "name":"so / neither / nor 表“也”", "lv":"高", "note":"so + 助动词 + 主语（肯定）；neither / nor + 助动词 + 主语（否定）", "ex":"例：He likes music. So do I. / She can't swim. Neither can I." },
+        { "name":"so…that / such…that 提前", "lv":"高", "ex":"例：So hard did he work that he passed the exam." },
+        { "name":"hardly…when / no sooner…than", "lv":"高", "note":"一…就…", "ex":"例：Hardly had I arrived when it began to rain." },
+        { "name":"as / though 引导让步状语从句", "lv":"高", "note":"形容词 / 副词 / 名词 / 动词提前", "ex":"例：Young as he is, he knows a lot." }
+      ]}
+    ]},
+    { "name":"强调句", "lv":"高", kids: [
+      { "name":"It is / was + 被强调部分 + that / who…", "lv":"高", "note":"强调人可用 who，其他用 that；去掉框架句子仍完整", kids: [
+        { "name":"强调主语", "lv":"高", "ex":"例：It was Tom who broke the window." },
+        { "name":"强调宾语", "lv":"高", "ex":"例：It was the window that Tom broke." },
+        { "name":"强调状语", "lv":"高", "note":"时间 / 地点 / 原因等状语", "ex":"例：It was in the park that I met him." }
+      ]},
+      { "name":"特殊疑问句的强调", "lv":"高", "note":"疑问词 + is / was + it + that…?", "ex":"例：Who was it that broke the window?" },
+      { "name":"not…until 的强调", "lv":"高", "note":"It is / was not until…that + 陈述语序", "ex":"例：It was not until he came back that I left." },
+      { "name":"谓语动词的强调", "lv":"高", "note":"do / does / did + 动词原形", "ex":"例：I do hope you can come. / He did finish his homework." },
+      { "name":"强调句与定语从句辨析", "lv":"高", "note":"去掉 It is…that 后句子仍完整是强调句；否则是定语从句", "ex":"例：It was the book that I bought yesterday.（强调句）/ This is the book that I bought yesterday.（定语从句）" }
+    ]},
+    { "name":"省略句", "lv":"高", kids: [
+      { "name":"状语从句的省略", "lv":"高", "note":"主句与从句主语一致且从句含 be 时，可省略从句主语和 be", "ex":"例：When (he was) asked, he said nothing. / If (it is) possible, come early." },
+      { "name":"不定式的省略", "lv":"高", "note":"保留 to，省略后面的动词", "ex":"例：— Would you like to come? — I'd love to." },
+      { "name":"并列句的省略", "lv":"高", "note":"后面相同部分可省略", "ex":"例：He likes English, and she (likes) Chinese." },
+      { "name":"简单句的省略", "lv":"高", "note":"语境中可省略主语或谓语", "ex":"例：(I) Beg your pardon. / (It) Sounds good." },
+      { "name":"so / not 的替代", "lv":"高", "note":"think / hope / believe / suppose 等后用 so / not 代替从句", "ex":"例：— Will it rain tomorrow? — I hope not." }
     ]}
+  ]},
+  { "name":"固定短语", "icon":"🧩", "color":"green", "lv":"小初高", kids: [
+    { "name":"动词短语", "lv":"小初", kids: [
+      { "name":"动词 + 介词", "lv":"小初", "note":"look after / listen to / wait for / depend on", "ex":"例：Please look after my dog." },
+      { "name":"动词 + 副词", "lv":"小初", "note":"put on / take off / give up / find out", "ex":"例：Don't give up! / Put on your coat." },
+      { "name":"动词 + 副词 + 介词", "lv":"小初", "note":"look forward to / get along with / come up with", "ex":"例：I look forward to hearing from you." },
+      { "name":"动词 + 名词 + 介词", "lv":"小初", "note":"take care of / make friends with / pay attention to", "ex":"例：She takes care of her little brother." }
+    ]},
+    { "name":"介词短语", "lv":"小初", kids: [
+      { "name":"时间", "lv":"小初", "note":"in time / on time / at times / in the end / at last", "ex":"例：We got to the station on time." },
+      { "name":"地点", "lv":"小初", "note":"at home / at school / in front of / next to / on the left", "ex":"例：The bank is next to the bookstore." },
+      { "name":"方式", "lv":"小初", "note":"by bus / on foot / with pleasure / in English", "ex":"例：I go to school on foot." },
+      { "name":"状态", "lv":"小初", "note":"in trouble / in danger / in good health / out of date", "ex":"例：The old man is in danger." }
+    ]},
+    { "name":"常见搭配", "lv":"小初", kids: [
+      { "name":"be 动词短语", "lv":"小初", "note":"be good at / be interested in / be afraid of / be proud of / be full of", "ex":"例：She is good at singing." },
+      { "name":"look 短语", "lv":"小初", "note":"look like / look after / look for / look up / look forward to", "ex":"例：He looks like his father." },
+      { "name":"get 短语", "lv":"小初", "note":"get on / get off / get up / get along with / get ready for", "ex":"例：We get up at six every morning." },
+      { "name":"take 短语", "lv":"小初", "note":"take off / take care of / take part in / take place", "ex":"例：The sports meeting will take place next week." },
+      { "name":"turn 短语", "lv":"小初", "note":"turn on / turn off / turn up / turn down / turn left", "ex":"例：Please turn off the lights." }
+    ]}
+  ]},
+  { "name":"固定句型", "icon":"📐", "color":"amber", "lv":"小初高", kids: [
+      { "name":"It takes sb. some time to do sth.", "lv":"小初", "ex":"例：It takes me ten minutes to walk to school." },
+      { "name":"too…to…", "lv":"小初", "note":"太…而不能…", "ex":"例：The boy is too young to go to school." },
+      { "name":"so…that… / such…that…", "lv":"小初", "note":"如此…以至于…", "ex":"例：He was so tired that he couldn't move." },
+      { "name":"enough to do", "lv":"小初", "note":"足够…可以做…", "ex":"例：He is old enough to go to school." },
+      { "name":"It is + adj. + for/of sb. to do sth.", "lv":"初", "ex":"例：It is important for us to learn English." },
+      { "name":"not…until…", "lv":"初", "note":"直到…才…", "ex":"例：He didn't go to bed until he finished his homework." },
+      { "name":"There is no doubt that…", "lv":"高", "ex":"例：There is no doubt that he will win." },
+      { "name":"It is said / reported that…", "lv":"高", "ex":"例：It is said that the film is very moving." }
   ]}
 ];
 
@@ -472,6 +1137,28 @@ function countNodes(n){
 for (var t=0;t<DATA.length;t++) countNodes(DATA[t]);
 document.getElementById('statNodes').textContent = total;
 
+/* 根据实际数据计算顶部统计：板块数 / 时态数 / 从句数 */
+function findNode(list, name){
+  for (var i=0;i<list.length;i++){
+    if (list[i].name === name) return list[i];
+    if (list[i].kids){
+      var r = findNode(list[i].kids, name);
+      if (r) return r;
+    }
+  }
+  return null;
+}
+(function(){
+  var blk = document.getElementById('statBlocks');
+  if (blk) blk.textContent = DATA.length;
+  var tn = findNode(DATA, '16种时态');
+  var te = document.getElementById('statTenses');
+  if (te && tn && tn.kids) te.textContent = tn.kids.length;
+  var cn = findNode(DATA, '复合句：三大从句');
+  var cl = document.getElementById('statClauses');
+  if (cl && cn && cn.kids) cl.textContent = cn.kids.length;
+})();
+
 function esc(s){
   return String(s).replace(/[&<>"]/g, function(c){
     return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];
@@ -486,7 +1173,8 @@ function buildNode(n, isBranch){
   if (isBranch && n.color) li.className = 'C-' + n.color;
 
   var nd = document.createElement('div');
-  nd.className = isBranch ? 'nd br' : 'nd';
+  nd.className = isBranch ? 'nd br' : (n.ex ? 'nd has-ex' : 'nd');
+  if (n._ctx) nd.classList.add('ctx');
   nd.setAttribute('aria-expanded', 'true');
 
   var tw = document.createElement('button');
@@ -503,10 +1191,35 @@ function buildNode(n, isBranch){
     nd.appendChild(ic);
   }
 
-  var tx = document.createElement('span');
-  tx.className = 'tx';
+  var tx;
+  if (n.href){
+    tx = document.createElement('a');
+    tx.className = 'tx tx-link';
+    tx.href = n.href;
+    tx.target = '_blank';
+    tx.rel = 'noopener noreferrer';
+    tx.title = '在新窗口打开 ' + n.name;
+  } else {
+    tx = document.createElement('span');
+    tx.className = 'tx';
+  }
   tx.textContent = n.name;
   nd.appendChild(tx);
+
+  if (n.lv && !isBranch){
+    var lvs = document.createElement('span');
+    lvs.className = 'lvs';
+    var lvDefs = [['小', 'lv-p', '小学'], ['初', 'lv-j', '初中'], ['高', 'lv-s', '高中']];
+    for (var lvi = 0; lvi < lvDefs.length; lvi++){
+      if (n.lv.indexOf(lvDefs[lvi][0]) > -1){
+        var lvb = document.createElement('span');
+        lvb.className = 'lv ' + lvDefs[lvi][1];
+        lvb.textContent = lvDefs[lvi][2];
+        lvs.appendChild(lvb);
+      }
+    }
+    nd.appendChild(lvs);
+  }
 
   if (n.note){
     var nt = document.createElement('span');
@@ -514,17 +1227,11 @@ function buildNode(n, isBranch){
     nt.textContent = n.note;
     nd.appendChild(nt);
   }
-  if (n.tip){
-    var tg = document.createElement('span');
-    tg.className = 'tag';
-    tg.textContent = n.tip;
-    nd.appendChild(tg);
-  }
-  if (n.hot){
-    var hb = document.createElement('span');
-    hb.className = 'tag hot';
-    hb.textContent = '重点';
-    nd.appendChild(hb);
+  if (n.ex){
+    var ex = document.createElement('span');
+    ex.className = 'ex';
+    ex.textContent = n.ex;
+    nd.appendChild(ex);
   }
   if (isBranch && hasKids){
     var ct = document.createElement('span');
@@ -556,7 +1263,85 @@ function buildNode(n, isBranch){
   return li;
 }
 
-for (var b=0;b<DATA.length;b++) treeEl.appendChild(buildNode(DATA[b], true));
+/* ==========================================================================
+ * 学段筛选（小学语法 / 初中语法 / 高中语法，默认高中语法）
+ * 高中：显示全部知识点节点
+ * 初中：隐藏标注「高中」的节点（保留仅标注 小 / 初 / 小初 的节点）
+ * 小学：隐藏标注「初中 / 高中」的节点（只保留仅标注「小」的节点）
+ * ========================================================================== */
+var curStage = '高';
+
+function stageMatched(lv){
+  lv = lv || '';
+  if (curStage === '小') return lv === '小';
+  if (curStage === '初') return lv.length > 0 && lv.indexOf('高') === -1;
+  return true;
+}
+
+function filterData(list){
+  var out = [];
+  for (var i = 0; i < list.length; i++){
+    var n = list[i];
+    var kids = n.kids ? filterData(n.kids) : null;
+    var self = stageMatched(n.lv);
+    if (self || (kids && kids.length)){
+      var c = {};
+      for (var k in n) c[k] = n[k];
+      if (kids && kids.length) c.kids = kids; else delete c.kids;
+      c._ctx = !self;
+      out.push(c);
+    }
+  }
+  return out;
+}
+
+function countLocal(list){
+  var c = 0;
+  for (var i = 0; i < list.length; i++){
+    if (!list[i]._ctx) c++;
+    if (list[i].kids) c += countLocal(list[i].kids);
+  }
+  return c;
+}
+
+/* 折叠全部：仅保留 4 大板块（一级分支）展开，其余层级全部收起。
+ * 首屏与每次重建（切换学段）都先套用，即「默认折叠全部」。 */
+function collapseAllNodes(){
+  var nds = treeEl.querySelectorAll('.nd');
+  for (var i=0;i<nds.length;i++){
+    var nd = nds[i];
+    var next = nd.nextElementSibling;
+    if (next && next.tagName === 'UL'){
+      var lv = nd.closest('.tree > li') && nd.parentElement.parentElement === treeEl;
+      nd.setAttribute('aria-expanded', lv ? 'true' : 'false');
+    }
+  }
+}
+
+function renderTree(){
+  treeEl.innerHTML = '';
+  var list = filterData(DATA);
+  for (var b = 0; b < list.length; b++) treeEl.appendChild(buildNode(list[b], true));
+  collapseAllNodes();
+  document.getElementById('statNodes').textContent = countLocal(list);
+}
+
+renderTree();
+
+var stageTabs = document.getElementById('stageTabs');
+stageTabs.addEventListener('click', function(e){
+  var btn = e.target && e.target.closest ? e.target.closest('.st-btn') : null;
+  if (!btn) return;
+  curStage = btn.getAttribute('data-stage');
+  var allBtns = stageTabs.querySelectorAll('.st-btn');
+  for (var i = 0; i < allBtns.length; i++){
+    var on = allBtns[i] === btn;
+    allBtns[i].classList.toggle('active', on);
+    allBtns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  clearSearch();
+  renderTree();
+});
 
 /* ==========================================================================
  * 展开 / 折叠
@@ -572,15 +1357,7 @@ function setAll(open){
 document.getElementById('expandAll').addEventListener('click', function(){ clearSearch(); setAll(true); });
 document.getElementById('collapseAll').addEventListener('click', function(){
   clearSearch();
-  var nds = treeEl.querySelectorAll('.nd');
-  for (var i=0;i<nds.length;i++){
-    var nd = nds[i];
-    var next = nd.nextElementSibling;
-    if (next && next.tagName === 'UL'){
-      var lv = nd.closest('.tree > li') && nd.parentElement.parentElement === treeEl;
-      nd.setAttribute('aria-expanded', lv ? 'true' : 'false');
-    }
-  }
+  collapseAllNodes();
 });
 
 /* ==========================================================================
@@ -625,8 +1402,8 @@ function doSearch(kw){
     var hit = codeOf({ name: raw }).toLowerCase().indexOf(q) > -1;
     var noteEl = nd.querySelector('.note');
     if (noteEl && noteEl.textContent.toLowerCase().indexOf(q) > -1) hit = true;
-    var tipEl = nd.querySelector('.tag');
-    if (tipEl && tipEl.textContent.toLowerCase().indexOf(q) > -1) hit = true;
+    var exEl = nd.querySelector('.ex');
+    if (exEl && exEl.textContent.toLowerCase().indexOf(q) > -1) hit = true;
 
     var childUl = li.querySelector(':scope > ul');
     var childHit = false;
