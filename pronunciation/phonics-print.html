@@ -122,6 +122,19 @@ body.bar-collapsed .fab{display:inline-flex}
 body.only-one .item:not(.uo){display:none}
 body.only-one .group.g-empty{display:none}
 
+/* 筛选态：自动压缩排版成一页（对照 phonics-print-one.html） */
+body.only-one .sheet+.sheet{display:none}
+body.only-one .legend{margin:2.5px 0 1.8mm}
+body.only-one .group{margin-top:0 !important;margin-bottom:1.4mm}
+body.only-one .g-head{padding:.85mm 2.6mm}
+body.only-one .g-head h2{font-size:9.4pt}
+body.only-one .grid{display:flex;flex-wrap:wrap;gap:1.05mm 1.3mm;padding:1.25mm 2.2mm 1.3mm}
+body.only-one .item{display:inline-flex;align-items:baseline;gap:1.3mm;padding:.68mm 1.95mm;
+  border:1px solid #e7f0f3;border-radius:1.1mm;background:#fbfdfe;line-height:1.25;white-space:nowrap}
+body.only-one .item .cb{font-size:11.4pt;text-align:left}
+body.only-one .item .ip{font-size:9.7pt}
+body.only-one .note-line{padding:.9mm 2.6mm .98mm;font-size:6.9pt;line-height:1.62}
+body.only-one .foot{padding-top:1.5mm}
 
 @media print{
   html,body{background:#fff}
@@ -165,9 +178,9 @@ body.only-one .group.g-empty{display:none}
   <div class="head">
     <div class="ttl">
       <h1>自然拼读 · 核心规则通表 <em id="cntTop">104 条</em></h1>
-      <div class="sub"><span id="grpTop">12</span> 组完整规则 ｜ 见词能读 · 听音能写 ｜ 音标为英式 IPA</div>
+      <div class="sub"><span id="grpTop">12</span> 组<span id="grpWord">完整规则</span> ｜ 见词能读 · 听音能写 ｜ 音标为英式 IPA</div>
     </div>
-    <div class="badge"><b>1</b><span>PAGE 1 / 2</span></div>
+    <div class="badge"><b>1</b><span id="pageTxt">PAGE 1 / 2</span></div>
   </div>
 
   <div class="legend">
@@ -274,7 +287,7 @@ body.only-one .group.g-empty{display:none}
   </div>
 
   <div class="foot">
-    <div class="l"><b>第 1 页</b>　元音体系：单个元音 · 魔法 e · 元+元 · R 控制 · 元+y/w · 特殊辅音</div>
+    <div class="l" id="footL1"><b>第 1 页</b>　元音体系：单个元音 · 魔法 e · 元+元 · R 控制 · 元+y/w · 特殊辅音</div>
     <div class="r">© 两英豆豆教练</div>
   </div>
 </div>
@@ -410,6 +423,19 @@ function goBack(){
   var ONE    = 0;
   var GRP    = groups.length;
 
+  /* 一页压缩：筛选态把第 2 页分组并入第 1 页，取消时再移回 */
+  var sheets  = [].slice.call(document.querySelectorAll('.sheet'));
+  var sheet1  = sheets[0], sheet2 = sheets[1];
+  var foot1   = sheet1.querySelector('.foot');
+  var foot2   = sheet2.querySelector('.foot');
+  var footL1  = document.getElementById('footL1');
+  var FOOT1_ALL = footL1 ? footL1.innerHTML : '';
+  var FOOT_ONE = '<b>唯一发音</b>　10 组：魔法 e · 元+元 · R 控制 · 元+y/w · 辅音连缀 · 辅音组合 · 不发音 · s 连缀 · 成音节 · 常见词尾';
+  var grpWord = document.getElementById('grpWord');
+  var pageTxt = document.getElementById('pageTxt');
+  var moved   = false;
+  var sheet2Groups = [].slice.call(sheet2.querySelectorAll('.group'));
+
   items.forEach(function(el){
     if(el.querySelector('.ip.one')){ el.classList.add('uo'); ONE++; }
   });
@@ -433,6 +459,17 @@ function goBack(){
     cntTop.textContent = (on ? ONE : TOTAL) + ' 条';
     grpTop.textContent = on ? GRP_ONE : GRP;
     fabTxt.textContent = on ? ('唯一发音 ' + ONE) : ('筛选');
+    /* 一页压缩：第 2 页分组并入第 1 页 / 还原为两页 */
+    if(on && !moved){
+      sheet2Groups.forEach(function(g){ sheet1.insertBefore(g, foot1); });
+      moved = true;
+    } else if(!on && moved){
+      sheet2Groups.forEach(function(g){ sheet2.insertBefore(g, foot2); });
+      moved = false;
+    }
+    if(grpWord) grpWord.textContent = on ? '唯一发音' : '完整规则';
+    if(pageTxt) pageTxt.textContent = on ? 'PAGE 1 / 1' : 'PAGE 1 / 2';
+    if(footL1) footL1.innerHTML = on ? FOOT_ONE : FOOT1_ALL;
     /* 组头角标同步：筛选态显示该组剩余条数 */
     groups.forEach(function(g){
       var c = g.querySelector('.cnt');
